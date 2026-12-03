@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:07:30.711Z",
+ "updated": "2026-12-03T02:42:58.418Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -8,84 +8,292 @@
  ],
  "stories": [
   {
-   "title": "Death Valley Got More Rain Today Than It Normally Does in a Year",
-   "link": "https://www.wired.com/story/death-valley-got-as-much-rain-today-as-it-normally-does-in-a-year/",
-   "date": "2026-12-02T01:15:44.000Z",
-   "summary": "The massive storm hitting Southern California is causing flooding in the driest place in the US.",
-   "image": "https://media.wired.com/photos/6b0f5a84e4220ef4d6ba756d/master/pass/Death-Valley-Much-More-Rain-Science-2016310525.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Best Samsung Phones of 2026: Ultra, Fold, Budget",
-   "link": "https://www.wired.com/gallery/best-samsung-phones/",
-   "date": "2026-12-01T23:00:00.000Z",
-   "summary": "From flagship and budget to flipping and folding, Samsung’s Galaxy range spans the breadth of the smartphone cosmos. WIRED’s here to help you choose.",
-   "image": "https://media.wired.com/photos/6ab2d5c26c487a05d975772b/master/pass/Samsung%20Galaxy%20S26%20and%20S26+%20SOURCE%20Julian%20Chokkattu.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Congress passed a giant infrastructure bill",
-   "link": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers",
-   "date": "2026-12-01T22:59:01.000Z",
-   "summary": "A sweeping bill that overhauls how the US builds energy infrastructure just cleared the House, and President Donald Trump is expected to sign it into law. The Bipartisan American Affordability and Jobs Act (BAAJA) is…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307117838.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "title": "Nvidia’s head lawyer just made Jensen Huang look even worse",
+   "link": "https://www.theverge.com/policy/1049204/tim-teter-jensen-huang-congress-interview",
+   "date": "2026-12-03T02:27:25.000Z",
+   "summary": "Compared to Nvidia CEO Jensen Huang's frustrating 11-hour interview, House committee leaders seemed to get far more answers from general counsel Tim Teter on Wednesday. But the answers they got only seemed to raise more…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307294439.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
   },
   {
-   "title": "Jensen Huang’s congressional gauntlet is just getting started",
-   "link": "https://www.theverge.com/policy/1048479/nvidia-ceo-jensen-huang-capitol-hill",
-   "date": "2026-12-01T22:53:54.000Z",
-   "summary": "Nvidia's newly reinstated CEO Jensen Huang began a blockbuster week on Capitol Hill in chaos. As he entered the Rayburn House Office Building, he was quickly swarmed by reporters lining the hall and waiting for his…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194825.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "title": "Here's what we know about China's recent test of a space weapon",
+   "link": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
+   "date": "2026-12-03T00:54:35.000Z",
+   "summary": "The test unfolded several hundred miles above Earth in late October.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2268527287-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "New Human Rights Complaint Targets OpenAI’s Emissions",
+   "link": "https://www.wired.com/story/new-human-rights-complaint-targets-openais-emissions/",
+   "date": "2026-12-03T00:00:00.000Z",
+   "summary": "A complaint filed to the United Nations includes an estimate that OpenAI could be responsible for a medium-size country’s level of emissions by 2030.",
+   "image": "https://media.wired.com/photos/6b10607c8eb2493e59e273b7/master/pass/OpenAI-Faces-Major-Complaint-UN-Business-2305723022.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "GameStop is auctioning off the ‘Game Informer Vault’",
+   "link": "https://www.theverge.com/games/1049178/gamestop-game-informer-vault-auction",
+   "date": "2026-12-02T23:27:44.000Z",
+   "summary": "GameStop, which shut down Game Informer in 2024 (though the magazine has since returned under new ownership), announced today that it's auctioning off the \"Game Informer Vault,\" a collection that the company says…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/s-l1600-2.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
   },
   {
-   "title": "FAA's root cause analysis of nationwide ground stop may neglect bigger problem",
+   "title": "The iPhone Duo might have more hinge issues",
+   "link": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+   "date": "2026-12-02T23:04:30.000Z",
+   "summary": "Some early iPhone Duo buyers reported cracks to the inner screen that was seemingly due to a hinge problem, with Apple acknowledging an \"issue\" impacting the inner display and recommending that affected users contact…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/268762_iPhone_Duo_AKrales_1191.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Google Meet's new 'Capturing' badge shows a call is being recorded",
+   "link": "https://www.theverge.com/tech/1049126/google-meet-capturing-badge-call-recorded-transcribed",
+   "date": "2026-12-02T22:02:39.000Z",
+   "summary": "Google is adding a big new \"Capturing\" badge to Meet calls to indicate when features like recording or transcription are in use. As detailed in a blog post: To make it clearer when a meeting is being captured, Google…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Clearer-consolidated-in-meeting-badges-for-recording-transcripts-and-Take-notes-for-me-in-Google-Meet-7412.png?quality=90&#038;strip=all&#038;crop=0,0,100,74.66384180791",
+   "source": "The Verge"
+  },
+  {
+   "title": "Congress Isn’t Going to Be Done With Jensen Huang and Nvidia Anytime Soon",
+   "link": "https://www.wired.com/story/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anytime-soon/",
+   "date": "2026-12-02T22:00:00.000Z",
+   "summary": "The scrutiny on Jensen Huang is only set to increase next year when Democrats return as the majority. One focus will be whether he misled lawmakers in a closed-door deposition this week.",
+   "image": "https://media.wired.com/photos/6b0f5d514e28cd426770a81e/master/pass/politics_nvidia_huang_us.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Our 24 favorite Michael Caine performances",
+   "link": "https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/",
+   "date": "2026-12-02T21:59:12.000Z",
+   "summary": "The beloved actor and two-time Oscar winner died at the age of 93.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/caineTOP-1152x648-1796162488.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The US Government Waged a ‘Campaign of Terror’ in Minnesota",
+   "link": "https://www.wired.com/story/the-us-government-waged-a-campaign-of-terror-in-minnesota/",
+   "date": "2026-12-02T21:48:35.000Z",
+   "summary": "Federal agents targeted residents by race, tear-gassed children, built face-recognition dossiers on protesters, and violated nearly 100 court orders in a month, Minnesota’s Truth Council found.",
+   "image": "https://media.wired.com/photos/6b0f3f1670c3b5d2025e9aad/master/pass/Security_Federal%20Agents%20Waged%20a%20%E2%80%98Campaign%20of%20Terror%E2%80%99%20in%20Minnesota,%20State%20Report%20Finds_v1.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Independent testing shows Army detonation didn’t spread lead through Iowa",
+   "link": "https://arstechnica.com/health/2026/12/iowa-scientists-back-up-epa-findings-of-little-to-no-lead-from-army-detonation/",
+   "date": "2026-12-02T21:41:40.000Z",
+   "summary": "The EPA said all of its data also shows no evidence of lead deposition.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/boom-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Cricut’s Joy 2 is $60 off and comes with enough supplies for 150 projects",
+   "link": "https://www.theverge.com/gadgets/1048894/cricut-joy-2-bundle-cyber-monday-2026-deal-sale",
+   "date": "2026-12-02T21:00:00.000Z",
+   "summary": "Some of the most thoughtful holiday gifts are the ones that let you make stuff yourself. The Cricut Joy 2 is a small cutting machine that makes it easy to create personalized tote bags, stickers, water bottles,…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/268504_Cricut_Joy_2_SVasani_0003.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Court forces Kalshi to stop offering underage sports gambling in New York",
+   "link": "https://arstechnica.com/tech-policy/2026/12/court-forces-kalshi-to-stop-offering-underage-sports-gambling-in-new-york/",
+   "date": "2026-12-02T20:35:19.000Z",
+   "summary": "NYC residents ages 18 to 20 reportedly lost about $9 million on Kalshi this year.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/06/GettyImages-2266901963-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now)",
+   "link": "https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/",
+   "date": "2026-12-02T19:38:13.000Z",
+   "summary": "A new benchmark exposes some surprising weaknesses in the abilities of today’s most advanced models",
+   "image": "https://media.wired.com/photos/6b0f408a3c014997828470dd/master/pass/AI-Lab-Recursive-Self-Improvement-AI-Business.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Flock Cuts Hundreds of Jobs as Cities Abandon Its License Plate Readers",
+   "link": "https://www.wired.com/story/flock-cuts-hundreds-of-jobs-as-cities-abandon-its-license-plate-readers/",
+   "date": "2026-12-02T19:33:33.000Z",
+   "summary": "The startup is doubling down on its drone business while shedding nearly 30 percent of its workforce, following a round of voluntary buyouts earlier this year.",
+   "image": "https://media.wired.com/photos/6b1056d6ae82a2773d699478/master/pass/Flock-Safety-Layoffs-Culture-2225774709.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+   "link": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+   "date": "2026-12-02T19:21:36.000Z",
+   "summary": "Google's voice models are finally getting the Gemini 4 treatment.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-2-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+   "link": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+   "date": "2026-12-02T19:01:43.000Z",
+   "summary": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a \"proactive…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK255_Google_Gemini_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Xbox is cracking down on achievement stacking",
+   "link": "https://www.theverge.com/games/1048934/xbox-achievement-stacking-playtest-review",
+   "date": "2026-12-02T19:00:00.000Z",
+   "summary": "Xbox is announcing several changes today that are largely geared toward developers, with one update intended to tamp down on giving players a way to get duplicate achievements from different versions of the same game.…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_4_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "This big and bold Bose Bluetooth speaker is $120 off right now",
+   "link": "https://www.theverge.com/gadgets/1048776/bose-soundlink-max-lego-fortnite-battle-bus-deal-sale",
+   "date": "2026-12-02T18:52:33.000Z",
+   "summary": "The impressive and waterproof Bose SoundLink Max Bluetooth speaker is on sale for $279 at various retailers, including Amazon, Best Buy, and directly from Bose. That’s over $100 cheaper than the retail price of $399.99,…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/bose-soundlink-max-roundup.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Jensen Huang's 11-hour crash course on how to lose friends and alienate Congress",
+   "link": "https://www.theverge.com/policy/1048879/jensen-huang-tim-teter-nvidia-congress",
+   "date": "2026-12-02T18:23:07.000Z",
+   "summary": "Jensen Huang has previously managed to dazzle a once-skeptical Donald Trump, based on the president's own telling. But 11 hours in a room on Capitol Hill produced unsatisfying results for four of his sharpest critics…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194812.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Want to do your own peptide research? There’s a data problem",
+   "link": "https://www.theverge.com/column/1048823/optimizer-gray-market-peptide-data-gap",
+   "date": "2026-12-02T18:00:00.000Z",
+   "summary": "This is Optimizer, a weekly newsletter sent from Verge senior reviewer Victoria Song that dissects and discusses the latest gizmos and potions that swear they're going to change your life. Opt in for Optimizer here.…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS538_PEPTIDES.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "They Fatally Shot People. One Killed a Dog. DHS Hired Them Anyway",
+   "link": "https://www.wired.com/story/they-fatally-shot-people-one-killed-a-dog-dhs-hired-them-anyway/",
+   "date": "2026-12-02T17:52:13.000Z",
+   "summary": "A WIRED investigation found that Homeland Security hired dozens of former law enforcement officers with histories of misconduct—some long before the Trump administration’s recent surge in recruits.",
+   "image": "https://media.wired.com/photos/6ae930d7e1fce5fdf7878b30/master/pass/Security_Leak%20Shows%20ICE%20Hired%20Dirty%20Cops_v1.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "How new materials can beat copper for internal chip wiring",
+   "link": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/",
+   "date": "2026-12-02T17:05:18.000Z",
+   "summary": "Wiring connections between transistors is a major bottleneck on chip performance.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-164502072-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "How renewables can work together for cheaper power",
+   "link": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/",
+   "date": "2026-12-02T17:01:00.000Z",
+   "summary": "A partnership can be a beautiful thing, especially when each member’s strengths complement the other’s. I’m thinking peanut butter and jelly, Thelma and Louise, and—of course—wind and solar power. Famously, the sun…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "The Energy Department Wants to Fund the Most Out There New Ideas for Power It Can Find",
+   "link": "https://www.wired.com/story/the-energy-department-wants-to-fund-the-most-out-there-new-ideas-for-power-it-can-find/",
+   "date": "2026-12-02T17:00:00.000Z",
+   "summary": "ARPA-E, the federal agency tasked with placing bets on clean energy, has a new program to lay out small amounts of money on big ideas.",
+   "image": "https://media.wired.com/photos/6b0d843e3811f756b3926f51/master/pass/113026-Energy%20Department.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Popular Deepfake ‘Nudify’ Apps Are Still Available in Europe Despite Ban",
+   "link": "https://www.wired.com/story/deepfake-nude-ban-in-europe-not-working/",
+   "date": "2026-12-02T16:53:30.000Z",
+   "summary": "Despite a new prohibition, apps that remove people’s clothing using AI are still readily available from within the EU.",
+   "image": "https://media.wired.com/photos/6b103afb386974474b215cab/master/pass/120226-EU%20Deepfake%20Porn.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Amazon agrees to stop dumping hazardous waste in California, pay $20M in fines",
+   "link": "https://arstechnica.com/tech-policy/2026/12/amazon-to-pay-20m-to-settle-california-fight-over-hazardous-waste-dumping/",
+   "date": "2026-12-02T16:32:33.000Z",
+   "summary": "State spent years digging through Amazon's trash to prevent pollution.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-672963356-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "France’s Last Orcas Are Still Waiting to Be Rescued",
+   "link": "https://www.wired.com/story/frances-last-orcas-are-still-waiting-to-be-rescued/",
+   "date": "2026-12-02T14:45:08.000Z",
+   "summary": "Wikie and Keijo have been caught in a shifting battle over where to relocate them. As their aquarium deteriorates, covert drone operators are watching from above.",
+   "image": "https://media.wired.com/photos/6b0fd7c8ced60132103f5657/master/pass/GettyImages-2199095375.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Professor says West Point fired him for challenging climate science censorship",
+   "link": "https://arstechnica.com/tech-policy/2026/12/professor-says-west-point-fired-him-for-challenging-climate-science-censorship/",
+   "date": "2026-12-02T14:01:21.000Z",
+   "summary": "His lawsuit claims the academy censored climate science and violated his speech rights.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/westpoint-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The Download: Nvidia’s chip smuggling admission and the noise hurting animals",
+   "link": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/",
+   "date": "2026-12-02T13:10:00.000Z",
+   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. Jensen Huang has admitted Nvidia chips were smuggled into China After repeatedly…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/04/North_Pole_Expedition_MIT_Tech_Rev_TimK_002top.jpg?w=840",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "You can now hail a robotaxi through Uber in Las Vegas",
+   "link": "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas/",
+   "date": "2026-12-02T13:00:22.000Z",
+   "summary": "The robotaxis join those from Zoox and Waymo on the streets of Sin City.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Photo-4-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Do adults need a measles booster vaccine? It's complicated.",
+   "link": "https://arstechnica.com/health/2026/12/the-quick-guide-for-protecting-yourself-against-measles-now-that-its-back/",
+   "date": "2026-12-02T12:00:02.000Z",
+   "summary": "The quick guide for protecting yourself against measles now that it's back",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2025/03/GettyImages-2202122534-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Creeps Are Using Open-Source Intelligence Tools to Stalk and Harass Their Dates",
+   "link": "https://www.wired.com/story/creeps-are-using-open-source-intelligence-tools-to-stalk-and-harass-their-dates/",
+   "date": "2026-12-02T12:00:00.000Z",
+   "summary": "Tools that once required tech savvy or a private investigator’s resources are more accessible than ever, leading to a nightmare for some singles.",
+   "image": "https://media.wired.com/photos/6ada06ce178013c77a343a43/master/pass/Dating%20surveillance.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Ember Mug 3 Review (2026): Bigger Than Ever",
+   "link": "https://www.wired.com/review/review-ember-mug-3/",
+   "date": "2026-12-02T11:33:00.000Z",
+   "summary": "The Mug 3 holds more coffee and stays hotter longer than its predecessors.",
+   "image": "https://media.wired.com/photos/6b0f78e68abd1fceb9f0dba9/master/pass/Review--Ember-Mug-3.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Best Movies to See in Theaters Right Now",
+   "link": "https://www.wired.com/story/the-best-movies-to-see-in-theaters-right-now/",
+   "date": "2026-12-02T11:30:00.000Z",
+   "summary": "Catch all these movies on the big screen before Doctor Doom ruins everyone’s holiday.",
+   "image": "https://media.wired.com/photos/6b0dcf2823cacc4bf1ca7190/master/pass/Best-Movies-To-See-in-Theaters-Now-Culture-MCDSPMA_SP139.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+   "link": "https://www.technologyreview.com/2026/12/02/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
+   "date": "2026-12-02T10:00:00.000Z",
+   "summary": "Thursday, December 10, 2026 As 2026 comes to a close, what were the biggest storylines that unfolded across AI and climate tech? And what’s coming in 2027? Join MIT Technology Review executive editor Niall Firth in…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2024/01/Niall-Firth.png",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "FAA's root-cause analysis of nationwide ground stop may neglect bigger problem",
    "link": "https://arstechnica.com/gadgets/2026/12/us-plan-to-fix-root-cause-of-air-traffic-ground-stop-misses-need-for-oversight/",
    "date": "2026-12-01T22:51:08.000Z",
    "summary": "The FAA head flagged a tech issue without committing to a better process.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Bryan-Bedford-FAA-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Itch.io announces indie game festival after Steam cancellation",
-   "link": "https://www.theverge.com/games/1048474/itch-io-indie-game-festival-steam-next-fest",
-   "date": "2026-12-01T22:30:58.000Z",
-   "summary": "Indie game platform Itch.io is going to host a festival for unreleased games in late February, an announcement that comes just one day after Valve cancelled its February 2027 Steam Next Fest event. Steam Next Fest…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/07/STKB361_ITCH_IO__A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "The Best Google Pixel Phones of 2026: Comparison, Features, and Accessories",
-   "link": "https://www.wired.com/story/best-google-pixel-phone/",
-   "date": "2026-12-01T22:30:00.000Z",
-   "summary": "Let us help you choose the right Pixel phone. Plus, check out our Pixel accessory recommendations and smart software tricks to try.",
-   "image": "https://media.wired.com/photos/6a8f54c95dbdac47bfcee2f9/master/pass/Best-Pixel-Phones-.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Google will allow you to opt out of AI training without losing your search history",
-   "link": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
-   "date": "2026-12-01T22:15:33.000Z",
-   "summary": "Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It's a reversal of a policy change from…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK093_GOOGLE_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "7 Best Android Phones of 2026, Tested and Reviewed",
-   "link": "https://www.wired.com/gallery/best-android-phones/",
-   "date": "2026-12-01T22:00:00.000Z",
-   "summary": "Shopping for a phone can be an ordeal. That’s why we’ve tested almost every Android phone—from the smartest to the cheapest—to find the ones worth your money.",
-   "image": "https://media.wired.com/photos/6aa9ffc8437d012462128810/master/pass/Google%20Pixel%2010a%20SOURCE%20Julian%20Chokkattu.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Best Buy is selling physical movies in stores again",
-   "link": "https://www.theverge.com/entertainment/1048429/best-buy-physical-movies-films-stores",
-   "date": "2026-12-01T21:33:49.000Z",
-   "summary": "After dropping physical movies from its stores in 2024, Best Buy is selling them from its retail locations once again, as reported by Media Play News. In November, Ars Technica reported that Best Buy had started selling…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306556584.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "German company sets its sights on super heavy rocket after historic launch",
@@ -96,188 +304,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Xerox printers’ QR codes send UK users to Chinese porn",
-   "link": "https://arstechnica.com/gadgets/2026/12/xerox-printers-qr-codes-send-uk-users-to-chinese-porn/",
-   "date": "2026-12-01T21:10:04.000Z",
-   "summary": "Xerox is making new QR code stickers for the affected devices in the UK.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/05/GettyImages-137777046-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Anthropic seemed poised to end privacy — then its research dropped",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
-   "date": "2026-12-01T21:07:43.000Z",
-   "summary": "For days, the AI world's rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it. High-profile commentators feared an internal Anthropic AI…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS505_QUANTUM_COMPUTING_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Everything to Know About the Earthquakes That Shook California, Alaska, and Mexico",
-   "link": "https://www.wired.com/story/everything-to-know-earthquakes-california-alaska-and-mexico/",
-   "date": "2026-12-01T21:05:19.000Z",
-   "summary": "While it might seem too weird for the recent run of tremors to be a coincidence, the faults that shifted are too far apart to be related.",
-   "image": "https://media.wired.com/photos/6b0dcdc3af8baa2bb35af394/master/pass/Everything-to-Know-About-Earthquakes-That-Shook-California-Alaska-Mexico-2307096930.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Making cement in seconds just needs a really big microwave",
-   "link": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
-   "date": "2026-12-01T21:01:18.000Z",
-   "summary": "Approach can also recycle material from ground-up concrete.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1298550205-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
-   "link": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
-   "date": "2026-12-01T20:45:10.000Z",
-   "summary": "Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlining plans for 2027…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK093_Google_05.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Elon Musk’s Neuralink Widens Its Lead in the Brain Implant Race",
-   "link": "https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/",
-   "date": "2026-12-01T20:42:45.000Z",
-   "summary": "The company has received FDA approval to launch the first pivotal trial for an implantable brain-computer interface in the US, a key step toward commercialization.",
-   "image": "https://media.wired.com/photos/6b0db87536ddeb589ef175ca/master/pass/Science_Elonneuralink_v3.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Meta is launching a new app to help you find local events",
-   "link": "https://www.theverge.com/tech/1048365/meta-irl-local-events-app",
-   "date": "2026-12-01T20:18:03.000Z",
-   "summary": "Meta is working on a new app called IRL that's designed to help you find local events you might be interested in and ones that are popular with your friends, as spotted by Matt Navarra. It will be available on iOS and…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-01-at-12.10.10-PM.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "110 Best Cyber Monday Deals (2026) to Shop Before They Disappear",
-   "link": "https://www.wired.com/story/best-cyber-monday-deals-12-1-2026/",
-   "date": "2026-12-01T20:00:15.000Z",
-   "summary": "It's not too late to shop the best Cyber Monday deals for 2026 on WIRED-tested favorites—vetted for price hikes and fake deals.",
-   "image": "https://media.wired.com/photos/6b0c76e902df06f95ea961ec/master/pass/cyber%20monday%20deals.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Amazon and Best Buy are running ‘buy two get one free’ video game sales",
-   "link": "https://www.theverge.com/gadgets/1048206/amazon-best-buy-buy-two-get-one-game-deal-sale",
-   "date": "2026-12-01T19:39:34.000Z",
-   "summary": "Other than the $50 off deal happening on the Nintendo Switch 2, gaming console deals were a rarity this Black Friday and Cyber Monday. There were no deals happening for the Sony PlayStation 5 and Xbox Series S and X,…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/ss_39f75ae27f9b1a9c8d2d6ed93c672e88dac75943.1920x1080.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Wrapped 2026: the annual app recaps are back again",
-   "link": "https://www.theverge.com/tech/1048242/wrapped-2026-spotify-youtube-data-recaps",
-   "date": "2026-12-01T19:17:51.000Z",
-   "summary": "It's that time of year again: a flood of apps and services are releasing year-end roundups, highlighting how much data they’ve been tracking about your activity on their platforms throughout 2026. Though Spotify blew up…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/apple-music-replay.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
-   "link": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
-   "date": "2026-12-01T19:17:08.000Z",
-   "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/quantum-cryptography-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "New Android drop makes it easier to multitask, share photos, and keep up with email",
-   "link": "https://arstechnica.com/gadgets/2026/12/december-android-drop-brings-expanded-theme-colors-family-link-improvements-and-more/",
-   "date": "2026-12-01T19:00:41.000Z",
-   "summary": "New features are rolling out on Android starting today.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/0.-Header-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Before You Pack for the Holidays, Check These Travel Tuesday Luggage Deals (2026)",
-   "link": "https://www.wired.com/story/travel-tuesday-deals-2026/",
-   "date": "2026-12-01T18:45:02.000Z",
-   "summary": "The carry-ons, compression cubes, and travel adapters WIRED writers and editors use for their own trips are on sale.",
-   "image": "https://media.wired.com/photos/6b0f0e79be93fb371fbd9ce9/master/pass/Travel-Gear-Deals-You-Can-Still-Shop-for-Travel-Tuesday.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Jensen Huang: \"I do not believe that I ever provided\" secret info to Alice Huang",
-   "link": "https://arstechnica.com/tech-policy/2026/12/jensen-huang-doesnt-think-he-gave-secret-info-to-chinese-spy-he-tells-congress/",
-   "date": "2026-12-01T18:40:54.000Z",
-   "summary": "CEO faces lawmakers in closed-door meeting after controversial return to Nvidia.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/jensen-huang-1152x648-1796147272.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Best Buy confirms Blu-ray discs are returning to most of its stores",
-   "link": "https://arstechnica.com/gadgets/2026/12/best-buy-is-selling-blu-rays-again-because-of-growing-collector-interest/",
-   "date": "2026-12-01T18:30:04.000Z",
-   "summary": "Best Buy said it would stop selling physical movie discs in 2024.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/GettyImages-1245081557-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Behold, the trailer for Amazon MGM's live-action Voltron",
-   "link": "https://arstechnica.com/culture/2026/12/behold-the-trailer-for-amazon-mgms-live-action-voltron/",
-   "date": "2026-12-01T18:07:21.000Z",
-   "summary": "\"Five champions to guard against evil and fashion a titan to stand before the most dire of threats.\"",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/voltronTOP-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date",
-   "link": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
-   "date": "2026-12-01T17:35:16.000Z",
-   "summary": "Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.",
-   "image": "https://media.wired.com/photos/6b0f028f18a8cf8c7ea0605b/master/pass/image%20(1).png",
-   "source": "WIRED"
-  },
-  {
-   "title": "RFK Jr. announces MAHA mom will take over at FDA as acting commissioner",
-   "link": "https://arstechnica.com/health/2026/12/maha-mom-and-rfk-jr-ally-named-as-acting-fda-head-after-trumps-pick-flamed-out/",
-   "date": "2026-12-01T17:32:56.000Z",
-   "summary": "Sara Brenner has experience at the FDA but shares Kennedy's anti-vaccine views.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Sara_Brenner-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "‘Get a Grip!’ David Fincher, Alanis Morissette, and Margaret Atwood Piss Off Their Fans With AI",
-   "link": "https://www.wired.com/story/major-artists-and-creatives-are-pissing-off-fans-with-ai/",
-   "date": "2026-12-01T16:08:37.000Z",
-   "summary": "Admissions from director David Fincher and singer Alanis Morissette that they use the contentious technology are being met with hostility from fans who feel betrayed.",
-   "image": "https://media.wired.com/photos/6b0e162851db91d7e4aa5fdd/master/pass/Losing-Our-Greats-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Is accountability coming for Trump administration's war on science?",
-   "link": "https://arstechnica.com/science/2026/12/is-accountability-coming-for-trump-administrations-war-on-science/",
-   "date": "2026-12-01T15:14:44.000Z",
-   "summary": "Ars talks to Rep. Zoe Lofgren, who's in line to chair the House Science Committee.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2280239427-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "Building the next cognitive network",
    "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
    "date": "2026-12-01T15:00:00.000Z",
    "summary": "For decades, classical binary computing has formed the foundation of modern digital technology. This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/iStock-2261705846.jpg?w=840",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Earth just spent a full week above 2° C of warming for the first time",
-   "link": "https://arstechnica.com/science/2026/12/earth-just-spent-a-full-week-above-2-c-of-warming-for-the-first-time/",
-   "date": "2026-12-01T14:15:12.000Z",
-   "summary": "A warming planet crosses a troubling new temperature milestone.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2021/09/GettyImages-1235249608-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "YouTube Used AI to Make Your Year-End Recap Extremely Personal",
-   "link": "https://www.wired.com/story/youtube-year-end-recaps-generative-ai/",
-   "date": "2026-12-01T14:00:00.000Z",
-   "summary": "YouTube developers relied heavily on AI to craft narratives out of massive datasets, like uncovering patterns in your viewing history. They also tried to not make it feel creepy.",
-   "image": "https://media.wired.com/photos/6b0e834bd3b8ee10bb22cf39/master/pass/Cover%20-%20YouTube%20Recap.png",
-   "source": "WIRED"
   },
   {
    "title": "The Download: AI’s impacts on cryptography and medicine",
@@ -304,14 +336,6 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "If You Only Read One Book About Shitty Men, Make It This",
-   "link": "https://www.wired.com/story/the-big-interview-podcast-jon-ronson/",
-   "date": "2026-12-01T11:30:00.000Z",
-   "summary": "Jon Ronson’s The Castle: Adventures in a World of Unraveling Men isn’t a manosphere book—it’s a glimpse into the inner worlds of men who feel purposeless.",
-   "image": "https://media.wired.com/photos/6b0e1ab523cacc4bf1ca72b8/master/pass/Big-Interview-UV-Jon-Ronson.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
    "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
    "date": "2026-12-01T10:25:16.000Z",
@@ -332,30 +356,6 @@
    "link": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
    "date": "2026-11-30T16:40:30.000Z",
    "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to…",
-   "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
-   "link": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
-   "date": "2026-11-30T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. AI learns from us. How can we learn from AI? In this excerpt from their new book,…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/06/TR_Geoengineering_r2_layers.jpg?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Greater Zurich: A frontier lab for physical AI",
-   "link": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
-   "date": "2026-11-30T13:00:00.000Z",
-   "summary": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/Greater-Zurich-The-frontier-lab-for-physical-AI-Faces.png",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "AI learns from us. How can we learn from AI?",
-   "link": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
-   "date": "2026-11-30T10:00:00.000Z",
-   "summary": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction…",
    "image": "",
    "source": "MIT Tech Review"
   }
