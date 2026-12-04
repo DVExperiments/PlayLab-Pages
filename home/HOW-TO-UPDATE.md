@@ -37,3 +37,22 @@ These lists read the same files as the What's On page (`whats-on/data/events.jso
 ## Pillars, address and year
 
 `PILLARS` holds the five pillars (keep them the same as the About page). `address` and `year` in `SETTINGS` set the visit panel and the footer.
+
+## Site map (in the footer)
+
+The site map at the bottom of the page lists every page and the sections on it. People can select a page or a section to go there, or type in **Where do I find…** (for example "fees" or "Slack") to highlight where something lives.
+
+- **Links** come from `PAGES`, so there's nothing extra to set up. Other pages open in a new tab, for the reason above. Sections of the Home page itself scroll to that part of the page.
+- **Sections** are in `const SITEMAP`, one block per page. Each section has a `label` (its name in that page's menu) and `words` (extra search words, because people type "fees", not "Visit and contact").
+- **To add a section:** copy a line inside the right page's block, then change `label` and `words`. Keep the comma between lines.
+- **To add a page:** add it to `PAGES` first, then add a block to `SITEMAP` with the same `page` id.
+- **If you rename a section on another page** (for example in Resources), change its `label` here too so the two match.
+
+### Adding the site map to another page later
+
+The site map is one self-contained block, so it can be copied to the other pages' footers once the team is happy with it. On the other page you need:
+
+1. The **Site map** CSS (search for `Site map (footer)` in the `<style>`).
+2. The `<section class="card sitemap" …>` block, just above the page footer.
+3. The `search` icon in `ICONS`, plus `SITEMAP`, `smNorm` and `renderSitemap()` from the `<script>`, and a call to `renderSitemap()` where the page starts up.
+4. That page's own `PAGES` list and `CURRENT` value, so "You are here" shows on the right page.

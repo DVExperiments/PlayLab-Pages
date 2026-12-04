@@ -38,6 +38,7 @@ a{color:var(--blue-deep)}
 h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.01em;line-height:1.15}
 p{margin:0}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
@@ -89,6 +90,41 @@ a.is-off{opacity:.5;cursor:not-allowed}
 .verb.on{background:var(--c);transform:translateY(-3px)}
 .verb.on svg,.verb.on b{color:var(--ink)}
 .verbs-cap{grid-column:1/-1;font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+/* ---------- Site map (footer) ----------
+   Self-contained: the same block can be copied to the other pages later.
+   Content is in SITEMAP in the <script>. */
+.sitemap{padding:26px 28px}
+.sm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sm-head h2{font-size:22px;font-weight:800}
+.sm-head p{color:var(--ink-2);margin-top:4px}
+.sm-find{position:relative;flex:0 1 360px;min-width:240px}
+.sm-find svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.sm-find input{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:11px 40px 11px 42px}
+.sm-find input:focus{outline:none;border-color:var(--blue);background:#fff}
+.sm-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;width:28px;height:28px;border-radius:50%;cursor:pointer;color:var(--ink-3);font-size:18px;line-height:1}
+.sm-clear:hover{background:var(--line);color:var(--ink)}
+.sm-status{font-size:13.5px;color:var(--ink-2);margin:-6px 0 14px;min-height:20px}
+.sm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (min-width:1700px){.sm-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.sm-col{border-radius:var(--r-md);padding:14px 12px 12px;background:var(--paper);transition:opacity .2s}
+.sm-col.t-mint{background:#EAF8EF}.sm-col.t-sky{background:#E9F3FF}.sm-col.t-peach{background:#FFF0E9}
+.sm-col.t-lilac{background:#F0EDFF}.sm-col.t-butter{background:#FFF7D6}.sm-col.t-blue{background:var(--blue-soft)}
+.sm-col.is-dim{opacity:.35}
+.sm-page{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;border-radius:10px;padding:4px 6px;margin:-4px -6px 8px}
+.sm-page svg{width:18px;height:18px;flex:none}
+.sm-page .go{width:14px;height:14px;margin-left:auto;opacity:.5}
+a.sm-page[href]:hover{background:rgba(255,255,255,.7);color:var(--blue-deep)}
+a.sm-page[href]:hover .go{opacity:1}
+.sm-here{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.02em;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+.sm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.sm-list a{display:block;font-size:13.5px;line-height:1.35;color:var(--ink-2);text-decoration:none;padding:5px 6px;margin:0 -6px;border-radius:8px}
+.sm-list a[href]:hover{background:rgba(255,255,255,.75);color:var(--blue-deep)}
+.sm-list a.is-hit{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--blue)}
+.sm-list a.is-off{opacity:.55;cursor:default}
+.sm-note{font-size:12.5px;color:var(--ink-3);margin-top:14px}
+@media (max-width:900px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-find{flex-basis:100%}}
+@media (max-width:520px){.sm-grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){.verb{background:rgba(255,255,255,.06)!important;transform:none!important}.verb svg,.verb b{color:var(--c)!important}}
 
 /* ---------- Start exploring ---------- */
@@ -247,6 +283,21 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
       <a class="btn-white" data-page="about">Find us</a>
     </section>
 
+    <section class="card sitemap" id="sitemap" aria-labelledby="h-sitemap">
+      <div class="sm-head">
+        <div><h2 id="h-sitemap">Site map</h2><p>Every page and what's on it. Select a page or a section to go there.</p></div>
+        <div class="sm-find" role="search">
+          <span data-ico="search"></span>
+          <label class="sr-only" for="smQ">Where do I find…</label>
+          <input id="smQ" type="text" placeholder="Where do I find… e.g. FAQs or fees" autocomplete="off">
+          <button class="sm-clear" id="smClear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+      <p class="sm-status" id="smStatus" aria-live="polite"></p>
+      <nav class="sm-grid" id="smGrid" aria-label="Site map"></nav>
+      <p class="sm-note">Other pages open in a new tab (Google Sites doesn't let an embedded page change the page around it). Once there, pick the section from that page's menu.</p>
+    </section>
+
     <p class="foot" id="foot"></p>
   </main>
 </div>
@@ -326,6 +377,7 @@ const PILLARS = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICONS = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',
@@ -420,8 +472,125 @@ async function renderNews(){
   box.innerHTML = `<ul class="news-list">${list.map(s => `<li><a class="news" href="${esc(s.link)}" target="_blank" rel="noopener"><span class="t">${esc(s.title)}</span><span class="m">${esc(s.source || "")}${s.date ? " · " + esc(fmt(s.date, {day:"numeric", month:"short"})) : ""}</span></a></li>`).join("")}</ul>`;
 }
 
+/* ============================================================
+   SITE MAP (the footer)
+   One entry per page, in the same order as PAGES. Each page's
+   link comes from PAGES, so you only list its sections here.
+     label: the section's name, as it appears in that page's menu.
+     words: extra search words, so "Where do I find…" finds it
+            (people type "fees", not "Visit and contact").
+     anchor: only for sections of THIS page: the id to scroll to.
+   To add a section: copy a line, change label and words.
+   To add a page: add it to PAGES first, then add it here with
+   the same id.
+   ============================================================ */
+const SITEMAP = [
+  {page:"home", sections:[
+    {label:"Start exploring", words:"pages tiles links", anchor:"h-explore"},
+    {label:"Coming up and tech news", words:"events calendar news headlines what's happening", anchor:"h-live"},
+    {label:"Our five pillars", words:"pillars programme questions", anchor:"h-pillars"},
+    {label:"Visit the Futures PlayLab", words:"address location grafton find us", anchor:"h-visit"}
+  ]},
+  {page:"play", sections:[
+    {label:"Start here", words:"overview how play works try notice reflect"},
+    {label:"Playground", words:"tools experiments ripple map feedback lab formicarium earthwire openviz etymology glyph lab wrong machine lumin systems signals make remix"},
+    {label:"Studio Card", words:"reflect reflection portfolio evidence studio card"}
+  ]},
+  {page:"resources", sections:[
+    {label:"Overview", words:"what do you want to do search make a video prototype portfolio"},
+    {label:"Guides and tutorials", words:"how to videos walkthroughs learn tutorial guide"},
+    {label:"Tools and software", words:"tool finder apps software ai 3d design video free access licence"},
+    {label:"External resources", words:"talks podcasts articles readings journals links"},
+    {label:"Made by students", words:"student resources templates examples share"},
+    {label:"Policies and laws", words:"ai use conduct copyright privacy law regulations policy accessibility"},
+    {label:"FAQs", words:"questions answers help faq cost"}
+  ]},
+  {page:"whatson", sections:[
+    {label:"Overview", words:"what's on next event"},
+    {label:"Futures PlayLab calendar", words:"calendar events workshops drop-ins dates"},
+    {label:"academyEX events", words:"academyex events"},
+    {label:"Tech news", words:"news headlines technology ai weekly brief"},
+    {label:"Book a meeting", words:"meeting appointment chat team booking"}
+  ]},
+  {page:"community", sections:[
+    {label:"Foyer", words:"shout-outs shoutouts recently joined welcome new here"},
+    {label:"The Lounge", words:"people profiles students alumni staff join"},
+    {label:"The Gallery", words:"work projects photos moments showcase"},
+    {label:"The Portal", words:"framevr vr virtual space sessions"},
+    {label:"The Commons", words:"slack message board chat channels ask"},
+    {label:"The Map Wall", words:"map where we're from home location pins"}
+  ]},
+  {page:"myjourney", sections:[
+    {label:"Dashboard", words:"gen my week this week progress"},
+    {label:"Where am I now?", words:"timeline parts weeks"},
+    {label:"Am I on track?", words:"checklist on track to do"},
+    {label:"Key dates", words:"dates deadlines assessments due onsite breaks"},
+    {label:"Where can I find…", words:"links moodle handbook find"},
+    {label:"How do I…", words:"how to help instructions"},
+    {label:"Who do I ask…", words:"contacts people email support help slack"}
+  ]},
+  {page:"about", sections:[
+    {label:"Futures PlayLab", words:"about what is the playlab cycle explore make test break reflect adapt"},
+    {label:"The MTF programme", words:"master of technological futures programme who it's for contextual adaptation"},
+    {label:"Five pillars", words:"pillars questions"},
+    {label:"Learner journey", words:"parts courses credits assessments"},
+    {label:"Our values", words:"values te ara kotihi tohu aotearoa"},
+    {label:"People", words:"team educators advisors staff"},
+    {label:"Visit and contact", words:"fees start dates address contact grafton location"}
+  ]}
+];
+
+/* ---------- Site map: render and search ---------- */
+const smNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "");
+function renderSitemap(){
+  const grid = $("#smGrid");
+  if(!grid) return;
+  grid.innerHTML = SITEMAP.map(entry => {
+    const p = PAGES.find(x => x.id === entry.page);
+    if(!p) return "";
+    const here = p.id === CURRENT;
+    const head = here
+      ? `<span class="sm-page">${ico(p.ico)}<span>${esc(p.name)}</span></span><span class="sm-here">You are here</span>`
+      : `<a class="sm-page" data-page="${p.id}">${ico(p.ico)}<span>${esc(p.name)}</span>${ico("arrow").replace("<svg", '<svg class="go"')}</a>`;
+    const items = entry.sections.map(sec => {
+      const key = esc(smNorm(sec.label + " " + p.name + " " + (sec.words || "")));
+      return here && sec.anchor
+        ? `<li><a href="#${esc(sec.anchor)}" data-k="${key}" data-anchor="${esc(sec.anchor)}">${esc(sec.label)}</a></li>`
+        : `<li><a data-page="${p.id}" data-k="${key}">${esc(sec.label)}</a></li>`;
+    }).join("");
+    return `<div class="sm-col t-${p.tone || "blue"}" data-col="${p.id}">${head}<ul class="sm-list">${items}</ul></div>`;
+  }).join("");
+  // Sections of this page scroll smoothly instead of jumping
+  grid.querySelectorAll("[data-anchor]").forEach(a => a.addEventListener("click", e => {
+    const el = document.getElementById(a.dataset.anchor);
+    if(!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  }));
+  const q = $("#smQ"), clear = $("#smClear");
+  const run = () => {
+    const words = smNorm(q.value).trim().split(/\s+/).filter(Boolean);
+    clear.hidden = !words.length;
+    let hits = [];
+    grid.querySelectorAll(".sm-col").forEach(col => {
+      let colHit = false;
+      col.querySelectorAll("[data-k]").forEach(a => {
+        const on = words.length > 0 && words.every(w => a.dataset.k.includes(w));
+        a.classList.toggle("is-hit", on);
+        if(on){ colHit = true; hits.push(col.querySelector(".sm-page span").textContent + " › " + a.textContent); }
+      });
+      col.classList.toggle("is-dim", words.length > 0 && !colHit);
+    });
+    $("#smStatus").textContent = !words.length ? ""
+      : hits.length ? (hits.length === 1 ? "Found in " : `Found in ${hits.length} places: `) + hits.slice(0, 4).join(", ") + (hits.length > 4 ? "…" : "")
+      : "Nothing found. Try another word, or ask in the PlayLab Slack channel.";
+  };
+  q.addEventListener("input", run);
+  clear.addEventListener("click", () => { q.value = ""; run(); q.focus(); });
+}
+
 function init(){
-  renderNav(); renderPages(); renderVerbs(); renderPillars(); renderVisit();
+  renderNav(); renderPages(); renderVerbs(); renderPillars(); renderVisit(); renderSitemap();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   document.querySelectorAll("[data-page]").forEach(a => wireLink(a, PAGES.find(p => p.id === a.dataset.page)));
   renderEvents(); renderNews();

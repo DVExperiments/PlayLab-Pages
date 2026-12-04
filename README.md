@@ -36,7 +36,7 @@ Guides, external resources, policies and FAQs are lists in `resources/index.html
 
 ## Home
 
-The home page links to every other page of the Google Site. Paste the site's published address into `siteAddress` in `home/index.html` and all the links work. Its "Coming up" and "In tech news" lists reuse the What's On data, so they update by themselves. Step-by-step instructions: [`home/HOW-TO-UPDATE.md`](home/HOW-TO-UPDATE.md).
+The home page links to every other page of the Google Site. Paste the site's published address into `siteAddress` in `home/index.html` and all the links work. Its "Coming up" and "In tech news" lists reuse the What's On data, so they update by themselves. A searchable site map in the footer lists every page and its sections; its sections are in `const SITEMAP`. Step-by-step instructions: [`home/HOW-TO-UPDATE.md`](home/HOW-TO-UPDATE.md).
 
 ## Play
 
