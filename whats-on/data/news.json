@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:18:21.001Z",
+ "updated": "2026-12-06T18:00:46.824Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,86 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Prime Video drops Vought Rising trailer at CCXP Brazil",
+   "link": "https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-at-ccxp-brazil/",
+   "date": "2026-12-06T17:29:12.000Z",
+   "summary": "\"We will transform you from tools of the military into symbols of prosperity.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/vought4-1152x648-1796576342.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "YouTube is demonetizing AI music",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+   "date": "2026-12-06T16:21:15.000Z",
+   "summary": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK467_AI_Music.webp?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+   "link": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+   "date": "2026-12-06T14:00:00.000Z",
+   "summary": "From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows is fine, and still…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268894_Framework_Laptop_12_2026_Fedora_Linux_ADiBenedetto_0026.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "There are too many yearly app recaps",
+   "link": "https://www.theverge.com/column/1050556/year-recaps-spotify-apple-dunkin-too-many",
+   "date": "2026-12-06T13:00:00.000Z",
+   "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on tech trends, follow Emma Roth. The Stepback arrives in our subscribers' inboxes at 8AM ET. Opt in for The…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268890_The_Stepback-_Year_in_reviews_are_getting_out_of_control_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Steam's canceled Next Fest leaves indie developers scrambling to survive",
+   "link": "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive/",
+   "date": "2026-12-06T12:15:42.000Z",
+   "summary": "Waiting four more months isn't an option for developers “on the cusp of insolvency.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/steam.jpeg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Tidal Is Building a Safe Haven From AI Music Slop",
+   "link": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
+   "date": "2026-12-06T12:00:00.000Z",
+   "summary": "Tidal is about to scrub 29 million AI-generated songs from its platform and will ban any future uploads. It’s part of an effort to appease artists and listeners.",
+   "image": "https://media.wired.com/photos/6b12ed5d1894440aea0bcfeb/master/pass/GettyImages-1245691514.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "8 Best Space Heaters (2026): Tested, Measured, and Mistreated",
+   "link": "https://www.wired.com/gallery/the-best-space-heaters/",
+   "date": "2026-12-06T11:30:00.000Z",
+   "summary": "These portable heaters will heat a room quickly, quietly, and safely.",
+   "image": "https://media.wired.com/photos/6b130f94b3df1e6e4a7f3d83/master/pass/The-Best-Space-Heaters-for-Portable-Warmth.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Akai MPC Sample Review: I Made a Beat in 5 Minutes",
+   "link": "https://www.wired.com/review/akai-mpc-sample/",
+   "date": "2026-12-06T11:05:00.000Z",
+   "summary": "After two months with this sampler, it’s the one I’d recommend to anyone who wants to make beats with something other than their laptop.",
+   "image": "https://media.wired.com/photos/6b130e45cfff6bd3b7898cd6/master/pass/Review--Akai-Professional-MPC-Sample-Standalone-Sampler.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "A New Map Reveals That Empty Space Is far More Complex Than It Once Seemed",
+   "link": "https://www.wired.com/story/a-new-map-reveals-that-empty-space-is-far-more-complex-than-it-once-seemed/",
+   "date": "2026-12-06T10:30:00.000Z",
+   "summary": "Astronomers have largely ignored the interstellar medium, but new research shows that this matter between stars—long assumed to be inert—is constantly changing.",
+   "image": "https://media.wired.com/photos/6b0fee200f68a2c8b8582e86/master/pass/Mapping-ISM-cr.NASA-Lede.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "A Few Questions for the Guy Who Went Snorkeling in a Home Depot Retention Pond",
+   "link": "https://www.wired.com/story/a-few-questions-for-the-guy-who-went-snorkeling-in-a-home-depot-retention-pond/",
+   "date": "2026-12-06T10:00:00.000Z",
+   "summary": "The biologist saw creatures he never expected to encounter and, in some cases, didn’t even recognize—thriving in a vibrant ecosystem despite being surrounded by concrete.",
+   "image": "https://media.wired.com/photos/6b13424f1b7b568cd5ab6141/master/pass/Climate-Desk-Science-Home-Depot-Thumbnail.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
    "link": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
@@ -69,22 +149,6 @@
    "date": "2026-12-05T15:00:00.000Z",
    "summary": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots…",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Odyssey_Oliver-Cameron.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Solitaire is having a moment",
-   "link": "https://www.theverge.com/entertainment/1050453/solitaire-games-2026",
-   "date": "2026-12-05T13:00:00.000Z",
-   "summary": "At the same time that I've been immersed in the most realistic virtual world ever created, I've also been spending a lot of time with a much simpler game: humble old solitaire. The card game is ubiquitous, which makes…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/solitaireish_Key-Art.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "A great new app for saving almost anything",
-   "link": "https://www.theverge.com/tech/1050578/basicclips-bookmarking-ray-gunn-installer",
-   "date": "2026-12-05T13:00:00.000Z",
-   "summary": "Hi, friends! Welcome to Installer No. 154, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, happy Wrapped Week, and also you can read all the old editions at the Installer…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/installer-154.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
   },
   {
@@ -152,14 +216,6 @@
    "source": "WIRED"
   },
   {
-   "title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
-   "link": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
-   "date": "2026-12-04T23:32:35.000Z",
-   "summary": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself the right to reach into your home and do…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ItemImage-104217-fj3v3ps8b7gpc59cxvgkqzk9.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
    "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
    "date": "2026-12-04T22:52:03.000Z",
@@ -224,68 +280,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Robot dogs and drones win DARPA's disaster triage challenge",
-   "link": "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/",
-   "date": "2026-12-04T17:37:42.000Z",
-   "summary": "How a university team mixed people and tech to decide who needs treatment fast.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/dtc-finals-systems-competition-roboscout-cairo-ugv-smoke-high-res-Large-1152x648.jpeg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Research roundup: 6 cool science stories we almost missed",
-   "link": "https://arstechnica.com/science/2026/12/research-roundup-6-cool-science-stories-we-almost-missed-8/",
-   "date": "2026-12-04T17:10:18.000Z",
-   "summary": "Plus: a bull and a donkey find forbidden love, Iron Age king was really a queen, and more.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/xylophone-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Jensen Huang’s Testimony Was an Embarrassment",
-   "link": "https://www.wired.com/story/jensen-huangs-testimony-was-an-embarrassment/",
-   "date": "2026-12-04T16:00:00.000Z",
-   "summary": "The reinstated Nvidia CEO came across as unrepentant, testy, and naive in congressional hearings this week. It’s time for him to go.",
-   "image": "https://media.wired.com/photos/6b11ead77e9470a00ed37db4/master/pass/Backchannel-Jensen-Testifies-2307466435-Business.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Uncrustables Is the Nvidia of Snacks",
-   "link": "https://www.wired.com/story/uncrustables-is-the-nvidia-of-snacks/",
-   "date": "2026-12-04T15:39:27.000Z",
-   "summary": "The popular Smucker’s pocket sandwich got a surprise shoutout during Jensen Huang’s congressional testimony. It makes more sense than you might think.",
-   "image": "https://media.wired.com/photos/6b12d4e46098fa78b7518756/master/pass/GettyImages-2307926243.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "The Download: Air-breathing satellites and AI’s drug industry takeover",
    "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
    "date": "2026-12-04T13:10:00.000Z",
    "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. Air-breathing engines are in a race for the lowest Earth orbits An international…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/04/FD3C0ADB-581A-4E96-8A81-E339F9F312B5.jpg?w=840",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Researchers Posed as Insecure Teen Boys on TikTok. They Were Flooded With Looksmaxxing Content",
-   "link": "https://www.wired.com/story/researchers-posed-as-insecure-teen-boys-on-tiktok-they-were-flooded-with-looksmaxxing-content/",
-   "date": "2026-12-04T12:00:00.000Z",
-   "summary": "Thirteen-year-old boys with body anxiety are funneled into “rabbit holes of suicide and self-harm content,” according to a report from the Center for Countering Digital Harm.",
-   "image": "https://media.wired.com/photos/6b120fbd3d7bcd95c5d5fb80/master/pass/Funneled-Into-Looksmaxxing-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "4 Best Alexa Speakers (2026): Echo Dot Max, Echo Show 11",
-   "link": "https://www.wired.com/gallery/best-alexa-and-amazon-echo-speakers/",
-   "date": "2026-12-04T11:36:00.000Z",
-   "summary": "I’ve rounded up the best smart speakers that let you talk to Alexa, from the popular Echo Dot to the new Echo Time.",
-   "image": "https://media.wired.com/photos/6b11a42704aa8330ddc9317c/master/pass/What%E2%80%99s-the-Best-Alexa-Speaker-for-You-.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "AI Kids Toys Are Close to Extinction This Christmas",
-   "link": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/",
-   "date": "2026-12-04T11:00:00.000Z",
-   "summary": "Delisted on Amazon, soon to be banned in New York and California, and pivoting toward the elderly, AI toy makers don’t have much holiday cheer left.",
-   "image": "https://media.wired.com/photos/6b129ae328b0476d76c8d5c7/master/pass/GettyImages-2244624735.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Here’s how AI is hijacking the drug industry from the inside",
