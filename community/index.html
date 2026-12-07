@@ -373,7 +373,7 @@ a.channel:hover{border-color:var(--mint)}
           <ul>
             <li>Add your profile so your cohort can find you.</li>
             <li>Drop your pin on the Map Wall.</li>
-            <li>Say kia ora in the Slack introductions channel.</li>
+            <li>Say kia ora in your course's Slack channel.</li>
             <li>Browse the Gallery to see what past Gens have made.</li>
           </ul>
         </div>
@@ -443,9 +443,14 @@ a.channel:hover{border-color:var(--mint)}
 
     <!-- ===== Commons ===== -->
     <section class="view" id="view-commons" aria-labelledby="h-commons">
-      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><div><h1 id="h-commons">The Commons</h1><p>Our conversations happen in the Futures PlayLab Slack. Choose the channel that fits what you want to say.</p></div></div>
-        <a class="solid-btn" id="slackJoin">Join Futures PlayLab Slack</a></div>
-      <div class="channels" id="channels"></div>
+      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><div><h1 id="h-commons">The Commons</h1><p>Slack is where the MTF community talks. You'll be added to the channels for your course.</p></div></div>
+        <a class="solid-btn" id="slackJoin">Open Slack</a></div>
+      <div class="channels">
+        <div class="channel"><span class="c-ico" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><h3>Slack is our main space</h3><p>Course conversations, questions, announcements and community kōrero all happen in Slack. It's the best place to keep up with what's going on.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--sky);color:var(--sky-ink)" data-ico="nodes"></span><h3>Your course channels</h3><p>You'll be given access to the Slack channels relevant to your course. If you think you're missing one, let us know.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="question"></span><h3>Message your tutors</h3><p>You can message your tutors and teaching staff directly in Slack, in a direct message or in your course channel.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Email us</h3><p>Prefer email? You can contact the Futures PlayLab team by email at any time.</p><a class="c-name" id="commonsEmail" target="_blank" rel="noopener" style="color:var(--peach-ink)"></a></div>
+      </div>
       <div class="card" style="margin-top:18px">
         <div class="card-head"><h2>Posting tips</h2></div>
         <ul class="guides">
@@ -521,16 +526,8 @@ const SETTINGS = {
   // workspace's invite link (in Slack: workspace name > Invite people >
   // Copy invite link) or its address, e.g. https://playlab-mtf.slack.com
   slackJoin: "https://slack.com/signin",
-  // Slack channels shown in The Commons. Paste each channel's link
-  // (right-click the channel in Slack > Copy > Copy link).
-  channels: [
-    {name:"#introductions", title:"Say kia ora", ico:"wave", tone:"peach", desc:"New to the community? Introduce yourself and your context.", eg:"I'm from Gen31, working in health tech in Tauranga.", url:"#"},
-    {name:"#class-questions", title:"Class questions", ico:"question", tone:"lilac", desc:"Questions about weekly content, readings and assessments.", eg:"Has anyone found good sources on data sovereignty?", url:"#"},
-    {name:"#help-and-requests", title:"Help and requests", ico:"hand", tone:"butter", desc:"Ask for feedback, testers, survey participants or a hand with a tool.", eg:"Looking for 5 people to test my XR prototype.", url:"#"},
-    {name:"#collaborations", title:"Collaborations", ico:"nodes", tone:"sky", desc:"Find people to build, write or present with.", eg:"Keen to co-write a conference paper on AI in schools.", url:"#"},
-    {name:"#opportunities", title:"Opportunities", ico:"star", tone:"mint", desc:"Jobs, events, funding and calls for papers. Alumni especially welcome.", eg:"Our team is hiring a service designer.", url:"#"},
-    {name:"#korero", title:"General kōrero", ico:"chat", tone:"peach", desc:"Everything else: wins, links, pets and weekend projects.", eg:"Finally finished my cardboard VR headset.", url:"#"}
-  ],
+  // "Email us" in The Commons
+  email: "FuturesPlayLab@academyEX.com",
   frame: {
     url: "https://framevr.io/mtf-studio",   // your FrameVR space link, e.g. https://framevr.io/playlab
     sessions: [ // add upcoming sessions: date "YYYY-MM-DD"
@@ -698,6 +695,7 @@ const ICONS = {
   hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5.2-3L3 14.5a1.5 1.5 0 0 1 2.6-1.5L8 16"/>',
   nodes:'<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.6 3M17 8l-3.6 2.4M12 12.6V16"/><circle cx="12" cy="11" r="1.6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -707,7 +705,7 @@ const ROOMS = [
   {id:"lounge", label:"The Lounge", ico:"sofa", tone:"lilac", sub:"People", desc:"Meet students, alumni and staff"},
   {id:"gallery", label:"The Gallery", ico:"frame", tone:"butter", sub:"Work and moments", desc:"See work and moments from every Gen"},
   {id:"portal", label:"The Portal", ico:"portal", tone:"sky", sub:"FrameVR", desc:"Step into our FrameVR space"},
-  {id:"commons", label:"The Commons", ico:"chat", tone:"mint", sub:"Message board", desc:"Ask, share and chat in Slack"},
+  {id:"commons", label:"The Commons", ico:"chat", tone:"mint", sub:"Slack and email", desc:"How we keep in touch: Slack and email"},
   {id:"map", label:"The Map Wall", ico:"globe", tone:"peach", sub:"Where we're from", desc:"See where we're from and call home"}
 ];
 
@@ -991,7 +989,7 @@ function roomCounts(){
     lounge: `${state.people.length} ${state.people.length === 1 ? "person" : "people"}`,
     gallery: `${state.gallery.length} ${state.gallery.length === 1 ? "piece" : "pieces"}`,
     portal: "FrameVR",
-    commons: `${SETTINGS.channels.length} channels`,
+    commons: "Talk in Slack",
     map: `${new Set(state.mapPeople.map(p => p._home && p._home.country).filter(Boolean)).size} countries`,
     foyer: "You are here"
   };
@@ -1146,21 +1144,13 @@ function renderPortal(){
   $("#sessions").innerHTML = up.length ? up.map(x => {
     const d = x.date ? new Date(x.date+"T00:00:00") : null;
     return `<li><div class="date-chip">${d ? `<small>${fmt(d,{month:"short"})}</small><b>${fmt(d,{day:"numeric"})}</b>` : `<small>Date</small><b>TBC</b>`}</div><div><b class="t">${esc(x.title)}</b><span>${esc(x.detail || "")}</span></div></li>`;
-  }).join("") : `<li><div><b class="t">Nothing scheduled right now</b><span>Watch the Slack channel for the next session.</span></div></li>`;
+  }).join("") : `<li><div><b class="t">Nothing scheduled right now</b><span>Watch Slack for the next session.</span></div></li>`;
 }
 
 /* ---------- Commons ---------- */
 function renderCommons(){
-  $("#channels").innerHTML = SETTINGS.channels.map(c => {
-    const url = safeURL(c.url);
-    const tag = url ? "a" : "div";
-    return `<${tag} class="channel" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ""}>
-      <span class="c-ico" style="background:var(--${c.tone});color:var(--${c.tone}-ink)">${ico(c.ico)}</span>
-      <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
-      ${c.eg ? `<p class="c-ex">For example: "${esc(c.eg)}"</p>` : ""}
-      <span class="c-name">${esc(c.name)}${url ? "" : " (link to be added)"}</span>
-    </${tag}>`;
-  }).join("");
+  const e = String(SETTINGS.email || "").trim(), a = $("#commonsEmail");
+  if(e){ a.href = "mailto:" + e; a.textContent = e; } else a.hidden = true;
 }
 
 /* ---------- Map ---------- */

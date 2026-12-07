@@ -11,7 +11,7 @@
 <style>
 /* ============================================================
    Futures PlayLab · About
-   Facts that change (fees, start dates, contacts, photos) are in
+   Facts that change (contacts, links, photos) are in
    SETTINGS in the <script> at the bottom.
    ============================================================ */
 :root{
@@ -127,6 +127,10 @@ p{margin:0}
 .master div{background:var(--paper);border-radius:var(--r-md);padding:14px 16px}
 .master b{display:block;font-size:15.5px;margin-bottom:2px}
 .master span{font-size:14px;color:var(--ink-2)}
+.master button,.master a{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--paper);border-radius:var(--r-md);padding:14px 16px;color:var(--ink)}
+.master button:hover,.master a:hover{background:var(--blue-soft)}
+.master button:hover b,.master a:hover b{color:var(--blue-deep)}
+.master button:focus-visible,.master a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .loop{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:l}
 .loop li{counter-increment:l;background:var(--paper);border-radius:var(--r-md);padding:12px 10px 14px;font-size:13.5px;font-weight:600;color:var(--ink);position:relative;display:flex;flex-direction:column;gap:6px}
 .loop li::before{content:counter(l);width:26px;height:26px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
@@ -225,13 +229,6 @@ p{margin:0}
 .contact-list a,.contact-list div{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);font-size:15px}
 .contact-list svg{width:20px;height:20px;flex:none;color:var(--blue);margin-top:2px}
 .contact-list small{display:block;color:var(--ink-3);font-size:12.5px;font-weight:600}
-.fees{background:var(--butter)}
-.fees h2{color:var(--ink)}
-.fee-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.fee-row div{background:rgba(255,255,255,.6);border-radius:var(--r-md);padding:14px}
-.fee-row small{display:block;font-weight:700;font-size:12.5px;color:var(--butter-ink)}
-.fee-row b{font-family:var(--display);font-size:26px;font-weight:800;display:block;margin-top:2px}
-.fee-row span{font-size:12.5px;color:var(--ink-2)}
 .starts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .starts span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
 .aex{background:var(--lilac);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
@@ -264,7 +261,7 @@ p{margin:0}
   .hero,.prop{padding:22px 18px}
   .loop{grid-template-columns:1fr 1fr}
   .facts b{font-size:18px}
-  .fee-row,.blocks{grid-template-columns:1fr}
+  .blocks{grid-template-columns:1fr}
   .tohu-card{padding:18px}
   .tohu-parts li{grid-template-columns:1fr;gap:2px}
 }
@@ -318,40 +315,29 @@ p{margin:0}
 
     <!-- ===== Programme ===== -->
     <section class="view" id="view-programme" aria-labelledby="h-prog">
-      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cap"></span><div><h1 id="h-prog">Master of Technological Futures</h1><p>A professional master's for experienced people ready to lead technological change.</p></div></div>
-        <a class="solid-btn" id="mtfLink" target="_blank" rel="noopener"><span data-ico="ext"></span>Programme page on academyex.com</a></div>
+      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cap"></span><div><h1 id="h-prog">Master of Technological Futures</h1><p>What the programme sets out to develop and how it fits together: a reference to come back to while you study, and after.</p></div></div></div>
       <div class="grid">
         <div class="prop s12">
           <p class="quote">The MTF develops adaptive leaders who can critically understand, creatively shape and responsibly lead technological change within complex human, cultural, organisational and ecological systems.</p>
           <p class="tagline">High-end thinking, creatively grounded through adaptive practice. The programme combines futures and systems thinking with emerging technologies and responsible innovation, grounded in contextual inquiry and applied practice.</p>
         </div>
 
-        <div class="card s12">
-          <h2 style="margin-bottom:6px">Why this programme?</h2>
-          <p class="body-text" style="margin-bottom:16px">Work is shifting as AI and emerging technology change how organisations create value. The MTF is for experienced professionals ready to move past technical awareness into the fluency to lead through that change without losing their footing.</p>
-          <div class="who">
-            <div class="card" style="background:var(--lilac);box-shadow:none"><span class="w-ico" style="background:#fff;color:var(--lilac-ink)" data-ico="compass"></span><b>For current leaders</b><p class="lead-line">Lead with fluency.</p><p>Move from reacting to technology change to being the person who decides what your organisation does with it.</p></div>
-            <div class="card" style="background:var(--mint);box-shadow:none"><span class="w-ico" style="background:#fff;color:var(--mint-ink)" data-ico="rise"></span><b>For emerging leaders</b><p class="lead-line">Step up with credentials.</p><p>Gain the qualification and confidence to be trusted with bigger, more technical decisions.</p></div>
-            <div class="card" style="background:var(--peach);box-shadow:none"><span class="w-ico" style="background:#fff;color:var(--peach-ink)" data-ico="spark"></span><b>For non-technical professionals</b><p class="lead-line">Curiosity, not code.</p><p>You don't need to code. You need curiosity and the ambition to experiment. The programme builds the fluency, not the syntax.</p></div>
-          </div>
-        </div>
-
         <div class="card s7">
-          <h2 style="margin-bottom:6px">What you become</h2>
-          <p class="body-text" style="margin-bottom:14px">The MTF strengthens your pathway into AI adoption, digital transformation, innovation, strategy, policy and change leadership, in business, government, iwi, Pacific and community contexts. You become:</p>
+          <h2 style="margin-bottom:6px">What the programme develops</h2>
+          <p class="body-text" style="margin-bottom:14px">Across the three parts, you build the capability to:</p>
           <ul class="become">
-            <li><span data-ico="check"></span>Someone who connects emerging technology to real human needs and strategic goals</li>
-            <li><span data-ico="check"></span>Someone who leads change instead of just responding to it</li>
-            <li><span data-ico="check"></span>Someone who tests and experiments instead of waiting to feel ready</li>
-            <li><span data-ico="check"></span>Part of a community doing the same hard thinking you are</li>
+            <li><span data-ico="check"></span>Connect emerging technology to real human needs and strategic goals</li>
+            <li><span data-ico="check"></span>Lead change instead of only responding to it</li>
+            <li><span data-ico="check"></span>Test and experiment instead of waiting to feel ready</li>
+            <li><span data-ico="check"></span>Do this thinking alongside a community of peers working on the same questions</li>
           </ul>
         </div>
         <div class="card s5">
-          <h2 style="margin-bottom:14px">What you'll master</h2>
+          <h2 style="margin-bottom:14px">Use this in your study</h2>
           <div class="master">
-            <div><b>Navigate complexity</b><span>Connect emerging technology to real human needs and strategic goals.</span></div>
-            <div><b>Lead with fluency</b><span>Move from being affected by change to deciding what happens next in your organisation.</span></div>
-            <div><b>Build confidence through testing</b><span>Experiment with the tools reshaping your industry instead of waiting until you feel ready.</span></div>
+            <button type="button" data-go="pillars"><b>Five pillars</b><span>The questions each course is anchored to. Useful when framing an assessment.</span></button>
+            <button type="button" data-go="journey"><b>Learner journey</b><span>What each part asks of you, from exploring to your own project.</span></button>
+            <a id="studyJourney" target="_blank" rel="noopener"><b>My Journey</b><span>Your week, key dates and the Part 1 checklist, for your Gen.</span></a>
           </div>
         </div>
 
@@ -436,14 +422,7 @@ p{margin:0}
           <div class="contact-list" id="contactList"></div>
         </div>
         <div class="card s7" style="padding:8px"><iframe class="map" id="map" title="Map showing the Futures PlayLab, 99 Khyber Pass Road, Grafton, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <div class="card fees s7">
-          <h2>Fees and start dates</h2>
-          <div class="fee-row" id="feeRow"></div>
-          <b style="font-size:14px">Next start dates</b>
-          <div class="starts" id="starts"></div>
-          <p class="note" style="color:var(--ink-2)" id="feeNote"></p>
-        </div>
-        <div class="card aex s5">
+        <div class="card aex s12">
           <div><h2>About academyEX</h2><p class="body-text" style="margin-top:6px">The Futures PlayLab is an academyEX initiative. Learn more about academyEX, its programmes and wider community.</p></div>
           <a class="solid-btn" id="aexLink" target="_blank" rel="noopener"><span data-ico="ext"></span>academyex.com</a>
         </div>
@@ -459,19 +438,11 @@ p{margin:0}
    SETTINGS: edit this section.
    ============================================================ */
 const SETTINGS = {
-  mtfPage: "https://academyex.com/courses/master/master-of-technological-futures",
   academyEX: "https://academyex.com",
   myJourney: "https://sites.google.com/academyex.com/futures-playlab/my-journey",   // the My Journey page on the Google Site
   slack: "https://slack.com/signin",
   email: "FuturesPlayLab@academyEX.com",
   address: ["99 Khyber Pass Road", "Grafton", "Tāmaki Makaurau / Auckland"],
-  fees: {
-    intake: "2027 intakes",
-    domestic: "$18,550",
-    international: "$46,995",
-    note: "Fees are \"up to\" amounts in NZD, including GST. Check the programme page on academyex.com for the latest fees, funding options and session times."
-  },
-  startDates: ["25 Feb 2027", "17 Jun 2027", "21 Oct 2027"],
   // PHOTOS: upload a photo to the about/people folder on GitHub with the
   // name given in photo below, e.g. claudio.jpg. It shows automatically.
   // .jpg, .jpeg, .png and .webp all work. Until a photo is there, initials show.
@@ -568,12 +539,12 @@ const ICONS = {
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
   {id:"overview", label:"Futures PlayLab", ico:"home"},
-  {id:"programme", label:"The MTF programme", ico:"cap", tone:"sky", desc:"What the Master of Technological Futures is, and who it's for"},
+  {id:"programme", label:"The MTF programme", ico:"cap", tone:"sky", desc:"What the programme develops and how it fits together"},
   {id:"pillars", label:"Five pillars", ico:"columns", tone:"lilac", desc:"The lasting questions at the heart of the programme"},
   {id:"journey", label:"Learner journey", ico:"route", tone:"mint", desc:"Three parts, from exploring to an original project"},
   {id:"values", label:"Our values", ico:"heart", tone:"peach", desc:"Te Ara Kōtihi, our tohu, and the Aotearoa grounding of the MTF"},
   {id:"people", label:"People", ico:"people", tone:"butter", desc:"Meet the educators and advisors behind the Futures PlayLab"},
-  {id:"visit", label:"Visit and contact", ico:"pin", tone:"sky", desc:"Find us in Grafton, fees and start dates"}
+  {id:"visit", label:"Visit and contact", ico:"pin", tone:"sky", desc:"Find us in Grafton and get in touch"}
 ];
 const state = {pillar:0, part:0};
 
@@ -682,9 +653,6 @@ function renderVisit(){
   $("#contactList").innerHTML = `<div>${ico("pin")}<span><small>Visit us</small>${S.address.map(esc).join("<br>")}<br>New Zealand</span></div>
     <a href="mailto:${esc(S.email)}" target="_blank" rel="noopener">${ico("mail")}<span><small>Email</small>${esc(S.email)}</span></a>
     <a href="${esc(S.slack)}" target="_blank" rel="noopener">${ico("chat")}<span><small>Message us</small>Futures PlayLab Slack</span></a>`;
-  $("#feeRow").innerHTML = `<div><small>Domestic students</small><b>Up to ${esc(S.fees.domestic)}</b><span>${esc(S.fees.intake)}, NZD incl. GST</span></div><div><small>International students</small><b>Up to ${esc(S.fees.international)}</b><span>${esc(S.fees.intake)}, NZD incl. GST</span></div>`;
-  $("#starts").innerHTML = S.startDates.map(d => `<span>${esc(d)}</span>`).join("");
-  $("#feeNote").textContent = S.fees.note;
 }
 
 function tabKeys(container, attr, set){
@@ -701,8 +669,9 @@ function init(){
   $("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if(b) go(b.dataset.view); });
   $("#jump").innerHTML = VIEWS.slice(1).map(v => `<button data-go="${v.id}" style="background:var(--${v.tone});color:var(--${v.tone}-ink)"><span class="j-ico">${ico(v.ico)}</span><b>${esc(v.label)}</b><span>${esc(v.desc)}</span></button>`).join("");
   document.querySelectorAll("[data-ico]").forEach(el => { if(el.classList.contains("badge") || el.classList.contains("w-ico")) el.innerHTML = ico(el.dataset.ico); else el.outerHTML = ico(el.dataset.ico); });
-  $("#mtfLink").href = SETTINGS.mtfPage; $("#aexLink").href = SETTINGS.academyEX;
-  const jl = $("#journeyLink"); if(SETTINGS.myJourney && SETTINGS.myJourney !== "#") jl.href = SETTINGS.myJourney; else jl.hidden = true;
+  $("#aexLink").href = SETTINGS.academyEX;
+  const hasJourney = SETTINGS.myJourney && SETTINGS.myJourney !== "#";
+  ["#journeyLink", "#studyJourney"].forEach(sel => { const el = $(sel); if(hasJourney) el.href = SETTINGS.myJourney; else el.hidden = true; });
   renderCycle(); renderPillars(); renderJourney(); renderPeople(); renderVisit();
   $("#pillarTabs").addEventListener("click", e => { const b = e.target.closest("[data-pillar]"); if(b){ state.pillar = +b.dataset.pillar; renderPillars(); $(`#ptab-${state.pillar}`).focus(); } });
   $("#track").addEventListener("click", e => { const b = e.target.closest("[data-part]"); if(b){ state.part = +b.dataset.part; renderJourney(); $(`#jtab-${state.part}`).focus(); } });

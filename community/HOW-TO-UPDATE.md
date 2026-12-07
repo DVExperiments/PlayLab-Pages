@@ -13,7 +13,7 @@ Changes go live within about two minutes. If you don't see a change, refresh the
 - [Add profiles and shout-outs](#add-profiles-and-shout-outs)
 - [Add or change links (forms, Slack, FrameVR)](#add-or-change-links-forms-slack-framevr)
 - [Add a FrameVR session](#add-a-framevr-session)
-- [Change the Slack channels](#change-the-slack-channels)
+- [Change The Commons](#change-the-commons)
 - [Hide the sample content before launch](#hide-the-sample-content-before-launch)
 - [Add a town to the map](#add-a-town-to-the-map)
 - [If something goes wrong](#if-something-goes-wrong)
@@ -219,13 +219,13 @@ Past sessions disappear from the page automatically. Use `date:null` (no quote m
 
 ---
 
-## Change the Slack channels
+## Change The Commons
 
-1. In `community/index.html`, search for `channels: [`.
-2. Each channel is one line. You can change the name, title, description, example and link, delete a line, or copy a line to add a channel.
-3. Get a channel's link in Slack: right-click the channel → **Copy** → **Copy link**. Paste it between the quote marks after `url:`.
+The Commons explains how the community keeps in touch: Slack is the main space, students are added to the channels for their course, they can message tutors and teaching staff in Slack, and they can email the Futures PlayLab team.
 
-Until a channel has a link, its card shows "(link to be added)".
+- **The explainer text** is written in the page itself. In `community/index.html`, search for `Slack is our main space` and edit the four cards' words.
+- **The email address** on the "Email us" card is `email` in `SETTINGS`.
+- **The Open Slack button** uses `slackJoin` in `SETTINGS` (see above).
 
 ---
 
