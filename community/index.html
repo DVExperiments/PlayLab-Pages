@@ -249,7 +249,9 @@ dialog.lightbox::backdrop{background:rgba(23,32,56,.6)}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin:0;padding:0 16px 16px;font-size:14px;color:var(--ink-2)}
 .faq details a,.faq-more a{color:var(--ink);font-weight:600}
-.faq-more{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.faq-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:16px}
+.faq-more{margin:0;font-size:14px;color:var(--ink-2);flex:1;min-width:240px;max-width:70ch}
+.faq-foot .ghost-btn svg{width:16px;height:16px}
 .channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .channel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;border:2px solid transparent}
 a.channel:hover{border-color:var(--mint)}
@@ -487,7 +489,10 @@ a.channel:hover{border-color:var(--mint)}
         <div class="card-head"><h2>Questions we get asked a lot</h2></div>
         <input class="find faq-find" id="faqQ" type="search" placeholder="Search the questions" aria-label="Search the questions">
         <div class="faq" id="faqList"></div>
-        <p class="faq-more">Can't find it? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
+        <div class="faq-foot">
+          <p class="faq-more">More questions about the PlayLab, tools, cost and access are in the FAQs on the Resources page. Still stuck? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
+          <a class="ghost-btn" id="faqMoreLink"><span data-ico="ext"></span>More FAQs</a>
+        </div>
       </div>
     </section>
 
@@ -544,6 +549,8 @@ const SETTINGS = {
   peopleFile: "people.csv",
   // Questions and answers in The Commons. Edit faq.csv in this folder.
   faqFile: "faq.csv",
+  // "More FAQs" button under the FAQ: the Resources page (its FAQs section)
+  faqMore: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
   sheets: {
     people: "",   // optional: a published Google Sheet CSV link instead of people.csv
     shoutouts: "",
@@ -1218,6 +1225,7 @@ function renderCommons(faq){
   const e = String(SETTINGS.email || "").trim(), a = $("#commonsEmail");
   if(e){ a.href = "mailto:" + e; a.textContent = e; } else a.hidden = true;
   const fe = $("#faqEmail"); if(e) fe.href = "mailto:" + e; else fe.removeAttribute("href");
+  setLink($("#faqMoreLink"), SETTINGS.faqMore);
   renderSetup(); renderFAQ(faq || []);
 }
 // Slack checklist. Ticks are saved in this browser only.
