@@ -141,6 +141,29 @@ a.is-off{opacity:.5;cursor:not-allowed}
 .aim .card p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
 
 /* ---------- Media cards (guides, external) ---------- */
+.area-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.area-head .badge{flex:none}
+.area-head h2{font-size:20px;font-weight:700}
+.area-head p{color:var(--ink-2);font-size:14.5px;margin-top:2px;max-width:70ch}
+.area-sec{margin-bottom:28px}
+.area-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.area-sec-h h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.area-sec-h h2 .dot{width:10px;height:10px;border-radius:50%}
+.area-sec-h p{color:var(--ink-2);font-size:14px;margin-top:2px}
+.area-sec-h .link-btn{flex:none}
+.soon-box{border:2px dashed var(--line);border-radius:var(--r-lg);padding:18px 20px;color:var(--ink-2);font-size:14px}
+.soon-box b{display:block;color:var(--ink);margin-bottom:8px;font-size:14.5px}
+.soon-topics{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.soon-topics span{background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.soon-card{all:unset;cursor:pointer;box-sizing:border-box;border:2px dashed var(--line);border-radius:var(--r-lg);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.soon-card:hover{border-color:var(--blue)}
+.soon-card:focus-visible{outline:3px solid var(--blue)}
+.soon-card b{font-size:15.5px;color:var(--ink)}
+.soon-card .badge{width:34px;height:34px}
+.soon-card .soon-topics{margin:0}
+.tool-cats .area-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.tool-cats .area-lbl{display:flex;gap:9px;align-items:flex-start}
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .media{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .media:hover h3{color:var(--blue-deep);text-decoration:underline}
@@ -338,8 +361,15 @@ mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
     <!-- ===== Guides ===== -->
     <section class="view" id="view-guides" aria-labelledby="h-gd">
       <div class="view-head"><div class="vh-title"><span class="badge t-lilac" data-ico="play"></span><div><h1 id="h-gd">Guides and tutorials</h1><p>Step-by-step videos and walkthroughs from the Futures PlayLab team. More are being added all the time.</p></div></div></div>
-      <div class="toolbar"><div class="chips" id="guideTopics" role="group" aria-label="Filter guides by topic"></div><input class="find" id="guideQ" type="search" placeholder="Search guides" aria-label="Search guides"></div>
-      <div class="media-grid" id="guides"></div>
+      <div class="toolbar"><input class="find" id="guideQ" type="search" placeholder="Search all guides, for example referencing, AI, portfolio" aria-label="Search guides"></div>
+      <div class="tool-layout">
+        <div class="tool-cats" id="guideAreas" role="group" aria-label="Guide areas"></div>
+        <div id="guideMain">
+          <div class="area-head" id="guideHead"></div>
+          <div class="chips" id="guideTopics" role="group" aria-label="Filter by topic" style="margin-bottom:16px"></div>
+          <div id="guides"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Tools ===== -->
@@ -435,7 +465,10 @@ const SETTINGS = {
    A folder link shows the folder's videos inside the page.
      title:    the guide's name
      summary:  one or two sentences
-     topic:    a short topic name; new topics appear as filters automatically
+     area:     which area it belongs to: "start", "academic", "research",
+               "methods", "making" or "portfolio" (see GUIDE_AREAS below)
+     topic:    a short topic name within the area, e.g. "Referencing".
+               New topics appear as filters automatically
      type:     "video", "collection" (a Drive folder) or "guide" (a document,
                slides or web page)
      url:      Google Drive file or folder, YouTube or any web link
@@ -443,11 +476,37 @@ const SETTINGS = {
      added:    date added, "YYYY-MM-DD" (shows "New" for 30 days)
      featured: true to show on the Resources home page
    ============================================================ */
+/* GUIDE AREAS: the sections of Guides and tutorials, in order.
+   planned: topics you intend to add. While an area has no guides, they
+   show as "coming soon" so students can see what's on the way. You can
+   leave them in once guides arrive; topics with guides are hidden from
+   the coming-soon list automatically. */
+const GUIDE_AREAS = [
+  {id:"start", title:"Getting started", tone:"mint", ico:"home",
+   desc:"Find your feet in the MTF: the tools, platforms and routines you'll use from week one.",
+   planned:["Using the LMS", "Slack basics", "Your academyEX Google account", "Studying online"]},
+  {id:"academic", title:"Academic skills", tone:"butter", ico:"doc",
+   desc:"Reading, writing and thinking at postgraduate level.",
+   planned:["Academic literacy", "Academic writing", "Critical reading and note-taking", "Referencing and citation (APA)", "Using AI responsibly in your work"]},
+  {id:"research", title:"Research and inquiry", tone:"sky", ico:"search",
+   desc:"Plan, carry out and write up research, from your first question to your final project.",
+   planned:["Writing research questions", "Finding and evaluating sources", "Literature reviews", "Research methods", "Research ethics", "Analysing data"]},
+  {id:"methods", title:"Futures and design methods", tone:"lilac", ico:"spark",
+   desc:"Ways of thinking and working that run through the programme.",
+   planned:["Design thinking", "Futures thinking", "Systems thinking", "Prototyping"]},
+  {id:"making", title:"Making with technology", tone:"peach", ico:"tools",
+   desc:"Hands-on guides to creating with AI, video, 3D, code and more.",
+   planned:["AI", "Video", "3D and XR", "Coding"]},
+  {id:"portfolio", title:"Portfolios and presenting", tone:"blue", ico:"folder",
+   desc:"Show your work and your thinking: portfolios, pitches, presentations and reflection.",
+   planned:["Portfolios", "Presenting and pitching", "Reflective practice"]}
+];
+
 const GUIDES = [
-  {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes.", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", length:"", added:"2026-11-25", featured:true},
-  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", length:"", added:"2026-11-25", featured:true},
-  {title:"Google Sites", summary:"Build a portfolio with Google Sites, step by step.", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", length:"", added:"2026-11-25", featured:true},
-  {title:"Prototyping", summary:"Learn how to turn an idea into something you can test.", topic:"Prototyping", type:"video", url:"", length:"", added:"", featured:false}
+  {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes.", area:"making", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", length:"", added:"2026-11-25", featured:true},
+  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", area:"methods", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", length:"", added:"2026-11-25", featured:true},
+  {title:"Google Sites", summary:"Build a portfolio with Google Sites, step by step.", area:"portfolio", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", length:"", added:"2026-11-25", featured:true},
+  {title:"Prototyping", summary:"Learn how to turn an idea into something you can test.", area:"methods", topic:"Prototyping", type:"video", url:"", length:"", added:"", featured:false}
 ];
 
 /* ============================================================
@@ -604,7 +663,7 @@ const VIEWS = [
 ];
 const TONES = ["lilac","sky","mint","butter","peach","blue"];
 const toneFor = s => { let h = 0; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TONES[h % TONES.length]; };
-const state = {tools:null, toolsFailed:false, toolCat:"all", guideTopic:"all", extTopic:"all", stuTopic:"all", intent:null};
+const state = {tools:null, toolsFailed:false, toolCat:"all", guideTopic:"all", guideArea:"all", extTopic:"all", stuTopic:"all", intent:null};
 
 /* ---------- Links and media ---------- */
 function setLink(a, url){
@@ -668,7 +727,6 @@ function topicChips(el, list, current){
   el.innerHTML = [["all","All"], ...topics.map(t => [t, t])].map(([k, l]) => `<button class="chip" data-topic="${esc(k)}" aria-pressed="${current === k}">${esc(l)}${k === "all" ? "" : `<small>${list.filter(r => r.topic === k).length}</small>`}</button>`).join("");
 }
 const MEDIA_UI = {
-  guides:  {key:"guide", topics:"#guideTopics", q:"#guideQ", grid:"#guides",   st:"guideTopic"},
   external:{key:"ext",   topics:"#extTopics",   q:"#extQ",   grid:"#external", st:"extTopic"},
   student: {key:"stu",   topics:"#stuTopics",   q:"#stuQ",   grid:"#student",  st:"stuTopic"}
 };
@@ -683,6 +741,65 @@ function renderMediaList(kind){
       : `<div class="empty" style="grid-column:1/-1"><b>${list.length ? "Nothing matches that yet" : "Coming soon"}</b>${list.length ? "Try another topic or search word." : "The Futures PlayLab team is adding resources here."}<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
   wireReq();
 }
+/* ---------- Guides, grouped into areas ---------- */
+// A guide's area: its area field, else the area whose planned topics include its topic, else "more"
+function areaOf(g){
+  if(GUIDE_AREAS.some(a => a.id === g.area)) return g.area;
+  const hit = GUIDE_AREAS.find(a => (a.planned || []).some(t => norm(t) === norm(g.topic)));
+  return hit ? hit.id : "more";
+}
+function guideAreas(){
+  const areas = GUIDE_AREAS.slice();
+  if(GUIDES.some(g => areaOf(g) === "more")) areas.push({id:"more", title:"More guides", tone:"blue", ico:"play", desc:"Guides that don't fit an area yet.", planned:[]});
+  return areas;
+}
+function soonBox(a, have){
+  const left = (a.planned || []).filter(t => !have.some(h => norm(h) === norm(t)));
+  if(!left.length) return "";
+  return `<div class="soon-box"><b>${have.length ? "Also on the way" : "Coming soon"}</b><div class="soon-topics">${left.map(t => `<span>${esc(t)}</span>`).join("")}</div>Need something here sooner? <a href="#" data-req>Ask the Futures PlayLab team</a>.</div>`;
+}
+function renderGuides(){
+  const areas = guideAreas(), q = norm($("#guideQ").value);
+  if(!areas.some(a => a.id === state.guideArea)) state.guideArea = "all";
+  const all = GUIDES.map((g, i) => [g, i, areaOf(g)]);
+  const match = ([g]) => !q || norm([g.title, g.summary, g.topic].join(" ")).includes(q);
+  // Area menu
+  $("#guideAreas").innerHTML = [{id:"all", title:"All areas", tone:"ink"}, ...areas].map(a => {
+    const n = a.id === "all" ? all.length : all.filter(x => x[2] === a.id).length;
+    return `<button data-area="${a.id}" aria-pressed="${state.guideArea === a.id}"><span class="area-lbl">${a.id === "all" ? "" : `<span class="area-dot" style="background:var(--${a.tone})"></span>`}<span>${esc(a.title)}</span></span><small>${n || ""}</small></button>`;
+  }).join("");
+  const grid = list => `<div class="media-grid">${list.map(([g, i]) => mediaCard(g, i, "guide")).join("")}</div>`;
+  const head = $("#guideHead"), chips = $("#guideTopics"), box = $("#guides");
+  if(state.guideArea === "all" || q){
+    // Every area as a section (search looks across all areas)
+    head.innerHTML = q ? `<div><h2>Search results</h2><p>Guides matching "${esc($("#guideQ").value)}" across every area.</p></div>` : "";
+    head.hidden = !q; chips.hidden = true;
+    // Areas with guides first; empty areas are listed together under "On the way"
+    const secs = areas.map(a => {
+      const items = all.filter(x => x[2] === a.id && match(x));
+      if(!items.length) return "";
+      return `<section class="area-sec"><div class="area-sec-h"><div><h2><span class="dot" style="background:var(--${a.tone})"></span>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div><button class="link-btn" data-area="${a.id}">View area</button></div>${grid(items)}</section>`;
+    }).join("");
+    const empty = q ? [] : areas.filter(a => !all.some(x => x[2] === a.id) && (a.planned || []).length);
+    const soon = empty.length ? `<section class="area-sec"><div class="area-sec-h"><div><h2>On the way</h2><p>Areas the Futures PlayLab team is building guides for.</p></div></div>
+      <div class="soon-grid">${empty.map(a => `<button class="soon-card" data-area="${a.id}"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><b>${esc(a.title)}</b><span class="soon-topics">${a.planned.map(t => `<span>${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
+      <p class="note" style="margin-top:12px">Need something here sooner? <a data-req>Ask the Futures PlayLab team</a>.</p></section>` : "";
+    box.innerHTML = (secs + soon) || `<div class="empty"><b>Nothing matches that yet</b>Try another word, or ask for a guide.<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
+  } else {
+    const a = areas.find(x => x.id === state.guideArea);
+    const inArea = all.filter(x => x[2] === a.id);
+    const topics = [...new Set(inArea.map(x => x[0].topic).filter(Boolean))].sort();
+    if(state.guideTopic !== "all" && !topics.includes(state.guideTopic)) state.guideTopic = "all";
+    head.hidden = false;
+    head.innerHTML = `<span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><div><h2>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div>`;
+    chips.hidden = topics.length < 2;
+    chips.innerHTML = [["all","All"], ...topics.map(t => [t, t])].map(([k, l]) => `<button class="chip" data-topic="${esc(k)}" aria-pressed="${state.guideTopic === k}">${esc(l)}${k === "all" ? "" : `<small>${inArea.filter(x => x[0].topic === k).length}</small>`}</button>`).join("");
+    const items = inArea.filter(x => state.guideTopic === "all" || x[0].topic === state.guideTopic);
+    box.innerHTML = (items.length ? grid(items) : "") + `<div style="margin-top:${items.length ? 18 : 0}px">${soonBox(a, topics)}</div>`;
+  }
+  wireReq();
+}
+
 function openMedia(list, i){
   const r = (LISTS[list] || LISTS.guide)()[i]; if(!r) return;
   const m = media(r.url);
@@ -828,7 +945,7 @@ function init(){
   $("#nav").innerHTML = VIEWS.map(v => `<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button>`).join("");
   $("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if(b) go(b.dataset.view); });
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
-  renderOverview(); renderMediaList("guides"); renderMediaList("external"); renderMediaList("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
+  renderOverview(); renderGuides(); renderMediaList("external"); renderMediaList("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
   document.addEventListener("click", e => {
     const o = e.target.closest("[data-open]"); if(o){ const [l, i] = o.dataset.open.split(":"); openMedia(l, +i); return; }
     const t = e.target.closest("[data-tool]"); if(t){ openTool(t.dataset.tool); return; }
@@ -847,6 +964,12 @@ function init(){
     $(ui.topics).addEventListener("click", e => { const b = e.target.closest("[data-topic]"); if(!b) return; state[ui.st] = b.dataset.topic; renderMediaList(kind); });
     $(ui.q).addEventListener("input", () => renderMediaList(kind));
   });
+  // Guides: area menu, "View area" buttons, topic chips and search
+  $("#view-guides").addEventListener("click", e => {
+    const ar = e.target.closest("[data-area]"); if(ar){ state.guideArea = ar.dataset.area; state.guideTopic = "all"; $("#guideQ").value = ""; renderGuides(); if(ar.classList.contains("link-btn")) toTop(); return; }
+    const tp = e.target.closest("#guideTopics [data-topic]"); if(tp){ state.guideTopic = tp.dataset.topic; renderGuides(); }
+  });
+  $("#guideQ").addEventListener("input", renderGuides);
   $("#toolCats").addEventListener("click", e => { const b = e.target.closest("[data-tcat]"); if(b){ state.toolCat = b.dataset.tcat; renderTools(); } });
   ["#toolQ","#toolLC","#toolCost","#toolSort"].forEach(s => $(s).addEventListener("input", renderTools));
   $("#faqQ").addEventListener("input", renderFaqs);

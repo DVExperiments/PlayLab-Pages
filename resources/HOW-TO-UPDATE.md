@@ -53,6 +53,24 @@ Guides are videos or documents made by the Futures PlayLab team, usually stored 
 
 The page currently has three collections: **Making with AI**, **Design thinking** and **Google Sites**.
 
+### How guides are organised
+
+Guides are grouped into six **areas**, shown down the left of the Guides page:
+
+| Area (`area:`) | For guides on… | Planned topics |
+|---|---|---|
+| Getting started (`"start"`) | Platforms and routines for new students | Using the LMS, Slack basics, Your academyEX Google account, Studying online |
+| Academic skills (`"academic"`) | Postgraduate reading, writing and thinking | Academic literacy, Academic writing, Critical reading and note-taking, Referencing and citation (APA), Using AI responsibly in your work |
+| Research and inquiry (`"research"`) | Planning and doing research | Writing research questions, Finding and evaluating sources, Literature reviews, Research methods, Research ethics, Analysing data |
+| Futures and design methods (`"methods"`) | Ways of thinking used across the programme | Design thinking, Futures thinking, Systems thinking, Prototyping |
+| Making with technology (`"making"`) | Creating with AI, video, 3D, code | AI, Video, 3D and XR, Coding |
+| Portfolios and presenting (`"portfolio"`) | Showing your work and thinking | Portfolios, Presenting and pitching, Reflective practice |
+
+- An area with no guides yet appears under **On the way**, listing its planned topics, so students can see what's coming.
+- Inside an area, guides can be filtered by **topic**. Planned topics without a guide yet are listed as "coming soon" under the area's guides.
+- To rename an area, change its description, or add or remove planned topics, search for `const GUIDE_AREAS = [` in `resources/index.html`. To add a whole new area, copy one of the lines in that list and give it a new `id`. Keep each area's `id` the same once guides use it.
+- If a guide has no `area`, the page puts it in the area whose planned topics include its topic, or in a **More guides** area.
+
 ### 1. Share the file so students can see it
 
 1. In Google Drive, right-click the video, doc or folder and choose **Share → Share**.
@@ -66,14 +84,15 @@ If you choose **academyEX**, students need to be signed in to their academyEX Go
 In `resources/index.html`, search for `const GUIDES = [` and add a line at the top of the list (newest first):
 
 ```js
-  {title:"Getting started with Miro", summary:"Set up a board and invite your context group.", topic:"Collaboration", type:"video", url:"PASTE THE DRIVE LINK HERE", length:"6 min", added:"2026-11-25", featured:false},
+  {title:"Writing a good research question", summary:"Turn a broad interest into a focused, answerable question.", area:"research", topic:"Writing research questions", type:"video", url:"PASTE THE DRIVE LINK HERE", length:"6 min", added:"2026-11-25", featured:false},
 ```
 
 | Part | What to put |
 |---|---|
 | `title` | The guide's name |
 | `summary` | One or two sentences about what it covers |
-| `topic` | A short topic, e.g. `"Prototyping"`. Use the same spelling to group guides. A new topic becomes a filter button automatically |
+| `area` | Which area it belongs to: `"start"`, `"academic"`, `"research"`, `"methods"`, `"making"` or `"portfolio"` (see the table above) |
+| `topic` | A topic within the area. Use a planned topic's exact wording, e.g. `"Writing research questions"`, so it's removed from the "coming soon" list. A new topic becomes a filter button automatically |
 | `type` | `"video"`, `"collection"` (a Drive folder) or `"guide"` (a document, slides or web page) |
 | `url` | The Drive file or folder link. YouTube links and other web links work too |
 | `length` | Optional, e.g. `"6 min"`. Use `""` to leave it out |
