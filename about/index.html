@@ -355,6 +355,11 @@ p{margin:0}
           </ol>
           <p class="loop-note">The process loops rather than running in a straight line: interventions change contexts, contexts change interventions, and you revise both your actions and your understanding.</p>
         </div>
+
+        <div class="card aex s12">
+          <div><h2>The MTF on academyex.com</h2><p class="body-text" style="margin-top:6px">See the official programme page for the Master of Technological Futures.</p></div>
+          <a class="solid-btn" id="mtfLink" target="_blank" rel="noopener"><span data-ico="ext"></span>View the MTF page</a>
+        </div>
       </div>
     </section>
 
@@ -439,6 +444,7 @@ p{margin:0}
    ============================================================ */
 const SETTINGS = {
   academyEX: "https://academyex.com",
+  mtfPage: "https://academyex.com/courses/master/master-of-technological-futures",   // "View the MTF page" at the bottom of The MTF programme
   myJourney: "https://sites.google.com/academyex.com/futures-playlab/my-journey",   // the My Journey page on the Google Site
   slack: "https://slack.com/signin",
   email: "FuturesPlayLab@academyEX.com",
@@ -670,6 +676,7 @@ function init(){
   $("#jump").innerHTML = VIEWS.slice(1).map(v => `<button data-go="${v.id}" style="background:var(--${v.tone});color:var(--${v.tone}-ink)"><span class="j-ico">${ico(v.ico)}</span><b>${esc(v.label)}</b><span>${esc(v.desc)}</span></button>`).join("");
   document.querySelectorAll("[data-ico]").forEach(el => { if(el.classList.contains("badge") || el.classList.contains("w-ico")) el.innerHTML = ico(el.dataset.ico); else el.outerHTML = ico(el.dataset.ico); });
   $("#aexLink").href = SETTINGS.academyEX;
+  $("#mtfLink").href = SETTINGS.mtfPage;
   const hasJourney = SETTINGS.myJourney && SETTINGS.myJourney !== "#";
   ["#journeyLink", "#studyJourney"].forEach(sel => { const el = $(sel); if(hasJourney) el.href = SETTINGS.myJourney; else el.hidden = true; });
   renderCycle(); renderPillars(); renderJourney(); renderPeople(); renderVisit();
