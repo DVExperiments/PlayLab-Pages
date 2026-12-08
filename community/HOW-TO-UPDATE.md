@@ -15,6 +15,7 @@ Changes go live within about two minutes. If you don't see a change, refresh the
 - [Add or change links (forms, Slack, FrameVR)](#add-or-change-links-forms-slack-framevr)
 - [Add a FrameVR session](#add-a-framevr-session)
 - [Change The Commons](#change-the-commons)
+- [Edit the FAQ and the Slack checklist](#edit-the-faq-and-the-slack-checklist)
 - [Hide the sample content before launch](#hide-the-sample-content-before-launch)
 - [Add a town to the map](#add-a-town-to-the-map)
 - [If something goes wrong](#if-something-goes-wrong)
@@ -241,6 +242,27 @@ The Commons explains how the community keeps in touch: Slack is the main space, 
 - **The explainer text** is written in the page itself. In `community/index.html`, search for `Slack is our main space` and edit the four cards' words.
 - **The email address** on the "Email us" card is `email` in `SETTINGS`.
 - **The Open Slack button** uses `slackJoin` in `SETTINGS` (see above).
+
+---
+
+## Edit the FAQ and the Slack checklist
+
+### The FAQ ("Questions we get asked a lot")
+
+The questions live in `community/faq.csv`, with two columns: **Question** and **Answer**. Questions show in the order they appear in the file, so put the most common first.
+
+- **Quick change:** open `faq.csv` on GitHub, click the pencil icon, edit, and click **Commit changes**. Wrap any answer that contains a comma in double quotes. To put a double quote inside an answer, type it twice (`""Add your profile""`).
+- **Bigger changes:** download `faq.csv`, open it in Google Sheets or Excel, edit, save or download it as CSV with the same name, and upload it to the `community` folder.
+
+Links in answers:
+- Web addresses and email addresses turn into links by themselves.
+- For nicer link text, write `[My Journey](https://sites.google.com/...)`. The page shows "My Journey" as the link.
+
+If `faq.csv` is empty or missing, the FAQ box is hidden.
+
+### The Slack checklist ("Getting set up in Slack")
+
+The steps are in `community/index.html`. Search for `const SLACK_SETUP` and edit the `title` and `text` of each step. Each person's ticks are saved in their own browser, matched by each step's `id`, so keep the ids the same when you reword a step.
 
 ---
 

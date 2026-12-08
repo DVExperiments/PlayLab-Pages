@@ -232,6 +232,24 @@ dialog.lightbox::backdrop{background:rgba(23,32,56,.6)}
 .sessions span{font-size:12.5px;color:var(--ink-3)}
 
 /* ---------- Commons ---------- */
+.setup-intro{color:var(--ink-2);font-size:14.5px;margin:-6px 0 14px}
+.setup{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.setup label{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:var(--r-md);padding:14px 16px;cursor:pointer}
+.setup input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--mint-ink);cursor:pointer}
+.setup b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.setup span{font-size:14px;color:var(--ink-2)}
+.setup a{color:var(--blue-deep, var(--ink));font-weight:600}
+.setup input:checked + span b{text-decoration:line-through;color:var(--ink-3)}
+.faq-find{display:block;width:100%;box-sizing:border-box;margin-bottom:14px}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--paper);border-radius:var(--r-md)}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:14.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;line-height:1;color:var(--ink-3)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 16px 16px;font-size:14px;color:var(--ink-2)}
+.faq details a,.faq-more a{color:var(--ink);font-weight:600}
+.faq-more{margin-top:14px;font-size:14px;color:var(--ink-2)}
 .channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .channel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;border:2px solid transparent}
 a.channel:hover{border-color:var(--mint)}
@@ -451,6 +469,11 @@ a.channel:hover{border-color:var(--mint)}
         <div class="channel"><span class="c-ico" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="question"></span><h3>Message your tutors</h3><p>You can message your tutors and teaching staff directly in Slack, in a direct message or in your course channel.</p></div>
         <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Email us</h3><p>Prefer email? You can contact the Futures PlayLab team by email at any time.</p><a class="c-name" id="commonsEmail" target="_blank" rel="noopener" style="color:var(--peach-ink)"></a></div>
       </div>
+      <div class="card" style="margin-top:18px" id="slackSetup">
+        <div class="card-head"><h2>Getting set up in Slack</h2><span class="pill plain" id="setupCount"></span></div>
+        <p class="setup-intro">New to Slack? Work through these once and you're ready to go. Tick them off as you go; your ticks are saved on this device.</p>
+        <ul class="setup" id="setupList"></ul>
+      </div>
       <div class="card" style="margin-top:18px">
         <div class="card-head"><h2>Posting tips</h2></div>
         <ul class="guides">
@@ -459,6 +482,12 @@ a.channel:hover{border-color:var(--mint)}
           <li><b>Search first</b>Someone may already have asked. Check the channel before posting.</li>
           <li><b>Close the loop</b>When your question is answered, say what worked so others can learn.</li>
         </ul>
+      </div>
+      <div class="card" style="margin-top:18px" id="faqCard" hidden>
+        <div class="card-head"><h2>Questions we get asked a lot</h2></div>
+        <input class="find faq-find" id="faqQ" type="search" placeholder="Search the questions" aria-label="Search the questions">
+        <div class="faq" id="faqList"></div>
+        <p class="faq-more">Can't find it? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
       </div>
     </section>
 
@@ -513,6 +542,8 @@ const SETTINGS = {
   // The people list for the Lounge and Map Wall. Keep it as people.csv in
   // this folder (see SHEET-TEMPLATE.md). Leave as is unless you rename it.
   peopleFile: "people.csv",
+  // Questions and answers in The Commons. Edit faq.csv in this folder.
+  faqFile: "faq.csv",
   sheets: {
     people: "",   // optional: a published Google Sheet CSV link instead of people.csv
     shoutouts: "",
@@ -598,6 +629,21 @@ const PEOPLE = [
 
 const SHOUTOUTS = [
 
+];
+
+/* ============================================================
+   GETTING SET UP IN SLACK: the checklist in The Commons.
+   Change the wording here. Keep each item's id the same, or people's
+   saved ticks for that item are lost (that's all that happens).
+   ============================================================ */
+const SLACK_SETUP = [
+  {id:"app", title:"Install Slack on your computer and phone", text:"Download it from slack.com/downloads so messages reach you wherever you are.", link:"https://slack.com/downloads"},
+  {id:"photo", title:"Add a photo and your full name", text:"Click your picture, then Profile, then Edit. A real photo helps your cohort put a face to your name."},
+  {id:"title", title:"Say who you are in your profile", text:"Add your Gen and what you do in the Title field, e.g. \"Gen31 · Secondary teacher\"."},
+  {id:"channels", title:"Find your course channels", text:"Check the channel list on the left. If one is missing, message your tutor or email us."},
+  {id:"notify", title:"Turn on notifications for your course channels", text:"In each course channel, click the channel name, then Notifications, and choose All new messages so you don't miss announcements."},
+  {id:"hours", title:"Set your quiet hours", text:"In Preferences, then Notifications, set a notification schedule so Slack stays quiet outside your study time."},
+  {id:"kiaora", title:"Say kia ora", text:"Introduce yourself in your course channel: where you're based, what you do and what you're curious about."}
 ];
 
 /* ============================================================
@@ -756,6 +802,7 @@ const COLUMNS = [
   ["title", /title|nameofwork|nameofpiece|projectname/],
   ["description", /descri|tellus|caption|aboutthe/],
   ["link", /link|url|website|portfolio|linkedin/],
+  ["question", /^question$/], ["answer", /^answer$/],
   ["message", /message|shoutout|whatwould/],
   ["maker", /maker|madeby|creator|artist|whomade/],
   ["from", /^from$|whosent|sentby/],
@@ -785,6 +832,9 @@ async function load(key){
     rows = rows.concat(PEOPLE.map(x => ({...x})));
     if(rows.length) return rows;
     return SETTINGS.showSamples ? SAMPLE.people.map(x => ({...x})) : [];
+  }
+  if(key === "faq"){
+    try{ return await getCSV(SETTINGS.faqFile); }catch(e){ console.warn("Couldn't load " + SETTINGS.faqFile + ":", e); return []; }
   }
   const LISTS = {pins:PINS, people:PEOPLE, shoutouts:SHOUTOUTS};
   if(LISTS[key] && !SETTINGS.sheets[key] && (key === "pins" || LISTS[key].length)) return LISTS[key].map(x => ({...x}));
@@ -1164,9 +1214,50 @@ function renderPortal(){
 }
 
 /* ---------- Commons ---------- */
-function renderCommons(){
+function renderCommons(faq){
   const e = String(SETTINGS.email || "").trim(), a = $("#commonsEmail");
   if(e){ a.href = "mailto:" + e; a.textContent = e; } else a.hidden = true;
+  const fe = $("#faqEmail"); if(e) fe.href = "mailto:" + e; else fe.removeAttribute("href");
+  renderSetup(); renderFAQ(faq || []);
+}
+// Slack checklist. Ticks are saved in this browser only.
+function renderSetup(){
+  const KEY = "playlab-slack-setup";
+  let done = {}; try{ done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){}
+  const list = $("#setupList");
+  list.innerHTML = SLACK_SETUP.map(it => `<li><label><input type="checkbox" data-id="${esc(it.id)}"${done[it.id] ? " checked" : ""}><span><b>${esc(it.title)}</b>${linkify(it.text)}${safeURL(it.link) && !it.text.includes("slack.com") ? ` <a href="${esc(it.link)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label></li>`).join("");
+  const count = () => { const n = SLACK_SETUP.filter(it => done[it.id]).length; $("#setupCount").textContent = n === SLACK_SETUP.length ? "All done, ka pai!" : `${n} of ${SLACK_SETUP.length} done`; };
+  list.addEventListener("change", ev => {
+    const c = ev.target.closest("input[data-id]"); if(!c) return;
+    if(c.checked) done[c.dataset.id] = 1; else delete done[c.dataset.id];
+    try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){}
+    count();
+  });
+  count();
+}
+// Turn web addresses and email addresses in plain text into links.
+// [My Journey](https://...) shows "My Journey" as the link text.
+function linkify(t){
+  const named = [];
+  t = String(t ?? "").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, txt, url) => { named.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>`); return `\u0000${named.length - 1}\u0000`; });
+  return esc(t).replace(/\u0000(\d+)\u0000/g, (m, i) => `\u0001${i}\u0001`).replace(/(https?:\/\/[^\s<)]+[^\s<).,;:])|(\b[\w.+-]+@[\w-]+\.[\w.-]*\w)|(\bslack\.com\/downloads\b)/g, (m, url, mail, sl) =>
+    url ? `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\/(www\.)?/, "").length > 40 ? "link" : url.replace(/^https?:\/\/(www\.)?/, "")}</a>`
+    : mail ? `<a href="mailto:${mail}">${mail}</a>`
+    : `<a href="https://slack.com/downloads" target="_blank" rel="noopener">${sl}</a>`)
+    .replace(/\u0001(\d+)\u0001/g, (m, i) => named[+i]);
+}
+function renderFAQ(rows){
+  const items = rows.map(r => ({q: String(r.question || "").trim(), a: String(r.answer || "").trim()})).filter(x => x.q && x.a);
+  const card = $("#faqCard"); card.hidden = !items.length; if(!items.length) return;
+  const list = $("#faqList"), box = $("#faqQ");
+  const draw = () => {
+    const words = norm(box.value).split(/\s+/).filter(Boolean);
+    const hits = items.filter(x => { const h = norm(x.q + " " + x.a); return words.every(w => h.includes(w)); });
+    list.innerHTML = hits.length
+      ? hits.map(x => `<details${words.length ? " open" : ""}><summary>${esc(x.q)}</summary><p>${linkify(x.a)}</p></details>`).join("")
+      : `<div class="empty"><b>No questions match that</b> Try another word, or ask in Slack.</div>`;
+  };
+  box.addEventListener("input", draw); draw();
 }
 
 /* ---------- Map ---------- */
@@ -1339,7 +1430,7 @@ function wire(){
 
 async function init(){
   renderNav(); wire();
-  const [people, gallery, shoutouts, pins] = await Promise.all([load("people"), load("gallery"), load("shoutouts"), load("pins")]);
+  const [people, gallery, shoutouts, pins, faq] = await Promise.all([load("people"), load("gallery"), load("shoutouts"), load("pins"), load("faq")]);
   const no = v => /^(no|n|false|0)$/i.test(String(v || "").trim());
   // A bare photo file name (e.g. aroha-tane.jpg) means community/people/aroha-tane.jpg
   const photoPath = f => { f = String(f || "").trim(); return f && !/[\/:]/.test(f) ? "people/" + f : f; };
@@ -1360,7 +1451,7 @@ async function init(){
   renderPlan(); wirePlan(); renderFoyer();
   renderLoungeControls(); renderPeople();
   renderGalleryControls(); renderGallery();
-  renderPortal(); renderCommons();
+  renderPortal(); renderCommons(faq);
   go((location.hash || "#foyer").slice(1), {initial:true});
 }
 init();
