@@ -250,6 +250,11 @@ p{margin:0}
 .callout{background:var(--blue-soft);color:var(--blue-deep);border-radius:var(--r-lg);padding:16px 18px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
 .callout svg{flex:none;width:22px;height:22px;margin-top:1px}
 .callout.warm{background:var(--butter);color:var(--butter-ink)}
+.hb-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;text-decoration:none}
+.hb-btn svg,.hb-link svg{width:16px;height:16px;flex:none;margin:0}
+.hb-btn:hover{box-shadow:0 0 0 2px currentColor}
+.hb-link{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--blue-deep);text-decoration:none}
+.hb-link:hover{text-decoration:underline}
 
 /* ---------- Find view ---------- */
 .find-search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
@@ -501,6 +506,7 @@ div.wcard:hover{border-color:transparent}
         <div class="card s4">
           <div class="card-head"><h2>Coming up</h2><button class="link-btn" data-go="dates">All dates</button></div>
           <ul class="dates" id="upcoming"></ul>
+          <a class="hb-link" id="hbHome" target="_blank" rel="noopener" hidden></a>
         </div>
       </div>
     </section>
@@ -549,7 +555,8 @@ div.wcard:hover{border-color:transparent}
       </div>
       <div class="callout warm">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-        <p>These dates come from your MTF student handbook. If anything here is different from the handbook or the LMS, go with the handbook and the LMS, and let the Futures PlayLab team know.</p>
+        <div><p>These dates come from your MTF student handbook. If anything here is different from the handbook or the LMS, go with the handbook and the LMS, and let the Futures PlayLab team know.</p>
+        <a class="hb-btn" id="hbDates" target="_blank" rel="noopener" hidden></a></div>
       </div>
       <div class="date-tools"><div class="filters" id="dateFilters" role="group" aria-label="Filter dates"></div><div class="filters" id="modeFilters" role="group" aria-label="Part 3 study mode" hidden></div></div>
       <div id="allDates" class="part-list"></div>
@@ -650,6 +657,8 @@ const CONFIG = {
    Each Gen has:
      id, name:  e.g. "gen31", "Gen31"
      intake:    shown next to the name in the Gen menu
+     handbook:  link to that Gen's student handbook (optional). It shows on
+                the home view, Key dates and "Where can I find…"
      breaks:    [name, first day, last day]
      parts:     Part 1, 2 and 3, each with:
        start, end:  first and last day ("YYYY-MM-DD"). Part 3 has endFT
@@ -673,6 +682,7 @@ const CONFIG = {
    Put the newest Gen first. Remove a Gen once it has finished. */
 const GENS = [
   {id:"gen31", name:"Gen31", intake:"September 2026",
+   handbook:"https://docs.google.com/presentation/d/1413yUGcIRcca1LOj-EEyLkGlV-ey29PozKcG6Va7Q40/edit",
    breaks:[["Study break","2027-03-04","2027-03-17"],["Study break","2027-06-10","2027-06-23"]],
    parts:[
     {n:1, start:"2026-09-24", end:"2027-03-04",
@@ -936,6 +946,7 @@ const CHECKLIST = [
 const L = CONFIG.links;
 const FIND = [
   {cat:"Programme and assessment", ico:"doc", tone:"butter", items:[
+    ["Your student handbook","Your Gen's MTF student handbook","handbook"],
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
     ["Assessment submission","LMS",L.lms],
     ["Week-by-week schedule for Part 1","Student Journey: Where am I now?","#timeline"],
@@ -1619,6 +1630,7 @@ function renderFind(q=""){
     if(!items.length) return "";
     return `<div class="cat"><h3><i style="background:var(--${c.tone});color:var(--${c.tone}-ink)">${ico(c.ico)}</i>${esc(c.cat)}</h3><ul>
       ${items.map(([l,w,u]) => {
+        if(u === "handbook"){ const g = gen(); u = handbookURL(); if(g && u) w = `${g.name} student handbook`; else if(!g) w = "Choose your Gen at the top of the page"; }
         const a = linkAttrs(u);
         // Links still to be added ("#" or null) show greyed out
         return `<li><b>${hl(l,q)}</b>${a && u !== "#" ? `<a ${a}>${hl(w,q)}</a>` : `<span class="soon" title="Link coming soon">${hl(w,q)} <em>Coming soon</em></span>`}</li>`;
@@ -1711,7 +1723,18 @@ function renderBrand(){
   const c = gen(), st = state.st;
   $("#brandSub").textContent = c ? `${c.name}${st && st.phase !== "after" ? ", Part " + st.part.n : ""}` : "Master of Technological Futures";
 }
+// The chosen Gen's handbook link, or "" if there isn't one.
+function handbookURL(){ const g = gen(); return g && /^https?:\/\//.test(g.handbook || "") ? g.handbook : ""; }
+function renderHandbook(){
+  const g = gen(), u = handbookURL();
+  [["#hbDates", `Open the ${g ? g.name : ""} handbook`], ["#hbHome", `Your ${g ? g.name : ""} student handbook`]].forEach(([id, label]) => {
+    const a = $(id); if(!a) return;
+    a.hidden = !u; if(!u) return;
+    a.href = u; a.innerHTML = ico("book") + `<span>${esc(label)}</span>`;
+  });
+}
 function renderAll(){
+  renderHandbook(); renderFind($("#findQ") ? $("#findQ").value : "");
   renderBrand(); renderWeekBox(); renderPrompt();
   renderStrip(); renderWeekDetail(); renderRing(); renderTiles(); renderGantt(); renderUpcoming();
   renderTimeline(); renderDates(); renderChecklist(); renderWho();

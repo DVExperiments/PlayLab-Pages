@@ -34,10 +34,23 @@ Part 3 has `endFT` (20 weeks) and `endPT` (40 weeks). Mark anything that's only 
 Copy a whole Gen, from its `{id:` to the `]},` that closes it, and paste it at the top of the list. Then change:
 
 1. `id`, `name` and `intake`, e.g. `id:"gen32", name:"Gen32", intake:"March 2027"`.
-2. `breaks`.
-3. Every date in each part.
+2. `handbook`: the link to that Gen's student handbook (see below).
+3. `breaks`.
+4. Every date in each part.
 
 If Part 2 or 3 dates aren't confirmed yet, delete that part. The page shows what it has.
+
+## Student handbook link
+
+Each Gen can have a link to its own student handbook. Students who have chosen that Gen see it in three places: under **Coming up** on the dashboard, as an **Open the handbook** button on **Key dates**, and under **Where can I find…**.
+
+To add or change it, find the Gen (e.g. search for `id:"gen31"`) and edit the line under it:
+
+```js
+   handbook:"https://docs.google.com/presentation/d/.../edit",
+```
+
+Make sure the handbook is shared so students can open it (in Google Slides: **Share → General access →** academyEX, or anyone with the link). If a Gen has no `handbook` line, the links simply don't show for that Gen.
 
 ## Remove a finished Gen
 
