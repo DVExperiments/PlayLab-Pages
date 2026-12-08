@@ -54,7 +54,9 @@ The calendar and tech news update themselves through a scheduled GitHub job. One
 
 > **Day-to-day updates** are explained step by step in [`community/HOW-TO-UPDATE.md`](community/HOW-TO-UPDATE.md). The questions for each Google Form are in [`community/FORMS.md`](community/FORMS.md).
 >
-> **The simple way** (no published sheets): keep form responses private, then use the entry helper at `community/add.html` to turn chosen responses into lines you paste into the page. Everything below is an **optional** alternative that reads approved entries straight from a published Google Sheet.
+> **People** (the Lounge and Map Wall) come from `community/people.csv`, a spreadsheet file kept in the repo. See [`community/SHEET-TEMPLATE.md`](community/SHEET-TEMPLATE.md).
+>
+> **Everything else, the simple way** (no published sheets): keep form responses private, then use the entry helper at `community/add.html` to turn chosen responses into lines you paste into the page. Everything below is an **optional** alternative that reads approved entries straight from a published Google Sheet.
 
 The Community page shows sample content until you connect it. Profiles and shout-outs come from Google Forms through a published, approved-only sheet. The Gallery works differently: students send work privately and the Futures PlayLab team adds pieces by hand (see **Gallery** below).
 

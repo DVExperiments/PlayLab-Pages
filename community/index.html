@@ -510,8 +510,11 @@ const SETTINGS = {
   // Published-to-web CSV links from Google Sheets (File > Share >
   // Publish to web > choose the "Approved" tab > CSV). Leave "" to show
   // the sample content further down. See README for the full setup.
+  // The people list for the Lounge and Map Wall. Keep it as people.csv in
+  // this folder (see SHEET-TEMPLATE.md). Leave as is unless you rename it.
+  peopleFile: "people.csv",
   sheets: {
-    people: "",
+    people: "",   // optional: a published Google Sheet CSV link instead of people.csv
     shoutouts: "",
     pins: ""      // optional: published CSV of your Map Wall sheet (see PINS below)
   },
@@ -732,6 +735,7 @@ function parseCSV(text){
 // Match Google Form question titles to the fields the page uses, so
 // "Where are you from (country)?" still lands in the right place.
 const COLUMNS = [
+  ["show", /^(show|showonpage|onpage|onthepage|approved|visible)$/],
   ["consent", /consent|imhappy|iagree|permission|imokay|iamhappy/],
   ["onmap", /mapwall|onthemap|showmeon|addmetothemap/],
   ["lastname", /lastname|surname|familyname/],
@@ -767,7 +771,21 @@ function mapHeaders(raw){
     return k;
   });
 }
+async function getCSV(url){
+  const res = await fetch(url, {cache:"no-store"});
+  if(!res.ok) throw new Error(res.status);
+  return parseCSV(await res.text());
+}
 async function load(key){
+  // people.csv in this folder, plus anyone typed into PEOPLE below.
+  if(key === "people" && !SETTINGS.sheets.people && SETTINGS.peopleFile){
+    let rows = [];
+    try{ rows = (await getCSV(SETTINGS.peopleFile)).map(r => ({...r, _file:true})); }
+    catch(e){ console.warn("Couldn't load " + SETTINGS.peopleFile + ":", e); }
+    rows = rows.concat(PEOPLE.map(x => ({...x})));
+    if(rows.length) return rows;
+    return SETTINGS.showSamples ? SAMPLE.people.map(x => ({...x})) : [];
+  }
   const LISTS = {pins:PINS, people:PEOPLE, shoutouts:SHOUTOUTS};
   if(LISTS[key] && !SETTINGS.sheets[key] && (key === "pins" || LISTS[key].length)) return LISTS[key].map(x => ({...x}));
   if(key === "gallery"){
@@ -777,9 +795,7 @@ async function load(key){
   const url = SETTINGS.sheets[key];
   if(!url) return SETTINGS.showSamples && SAMPLE[key] ? SAMPLE[key].map(x => ({...x})) : [];
   try{
-    const res = await fetch(url, {cache:"no-store"});
-    if(!res.ok) throw new Error(res.status);
-    return parseCSV(await res.text());
+    return await getCSV(url);
   }catch(e){
     console.warn("Couldn't load " + key + " sheet:", e);
     state.failed = (state.failed || []).concat(key);
@@ -1325,7 +1341,10 @@ async function init(){
   renderNav(); wire();
   const [people, gallery, shoutouts, pins] = await Promise.all([load("people"), load("gallery"), load("shoutouts"), load("pins")]);
   const no = v => /^(no|n|false|0)$/i.test(String(v || "").trim());
-  state.people = people.map(p => ({...p, name: [p.name, p.lastname].filter(x => x && String(x).trim()).join(" ")})).filter(p => p.name).map(p => ({...p,
+  // A bare photo file name (e.g. aroha-tane.jpg) means community/people/aroha-tane.jpg
+  const photoPath = f => { f = String(f || "").trim(); return f && !/[\/:]/.test(f) ? "people/" + f : f; };
+  state.people = people.filter(p => !no(p.show) && !/^example/i.test(String(p.name || "").trim()))
+    .map(p => ({...p, photo: photoPath(p.photo), name: [p.name, p.lastname].filter(x => x && String(x).trim()).join(" ")})).filter(p => p.name).map(p => ({...p,
     _role: roleOf(p.role),
     _home: locate(p.city || "", p.country || "", p.lat, p.lng),
     _from: p.fromcountry ? locate(p.fromcountry, "") : null }));

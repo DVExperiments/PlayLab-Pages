@@ -5,6 +5,7 @@ A plain-language guide for the Futures PlayLab team. Everything here is done in 
 Changes go live within about two minutes. If you don't see a change, refresh the Google Site with **Ctrl+Shift+R** (Windows) or **Cmd+Shift+R** (Mac).
 
 **Contents**
+- [People: the people.csv list](#people-the-peoplecsv-list)
 - [The quick way: the entry helper](#the-quick-way-the-entry-helper)
 - [Editing the page safely](#editing-the-page-safely)
 - [Add a student project to the Gallery](#add-a-student-project-to-the-gallery)
@@ -20,9 +21,21 @@ Changes go live within about two minutes. If you don't see a change, refresh the
 
 ---
 
+## People: the people.csv list
+
+Profiles in **the Lounge** (and their pins on **the Map Wall**) come from `community/people.csv`, a spreadsheet file you keep up to date. Add, edit or remove a row and the page follows; you don't touch `index.html`.
+
+The full guide, with every column explained, is in [`SHEET-TEMPLATE.md`](SHEET-TEMPLATE.md). In short:
+
+1. Keep a working copy of the list in Google Sheets or Excel.
+2. When it changes, download or save it as CSV, name it `people.csv`, and upload it to the `community` folder on GitHub (**Add file → Upload files → Commit changes**).
+3. To hide someone without deleting them, set **Show on page** to `FALSE`.
+
+---
+
 ## The quick way: the entry helper
 
-Every kind of entry (profiles, map pins, Gallery pieces and shout-outs) is added the same way: copy the responses from your private sheet into the **entry helper**, then paste what it gives you into the page.
+Map pins, Gallery pieces and shout-outs (and, if you prefer, profiles) is added the same way: copy the responses from your private sheet into the **entry helper**, then paste what it gives you into the page.
 
 The helper is at `https://YOUR-USERNAME.github.io/playlab-pages/community/add.html` (bookmark it). It isn't linked from the site. Nothing you paste into it is saved or sent anywhere.
 
@@ -168,14 +181,16 @@ New rows then appear on the map within about five minutes, without editing the p
 Profiles come from the **Join the Lounge** form and shout-outs from the **Send a shout-out** form (questions for both are in `FORMS.md`).
 
 1. Check each response is appropriate and the consent box was ticked.
-2. Use the entry helper (Profile or Shout-out) to make the lines.
-3. Paste them under `const PEOPLE = [` (profiles) or `const SHOUTOUTS = [` (shout-outs) in `community/index.html` and commit.
+2. **Profiles:** copy the person into your people sheet and upload a fresh `people.csv` (see [People: the people.csv list](#people-the-peoplecsv-list)). This is the recommended way.
+3. **Shout-outs:** use the entry helper (Shout-out) to make the lines, paste them under `const SHOUTOUTS = [` in `community/index.html` and commit.
 
-**Profile photos:** if someone uploaded a photo, the helper gives you a file name like `aroha-tane.jpg`. Download the photo from the form's upload folder, resize it to about 600px wide, and upload it to the `community/people` folder on GitHub with that name (**Add file → Upload files**). Until the photo is uploaded, their profile shows their initials.
+The old way of pasting profiles under `const PEOPLE = [` still works, and those people show alongside `people.csv`.
+
+**Profile photos:** give the photo a simple file name like `aroha-tane.jpg` and put that name in the Photo column. Download the photo from the form's upload folder, resize it to about 600px wide, and upload it to the `community/people` folder on GitHub with that name (**Add file → Upload files**). Until the photo is uploaded, their profile shows their initials.
 
 **Map Wall:** profiles appear on the map automatically, unless the person answered "No" to "Show me on the Map Wall?".
 
-**To change or remove someone:** search for their name in `community/index.html`, edit or delete their line, and commit.
+**To change or remove someone:** change or delete their row in your people sheet and upload a fresh `people.csv`, or set **Show on page** to `FALSE`.
 
 *(The README also explains an optional automatic set-up using a published sheet. You don't need it if you add entries with the helper.)*
 
