@@ -177,6 +177,12 @@ Map Wall pins come from people's profiles plus the separate Map Wall form. Addin
 - Country names are matched flexibly (NZ, Aotearoa, USA, UK and so on all work). To place a pin exactly, add `Lat` and `Lng` columns to the sheet with coordinates.
 - To add more towns, find `const PLACES` in the file and add a line like `"kaikoura":[-42.4,173.68],`.
 
+## Phones and tablets: the mobile menu
+
+On screens 900px wide or narrower (phones and most tablets in portrait), each page's sidebar becomes a top bar with the page name and a **Menu** button. Menu opens a full-screen list of the page's sections, plus the page's button from the bottom of the sidebar. Choosing a section closes the menu; **Close** or the **Esc** key closes it and returns you to where you were. Desktop is unchanged.
+
+The menu is the same block of code on every page, marked **Mobile menu (burger)**: one part at the end of the `<style>` section and one `<script>` just before `</body>`. If you change it, change it on all seven pages. When adding a new page, copy both parts across too.
+
 ## Adding a new page
 
 1. Make a new folder named after the page, for example `whats-on`, containing an `index.html`.
