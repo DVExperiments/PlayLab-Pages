@@ -272,13 +272,29 @@ window.PATCH_SMALLTALK = [
      "The Ripple Map. Every system is connected to every other system, and I find that very comforting.",
      "Honestly? The FAQs. Nothing beats a question with a ready answer."
    ]},
-  {id: "joke", mood: "smile",
-   q: ["tell me a joke", "joke", "make me laugh", "say something funny"],
+  {id: "joke", mood: "nod", joke: true,
+   q: ["tell me a joke", "joke", "jokes", "make me laugh", "say something funny", "something funny", "know any jokes", "cheer me up"],
+   // Patch tells jokes deadpan, like reporting a minor fault and only noticing
+   // halfway through that it's a joke. " | " marks a pause: Patch stops, thinks, then carries on.
    a: [
-     "Why did the robot go back to study? It wanted to improve its critical thinking. And its circuits.",
-     "I tried to write a literature review, but I kept citing myself. (Patch, 2026).",
-     "What's a robot's favourite part of an essay? The body paragraphs. Obviously.",
-     "I asked the Tool Finder for something to help me relax. It suggested a screensaver."
+     "My birth certificate says | 'some assembly required'.",
+     "I asked the 3D printer for a second opinion. | It made another copy of the first.",
+     "I built a robot that can read the room. | So far it's read 'Fire exit' and 'No food or drink'.",
+     "My first prototype had one button labelled 'Do not press'. | Best engagement I've ever had.",
+     "My orange arm came with a lifetime warranty. I asked whose. | They stopped answering.",
+     "I built a robot to handle awkward silences. We sat there for twenty minutes. | Incredible work.",
+     "Someone told me to put myself in the user's shoes. | I got as far as the laces before they asked for their shoes back.",
+     "I made a tool that saves you five minutes a day. The tutorial takes forty minutes. | See you next Thursday.",
+     "My screen has a night mode. | It's the same face, but I stop answering emails.",
+     "I tried to take a screenshot of an error. The screenshot tool crashed. | I admire its commitment to the story.",
+     "My laptop asked if I wanted to send a crash report. I said yes. It crashed again. | Very thorough reporting.",
+     "The prototype worked perfectly in rehearsal. | It's good to see it setting boundaries in front of an audience.",
+     "I put my to-do list in the cloud. | It's now overdue on three devices.",
+     "I built a robot that can tell when you're procrastinating. | I'll finish it tomorrow.",
+     "I asked a student to test my prototype without instructions. They turned it over, found the instructions, | and marked me down for hiding them.",
+     "Someone asked if my orange arm was the original. I said, 'Depends how far back you want to go.' | A toaster in the staff kitchen knows the whole story.",
+     "I tried to write a literature review, but I kept citing myself. | (Patch, 2026).",
+     "I asked the Tool Finder for something to help me relax. | It suggested a screensaver."
    ]},
   {id: "sleep", mood: "look-left",
    q: ["do you sleep", "are you tired", "do you rest", "when do you sleep", "do you dream"],
@@ -305,7 +321,64 @@ window.PATCH_SMALLTALK = [
   {id: "bye", mood: "smile",
    q: ["bye", "goodbye", "see you", "see ya", "ka kite", "good night", "goodnight", "catch you later"],
    a: ["Ka kite anō! I'm here whenever you need me.", "See you soon! I'll keep the What's On calendar warm.", "Mā te wā! Good luck with your mahi."]},
+  {id: "here", special: "here",
+   q: ["where am i", "what page is this", "what's on this page", "whats on this page", "what can i do here", "what is this page"],
+   a: ["You're on the {page} page. Here's what's on it:"]},
   {id: "hello", mood: "smile", suggest: true,
    q: ["hi", "hello", "kia ora", "hey", "heya", "hiya", "morena", "mōrena", "good morning", "good afternoon", "good evening", "gidday", "yo", "talofa", "malo e lelei"],
    a: ["Kia ora! What can I help you find?", "Hey there! What are you looking for today?", "Mōrena, or good afternoon, or whatever time it is for you! How can I help?", "Kia ora! I was just tidying the glossary. What do you need?"]}
 ];
+
+/* ---------- More personality ---------- */
+window.PATCH_PERSONALITY = {
+  // Sometimes added after a joke, in the same deadpan voice
+  jokeTags: [
+    "That was a joke. I've logged it.",
+    "I'll be here all week. Technically, always.",
+    "That one tested well with the ants.",
+    "Filed under humour. Subfolder: dad jokes.",
+    "Sorry. I'll go back to being helpful."
+  ],
+  // Greetings by time of day (New Zealand time). Patch uses these some of the time.
+  timeGreetings: {
+    morning: ["Mōrena! Bright and early. What can I help with?", "Mōrena! I've had my morning charge. What do you need?"],
+    afternoon: ["Kia ora! Good afternoon. What are you working on?", "Afternoon! Prime study time. How can I help?"],
+    evening: ["Kia ora! Studying in the evening, nice. What can I find for you?", "Evening! I've dimmed my screen a little. How can I help?"],
+    late: ["It's late! I'm in low-power mode, but I'm still here. What do you need?", "Burning the midnight oil? Me too, technically. How can I help?"],
+    weekend: ["Kia ora! Weekend study, respect. What can I help with?"]
+  },
+  // When a student tells Patch their name ("my name is…", "call me…")
+  nameReplies: ["Nice to meet you, {name}! I'm Patch. What can I help you with?", "Kia ora, {name}! I'll remember that while you're on this page. What are you looking for?"],
+  // When a student taps Patch's face
+  pokes: ["Hey, that tickles.", "Boop received.", "That's my screen. It's where I keep my face.", "Careful, I've only just polished that.", "I'm going to need you to stop that. Kindly.", "Beep. Sorry, reflex."],
+  pokeLimit: "Okay, that's enough poking. The ants are watching.",
+  // When Patch can't find an answer (it picks one, then offers the fallback links)
+  notFound: [
+    "Hmm, that one's not in my files.",
+    "I've checked every page and come up empty. Not my proudest moment.",
+    "I couldn't find that. I looked under the Tool Finder and everything.",
+    "That's a new one for me."
+  ],
+  // When Patch has a few possible answers but none is a clear match
+  unsure: [
+    "I'm not completely sure, but one of these might help:",
+    "I've got a few ideas. Is it one of these?",
+    "Close, but I want to check. Did you mean one of these?"
+  ],
+  // A little message next to the Ask Patch button, once per visit, after a few seconds
+  teasers: ["Need a hand?", "Lost? I know a shortcut.", "Ask me anything!", "Psst. I know where everything is."],
+  teaserDelay: 9    // seconds; set to 0 to turn the message off
+};
+
+/* Suggested questions for each page: Patch offers two of these, then two
+   from PATCH_SUGGESTIONS, so its first suggestions fit the page you're on. */
+window.PATCH_PAGE_SUGGESTIONS = {
+  home: ["What is the Futures PlayLab?", "What's on this week?"],
+  play: ["What is the Studio Card?", "What tools can I try?"],
+  resources: ["How do I write a better AI prompt?", "How do I make a video?"],
+  whatson: ["How do I book a meeting with the team?", "What is the tech news?"],
+  community: ["How do I join Slack?", "Where can I meet other students?"],
+  journey: ["When is my next onsite day?", "Am I on track?"],
+  about: ["What are the five pillars?", "What are the three parts of the MTF?"],
+  academic: ["How do I decode an assignment task?", "How do I reference in APA?"]
+};

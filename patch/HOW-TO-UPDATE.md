@@ -53,6 +53,21 @@ Also in `patch-answers.js`:
 - `PATCH_SYNONYMS`: words that mean the same thing to students, such as *referencing* and *citation*. When students use a word Patch doesn't recognise, add it to a group.
 - `PATCH_SMALLTALK`: Patch's personality. Replies to hello, thanks, "how are you?", "what have you been up to?", jokes and more. Each group has a list of replies, and Patch picks one at random without repeating itself until it has used them all, so add as many as you like. The "up to" replies are little things Patch does around the site when it isn't helping, like watching the ants in the Formicarium. Patch only uses small talk for short messages: "Hi, how do I reference?" skips the greeting and answers the question.
 
+## Patch's personality
+
+Everything here is in `patch/patch-answers.js`.
+
+- **Jokes** (in `PATCH_SMALLTALK`, the `joke` group) are told deadpan, like reporting a minor fault. A ` | ` in a joke is a pause: Patch stops, glances away, then delivers the rest. Sometimes Patch adds a dry line afterwards, from `jokeTags`. "Another one" or "one more" gets another joke (or more of whatever Patch just talked about).
+- **Time of day:** greetings sometimes match the time in New Zealand: morning, afternoon, evening, late at night or the weekend (`timeGreetings`).
+- **Names:** if a student says "my name is…" or "call me…", Patch uses their name in greetings for the rest of their visit to that page. It isn't saved anywhere.
+- **"Where am I?"** lists the sections of the page the student is on, as links.
+- **Poking:** tapping Patch's face gets a reply from `pokes`, and too many pokes gets `pokeLimit`.
+- **When Patch can't help**, it starts with one of the `notFound` lines, and `unsure` when it has a few possible answers.
+- **"Need a hand?"**: a small message appears next to the Ask Patch button once per visit, after `teaserDelay` seconds. Set `teaserDelay` to 0 to turn it off.
+- **Page-aware suggestions:** when Patch opens, its first two suggested questions come from `PATCH_PAGE_SUGGESTIONS` for that page.
+
+Patch never repeats a reply until it has used every reply in that group.
+
 ## Testing a question
 
 On any page with Patch, open the browser's console (F12) and type, for example:

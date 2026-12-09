@@ -313,10 +313,27 @@
       const words = text.split(" "), step = Math.max(18, Math.min(45, 1400 / words.length));
       for(let i = 0; i < words.length; i++){ el.textContent = words.slice(0, i + 1).join(" "); if(i % 4 === 0) scroll(); await new Promise(r => setTimeout(r, step)); }
     }
-    async function say(text, {links = [], extra = "", after = "", mood = "smile"} = {}){
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    // " | " in a reply is a pause: Patch stops, glances away, then carries on (deadpan).
+    async function say(text, {links = [], extra = "", after = "", mood = "smile", tag = ""} = {}){
+      const beats = String(text).split(/\s*\|\s*/).filter(Boolean);
       const b = bubble("bot", `<p class="px-text"></p>`);
-      face && face.speak(Math.min(2200, 300 + text.split(" ").length * 45), mood);
-      await type(b.querySelector(".px-text"), text);
+      for(let i = 0; i < beats.length; i++){
+        let el = b.querySelector(".px-text");
+        if(i > 0){
+          face && face.show("look-left", 0);
+          await wait(REDUCED ? 500 : 950);
+          el = document.createElement("p"); el.className = "px-text px-beat"; b.appendChild(el);
+        }
+        const last = i === beats.length - 1 && !tag;
+        face && face.speak(Math.min(2200, 300 + beats[i].split(" ").length * 45), last ? mood : "idle");
+        await type(el, beats[i]);
+      }
+      if(tag){
+        face && face.show("nod", 0); await wait(REDUCED ? 400 : 800);
+        const t = document.createElement("p"); t.className = "px-text px-tag"; b.appendChild(t);
+        face && face.speak(900, "smile"); await type(t, tag);
+      }
       if(extra) b.insertAdjacentHTML("beforeend", extra);
       if(links.length) b.insertAdjacentHTML("beforeend", `<div class="px-links">${linkHTML(links)}</div>`);
       if(after) b.insertAdjacentHTML("beforeend", after);
@@ -349,6 +366,38 @@
       }
       return null;
     }
+    let userName = "", lastGroup = null, pokes = 0;
+    const usedP = {};
+    function pickFrom(list, key, dflt){
+      list = list && list.length ? list : dflt;
+      let left = (usedP[key] || []).filter(i => i < list.length); if(!left.length) left = list.map((_, i) => i);
+      const k = left[Math.floor(Math.random() * left.length)]; usedP[key] = left.filter(i => i !== k); return list[k];
+    }
+    function timeGreeting(){
+      const T = (window.PATCH_PERSONALITY || {}).timeGreetings; if(!T) return "";
+      const now = new Date(), o = {timeZone:"Pacific/Auckland"};
+      const h = +now.toLocaleString("en-NZ", {...o, hour:"numeric", hourCycle:"h23"});
+      const day = now.toLocaleString("en-NZ", {...o, weekday:"short"});
+      if(/Sat|Sun/.test(day) && T.weekend && Math.random() < .5) return pickFrom(T.weekend, "t-we");
+      const k = h < 5 || h >= 22 ? "late" : h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+      return T[k] ? pickFrom(T[k], "t-" + k) : "";
+    }
+    async function chat(st){
+      lastGroup = st;
+      const P = window.PATCH_PERSONALITY || {};
+      if(st.special === "here"){
+        const pg = PAGES[PAGE] || {name:"this"};
+        let views = []; try{ views = typeof VIEWS !== "undefined" ? VIEWS.filter(v => v.label && v.id) : []; }catch(e){}
+        await say(pick(st).replace(/\{page\}/g, pg.name), {links:views.slice(0, 8).map(v => ({page:PAGE, view:v.id, label:v.label})), mood:"nod"});
+        return;
+      }
+      let text = pick(st);
+      if(st.id === "hello"){ const t = Math.random() < .5 ? timeGreeting() : ""; if(t) text = t; }
+      if(userName) text = text.replace(/^(Kia ora|Hey there|Mōrena|Ka pai|Hey)([!,])/, `$1, ${userName}!`).replace(new RegExp(`, ${userName}!!`), `, ${userName}!`);
+      const tag = st.joke && Math.random() < .35 ? pickFrom(P.jokeTags, "jokeTags", []) : "";
+      const sug = st.suggest ? chips(shuffle(window.PATCH_SUGGESTIONS || []).slice(0, 3)) : "";
+      await say(text, {mood:st.mood || "smile", after:sug, tag});
+    }
     async function answer(e, alts){
       let extra = "";
       if(e.special === "events"){
@@ -362,12 +411,15 @@
       q = q.trim(); if(!q) return;
       bubble("me", `<p>${esc(q)}</p>`);
       input.value = "";
+      const P = window.PATCH_PERSONALITY || {};
+      // "My name is Sam" / "Call me Sam": remembered on this page only, never saved
+      const nm = q.match(/\b(?:my name is|my name's|call me|i'm called|i am called|name's)\s+([A-Za-zÀ-ÿĀ-ž][A-Za-zÀ-ÿĀ-ž'-]{1,20})/i);
+      if(nm){ userName = nm[1].charAt(0).toUpperCase() + nm[1].slice(1); await say(pickFrom(P.nameReplies, "nameReplies", ["Nice to meet you, {name}!"]).replace(/\{name\}/g, userName), {mood:"smile"}); return; }
+      // "Another one", "one more", "again": more from the last small-talk group
+      if(lastGroup && /^(another( one)?|one more|again|more|go on|tell me another( one)?|another joke)[.!?]*$/i.test(flat(q).trim())){ await chat(lastGroup); return; }
       const st = small(q);
       if(st && st.search){ q = st.search; }
-      else if(st){
-        const sug = st.suggest ? chips(shuffle(window.PATCH_SUGGESTIONS || []).slice(0, 3)) : "";
-        await say(pick(st), {mood:st.mood || "smile", after:sug}); return;
-      }
+      else if(st){ await chat(st); return; }
       face && face.think();
       const typing = bubble("bot px-typing", `<span></span><span></span><span></span>`);
       await Promise.all([whenReady(), new Promise(r => setTimeout(r, REDUCED ? 0 : 450))]);
@@ -379,10 +431,11 @@
         await answer(best.e, alts);
       } else if(best && best.sc >= 2){
         face && face.show("head-tilt", 0);
-        await say("I'm not completely sure, but one of these might help:", {mood:"head-tilt", after:chips(res.filter(r => r.sc >= 2).slice(0, 3).map(r => r.e.title), "px-alt")});
+        await say(pickFrom((window.PATCH_PERSONALITY || {}).unsure, "unsure", ["I'm not completely sure, but one of these might help:"]), {mood:"head-tilt", after:chips(res.filter(r => r.sc >= 2).slice(0, 3).map(r => r.e.title), "px-alt")});
       } else {
-        const fb = SET.fallback || {};
-        await say(fb.text || "I couldn't find an answer to that.", {links:fb.links || [], mood:"head-tilt"});
+        const fb = SET.fallback || {}, P = window.PATCH_PERSONALITY || {};
+        const opener = (P.notFound || []).length ? pickFrom(P.notFound, "notFound") + " " : "";
+        await say(opener + (fb.text || "I couldn't find an answer to that.").replace(/^I couldn't find an answer to that one\.\s*/, ""), {links:fb.links || [], mood:"head-tilt"});
       }
     }
     // Clicking a suggestion asks it; picking an alternative shows that exact answer
@@ -397,7 +450,17 @@
     });
     form.addEventListener("submit", ev => { ev.preventDefault(); ask(input.value); });
     return {
-      greet(){ say(SET.greeting || "Kia ora! What can I help you find?", {after:chips(window.PATCH_SUGGESTIONS || [])}); },
+      greet(){
+        const own = ((window.PATCH_PAGE_SUGGESTIONS || {})[PAGE] || []).slice(0, 2);
+        const rest = (window.PATCH_SUGGESTIONS || []).filter(s => !own.includes(s));
+        say(SET.greeting || "Kia ora! What can I help you find?", {after:chips(own.length ? [...own, ...rest.slice(0, 4 - own.length)] : rest)});
+      },
+      async poke(){
+        const P = window.PATCH_PERSONALITY || {};
+        pokes++;
+        if(pokes > 5 && P.pokeLimit){ pokes = 0; face && face.show("head-tilt", 1800); await say(P.pokeLimit, {mood:"head-tilt"}); return; }
+        await say(pickFrom(P.pokes, "pokes", ["Hey!"]), {mood:"nod"});
+      },
       ask, focus(){ input.focus({preventScroll:true}); }
     };
   }
@@ -411,7 +474,7 @@
     wrap.innerHTML = `
       <button class="px-launch" type="button" aria-expanded="false" aria-controls="px-panel"><span class="px-ava"><img src="${img("idle")}" alt=""></span><span class="px-launch-txt">Ask ${esc(SET.name || "Patch")}</span></button>
       <section class="px-panel" id="px-panel" role="dialog" aria-label="Ask ${esc(SET.name || "Patch")}" hidden>
-        <header class="px-head"><span class="px-ava big"><img alt="" data-face></span><div><b>${esc(SET.name || "Patch")}</b><small>${esc(SET.tagline || "")}</small></div>
+        <header class="px-head"><button type="button" class="px-ava big px-poke" aria-label="Poke ${esc(SET.name || "Patch")}"><img alt="" data-face></button><div><b>${esc(SET.name || "Patch")}</b><small>${esc(SET.tagline || "")}</small></div>
           <button class="px-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
         <div class="px-chat" data-k="w"></div>
         <p class="px-foot">${esc(SET.name || "Patch")} searches this site to point you in the right direction. It's not an AI and doesn't keep what you type.</p>
@@ -432,6 +495,24 @@
     launch.addEventListener("click", () => open(panel.hidden));
     launch.addEventListener("mouseenter", () => { preload(); whenReady(); }, {once:true});
     wrap.querySelector(".px-close").addEventListener("click", () => open(false));
+    wrap.querySelector(".px-poke").addEventListener("click", () => chat && chat.poke());
+    // A little "Need a hand?" bubble next to the button, once per visit
+    const P = window.PATCH_PERSONALITY || {};
+    if(P.teaserDelay && (P.teasers || []).length){
+      let seen = false; try{ seen = sessionStorage.getItem("patch-teased") === "1"; }catch(e){}
+      if(!seen) setTimeout(() => {
+        if(!panel.hidden) return;
+        try{ sessionStorage.setItem("patch-teased", "1"); }catch(e){}
+        const t = document.createElement("button"); t.type = "button"; t.className = "px-teaser";
+        t.textContent = P.teasers[Math.floor(Math.random() * P.teasers.length)];
+        wrap.appendChild(t); smallFace.show("smile", 2500);
+        requestAnimationFrame(() => t.classList.add("show"));
+        const gone = () => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); };
+        t.addEventListener("click", () => { gone(); open(true); });
+        launch.addEventListener("click", gone, {once:true});
+        setTimeout(gone, 7000);
+      }, P.teaserDelay * 1000);
+    }
     document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden) open(false); });
   }
 
@@ -442,7 +523,7 @@
     const root = document.getElementById("patchPage"); if(!root) return;
     root.innerHTML = `
       <section class="pp-hero">
-        <div class="pp-char"><img alt="${esc(SET.name || "Patch")}, a friendly robot with a screen for a face" data-face></div>
+        <button type="button" class="pp-char px-poke" aria-label="Poke ${esc(SET.name || "Patch")}"><img alt="${esc(SET.name || "Patch")}, a friendly robot with a screen for a face" data-face></button>
         <div class="pp-intro"><h1>Ask ${esc(SET.name || "Patch")}</h1><p>${esc(SET.greeting || "")}</p>
           <p class="pp-note">${esc(SET.name || "Patch")} searches the Futures PlayLab site, including the FAQs, guides, tools, course information and glossaries, and points you to the right place. It's not an AI, and nothing you type is saved or sent anywhere.</p></div>
       </section>
@@ -453,6 +534,7 @@
     preload(); face.idle(); whenReady();
     const chat = createChat(root.querySelector(".pp-chat"), face);
     chat.greet();
+    root.querySelector(".px-poke").addEventListener("click", () => chat.poke());
     root.querySelector(".pp-topics").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if(b){ chat.ask(b.dataset.ask); if(matchMedia("(max-width:900px)").matches) root.querySelector(".pp-chat").scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"}); } });
     const first = root.querySelector(".pp-topic"); if(first) first.open = true;
   }
@@ -469,6 +551,13 @@
 .px-ava{width:52px;height:52px;border-radius:50%;background:#F0F0A8;overflow:hidden;display:block;flex:none;position:relative}
 .px-ava img{position:absolute;width:175%;left:-37.5%;top:-6%;max-width:none}
 .px-ava.big{width:58px;height:58px;background:#fff}
+button.px-ava{border:0;padding:0;cursor:pointer}
+button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.px-beat{margin-top:6px!important}
+.px-tag{margin-top:6px!important;color:#6B6B6B;font-style:italic}
+.px-teaser{position:absolute;right:4px;bottom:74px;white-space:nowrap;border:0;cursor:pointer;background:#fff;color:#000;font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
+.px-teaser.show{opacity:1;transform:none}
+.px-widget.open .px-teaser{display:none}
 .px-widget.open .px-launch-txt{display:none}
 .px-widget.open .px-launch{padding:6px}
 .px-panel{position:absolute;right:0;bottom:76px;width:390px;max-width:calc(100vw - 36px);height:min(620px,calc(100vh - 110px));background:#fff;border-radius:22px;box-shadow:0 30px 70px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
@@ -525,7 +614,7 @@
 /* Ask Patch page */
 #patchPage{display:flex;flex-direction:column;gap:18px}
 .pp-hero{background:#000;color:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:clamp(18px,3vw,40px);align-items:center}
-.pp-char{background:#F0F0A8;border-radius:24px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pp-char{background:#F0F0A8;border-radius:24px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:0;padding:0;cursor:pointer;width:100%}
 .pp-char img{width:100%;height:100%;object-fit:contain;display:block}
 .pp-intro h1{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0}
 .pp-intro p{color:rgba(255,255,255,.85);font-size:clamp(15.5px,1.1vw,18px);margin:14px 0 0;max-width:60ch}
