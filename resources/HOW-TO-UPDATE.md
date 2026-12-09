@@ -217,3 +217,12 @@ The "Ask the Futures PlayLab" buttons are greyed out until a form is connected. 
 - **A Drive video won't play:** check its sharing (step 1 of adding a guide). Students can always use "Open in a new tab".
 - **Tools say "The tool list didn't load":** check the Tool Finder site still opens on its own. If it does, check `toolFinder` in `SETTINGS` matches its address exactly.
 - **A thumbnail shows a coloured placeholder:** that's expected for Drive files that aren't shared publicly, TED talks and Vimeo videos.
+
+
+## Guides menu in the sidebar
+
+Hover over **Guides and tutorials** in the sidebar to see every area in a panel beside it, or click its arrow to open the list of areas underneath. The list also opens by itself on the Guides page. The areas come from `GUIDE_AREAS`, so a new area appears in the menu automatically.
+
+## Pictures on guide cards
+
+Add `image:"…"` to a guide to give its card a picture, for example `image:"../academic-literacy/images/covers/back.jpg"`. A 16:9 picture about 800 × 450 pixels works best. Videos from YouTube and Google Drive get a picture automatically, so they don't need one.

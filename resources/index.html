@@ -309,6 +309,40 @@ mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
   .ask-box button{display:none}
   .dlg-body{padding:18px}
 }
+
+/* ---------- Guides submenu: inline list and hover flyout ---------- */
+.nav-group{display:flex;flex-direction:column}
+.nav-row{position:relative;display:flex}
+.nav .nav-row > button[data-view]{flex:1;width:100%;box-sizing:border-box;padding-right:38px}
+.nav .nav-exp{all:unset;cursor:pointer;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.nav .nav-exp:hover{background:rgba(255,255,255,.16);color:#fff}
+.nav .nav-exp svg{width:16px;height:16px;transition:transform .2s ease}
+.nav .nav-exp[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nav .nav-exp:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.nav .nav-row > button[aria-current="page"] + .nav-exp{color:var(--blue-deep)}
+.nav .nav-row > button[aria-current="page"] + .nav-exp:hover{background:var(--blue-soft)}
+.nav-sub{display:none;flex-direction:column;gap:1px;margin:4px 0 6px 22px;padding-left:10px;border-left:2px solid rgba(255,255,255,.2)}
+.nav-group.open .nav-sub{display:flex}
+.nav .nav-sub button{padding:7px 10px;font-size:13.5px;border-radius:10px;gap:9px}
+.nav-sub button i{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid rgba(255,255,255,.7)}
+.nav-sub button small{margin-left:auto;font-size:11.5px;opacity:.7}
+.nav .nav-sub button[aria-current="true"]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.flyout{position:fixed;z-index:80;width:min(440px,calc(100vw - 300px));background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35),0 0 0 1px var(--line);padding:16px;opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.flyout.show{opacity:1;transform:none;pointer-events:auto}
+.flyout::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:14px}   /* a bridge so the pointer can cross the gap */
+.flyout h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 4px 10px}
+.flyout h3 button{all:unset;cursor:pointer;font-family:var(--body);font-size:13px;font-weight:600;color:var(--blue-deep);padding:5px 10px;border-radius:999px;background:var(--blue-soft)}
+.fly-list{display:flex;flex-direction:column;gap:4px}
+.fly-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:9px 10px;border-radius:14px}
+.fly-list button:hover,.fly-list button:focus-visible{background:var(--paper)}
+.fly-list button:focus-visible{outline:2px solid var(--blue)}
+.fly-list .badge{width:38px;height:38px;border-radius:12px}
+.fly-list .badge svg{width:19px;height:19px}
+.fly-list b{display:block;font-size:14.5px}
+.fly-list span.d{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.35}
+.fly-list small{font-size:12px;font-weight:700;color:var(--ink-3);background:var(--paper);border-radius:999px;padding:2px 8px}
+.fly-list small.soon{font-weight:600}
+@media (max-width:900px){.flyout{display:none}.nav .nav-exp{display:none}}
 /* ---------- Mobile menu (burger) ----------
    Same block on every page. On wide screens nothing changes: the sidebar
    shows as normal. At 900px and below, the sidebar becomes a top bar with
@@ -507,6 +541,8 @@ const SETTINGS = {
      length:   optional, e.g. "6 min"
      added:    date added, "YYYY-MM-DD" (shows "New" for 30 days)
      featured: true to show on the Resources home page
+     image:    optional picture for the card (16:9 works best). Videos from
+               YouTube and Google Drive get one automatically
    ============================================================ */
 /* GUIDE AREAS: the sections of Guides and tutorials, in order.
    planned: topics you intend to add. While an area has no guides, they
@@ -539,14 +575,14 @@ const GUIDE_AREAS = [
 const ACADEMIC_LITERACY = "https://dvexperiments.github.io/PlayLab-Pages/academic-literacy/";
 
 const GUIDES = [
-  {title:"Academic literacy: start here", summary:"Interactive activities on what master's-level writing expects, decoding a task, finding sources and building each paragraph, with a practice task.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#start", length:"", added:"2026-12-10", featured:true},
-  {title:"Back to study", summary:"How academic writing differs from writing at work, what critical thinking means and how to use GenAI in your study. Sort, rank and quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#back", length:"", added:"2026-12-10"},
-  {title:"Decode a task", summary:"Highlight what a task asks you to do, learn the instruction words and sum it up in your own words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#decode", length:"", added:"2026-12-10"},
-  {title:"Search smarter", summary:"Build Google Scholar searches from your task, keep a search log and check your sources are good.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#search", length:"", added:"2026-12-10"},
-  {title:"Anatomy of academic writing", summary:"Label the parts of an introduction, body paragraph and conclusion, practise the critical move and cite in APA 7.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#anatomy", length:"", added:"2026-12-10"},
-  {title:"Sentence starter bank", summary:"Starters for every part of your writing, with a scratchpad to draft in, plus hedging and linking words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#starters", length:"", added:"2026-12-10"},
-  {title:"Glossary of academic terms", summary:"Plain-language meanings for words you'll meet in readings and feedback, with a test-yourself quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#glossary", length:"", added:"2026-12-10"},
-  {title:"Practice task", summary:"A practice essay on generative AI in your sector, with a draft checklist and a Draft X-ray that checks your structure.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#task", length:"", added:"2026-12-10"},
+  {title:"Academic literacy: start here", summary:"Interactive activities on what master's-level writing expects, decoding a task, finding sources and building each paragraph, with a practice task.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#start", image:"../academic-literacy/images/covers/start.jpg", length:"", added:"2026-12-10", featured:true},
+  {title:"Back to study", summary:"How academic writing differs from writing at work, what critical thinking means and how to use GenAI in your study. Sort, rank and quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#back", image:"../academic-literacy/images/covers/back.jpg", length:"", added:"2026-12-10"},
+  {title:"Decode a task", summary:"Highlight what a task asks you to do, learn the instruction words and sum it up in your own words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#decode", image:"../academic-literacy/images/covers/decode.jpg", length:"", added:"2026-12-10"},
+  {title:"Search smarter", summary:"Build Google Scholar searches from your task, keep a search log and check your sources are good.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#search", image:"../academic-literacy/images/covers/search.jpg", length:"", added:"2026-12-10"},
+  {title:"Anatomy of academic writing", summary:"Label the parts of an introduction, body paragraph and conclusion, practise the critical move and cite in APA 7.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#anatomy", image:"../academic-literacy/images/covers/anatomy.jpg", length:"", added:"2026-12-10"},
+  {title:"Sentence starter bank", summary:"Starters for every part of your writing, with a scratchpad to draft in, plus hedging and linking words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#starters", image:"../academic-literacy/images/covers/starters.jpg", length:"", added:"2026-12-10"},
+  {title:"Glossary of academic terms", summary:"Plain-language meanings for words you'll meet in readings and feedback, with a test-yourself quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#glossary", image:"../academic-literacy/images/covers/glossary.jpg", length:"", added:"2026-12-10"},
+  {title:"Practice task", summary:"A practice essay on generative AI in your sector, with a draft checklist and a Draft X-ray that checks your structure.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#task", image:"../academic-literacy/images/covers/task.jpg", length:"", added:"2026-12-10"},
   {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes.", area:"making", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", length:"", added:"2026-11-25", featured:true},
   {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", area:"methods", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", length:"", added:"2026-11-25", featured:true},
   {title:"Google Sites", summary:"Build a portfolio with Google Sites, step by step.", area:"portfolio", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", length:"", added:"2026-11-25", featured:true},
@@ -741,6 +777,7 @@ const KIND_ICON = {folder:"folder", drive:"play", youtube:"play", ted:"play", vi
 /* ---------- Navigation ---------- */
 function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){} }
 function go(id, opts = {}){
+  if(typeof guidesMenu !== "undefined") guidesMenu.sync(id);
   if(!VIEWS.some(v => v.id === id)) id = "overview";
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
   document.querySelectorAll("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
@@ -762,7 +799,7 @@ function mediaCard(r, i, list){
   const isFolder = m.kind === "folder";
   const extra = `${playable && m.thumb && !isFolder ? `<span class="play">${'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}</span>` : ""}${r.length ? `<span class="len">${esc(r.length)}</span>` : ""}${isNew(r.added) ? `<span class="new">New</span>` : ""}`;
   return `<button class="media" data-open="${list}:${i}" aria-label="${esc(r.title)}${playable ? ", plays here" : m.open ? ", opens in a new tab" : ""}">
-    ${thumbHTML(m.thumb, r.title, tone, extra, `<span class="ph-in">${ico(m.kind === "none" && r.type === "video" ? "play" : KIND_ICON[m.kind] || "doc", 1.6)}<small>${esc(r.source || (isFolder ? r.title + " videos" : r.topic) || "")}</small></span>`)}
+    ${thumbHTML(r.image || m.thumb, r.title, tone, extra, `<span class="ph-in">${ico(m.kind === "none" && r.type === "video" ? "play" : KIND_ICON[m.kind] || "doc", 1.6)}<small>${esc(r.source || (isFolder ? r.title + " videos" : r.topic) || "")}</small></span>`)}
     <div class="m-body"><h3>${esc(r.title)}</h3>${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
       <div class="m-meta">${r.topic ? `<span class="pill t-${tone}">${esc(r.topic)}</span>` : ""}${isFolder ? `<span class="pill t-blue">Video collection</span>` : ""}${r.source ? `<span class="pill t-blue">${esc(r.source)}</span>` : ""}${r.sample ? `<span class="pill t-butter">Sample</span>` : !m.open ? `<span class="pill" style="background:var(--paper);color:var(--ink-3)">Coming soon</span>` : ""}</div></div></button>`;
 }
@@ -842,6 +879,7 @@ function renderGuides(){
     box.innerHTML = (items.length ? grid(items) : "") + `<div style="margin-top:${items.length ? 18 : 0}px">${soonBox(a, topics)}</div>`;
   }
   wireReq();
+  if(typeof guidesMenu !== "undefined") guidesMenu.render();
 }
 
 function openMedia(list, i){
@@ -984,10 +1022,77 @@ function wireReq(){
   document.querySelectorAll("[data-share]").forEach(a => setLink(a, SETTINGS.shareForm || SETTINGS.requestForm));
 }
 
+
+/* ---------- Guides submenu ----------
+   The areas of Guides and tutorials appear under it in the sidebar (click the
+   arrow, or they open by themselves on the Guides page), and in a panel
+   beside the sidebar when you hover over it. */
+function openArea(id){
+  state.guideArea = id; state.guideTopic = "all"; $("#guideQ").value = "";
+  guidesMenu.clear(); go("guides"); renderGuides(); guidesMenu.hide(true);
+}
+const guidesMenu = (() => {
+  let fly, hideT, showT, manual = null;
+  const wide = matchMedia("(min-width:901px)");
+  const group = () => $("#navGuides");
+  const counts = () => { const m = {}; GUIDES.forEach(g => { const a = areaOf(g); m[a] = (m[a] || 0) + 1; }); return m; };
+  const isOpen = () => group() && group().classList.contains("open");
+  function render(){
+    const g = group(); if(!g) return;
+    const c = counts(), areas = guideAreas(), cur = $("#view-guides") && $("#view-guides").classList.contains("active") ? state.guideArea : null;
+    $("#navGuidesSub").innerHTML = [{id:"all", title:"All guides"}, ...areas].map(a => `<button data-nav-area="${a.id}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
+    if(fly) fly.innerHTML = `<h3>Guides and tutorials <button data-fly-area="all" tabindex="-1">See all</button></h3><div class="fly-list">${areas.map(a => `<button data-fly-area="${a.id}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : `<small class="soon">Soon</small>`}</button>`).join("")}</div>`;
+  }
+  function setOpen(open){
+    const g = group(); if(!g) return;
+    g.classList.toggle("open", open);
+    $(".nav-exp", g).setAttribute("aria-expanded", String(open));
+    $(".nav-exp", g).setAttribute("aria-label", open ? "Hide guide areas" : "Show guide areas");
+  }
+  function place(){
+    const row = $(".nav-row", group()), side = $(".side");
+    const r = row.getBoundingClientRect(), s = side.getBoundingClientRect();
+    fly.style.left = (s.right + 12) + "px";
+    const h = fly.offsetHeight, top = Math.max(12, Math.min(r.top - 16, window.innerHeight - h - 12));
+    fly.style.top = top + "px";
+  }
+  function show(){
+    if(!wide.matches || isOpen()) return;   // the list is already showing in the sidebar
+    clearTimeout(hideT); render(); place(); fly.classList.add("show");
+  }
+  function hide(now = false){
+    clearTimeout(showT); clearTimeout(hideT);
+    if(now) fly.classList.remove("show"); else hideT = setTimeout(() => fly.classList.remove("show"), 220);
+  }
+  function init(){
+    fly = document.createElement("div"); fly.className = "flyout"; fly.setAttribute("aria-hidden", "true"); document.body.appendChild(fly);
+    const row = $(".nav-row", group());
+    row.addEventListener("mouseenter", () => { clearTimeout(hideT); showT = setTimeout(show, 120); });
+    row.addEventListener("mouseleave", () => { clearTimeout(showT); hide(); });
+    fly.addEventListener("mouseenter", () => clearTimeout(hideT));
+    fly.addEventListener("mouseleave", () => hide());
+    fly.addEventListener("click", e => { const b = e.target.closest("[data-fly-area]"); if(b) openArea(b.dataset.flyArea); });
+    document.addEventListener("keydown", e => { if(e.key === "Escape") hide(true); });
+    window.addEventListener("scroll", () => hide(true), {passive:true});
+    render();
+  }
+  // Open on the Guides page, closed elsewhere, unless the arrow was used
+  function sync(id){ setOpen(manual !== null ? manual : id === "guides"); if(id !== "guides") manual = null; render(); }
+  function toggle(){ manual = !isOpen(); setOpen(manual); hide(true); }
+  return {init, render, sync, toggle, hide, clear:() => { manual = null; }};
+})();
+
 /* ---------- Wiring ---------- */
 function init(){
-  $("#nav").innerHTML = VIEWS.map(v => `<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button>`).join("");
-  $("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if(b) go(b.dataset.view); });
+  $("#nav").innerHTML = VIEWS.map(v => v.id === "guides"
+    ? `<div class="nav-group" id="navGuides"><div class="nav-row"><button data-view="guides">${ico(v.ico)}<span>${esc(v.label)}</span></button><button class="nav-exp" aria-expanded="false" aria-controls="navGuidesSub" aria-label="Show guide areas">${ico("chev", 2.2)}</button></div><div class="nav-sub" id="navGuidesSub"></div></div>`
+    : `<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button>`).join("");
+  $("#nav").addEventListener("click", e => {
+    const x = e.target.closest(".nav-exp"); if(x){ guidesMenu.toggle(); return; }
+    const a = e.target.closest("[data-nav-area]"); if(a){ openArea(a.dataset.navArea); return; }
+    const b = e.target.closest("[data-view]"); if(b) go(b.dataset.view);
+  });
+  guidesMenu.init();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   renderOverview(); renderGuides(); renderMediaList("external"); renderMediaList("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
   document.addEventListener("click", e => {
