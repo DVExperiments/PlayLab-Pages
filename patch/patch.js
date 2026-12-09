@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v1", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v2", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   const s = document.createElement("script");
@@ -156,7 +156,7 @@
         out.push({title:g.title, text:g.summary, words:[g.topic, g.area, "guide tutorial"].join(" "), src:"Guide", boost:.95, links:[l, {page:"resources", view:"guides", label:"Guides and tutorials"}].filter(Boolean)});
       });
       (d.EXTERNAL || []).forEach(x => out.push({title:x.title, text:x.summary, words:[x.topic, x.source].join(" "), src:"External resource", boost:.8, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:`Open on ${x.source || "the web"}`} : null, {page:"resources", view:"external", label:"External resources"}].filter(Boolean)}));
-      (d.POLICIES || []).forEach(p => out.push({title:p.title, text:p.summary + " " + (p.points || []).join(". ") + ".", words:"policy rules guidelines", src:"Policy", boost:1, links:[/^https?:/.test(p.link || "") ? {url:p.link, label:"Read the full policy"} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
+      (d.POLICIES || []).forEach(p => out.push({title:p.title, text:p.summary + ((p.points || []).length ? " " + p.points.join(". ") + "." : ""), words:"policy rules guidelines", src:"Policy", boost:1, links:[/^https?:/.test(p.link || "") ? {url:p.link, label:"Read the full policy"} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
       (d.PROMPTING || []).forEach(c => {
         out.push({title:`AI prompting: ${c.name}`, q:["I want to " + c.outcome], text:c.intro, words:"ai prompt prompting", src:"AI prompting", boost:.9, links:[{page:"resources", view:"prompting", label:"AI prompting"}]});
         (c.terms || []).forEach(([t, m, ex]) => out.push({title:t, q:["what is " + t], text:`${m} Try saying: "${ex}"`, words:"ai prompt " + c.outcome, src:"AI prompting term", boost:.72, links:[{page:"resources", view:"prompting", label:"AI prompting"}]}));
@@ -292,6 +292,7 @@
   /* ============================================================
      CHAT
      ============================================================ */
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function createChat(root, face, {onNav} = {}){
     root.innerHTML = `<div class="px-log" role="log" aria-live="polite" aria-relevant="additions"></div>
       <form class="px-form" autocomplete="off"><label class="px-sr" for="px-q-${root.dataset.k}">Ask ${esc(SET.name || "Patch")} a question</label>
@@ -321,9 +322,32 @@
       if(after) b.insertAdjacentHTML("beforeend", after);
       scroll();
     }
+    // Small talk: a phrase from PATCH_SMALLTALK in a short message.
+    // "Hi, how do I reference?" is a question, so the greeting is dropped and Patch searches.
+    const clean = t => " " + flat(t).replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim() + " ";
+    const FILLER = new Set(["patch","mate","today","lately","recently","doing","day","going","there","bro","friend","buddy","robot","again","bot"]);
+    const used = {};
+    function pick(s){
+      const list = Array.isArray(s.a) ? s.a : [s.a];
+      let left = (used[s.id || s.q[0]] || []).filter(i => i < list.length);
+      if(left.length === 0) left = list.map((_, i) => i);
+      const k = left[Math.floor(Math.random() * left.length)];
+      used[s.id || s.q[0]] = left.filter(i => i !== k);
+      return list[k];
+    }
     function small(q){
-      const f = flat(q).replace(/[^a-z' ]/g, "").trim();
-      return (window.PATCH_SMALLTALK || []).find(s => s.q.some(p => f === flat(p) || (f.split(" ").length <= 4 && f.startsWith(flat(p) + " "))));
+      const f = clean(q);
+      if(f.trim().split(" ").length > 9) return null;
+      for(const s of window.PATCH_SMALLTALK || []){
+        const ph = s.q.map(clean).find(x => f.includes(x));
+        if(!ph) continue;
+        const rest = f.replace(ph, " ");
+        const leftover = tokens(rest).filter(t => t.length > 1 && !FILLER.has(t));
+        if(["hello","thanks","bye"].includes(s.id) && leftover.length) return {search:rest.trim()};
+        if(leftover.length > 1) return null;
+        return s;
+      }
+      return null;
     }
     async function answer(e, alts){
       let extra = "";
@@ -339,7 +363,11 @@
       bubble("me", `<p>${esc(q)}</p>`);
       input.value = "";
       const st = small(q);
-      if(st){ await say(st.a, {mood:"smile"}); return; }
+      if(st && st.search){ q = st.search; }
+      else if(st){
+        const sug = st.suggest ? chips(shuffle(window.PATCH_SUGGESTIONS || []).slice(0, 3)) : "";
+        await say(pick(st), {mood:st.mood || "smile", after:sug}); return;
+      }
       face && face.think();
       const typing = bubble("bot px-typing", `<span></span><span></span><span></span>`);
       await Promise.all([whenReady(), new Promise(r => setTimeout(r, REDUCED ? 0 : 450))]);

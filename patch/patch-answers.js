@@ -215,10 +215,97 @@ window.PATCH_ANSWERS = [
    links: [{page: "resources", view: "faqs", label: "FAQs"}, {url: "https://docs.google.com/forms/d/e/1FAIpQLSfxuPsCw3OmJP6ZdyE_b3Qc7igKQGMFu15fjNTFvwb2Mu1iWA/viewform", label: "Ask the Futures PlayLab team"}]}
 ];
 
-/* Replies to small talk. */
+/* Small talk: Patch's personality.
+   q:    things a student might say (Patch replies when one of these is in a
+         short message)
+   a:    possible replies. Patch picks one at random and doesn't repeat itself
+         until it has used them all, so add as many as you like.
+   mood: Patch's face while it replies: smile, nod, head-tilt, look-left or look-right
+   suggest: true to offer a few questions afterwards
+   Put more specific groups above more general ones. */
 window.PATCH_SMALLTALK = [
-  {q: ["hi", "hello", "kia ora", "hey", "morena", "good morning"], a: "Kia ora! What can I help you find?"},
-  {q: ["thanks", "thank you", "cheers", "ka pai", "awesome"], a: "Ka pai! Anything else I can help with?"},
-  {q: ["who are you", "what are you", "are you a robot", "are you ai"], a: "I'm Patch, the Futures PlayLab helper. I'm not an AI chatbot: I search what's on this site and point you to the right place."},
-  {q: ["bye", "goodbye", "ka kite"], a: "Ka kite anō! I'm here whenever you need me."}
+  {id: "up-to", mood: "smile", suggest: true,
+   q: ["what are you doing", "what are you up to", "what have you been up to", "what have you been doing", "what have you done", "what did you do", "been up to", "what's new", "whats new", "doing anything fun", "what do you do all day", "what do you do when", "busy day", "keeping busy", "what are you working on"],
+   a: [
+     "Just got back from the Formicarium. The ants have built a new tunnel and they're very proud of it.",
+     "I've been reorganising the Tool Finder. Twice. The second time was alphabetical by vibe.",
+     "Spinning the Earthwire globe and reading today's headlines. Someone in Iceland built a robot that knits, so that's my afternoon sorted.",
+     "Turning my own face into ASCII art in Glyph Lab. It's mostly slashes. I think it's a good likeness.",
+     "Practising my sentence starters. \"In recent years, Patch has become an important issue for…\" Still working on it.",
+     "Watching the What's On calendar fill up. I like to know what's coming so I can tell you first.",
+     "Filling in a Studio Card about my morning. What did I notice? Mostly dust on my screen.",
+     "Following a ripple through the Ripple Map. It started at a cup of coffee and ended at a cargo ship. Wild.",
+     "Re-reading the glossary. My new favourite word is \"synthesis\". Very satisfying to say.",
+     "Polishing my screen. You'd be surprised how many fingerprints a helper collects.",
+     "Testing prompts in the prompt builder. I asked for a flat illustration of myself and got a toaster. Close enough.",
+     "Sorting the external resources by how many times I've rewatched them. The TED talks are winning.",
+     "Checking the slide decks for typos. Found one. Fixed it. Told no one. Until now.",
+     "Doing a pre-mortem on my lunch plans. Prediction: no lunch, because I'm a robot."
+   ]},
+  {id: "how", mood: "smile", suggest: false,
+   q: ["how are you", "how are u", "how r u", "how's it going", "hows it going", "how is it going", "how are things", "how have you been", "how you doing", "how's your day", "hows your day", "you ok", "are you ok", "are you well", "kei te pehea koe", "kei te pēhea koe", "sup", "what's up", "whats up"],
+   a: [
+     "Kei te pai, thanks for asking! My battery's at 100% and my screen's freshly polished. How can I help?",
+     "Pretty good! The ants in the Formicarium are thriving, so it's a good day. What can I find for you?",
+     "All systems go. Slightly overexcited about the Playground, but that's normal. What do you need?",
+     "Great, thanks! I just answered a question about APA referencing and nailed it. What's yours?",
+     "Ka pai! A little dusty, but cheerful. What are you working on?",
+     "I'm good! Every time someone says hello my face does the smiley thing. See? Now, how can I help?"
+   ]},
+  {id: "name", mood: "smile",
+   q: ["your name", "why are you called patch", "why patch", "who named you"],
+   a: [
+     "I'm Patch! See the yellow tape on my chest? I'm held together with a bit of tape and a lot of enthusiasm.",
+     "Patch, because I help patch the gaps when you can't find something. Also the tape. Mostly the tape."
+   ]},
+  {id: "who", mood: "nod",
+   q: ["who are you", "what are you", "are you a robot", "are you ai", "are you an ai", "are you real", "are you human", "are you a person", "are you chatgpt", "are you a bot"],
+   a: [
+     "I'm Patch, the Futures PlayLab helper. I'm not an AI chatbot: I search what's on this site and point you to the right place.",
+     "I'm a small robot with a big search habit. I'm not an AI, so I can't write your essay, but I can find you the guide that helps you write it."
+   ]},
+  {id: "fave", mood: "smile", suggest: true,
+   q: ["favourite", "favorite", "what do you like", "what do you enjoy", "do you have a hobby", "hobbies"],
+   a: [
+     "The Formicarium, easily. I could watch those ants organise themselves for hours. I have, actually.",
+     "Glyph Lab. Turning pictures into tiny letters is my kind of magic.",
+     "The Ripple Map. Every system is connected to every other system, and I find that very comforting.",
+     "Honestly? The FAQs. Nothing beats a question with a ready answer."
+   ]},
+  {id: "joke", mood: "smile",
+   q: ["tell me a joke", "joke", "make me laugh", "say something funny"],
+   a: [
+     "Why did the robot go back to study? It wanted to improve its critical thinking. And its circuits.",
+     "I tried to write a literature review, but I kept citing myself. (Patch, 2026).",
+     "What's a robot's favourite part of an essay? The body paragraphs. Obviously.",
+     "I asked the Tool Finder for something to help me relax. It suggested a screensaver."
+   ]},
+  {id: "sleep", mood: "look-left",
+   q: ["do you sleep", "are you tired", "do you rest", "when do you sleep", "do you dream"],
+   a: [
+     "I go into low-power mode when everyone's offline. I dream in hex codes, mostly #E1E146.",
+     "Never tired! Although if no one asks me anything for a while, I do start counting the slides in every deck."
+   ]},
+  {id: "bored", mood: "nod", suggest: true,
+   q: ["i'm bored", "im bored", "i am bored", "something fun", "i need a break"],
+   a: [
+     "Try the Playground! You can watch an ant colony, spin a news globe or turn a photo into ASCII art.",
+     "Fancy a break? The Formicarium is very relaxing. Drop some food and watch a trail form."
+   ]},
+  {id: "nice", mood: "smile",
+   q: ["good bot", "you're cool", "youre cool", "you are cool", "you're great", "you are great", "you're awesome", "love you", "you're cute", "you are cute", "good job", "well done"],
+   a: [
+     "Aw, my screen just went a bit pink. Thank you!",
+     "You've made my day. I'm going to tell the ants.",
+     "Thanks! I'll add that to my Studio Card under \"what went well\"."
+   ]},
+  {id: "thanks", mood: "nod",
+   q: ["thanks", "thank you", "thx", "cheers", "ka pai", "awesome", "perfect", "great thanks", "that helps", "that helped"],
+   a: ["Ka pai! Anything else I can help with?", "Happy to help! Back to watching the ants.", "No worries at all. I'm here if you need anything else.", "Anytime! That's what the tape is for."]},
+  {id: "bye", mood: "smile",
+   q: ["bye", "goodbye", "see you", "see ya", "ka kite", "good night", "goodnight", "catch you later"],
+   a: ["Ka kite anō! I'm here whenever you need me.", "See you soon! I'll keep the What's On calendar warm.", "Mā te wā! Good luck with your mahi."]},
+  {id: "hello", mood: "smile", suggest: true,
+   q: ["hi", "hello", "kia ora", "hey", "heya", "hiya", "morena", "mōrena", "good morning", "good afternoon", "good evening", "gidday", "yo", "talofa", "malo e lelei"],
+   a: ["Kia ora! What can I help you find?", "Hey there! What are you looking for today?", "Mōrena, or good afternoon, or whatever time it is for you! How can I help?", "Kia ora! I was just tidying the glossary. What do you need?"]}
 ];

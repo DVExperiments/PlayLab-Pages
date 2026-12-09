@@ -51,7 +51,7 @@ Also in `patch-answers.js`:
 - `PATCH_SUGGESTIONS`: the questions shown as buttons when Patch opens.
 - `PATCH_TOPICS`: the popular questions on the Ask Patch page.
 - `PATCH_SYNONYMS`: words that mean the same thing to students, such as *referencing* and *citation*. When students use a word Patch doesn't recognise, add it to a group.
-- `PATCH_SMALLTALK`: replies to hello, thanks and so on.
+- `PATCH_SMALLTALK`: Patch's personality. Replies to hello, thanks, "how are you?", "what have you been up to?", jokes and more. Each group has a list of replies, and Patch picks one at random without repeating itself until it has used them all, so add as many as you like. The "up to" replies are little things Patch does around the site when it isn't helping, like watching the ants in the Formicarium. Patch only uses small talk for short messages: "Hi, how do I reference?" skips the greeting and answers the question.
 
 ## Testing a question
 
