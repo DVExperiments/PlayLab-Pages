@@ -11,6 +11,7 @@ Interactive pages for the Futures PlayLab Google Site (Master of Technological F
 | Resources | `resources/` | `https://YOUR-USERNAME.github.io/playlab-pages/resources/` |
 | Home | `home/` | `https://YOUR-USERNAME.github.io/playlab-pages/home/` |
 | Play | `play/` | `https://YOUR-USERNAME.github.io/playlab-pages/play/` |
+| Academic literacy | `academic-literacy/` | `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/` |
 
 ## Updating a page
 
@@ -32,6 +33,11 @@ Each Gen's official dates (onsite days, weekly sessions, assessments, breaks, fo
 ## Resources
 
 Guides, external resources, policies and FAQs are lists in `resources/index.html`. Tools are read live from the Futures PlayLab Tool Finder repo, which you keep updating with its Excel workbook. Step-by-step instructions: [`resources/HOW-TO-UPDATE.md`](resources/HOW-TO-UPDATE.md).
+
+
+## Academic literacy
+
+An interactive version of the academyEX Academic literacy series: activities for Back to study, Decode a task, Search smarter, Anatomy of academic writing and the Sentence starter bank, plus the glossary and practice task. The original handouts and slides are in `academic-literacy/files/` for download. The Resources page links to it from Guides and tutorials > Academic skills. Step-by-step instructions: [`academic-literacy/HOW-TO-UPDATE.md`](academic-literacy/HOW-TO-UPDATE.md).
 
 
 ## Home

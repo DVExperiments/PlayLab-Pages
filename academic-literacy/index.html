@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../playlab-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Academic literacy · Futures PlayLab · Master of Technological Futures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Futures PlayLab · Academic literacy
+   Interactive version of the academyEX Academic literacy series.
+   All the words (activities, glossary, sentence starters, files)
+   are in the CONTENT section of the <script> at the bottom.
+   See academic-literacy/HOW-TO-UPDATE.md.
+   ============================================================ */
+:root{
+  --paper:#F3F3F3; --card:#FFFFFF; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00;
+  --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0;  --mint-ink:#194641;
+  --butter:#F0F0A8; --butter-ink:#555500;
+  --sky:#EDF3FD;   --sky-ink:#1D4F99;
+  /* highlighter pens, from the Decode a task checklist */
+  --hl-pink:#F3B5EF; --hl-lime:#E6E66E; --hl-blue:#B7CEF7;
+  --ok:#194641; --ok-bg:#DDEBE3; --no:#A33A00; --no-bg:#FFE7D9;
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue-deep)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
+.brand small{opacity:.75;font-size:12.5px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-weight:500;font-size:14.5px;color:rgba(255,255,255,.88)}
+.nav button svg{width:19px;height:19px;flex:none}
+.nav button .tick{margin-left:auto;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.nav button .tick svg{width:12px;height:12px}
+.nav button .tick.done{background:#fff;color:var(--blue-deep)}
+.nav button[aria-current="page"] .tick{background:var(--blue-soft)}
+.nav button[aria-current="page"] .tick.done{background:var(--blue-deep);color:#fff}
+.nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav button[aria-current="page"]{background:#fff;color:var(--blue-deep);font-weight:700}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.nav-label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;padding:12px 12px 4px}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.12);border-radius:var(--r-lg);padding:16px;font-size:13.5px}
+.side-foot p{opacity:.92;margin-bottom:10px}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:2px 0 8px}
+.meter i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s ease}
+.btn-white{all:unset;cursor:pointer;display:inline-block;background:#fff;color:var(--blue-deep);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;font-size:13px}
+.btn-white:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.view{display:none}
+.view.active{display:flex;flex-direction:column;gap:18px}
+.view-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 4px 0}
+.vh-title{display:flex;gap:14px;align-items:center;min-width:0}
+.badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.badge svg{width:26px;height:26px}
+.view-head h1{font-size:clamp(26px,3vw,34px);font-weight:800}
+.view-head p{color:var(--ink-2);max-width:70ch;margin-top:4px}
+.step-no{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:2px}
+.card{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);min-width:0}
+.card > h2{font-size:20px;font-weight:700}
+.card > h2 + p,.card .lead{color:var(--ink-2);margin-top:6px;max-width:72ch}
+.act-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.act-h h2{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.act-h p{color:var(--ink-2);margin-top:6px;max-width:72ch}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;font-family:var(--body);letter-spacing:0}
+.kind svg{width:14px;height:14px}
+.body{margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini{border-radius:var(--r-md);padding:16px}
+.mini b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.mini p{font-size:14px}
+.link-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:7px 13px;border-radius:999px;background:var(--blue-soft);text-decoration:none}
+.link-btn:hover{background:#C9D8F7}
+.link-btn svg{width:15px;height:15px}
+.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:var(--blue-deep);color:#fff;text-decoration:none}
+.solid-btn:hover{background:#1F4FA8}
+.solid-btn[disabled]{opacity:.45;cursor:not-allowed}
+.solid-btn svg,.ghost-btn svg{width:17px;height:17px}
+.ghost-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);text-decoration:none}
+.ghost-btn:hover{border-color:var(--blue);color:var(--blue-deep)}
+.solid-btn:focus-visible,.ghost-btn:focus-visible,.link-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.note{font-size:13px;color:var(--ink-3)}
+.t-sky{background:var(--sky);color:var(--sky-ink)}.t-lilac{background:var(--lilac);color:var(--lilac-ink)}.t-mint{background:var(--mint);color:var(--mint-ink)}
+.t-butter{background:var(--butter);color:var(--butter-ink)}.t-peach{background:var(--peach);color:var(--peach-ink)}.t-blue{background:var(--blue-soft);color:var(--blue-deep)}
+.t-ink{background:var(--ink);color:#fff}
+input[type=text],input[type=number],input[type=search],textarea,select{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+textarea{resize:vertical;line-height:1.55}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+
+/* ---------- Feedback ---------- */
+.fb{margin-top:14px;border-radius:var(--r-md);padding:12px 16px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+.fb svg{width:20px;height:20px;flex:none;margin-top:1px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.no{background:var(--no-bg);color:var(--no)}
+.fb.info{background:var(--sky);color:var(--sky-ink)}
+.fb b{font-weight:700}
+.score{font-family:var(--display);font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);white-space:nowrap}
+
+/* ---------- Start here ---------- */
+.hero{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,4vw,64px);font-weight:800;line-height:.98;letter-spacing:-.03em}
+.hero-intro{color:rgba(255,255,255,.82);font-size:clamp(15.5px,1.05vw,17.5px);margin-top:14px;max-width:58ch}
+.hero .btns .btn-white{font-size:14px;padding:11px 18px}
+.btn-line{all:unset;cursor:pointer;display:inline-block;color:#fff;font-weight:600;font-size:14px;padding:10px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-line:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.path button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07)}
+.path button:hover{background:rgba(255,255,255,.14)}
+.path button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.path .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;color:#000}
+.path b{display:block;font-family:var(--display);font-size:16.5px}
+.path small{display:block;color:rgba(255,255,255,.68);font-size:13px;line-height:1.35}
+.path .st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.path .st.done{background:#fff;color:#000}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.file{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.file:hover{border-color:var(--blue)}
+.file .ft{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.file b{display:block;font-size:14px;line-height:1.3}
+.file small{color:var(--ink-3);font-size:12.5px}
+
+/* ---------- Choice activities (sort, classify, quiz) ---------- */
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.item .q{font-weight:600}
+.item .q small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);text-align:left}
+.opt:hover{border-color:var(--blue);color:var(--blue-deep)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[aria-pressed="true"]{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.opts.long{flex-direction:column}
+.opts.long .opt{border-radius:14px;padding:10px 14px;font-weight:500;line-height:1.45}
+.item.right{border-color:#7FC4B8;background:#F7FBF9}
+.item.wrong{border-color:#FF9C66;background:#FFFAF6}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.is-wrong{background:var(--no-bg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{font-size:14px;color:var(--ink-2);border-left:3px solid var(--line);padding-left:12px}
+.item.right .why{border-color:#7FC4B8}.item.wrong .why{border-color:#FF9C66}
+
+/* ordering */
+.order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:o}
+.order li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;counter-increment:o}
+.order li::before{content:counter(o);width:34px;height:34px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.order li.right{border-color:#7FC4B8;background:#F7FBF9}
+.order li.right::before{background:var(--ok-bg);color:var(--ok)}
+.order li.wrong{border-color:#FF9C66;background:#FFFAF6}
+.order .mv{display:flex;gap:4px}
+.order .mv button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.order .mv button:hover{border-color:var(--blue);color:var(--blue-deep)}
+.order .mv button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.order .mv button[disabled]{opacity:.3;cursor:default}
+.order .mv svg{width:16px;height:16px}
+.order .sub{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column-reverse;gap:6px;margin-top:4px}
+.rung{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:9px 14px;border-radius:12px;font-size:14px}
+.rung b{font-family:var(--display);font-size:15.5px}
+
+/* table-ish comparison */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:14px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--display);font-size:15px}
+.cmp tbody th{color:var(--ink-3);font-weight:600;width:110px}
+
+/* ---------- Highlighter (Decode a task) ---------- */
+.pens{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pen{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;background:#fff}
+.pen i{width:18px;height:18px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.pen[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.pen:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.taskbox{margin-top:14px;background:var(--paper);border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.9}
+.taskbox .tb-h{font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:6px;line-height:1.3}
+.seg{cursor:pointer;border-radius:5px;padding:2px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .12s}
+.seg:hover{background:rgba(76,133,237,.15)}
+.seg:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg.h-topic{background:var(--hl-pink)}
+.seg.h-instr{background:var(--hl-lime)}
+.seg.h-src{background:var(--hl-blue)}
+.seg.miss{box-shadow:0 0 0 2px var(--no) inset}
+.seg.extra{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.decoded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.decoded > div{border-radius:14px;padding:14px 16px;font-size:14px}
+.decoded b{font-family:var(--display);font-size:15.5px;display:block;margin-bottom:6px}
+.decoded ul{margin:0;padding-left:18px}
+
+/* checklist */
+.checks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14.5px}
+.checks label:hover{background:var(--paper)}
+.checks input{appearance:none;flex:none;width:22px;height:22px;border:2px solid #C4C4C4;border-radius:7px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.checks input:checked{background:var(--blue-deep);border-color:var(--blue-deep)}
+.checks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checks input:checked + span{color:var(--ink-3)}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.progress .bar{flex:1;height:8px;border-radius:99px;background:var(--paper);overflow:hidden;min-width:80px}
+.progress .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+
+/* ---------- Search builder ---------- */
+.concepts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.concept{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.concept.off{opacity:.5}
+.concept .c-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.concept .c-top label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:600;cursor:pointer}
+.concept input[type=text]{padding:7px 10px;font-size:14px}
+.concept .lbl{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.query{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.query .qo{color:#E1E146;font-weight:700}
+.query .qq{color:#93B8F5}
+.query .qx{color:#FF9C66}
+.query .qp{color:rgba(255,255,255,.55)}
+.opt-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+.opt-row label.fld{width:auto}
+.opt-row input{width:150px}
+.log{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.log th,.log td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.log th{font-size:12.5px;color:var(--ink-3);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.log td.qcell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-word}
+.log select{width:auto;padding:5px 8px;font-size:13px}
+.x-btn{all:unset;cursor:pointer;color:var(--ink-3);width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.x-btn:hover{background:var(--paper);color:var(--no)}
+.x-btn svg{width:16px;height:16px}
+.empty-row{color:var(--ink-3);font-size:14px;padding:14px 0}
+
+/* source checker */
+.src-q{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.src-q b{display:block;font-size:14.5px}
+.src-q small{color:var(--ink-3);font-size:13px}
+.yn{display:flex;gap:6px}
+.yn .opt{padding:6px 12px;font-size:13px}
+.verdict{margin-top:14px;border-radius:16px;padding:16px 18px}
+.verdict b{font-family:var(--display);font-size:17px;display:block;margin-bottom:4px}
+.mysrc{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mysrc .ms{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.mysrc .ms small{display:block;color:var(--ink-3);font-size:12.5px}
+
+/* ---------- Anatomy: labelled paragraphs ---------- */
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.part{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:999px;font-weight:600;font-size:13.5px;border:1.5px solid transparent}
+.part i{width:14px;height:14px;border-radius:5px;flex:none}
+.part[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.part:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.para{margin-top:14px;font-size:16px;line-height:1.85;background:var(--paper);border-radius:16px;padding:18px 20px}
+.sent{cursor:pointer;border-radius:5px;padding:2px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px dashed rgba(0,0,0,.18)}
+.sent:hover{border-bottom-color:var(--blue)}
+.sent:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sent.lab{border-bottom:none}
+.sent.miss{box-shadow:0 0 0 2px var(--no) inset}
+.sent sup{font-size:10.5px;font-weight:800;margin-left:2px;color:var(--ink-3)}
+.c-blue{background:#C3D6F8}.c-green{background:#CFE0D9}.c-lime{background:#EEEE9B}.c-orange{background:#FFCFAF}.c-pink{background:#F2C9EF}
+.i-blue{background:var(--blue)}.i-green{background:#2E7268}.i-lime{background:#E1E146}.i-orange{background:#FF6100}.i-pink{background:#E46FDE}
+.how{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding:4px;background:var(--paper);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{all:unset;cursor:pointer;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+
+/* word plan */
+.wplan{display:flex;height:58px;border-radius:14px;overflow:hidden;margin-top:14px}
+.wplan div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden}
+.wplan div b{font-family:var(--display);font-size:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.pgrid div{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.pgrid b{display:block;font-family:var(--display);font-size:15px}
+
+/* ideas map */
+.map{display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:auto auto;gap:12px;margin-top:16px;align-items:center}
+.map .centre{grid-column:2;grid-row:1 / span 2;background:var(--ink);color:#fff;border-radius:20px;padding:22px;text-align:center;font-family:var(--display);font-weight:700;font-size:17px}
+.branch{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:14px 16px;font-size:14px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.branch b{font-family:var(--display);font-size:15px}
+.branch small{opacity:.8;font-size:12.5px}
+.branch .ts{display:none;font-style:italic;font-size:13.5px;margin-top:6px;padding-top:8px;border-top:1px solid rgba(0,0,0,.12)}
+.branch[aria-expanded="true"] .ts{display:block}
+.branch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.branch .hint{font-size:12px;font-weight:700;opacity:.7}
+
+/* reference parts */
+.ref{margin-top:14px;font-size:15.5px;line-height:2;background:var(--paper);border-radius:16px;padding:16px 18px}
+.ref em{font-style:italic}
+
+/* sentence starters */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink-2)}
+.chip small{font-size:11.5px;opacity:.7}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bank{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.sgroup{margin-top:16px}
+.sgroup h3{font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sgroup h3 i{width:12px;height:12px;border-radius:4px}
+.starter{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:12px;font-size:14.5px;border:1.5px solid transparent}
+.starter:hover{background:var(--paper);border-color:var(--line)}
+.starter:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.starter .add{font-size:12px;font-weight:700;color:var(--blue-deep);opacity:0;white-space:nowrap}
+.starter:hover .add,.starter:focus-visible .add{opacity:1}
+.starter .sub{font-size:12px;color:var(--ink-3);font-weight:600;min-width:120px;flex:none}
+.starter-row{display:flex;gap:12px;align-items:baseline}
+.pad{position:sticky;top:18px}
+.pad textarea{min-height:300px;font-size:15px}
+.wc{font-size:13px;color:var(--ink-3);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* glossary */
+.gl-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.gl-tools input{max-width:320px}
+.az{display:flex;gap:4px;flex-wrap:wrap}
+.az button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink-2)}
+.az button:hover{background:var(--paper)}
+.az button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.az button[disabled]{opacity:.25;cursor:default}
+.az button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.term{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.term b{font-family:var(--display);font-size:16.5px;display:block;margin-bottom:4px}
+.term p{font-size:14px;color:var(--ink-2)}
+.term mark{background:var(--butter);color:inherit;border-radius:3px}
+
+/* quiz card */
+.quiz{margin-top:16px;border-radius:18px;padding:22px;background:var(--paper)}
+.quiz .qtxt{font-size:17px;font-weight:600;margin:6px 0 14px;max-width:62ch}
+.quiz .qmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3);font-weight:600}
+
+/* draft x-ray */
+.xray-out{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px 16px}
+.stat b{font-family:var(--display);font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:13px;font-weight:600}
+.tslist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.plan-t{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.plan-t th,.plan-t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan-t th{font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.task-panel{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:clamp(22px,3vw,36px)}
+.task-panel .tb-h{color:rgba(255,255,255,.6);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.task-panel h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin:6px 0 14px}
+.task-panel p{font-size:16.5px;line-height:1.65;max-width:75ch;color:rgba(255,255,255,.9)}
+.task-panel p + p{margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:1180px){
+  .concepts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bank{grid-template-columns:1fr}
+  .pad{position:static}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding:12px;gap:12px}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;padding:10px;border-radius:var(--r-lg);overflow-x:auto}
+  .brand{padding:0 8px 0 4px}
+  .brand small,.side-foot,.nav-label{display:none}
+  .brand b{white-space:nowrap}
+  .nav{flex-direction:row}
+  .nav button{white-space:nowrap;padding:9px 12px}
+  .nav button .tick{display:none}
+  .nav > button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .nav button{position:relative}
+  .nav > button[aria-current="page"] span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none}
+  .grid2,.grid3,.decoded{grid-template-columns:1fr}
+  .grid4,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map{grid-template-columns:1fr 1fr}
+  .map .centre{grid-column:1 / span 2;grid-row:auto}
+}
+@media (max-width:600px){
+  .concepts,.grid4,.stats,.map{grid-template-columns:1fr}
+  .map .centre{grid-column:auto}
+  .rung{grid-template-columns:1fr}
+  .src-q{grid-template-columns:1fr}
+  .starter-row{flex-direction:column;gap:2px}
+  .taskbox{font-size:15.5px;padding:16px}
+  .cmp tbody th{width:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Academic literacy sections">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C85ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      </div>
+      <div><b>Academic literacy</b><small>Read, write and think at master's level</small></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <p id="sideProgress">Work through the five steps at your own pace.</p>
+      <div class="meter" aria-hidden="true"><i id="sideMeter" style="width:0%"></i></div>
+      <button class="btn-white" data-go="task">Try the practice task</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ============================================================
+   CONTENT
+   Everything students read on this page is below. Edit the words
+   between the quote marks and keep the commas and brackets.
+   See academic-literacy/HOW-TO-UPDATE.md.
+   ============================================================ */
+
+/* The original handouts and slides, in the files folder next to this page.
+   file: the file's name in academic-literacy/files/ */
+const FILES = [
+  {title:"Practice task", type:"PDF", file:"01_Practice_task.pdf", step:"task"},
+  {title:"Back to study (slides)", type:"PPTX", file:"02_Back_to_study.pptx", step:"back"},
+  {title:"Glossary of academic terms", type:"PDF", file:"02_Glossary_of_academic_terms.pdf", step:"glossary"},
+  {title:"Decode a task and search smarter (slides)", type:"PPTX", file:"03_Decode_a_task_and_search_smarter.pptx", step:"decode"},
+  {title:"Decode a task checklist", type:"PDF", file:"03_Decode_a_task_checklist.pdf", step:"decode"},
+  {title:"Search smarter worksheet", type:"PDF", file:"04_Search_smarter_worksheet.pdf", step:"search"},
+  {title:"Anatomy of academic writing (slides)", type:"PPTX", file:"05_Anatomy_of_academic_writing.pptx", step:"anatomy"},
+  {title:"Annotated example", type:"PDF", file:"05_Anatomy_of_academic_writing_-_annotated_example.pdf", step:"anatomy"},
+  {title:"Sentence starter bank", type:"PDF", file:"06_Sentence_starter_bank.pdf", step:"starters"}
+];
+
+const PRACTICE_TASK = "Critically discuss how generative AI is changing one organisation, sector or community you know in Aotearoa New Zealand. In your discussion, examine one opportunity and one risk that generative AI creates, and evaluate how leaders could respond responsibly. Draw on at least one ethical framework, such as Māori data sovereignty, the CARE principles for Indigenous data governance, or another framework you find.";
+const PRACTICE_TASK_2 = "Support your discussion with at least four academic sources, including at least two peer-reviewed journal articles you have found yourself. Reference your sources in APA 7th edition or another recognised referencing style.";
+
+/* ---------- 1. Back to study ---------- */
+const BRING = [
+  ["Your experience", "Years of work give you real examples of how ideas play out in practice. That is valuable evidence.", "mint"],
+  ["What study adds", "Theory, research and critical thinking. These help you explain why things work, not just that they do.", "sky"],
+  ["This series", "Short guides that connect the two, so you can write about your practice with academic confidence.", "butter"]
+];
+const CHANGED = [
+  ["Searching is online", "Free tools like Google Scholar let you search millions of academic articles from home. Many are free to read (open access)."],
+  ["Software formats references", "Free reference managers such as Zotero store your sources and build your reference list for you."],
+  ["GenAI is part of the toolkit", "You can use generative AI in your study, as long as you use it responsibly and ethically, and disclose it."],
+  ["Everything is digital", "You'll read on screen, submit online and can use built-in tools like read-aloud, spell check and dictation."]
+];
+// Workplace or academic? [statement, answer "work" or "acad", what it's about]
+const WORK_ACAD = [
+  ["Aims to get a decision or an action", "work", "Purpose"],
+  ["Builds and tests an argument", "acad", "Purpose"],
+  ["Written for an expert who wants to see your reasoning", "acad", "Reader"],
+  ["Written for busy colleagues, clients and managers", "work", "Reader"],
+  ["Evidence is mostly experience and organisational data", "work", "Evidence"],
+  ["Evidence is published research, plus your experience", "acad", "Evidence"],
+  ["Measured and careful about claims", "acad", "Voice"],
+  ["Direct and persuasive", "work", "Voice"],
+  ["Key point first, often in bullet points", "work", "Structure"],
+  ["Paragraphs: introduction, body, conclusion", "acad", "Structure"],
+  ["Sources are always cited and referenced", "acad", "Sources"],
+  ["Sources are often unstated", "work", "Sources"]
+];
+const LADDER = [
+  ["Describe", "What is it?", "mint"],
+  ["Explain", "How or why does it work?", "sky"],
+  ["Analyse", "What are the parts, patterns and causes?", "butter"],
+  ["Evaluate", "How well does it work? How strong is the evidence?", "peach"],
+  ["Create", "What new idea, solution or position follows?", "lilac"]
+];
+// Which rung is each sentence on? [sentence, answer, why]
+const LADDER_Q = [
+  ["Many community organisations now use generative AI to draft documents.", "Describe", "It says what is happening, without saying how, why or how well."],
+  ["Generative AI writes text by predicting likely next words from patterns in the data it was trained on.", "Explain", "It says how something works."],
+  ["The time savings show up mostly in short, routine writing, while complex case work gains less, so the type of task seems to drive the benefit.", "Analyse", "It breaks the evidence into parts and spots a pattern and a likely cause."],
+  ["The evidence for productivity gains is strong for well-defined tasks but much weaker for complex work, so claims of sector-wide savings are probably overstated.", "Evaluate", "It judges how strong the evidence is and reaches a conclusion."],
+  ["Leaders could adopt a 'traffic light' policy that matches each type of task to an approved level of AI use.", "Create", "It proposes a new solution that follows from the analysis."],
+  ["Noy and Zhang (2023) found that professionals using ChatGPT finished writing tasks 40% faster.", "Describe", "Reporting a finding is description, even with a citation. It becomes critical once you question or apply it."]
+];
+const CRITICAL_QS = ["Who says so, and why?", "What's the evidence?", "What's missing or assumed?", "Does it apply in this context?", "So what? Why does it matter?"];
+// Strongest to weakest
+const SOURCES_RANK = [
+  ["Peer-reviewed journal articles", "Checked by other experts before publication. Your strongest evidence."],
+  ["Academic books and chapters", "In-depth and well researched. Good for theory and background."],
+  ["Reports from government, iwi, NGOs and industry", "Useful local data and context. Check who wrote it and why."],
+  ["News and professional media", "Good for current events and examples, not as main evidence."],
+  ["Blogs, social media and GenAI output", "Starting points only. Check every claim against a real source."]
+];
+// GenAI: OK or not? [scenario, true if OK, why]
+const GENAI_Q = [
+  ["You ask an AI tool to suggest angles on your topic, then do your own reading and mention the brainstorming in your AI disclosure.", true, "Responsible, ethical and disclosed. The thinking that follows is yours."],
+  ["You paste a client's case notes into a free AI tool to get a quick summary for your essay.", false, "Keep private, client and community data out of AI tools. This breaks the 'use it ethically' condition."],
+  ["An AI tool gives you a reference that looks perfect, so you add it to your reference list.", false, "AI tools can invent references that look real. Check every source exists and says what you claim."],
+  ["You use an AI tool to check your grammar and say so in your disclosure.", true, "A fair use, and you've disclosed which tool you used and what for."],
+  ["You ask an AI tool to write your argument, then submit it with a few words changed.", false, "The thinking and the argument must be yours. This would also be a breach of academic integrity."],
+  ["You ask an AI tool to summarise an open-access article, then read the article yourself to check the summary.", true, "Responsible use: you checked the output against the real source."]
+];
+const PROCESS = ["Decode the task", "Search for sources", "Read and take notes", "Plan", "Draft", "Revise", "Reference", "Proofread"];
+
+/* ---------- 2. Decode a task ---------- */
+// The practice task in pieces. k: "topic" (pink), "instr" (lime), "src" (blue) or "" (no highlight needed)
+const TASK_SEGS = [
+  ["Critically discuss","instr"],[" how ",""],["generative AI","topic"],[" ",""],["is changing","topic"],[" ",""],["one organisation, sector or community you know","topic"],[" in ",""],["Aotearoa New Zealand","topic"],[". In your discussion, ",""],
+  ["examine","instr"],[" ",""],["one opportunity and one risk","topic"],[" that generative AI creates, and ",""],["evaluate","instr"],[" how ",""],["leaders","topic"],[" could respond responsibly. ",""],
+  ["Draw on","instr"],[" ",""],["at least one ethical framework","topic"],[", such as Māori data sovereignty. ",""],
+  ["Support","instr"],[" your discussion with ",""],["at least four academic sources","src"],[", including ",""],["at least two peer-reviewed journal articles","src"],[" ",""],["you have found yourself","src"],[".",""]
+];
+const DECODED = {
+  topic:{title:"What, who, where and when", tone:"pink", points:["What: generative AI, one opportunity and one risk, an ethical framework","Who: leaders, and one organisation, sector or community you know","Where: Aotearoa New Zealand","When: now (\"is changing\")","Limits: one, one and at least one"]},
+  instr:{title:"Instructions", tone:"lime", points:["Critically discuss: weigh up different views and evidence, then reach a judgement","Examine: look closely and in detail","Evaluate: judge how good or effective, with reasons","Draw on, support: use frameworks and sources as evidence"]},
+  src:{title:"Sources", tone:"blue", points:["At least four academic sources","Two or more must be peer-reviewed journal articles","\"Found yourself\": search beyond any readings you were given","Your own experience can add examples, but not replace research"]}
+};
+const BEFORE_START = ["I have read the task slowly, at least twice.", "I know the word limit and any due date.", "I have read any extra guidance that comes with the task."];
+const VERBS = [
+  ["Analyse", "Break something into its parts and show how they connect."],
+  ["Compare", "Show the similarities and differences between two or more things."],
+  ["Critically", "Question and weigh the evidence; don't simply accept it."],
+  ["Define", "Give the precise meaning of a term, ideally from a credible source."],
+  ["Discuss", "Consider different views and evidence, then reach a conclusion."],
+  ["Evaluate", "Judge the value, strength or effectiveness of something, with reasons and evidence."],
+  ["Examine", "Look at something closely and in detail."],
+  ["Explain", "Say how or why something happens."],
+  ["Justify", "Give reasons and evidence that support a position or decision."],
+  ["Outline", "Give the main points briefly, without detail."],
+  ["Reflect", "Explore your own experience, what you learned and how it connects to theory."],
+  ["Summarise", "Give the main points concisely, in your own words."]
+];
+const SUMUP_CHECKS = ["names one organisation, sector or community", "covers one opportunity and one risk", "says I'll judge what leaders should do", "names an ethical framework", "says how many sources, and what kinds"];
+const SUMUP_EXAMPLE = "To answer this task, I need to choose one sector I know, such as community health services; show one way generative AI helps and one way it could cause harm, using evidence; judge what leaders should do, using Māori data sovereignty as my ethical framework; and use at least four academic sources, two or more of them peer-reviewed journal articles.";
+
+/* ---------- 3. Search smarter ---------- */
+const SEARCH_EXAMPLE = [
+  {kw:"generative AI", related:"artificial intelligence, large language models, ChatGPT", narrower:"AI writing tools, AI note-taking, chatbots"},
+  {kw:"Māori data sovereignty", related:"Indigenous data sovereignty, data governance, data ethics", narrower:"CARE principles, Te Mana Raraunga, kaitiakitanga"},
+  {kw:"community health services", related:"social services, NGOs, community organisations", narrower:"case management, whānau services, primary care"},
+  {kw:"Aotearoa New Zealand", related:"New Zealand, NZ", narrower:"Auckland, Northland, Waikato"}
+];
+// Which search does this? [goal, options, index of the right one, why]
+const OPERATORS_Q = [
+  ["Find pages with the exact phrase data sovereignty, not the two words scattered about.", ["data sovereignty", "\"data sovereignty\"", "data OR sovereignty"], 1, "Quotation marks search for the exact phrase."],
+  ["Find work that uses either term.", ["\"generative AI\" OR \"large language models\"", "\"generative AI\" \"large language models\"", "\"generative AI\" -\"large language models\""], 0, "OR finds results with either term. Without it, Google Scholar looks for both."],
+  ["Find AI research but leave out medical studies.", ["AI medical", "AI OR medical", "AI -medical"], 2, "A minus sign straight before a word excludes it."],
+  ["You found a great 2019 article. Find newer work that builds on it.", ["Check its reference list", "Click \"Cited by\" under it", "Search its title again"], 1, "\"Cited by\" lists newer work that cites it. The reference list leads to older work."]
+];
+const SOURCE_QS = [
+  ["Who wrote it?", "Experts in the field? An organisation with an interest?"],
+  ["Where was it published?", "An academic journal, a book, a government site, a blog?"],
+  ["Is it peer-reviewed?", "The journal's website will say. Google Scholar results are not all peer-reviewed."],
+  ["Is it recent enough?", "For fast-moving topics like AI, prefer recent work."],
+  ["Does it use evidence?", "Data, studies and references, or opinion?"],
+  ["Does it fit my task?", "Right topic, right context, right level of detail?"]
+];
+// How would you use it? "main", "care" or "start"
+const SOURCE_PRACTICE = [
+  ["Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. Science.", "main", "A peer-reviewed experiment in a leading journal, and recent. Strong main evidence."],
+  ["\"10 ways AI will transform your non-profit\", a blog post by a company that sells AI software.", "start", "Written by an organisation with an interest, with no research behind it. A starting point for ideas at most."],
+  ["Te Mana Raraunga. (2018). Principles of Māori data sovereignty.", "care", "Grey literature from an expert Māori data network: the right source for the framework, but not research evidence of effects. Use it for what it is."],
+  ["A 2016 journal article on chatbots in customer service in the United States.", "care", "Peer-reviewed, but old for a fast-moving topic and from a different context. Useful for background; say why it may not apply."],
+  ["A news story about a New Zealand health provider trialling AI note-taking.", "care", "Good as a current local example, not as main evidence. Look for the research or report behind it."],
+  ["An AI tool's summary of \"what the research says\" about AI in social services.", "start", "GenAI output is a starting point only. Find and check the real sources it points to."]
+];
+const USE_LABELS = {main:"Main evidence", care:"Use with care", start:"Starting point only"};
+
+/* ---------- 4. Anatomy of academic writing ---------- */
+const MAP = [
+  {b:"Opportunity", t:"Less admin workload", s:"Noy & Zhang (2023); Brynjolfsson et al. (2023)", ts:"The clearest opportunity generative AI offers community health and social service organisations is a reduction in administrative workload.", tone:"mint"},
+  {b:"Risk", t:"Sensitive and Māori data leaving the organisation", s:"Te Mana Raraunga (2018)", ts:"The most serious risk is that sensitive client information, including Māori data, is entered into AI tools that sit outside the organisation's control.", tone:"peach"},
+  {b:"Response 1", t:"Co-design AI policy using CARE", s:"Carroll et al. (2020)", ts:"Leaders could respond first by co-designing AI policies with Māori and the communities they serve, guided by the CARE principles.", tone:"lilac"},
+  {b:"Response 2", t:"Train staff on AI's limits", s:"Dell'Acqua et al. (2026)", ts:"A second response is to build staff understanding of where AI tools are reliable and where they are not.", tone:"sky"}
+];
+// Each paragraph: its parts (id, label, what it does, colour) and its sentences [text, part id]
+const PARAS = {
+  intro:{label:"Introduction", share:"about 10% of the word count",
+    parts:[["topic","Overall topic","What the writing is about","blue"],["terms","Key terms","Defined, with sources","green"],["rel","Relevance","Why it matters","lime"],["aim","Main aim","Your argument","orange"],["outline","Outline","What comes next","pink"]],
+    s:[["Generative AI tools are moving quickly into everyday work in Aotearoa New Zealand's community health and social service organisations, where staff use them to draft reports, summarise meetings and answer enquiries.","topic"],
+       ["Generative AI refers to systems that produce new text, images or other content in response to a prompt, usually by drawing on large language models trained on vast amounts of data.","terms"],
+       ["Māori data sovereignty refers to the rights and interests that Māori hold in how data about Māori is collected, owned and used (Te Mana Raraunga, 2018).","terms"],
+       ["These organisations hold some of the most sensitive information in the country, and many work closely with Māori whānau and communities.","rel"],
+       ["This essay argues that generative AI offers real efficiency gains for the sector, but that leaders should adopt it only through governance that upholds Māori data sovereignty.","aim"],
+       ["It first examines the opportunity to reduce administrative workload, then the risk to sensitive and Māori data, before evaluating how leaders could respond.","outline"]],
+    how:"Sentence 1 gives the overall topic. Sentences 2 and 3 define the key terms, citing a source. Sentence 4 explains why the topic matters. Sentence 5 states the main argument, and sentence 6 outlines the structure."},
+  body:{label:"Body paragraph", share:"about 80% of the word count, across all body paragraphs",
+    parts:[["topic","Topic sentence","The paragraph's one idea","blue"],["evid","Evidence","Research from sources","green"],["apply","Explain and apply","What it means here, and its limits","lime"],["recon","Reconnect","Link back to the argument","orange"]],
+    s:[["The clearest opportunity generative AI offers community health and social service organisations is a reduction in administrative workload.","topic"],
+       ["In a controlled experiment, Noy and Zhang (2023) found that professionals given access to ChatGPT completed writing tasks 40% faster, and the quality of their work rose by 18%.","evid"],
+       ["Similar gains appear in real workplaces: in a study of more than 5,000 customer support agents, access to a generative AI assistant raised productivity by 14% on average, and by 34% for novice and less-skilled workers (Brynjolfsson et al., 2023).","evid"],
+       ["For organisations where frontline staff spend significant time on case notes, funding reports and correspondence, time saved on writing could be redirected to work with clients and whānau.","apply"],
+       ["The larger benefit for less experienced workers may also matter in organisations with many newer staff.","apply"],
+       ["However, these studies measured well-defined tasks, and Dell'Acqua et al. (2026) found that consultants using AI performed worse on a task that fell outside the technology's capabilities.","apply"],
+       ["Gains in the sector are therefore likely to depend on matching AI to the right tasks.","apply"],
+       ["Used selectively, then, generative AI could ease workload pressures, which strengthens the case for adopting it carefully rather than avoiding it.","recon"]],
+    how:"The topic sentence names the idea. Two sentences bring in research, each with a citation. The next four apply the evidence to the sector and question its limits, which is what makes the paragraph critical. The last sentence links back to the main argument."},
+  concl:{label:"Conclusion", share:"about 10% of the word count, with no new ideas or sources",
+    parts:[["restate","Restate main aim","Your argument, reworded","orange"],["sum","Summarise key points","One line per main idea","pink"],["pos","Overall position","Your final judgement","blue"]],
+    s:[["This essay has argued that generative AI offers community health and social service organisations real benefits, but only if leaders adopt it on the right terms.","restate"],
+       ["Experimental and workplace studies show that AI can reduce the time spent on routine writing, especially for less experienced staff.","sum"],
+       ["At the same time, entering client information into commercial AI tools risks breaching privacy and Māori data sovereignty.","sum"],
+       ["Frameworks such as the CARE principles offer leaders a practical way to govern AI use, by putting collective benefit and community authority at the centre.","sum"],
+       ["Overall, the question for leaders is not whether to use generative AI, but how to use it in partnership with the communities whose data it touches.","pos"]],
+    how:"Sentence 1 restates the main aim in new words. Sentences 2 to 4 summarise each main section. The last sentence states the writer's overall position."}
+};
+// The critical move: evidence, limits, so what
+const CRITICAL_MOVE = {
+  evidence:"Noy and Zhang (2023) found writing tasks were completed 40% faster with ChatGPT.",
+  limits:[["However, these studies measured well-defined tasks; AI performed worse outside its capabilities (Dell'Acqua et al., 2026).", true, "It questions whether the evidence applies, using another source."],
+          ["This shows that AI is very good at writing.", false, "That just repeats the evidence more loosely. It doesn't question it."],
+          ["Many people are worried about AI taking jobs.", false, "A new topic with no evidence, and it doesn't test the finding."]],
+  sowhat:[["AI will replace most writing in community organisations.", false, "An overclaim. The evidence doesn't support 'most', and it ignores the limits you just raised."],
+          ["Gains in the sector are therefore likely to depend on matching AI to the right tasks.", true, "It says what the evidence and its limits mean for your argument."],
+          ["Noy and Zhang's study was published in Science.", false, "True, but it's a detail about the source, not a 'so what'."]]
+};
+const REF_PARTS = [
+  ["Noy, S., & Zhang, W.", "Authors"],[" (2023). ", "Year"],["Experimental evidence on the productivity effects of generative artificial intelligence.", "Title"],[" ", ""],["Science, 381(6654), 187–192.", "Journal, volume (issue), pages"],[" ", ""],["https://doi.org/10.1126/science.adh2586", "DOI link"]
+];
+const CITE_Q = [
+  ["Cite Noy and Zhang (2023) in brackets at the end of a sentence.", ["(Noy and Zhang 2023)", "(Noy & Zhang, 2023)", "(S. Noy & W. Zhang, 2023)"], 1, "In brackets, APA 7 uses an ampersand and a comma before the year."],
+  ["Name Noy and Zhang as part of your sentence.", ["Noy and Zhang (2023) found that…", "Noy & Zhang (2023) found that…", "(Noy and Zhang, 2023) found that…"], 0, "In the sentence, write 'and'; the year goes straight after the names in brackets."],
+  ["Cite Brynjolfsson, Li and Raymond (2023).", ["(Brynjolfsson, Li & Raymond, 2023)", "(Brynjolfsson et al., 2023)", "(Brynjolfsson, 2023)"], 1, "For three or more authors, use the first surname and \"et al.\"."],
+  ["You quote someone's exact words. What else does the citation need?", ["Nothing else", "The page number", "The DOI"], 1, "Quotes need a page number, for example (Noy & Zhang, 2023, p. 188)."]
+];
+const SLIPS = [
+  ["One idea per paragraph", "If a paragraph covers two ideas, split it."],
+  ["Topic sentence first", "Don't make the reader hunt for your point."],
+  ["Every claim backed up", "Cite a source, or show your reasoning."],
+  ["Your voice, not just quotes", "Explain what each source means for your argument."],
+  ["Nothing new in the conclusion", "If it matters, it belongs in the body."],
+  ["Balanced word count", "Roughly 10% intro, 80% body, 10% conclusion."]
+];
+
+/* ---------- 5. Sentence starters ---------- */
+// [group, colour, [[sub-part, starter], …]]
+const STARTERS = [
+  ["Introduction", "blue", [
+    ["Overall topic","In recent years, [topic] has become an important issue for…"],["Overall topic","[Topic] is increasingly shaping how [organisations / communities] in Aotearoa New Zealand…"],["Overall topic","Across the [sector], [topic] has prompted debate about…"],
+    ["Key terms","[Term] can be defined as… (Author, Year)."],["Key terms","In this essay, [term] refers to…"],["Key terms","Following Author (Year), [term] is understood as…"],
+    ["Relevance","This matters because…"],["Relevance","[Topic] is significant for [group] because…"],["Relevance","Understanding [topic] is important for leaders who…"],
+    ["Main aim","This essay argues that…"],["Main aim","The aim of this essay is to…"],["Main aim","I argue that… (check that first person suits the task)"],
+    ["Outline","This essay first examines…, then…, before…"],["Outline","The discussion is organised in [three] parts. The first…"]]],
+  ["Body paragraphs", "green", [
+    ["Topic sentence","One important [opportunity / risk / factor] is…"],["Topic sentence","A second way in which [topic] affects [context] is…"],["Topic sentence","The most significant [challenge / benefit] is…"],
+    ["Evidence","Author (Year) found that…"],["Evidence","According to Author (Year), …"],["Evidence","Research suggests that… (Author, Year)."],["Evidence","Evidence from [a study of / a report on]… indicates that…"],
+    ["Explain and apply","This suggests that…"],["Explain and apply","In the context of [your organisation / sector], this means…"],["Explain and apply","This is relevant to [group] because…"],
+    ["Question the limits","However, …"],["Question the limits","Although Author (Year) shows…, …"],["Question the limits","This finding may not apply to [context] because…"],["Question the limits","A limitation of this [study / argument] is that…"],
+    ["Reconnect","This shows that…"],["Reconnect","Therefore, …"],["Reconnect","This supports the argument that…"]]],
+  ["Conclusion", "orange", [
+    ["Restate main aim","This essay has argued that…"],["Restate main aim","In summary, this essay has shown that…"],
+    ["Summarise key points","First, … Second, … Finally, …"],["Summarise key points","The evidence discussed shows that…"],
+    ["Overall position","Overall, …"],["Overall position","The key implication for [leaders / organisations] is…"],["Overall position","Ultimately, the question is not whether…, but how…"]]],
+  ["Combining sources", "pink", [
+    ["Agreeing","Both Author A (Year) and Author B (Year) argue that…"],["Agreeing","Similarly, Author B (Year) found…"],
+    ["Disagreeing","In contrast to Author A (Year), Author B (Year) suggests…"],["Disagreeing","Not all researchers agree. For example, …"],
+    ["Drawing together","Taken together, these studies indicate that…"],["Drawing together","Across these sources, a common theme is…"]]],
+  ["Reflective writing", "lime", [
+    ["What? Describe it","In my role as [role], I…"],["What? Describe it","When our team [did something], I noticed that…"],
+    ["So what? Make sense of it","This experience made me realise that…"],["So what? Make sense of it","This connects to Author (Year), who argues that…"],["So what? Make sense of it","Looking back, I can see that…"],
+    ["Now what? Plan ahead","In future, I will…"],["Now what? Plan ahead","As a result, I plan to…"],["Now what? Plan ahead","This has changed how I approach…"]]]
+];
+// Careful language: [overclaim, options, index of the best, why]
+const HEDGE_Q = [
+  ["AI will replace admin work.", ["AI will definitely replace admin work.", "AI may reduce some admin work.", "AI replaces admin work."], 1, "\"May\" and \"some\" match what the evidence can support."],
+  ["This proves that AI saves time.", ["This suggests that AI can save time on some tasks.", "This clearly proves AI saves time.", "Everyone knows AI saves time."], 0, "One study rarely proves anything. \"Suggests\" shows how certain you are."],
+  ["Everyone agrees that data sovereignty matters.", ["All experts agree that data sovereignty matters.", "Data sovereignty obviously matters.", "Many researchers argue that data sovereignty matters."], 2, "\"Many researchers argue\" is accurate, and you can cite them."],
+  ["AI tools always make mistakes with complex tasks.", ["AI tools never get complex tasks right.", "AI tools tend to make more mistakes on complex tasks.", "AI tools always fail."], 1, "\"Tend to\" avoids claiming something happens every time."]
+];
+// Linking words: [sentence with ___, options, index of the right one, purpose]
+const LINK_Q = [
+  ["AI can save time on routine writing. ___, it may perform worse on complex tasks.", ["Furthermore", "However", "For example"], 1, "Shows contrast"],
+  ["Staff spent less time on paperwork. ___, they had more time for whānau.", ["As a result", "Although", "Such as"], 0, "Shows cause and effect"],
+  ["AI can help with routine tasks, ___ drafting emails and summarising meetings.", ["however", "therefore", "such as"], 2, "Gives an example"],
+  ["AI can save time. ___, it can help less experienced staff the most.", ["In addition", "On the other hand", "Consequently"], 0, "Adds a point"]
+];
+
+/* ---------- Glossary ---------- */
+const GLOSSARY = [
+  ["Abstract","A short summary (usually 150–300 words) at the start of a journal article. Read it first to decide whether the article is useful."],
+  ["Academic integrity","Being honest in your study: doing your own thinking, crediting other people's ideas, and disclosing any help from tools such as GenAI."],
+  ["Analyse","Break something into its parts to show how they connect, what patterns appear, and what causes what."],
+  ["APA 7","The 7th edition of the American Psychological Association referencing style. It uses the author's name and year in the text, for example (Smith, 2024). The recommended style for this series."],
+  ["Argument","The main position your writing takes, supported by reasons and evidence. Not a disagreement."],
+  ["Citation (in-text)","A short reference in your writing that shows where an idea came from, for example (Noy & Zhang, 2023)."],
+  ["Critical / critically","Questioning and weighing ideas and evidence rather than accepting them. Critical doesn't mean negative."],
+  ["Database","A searchable collection of academic sources. Google Scholar is a free search tool that works in a similar way."],
+  ["DOI","Digital Object Identifier. A permanent web link for an article, such as https://doi.org/10.1126/science.adh2586. Include it in your reference list when there is one."],
+  ["Evaluate","Judge the value, strength or success of something, using evidence, and reach a conclusion."],
+  ["Evidence","Information that supports a claim: research findings, data, examples or expert views."],
+  ["Generative AI (GenAI)","AI tools that create text, images or other content, such as ChatGPT, Claude, Copilot or Gemini. At academyEX you can use them responsibly and ethically, as long as you disclose it."],
+  ["Grey literature","Reports and documents published outside academic journals, such as government, iwi organisation, NGO or industry reports."],
+  ["Hedging","Careful language that avoids overclaiming, such as suggests, may or appears to."],
+  ["Journal","A regular academic publication containing research articles on a subject area."],
+  ["Literature review","A piece of writing that brings together and evaluates what research already says about a topic, and identifies gaps."],
+  ["Methodology","How a study was done (for example, surveys, interviews or experiments) and why that approach was chosen."],
+  ["Open access","Research that is free for anyone to read online."],
+  ["Paraphrase","Putting someone else's idea into your own words and sentence structure. You still need a citation."],
+  ["Peer review","A check by other experts before an article is published. Peer-reviewed articles are among the most trusted sources."],
+  ["Plagiarism","Presenting someone else's words or ideas as your own, whether on purpose or by accident."],
+  ["Primary and secondary sources","A primary source is original material or data (an interview, a dataset, a policy). A secondary source discusses or interprets primary sources."],
+  ["Qualitative and quantitative","Qualitative research explores experiences and meanings, often through words. Quantitative research measures things with numbers."],
+  ["Quote","Someone's exact words in quotation marks, with a citation that includes the page number. Use quotes sparingly."],
+  ["Reference list","The full list of every source you cited, at the end of your writing, in alphabetical order by author in APA 7."],
+  ["Reference manager","Software that stores your sources and formats citations and reference lists. Zotero is free."],
+  ["Reflective writing","Writing that explores your own experience and what you learned from it, linked to theory or research."],
+  ["Scholarly source","A source written by experts for an academic audience, usually with references. Also called an academic source."],
+  ["Summarise","Give the main points of a source briefly, in your own words."],
+  ["Synthesis","Combining ideas from several sources to show where they agree, differ or build on each other."],
+  ["Theory / theoretical framework","A set of ideas that explains how something works. A framework is a theory or model you use to organise your analysis."],
+  ["Thesis statement","One or two sentences, usually in the introduction, that state your main argument."],
+  ["Topic sentence","The first sentence of a paragraph. It tells the reader the paragraph's main idea."],
+  ["Word limit","The length you are asked to write. Staying within about 10% either way is common practice. Reference lists usually don't count."]
+];
+
+/* ---------- Practice task ---------- */
+const WHY_TASK = ["apply ideas to a real context you know (your own organisation, sector or community)", "go beyond description to critical discussion: weighing evidence and making a judgement", "find and use academic sources, including peer-reviewed research", "think about ethics and leadership in a world shaped by technology"];
+const PLAN = [
+  ["Introduction", 150, "Introduces the context, defines key terms, states your argument and outlines what follows"],
+  ["Body paragraph 1", 300, "Examines the opportunity, using evidence from your sources"],
+  ["Body paragraph 2", 300, "Examines the risk, using evidence from your sources"],
+  ["Body paragraphs 3–4", 450, "Evaluates how leaders could respond, using your ethical framework"],
+  ["Conclusion", 150, "Restates your argument, summarises key points and states your overall position"],
+  ["Reference list", 0, "Lists every source you cited (not counted)"]
+];
+const DRAFT_CHECKS = [
+  "I have focused on one organisation, sector or community in Aotearoa New Zealand.",
+  "I have examined one opportunity and one risk, not just described them.",
+  "I have evaluated how leaders could respond, and said which responses I think are strongest and why.",
+  "I have used at least one ethical framework and explained how it applies.",
+  "Each body paragraph starts with a clear topic sentence and covers one main idea.",
+  "I have used at least four academic sources, including two or more peer-reviewed journal articles.",
+  "Every idea I took from a source has an in-text citation, and every citation is in my reference list.",
+  "If I used generative AI, I used it responsibly and ethically, and I have disclosed how I used it.",
+  "I have proofread my writing and kept close to the word count (within about 10%)."
+];
+// Words the draft X-ray flags as possible overclaims
+const OVERCLAIMS = ["always","never","proves","proven","everyone","no one","definitely","certainly","obviously","clearly","undoubtedly","will"];
+const TASK_WORDS = 1500;
+</script>
+<script>
+/* ============================================================
+   APP: you shouldn't need to edit below this line.
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const words = s => (String(s).match(/[A-Za-zÀ-ÿĀ-ž0-9’'-]+/g) || []).length;
+
+const ICONS = {
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  marker:'<path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.4"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>',
+  tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  reset:'<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+  eraser:'<path d="m7 21-4-4 10-10 7 7-7 7z"/><path d="M14 21h7"/>'
+};
+const ico = (n, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+
+/* ---------- Views ---------- */
+const VIEWS = [
+  {id:"start", label:"Start here", ico:"home"},
+  {id:"back", label:"Back to study", ico:"compass", tone:"mint", step:1, stepName:"Get ready",
+   desc:"What academic writing expects at master's level, and how it differs from the writing you do at work."},
+  {id:"decode", label:"Decode a task", ico:"marker", tone:"lilac", step:2, stepName:"Decode the task",
+   desc:"Work out exactly what a writing task is asking before you start searching or writing."},
+  {id:"search", label:"Search smarter", ico:"search", tone:"sky", step:3, stepName:"Find sources",
+   desc:"Turn the task into search terms, run your searches and check that your sources are good."},
+  {id:"anatomy", label:"Anatomy of writing", ico:"layers", tone:"peach", step:4, stepName:"Plan and write",
+   desc:"How introductions, body paragraphs and conclusions work, taken apart sentence by sentence."},
+  {id:"starters", label:"Sentence starters", ico:"pen", tone:"butter", step:4, stepName:"Plan and write",
+   desc:"Stuck on how to begin a sentence? Pick a starter, then finish it with your own ideas and evidence."},
+  {id:"task", label:"Practice task", ico:"clip", tone:"ink", step:5, stepName:"Check",
+   desc:"A practice task for building your academic writing skills. There's no marking, no deadline and nothing to submit."},
+  {id:"glossary", label:"Glossary", ico:"book", tone:"blue",
+   desc:"Plain-language meanings for words you'll meet in readings, course materials and feedback. Keep it open while you read and write."}
+];
+// Activities that count towards progress, by view
+const ACTS = {
+  back:["workacad","ladder","rank","genai","process"],
+  decode:["highlight","verbs","sumup"],
+  search:["operators","builder","srcuse"],
+  anatomy:["lab-intro","lab-body","lab-concl","rebuild","critical","refparts","cite"],
+  starters:["hedge","link"],
+  glossary:["glossquiz"],
+  task:["draftchecks"]
+};
+const STEPS = [
+  {n:1, name:"Get ready", sub:"Back to study and the glossary", views:["back","glossary"], tone:"mint"},
+  {n:2, name:"Decode the task", sub:"Highlight what the task is asking", views:["decode"], tone:"lilac"},
+  {n:3, name:"Find sources", sub:"Build searches and check sources", views:["search"], tone:"sky"},
+  {n:4, name:"Plan and write", sub:"Anatomy of writing and sentence starters", views:["anatomy","starters"], tone:"peach"},
+  {n:5, name:"Check", sub:"The practice task and its checklist", views:["task"], tone:"butter"}
+];
+
+/* ---------- Saved progress (this browser only) ---------- */
+const KEY = "playlab-academic-literacy-v1";
+let S = {done:{}, checks:{}, text:{}, concepts:null, log:[], sources:[]};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function markDone(id, on = true){
+  if(!!S.done[id] === on) return;
+  if(on) S.done[id] = true; else delete S.done[id];
+  save(); renderProgress();
+  if(on){ const v = VIEWS.find(v => (ACTS[v.id] || []).includes(id)); if(v && ACTS[v.id].every(a => S.done[a])) toast(`Nice work. ${v.label} complete.`); }
+}
+const V = id => VIEWS.find(v => v.id === id);
+const viewDone = id => (ACTS[id] || []).length && ACTS[id].every(a => S.done[a]);
+const viewCount = id => (ACTS[id] || []).filter(a => S.done[a]).length;
+function renderProgress(){
+  const all = Object.values(ACTS).flat(), n = all.filter(a => S.done[a]).length;
+  $("#sideMeter").style.width = Math.round(n / all.length * 100) + "%";
+  $("#sideProgress").textContent = n ? `${n} of ${all.length} activities done.` : "Work through the five steps at your own pace.";
+  VIEWS.forEach(v => {
+    const t = $(`#nav [data-view="${v.id}"] .tick`); if(t) t.classList.toggle("done", !!viewDone(v.id));
+    const c = $(`#count-${v.id}`); if(c && ACTS[v.id]) c.textContent = `${viewCount(v.id)} of ${ACTS[v.id].length} activities done`;
+  });
+  $$("[data-step-status]").forEach(el => {
+    const st = STEPS.find(s => s.n === +el.dataset.stepStatus);
+    const acts = st.views.flatMap(v => ACTS[v]), d = acts.filter(a => S.done[a]).length;
+    el.textContent = d === acts.length ? "Done" : d ? `${d} of ${acts.length}` : "Start";
+    el.classList.toggle("done", d === acts.length);
+  });
+}
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+/* ---------- Building blocks ---------- */
+const fb = (kind, html) => `<div class="fb ${kind}" role="status">${ico(kind === "ok" ? "check" : kind === "no" ? "info" : "spark")}<div>${html}</div></div>`;
+const KIND = {sort:["Sort it","sort"], quiz:["Quick quiz","quiz"], tool:["Tool","tool"], label:["Label it","marker"], order:["Put in order","sort"], write:["Write","pen"], check:["Checklist","check"]};
+function actHead(kind, title, text, tone = "blue", score = ""){
+  const [k, i] = KIND[kind];
+  return `<div class="act-h"><div><h2>${esc(title)} <span class="kind t-${tone}">${ico(i)}${k}</span></h2>${text ? `<p>${text}</p>` : ""}</div>${score}</div>`;
+}
+function fileLinks(view){
+  const f = FILES.filter(x => x.step === view);
+  return f.map(x => `<a class="link-btn" href="files/${encodeURI(x.file)}" target="_blank" rel="noopener" download>${ico("dl")}${esc(x.title)}</a>`).join("");
+}
+function viewHead(v){
+  return `<div class="view-head"><div class="vh-title"><span class="badge t-${v.tone}">${ico(v.ico)}</span><div>${v.step ? `<span class="step-no">Step ${v.step} · ${esc(v.stepName)}</span>` : ""}<h1>${esc(v.label)}</h1><p>${esc(v.desc)}</p></div></div>
+    <div class="btns" style="margin-top:0"><span class="pill t-blue" id="count-${v.id}"></span>${fileLinks(v.id)}</div></div>`;
+}
+
+/* Choice items: each question has options; feedback appears as soon as you pick.
+   items: [{q, sub, opts:[label…], right:index, why}] */
+function choiceSet(id, items, {long = false, after = ""} = {}){
+  const box = document.createElement("div");
+  box.className = "items"; box.dataset.choice = id;
+  const picked = items.map(() => null);
+  box.innerHTML = items.map((it, i) => `<div class="item" data-i="${i}">
+      <div class="q">${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${it.qHTML || esc(it.q)}</div>
+      <div class="opts ${long ? "long" : ""}" role="group" aria-label="Your answer">${it.opts.map((o, j) => `<button class="opt" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>
+      <div class="why" hidden aria-live="polite"></div></div>`).join("") + after;
+  const scoreEl = () => $(`#score-${id}`);
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if(!b) return;
+    const item = b.closest(".item"), i = +item.dataset.i, j = +b.dataset.j, it = items[i];
+    picked[i] = j;
+    $$(".opt", item).forEach(o => { o.setAttribute("aria-pressed", o === b); o.classList.remove("is-right","is-wrong"); });
+    const ok = j === it.right;
+    b.classList.add(ok ? "is-right" : "is-wrong");
+    item.classList.toggle("right", ok); item.classList.toggle("wrong", !ok);
+    const why = $(".why", item); why.hidden = false;
+    why.innerHTML = ok ? `<b>Yes.</b> ${esc(it.why)}` : `<b>Not quite.</b> ${it.hint ? esc(it.hint) : "Have another look and try again."}`;
+    const right = picked.filter((p, k) => p === items[k].right).length;
+    if(scoreEl()) scoreEl().textContent = `${right} / ${items.length}`;
+    if(right === items.length) markDone(id);
+  });
+  return box;
+}
+const scoreBadge = (id, n) => `<span class="score" id="score-${id}" aria-live="polite">${S.done[id] ? "Done" : `0 / ${n}`}</span>`;
+
+/* Ordering: up and down buttons, then check. items: [[label, sub]] in the right order */
+function orderSet(id, items, {checkLabel = "Check my order"} = {}){
+  const wrap = document.createElement("div");
+  let cur = shuffle(items.map((_, i) => i));
+  if(cur.every((v, i) => v === i)) cur.reverse();
+  const draw = (checked = false) => {
+    wrap.innerHTML = `<ol class="order">${cur.map((k, p) => `<li class="${checked ? (k === p ? "right" : "wrong") : ""}"><span>${esc(items[k][0])}${items[k][1] ? `<span class="sub">${esc(items[k][1])}</span>` : ""}</span>
+      <span class="mv"><button data-mv="-1" data-p="${p}" ${p === 0 ? "disabled" : ""} aria-label="Move up: ${esc(items[k][0])}">${ico("up", 2.2)}</button><button data-mv="1" data-p="${p}" ${p === cur.length - 1 ? "disabled" : ""} aria-label="Move down: ${esc(items[k][0])}">${ico("down", 2.2)}</button></span></li>`).join("")}</ol>
+      <div class="btns"><button class="solid-btn" data-check>${ico("check")}${checkLabel}</button><button class="ghost-btn" data-shuffle>${ico("reset")}Shuffle</button></div><div data-fb></div>`;
+  };
+  draw();
+  wrap.addEventListener("click", e => {
+    const m = e.target.closest("[data-mv]");
+    if(m){ const p = +m.dataset.p, q = p + +m.dataset.mv; [cur[p], cur[q]] = [cur[q], cur[p]]; draw(); const again = $(`[data-p="${q}"][data-mv="${m.dataset.mv}"]`, wrap) || $(`[data-p="${q}"]`, wrap); again && again.focus(); return; }
+    if(e.target.closest("[data-shuffle]")){ cur = shuffle(cur); draw(); return; }
+    if(e.target.closest("[data-check]")){
+      const right = cur.filter((k, p) => k === p).length;
+      draw(true);
+      $("[data-fb]", wrap).innerHTML = right === items.length ? fb("ok", "<b>All in the right order.</b>") : fb("no", `<b>${right} of ${items.length} in the right place.</b> The green ones are right. Move the others and check again.`);
+      if(right === items.length) markDone(id);
+    }
+  });
+  return wrap;
+}
+
+/* Quiz rounds: one question at a time, from a pool. pool: [{q, opts, right, why}] */
+function quizRound(id, makePool, {size = 8, title = "Question"} = {}){
+  const box = document.createElement("div"); box.className = "quiz";
+  let qs, n, right, answered;
+  const start = () => { qs = shuffle(makePool()).slice(0, size); n = 0; right = 0; draw(); };
+  const draw = () => {
+    answered = false;
+    if(n >= qs.length){
+      const pass = right >= Math.ceil(qs.length * .75);
+      box.innerHTML = `<div class="qmeta"><span>Round complete</span><span>${right} of ${qs.length} right</span></div>
+        <p class="qtxt">${pass ? "Great round. You know these well." : "Good effort. Another round will help them stick."}</p>
+        <div class="btns"><button class="solid-btn" data-again>${ico("reset")}Play another round</button></div>`;
+      if(pass) markDone(id);
+      return;
+    }
+    const q = qs[n];
+    box.innerHTML = `<div class="qmeta"><span>${title} ${n + 1} of ${qs.length}</span><span>${right} right so far</span></div>
+      <p class="qtxt">${esc(q.q)}</p>
+      <div class="opts long" role="group">${q.opts.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>
+      <div data-fb aria-live="polite"></div>`;
+  };
+  box.addEventListener("click", e => {
+    if(e.target.closest("[data-again]")){ start(); return; }
+    if(e.target.closest("[data-next]")){ n++; draw(); const f = $(".opt", box); f && f.focus(); return; }
+    const b = e.target.closest(".opt"); if(!b || answered) return;
+    answered = true;
+    const q = qs[n], j = +b.dataset.j, ok = j === q.right;
+    if(ok) right++;
+    $$(".opt", box).forEach((o, k) => { if(k === q.right) o.classList.add("is-right"); else if(o === b) o.classList.add("is-wrong"); o.setAttribute("aria-disabled", "true"); });
+    $("[data-fb]", box).innerHTML = fb(ok ? "ok" : "no", `${ok ? "<b>Right.</b>" : "<b>Not this time.</b>"} ${esc(q.why || "")}`) + `<div class="btns"><button class="solid-btn" data-next>${n + 1 < qs.length ? "Next question" : "See your score"}</button></div>`;
+    $("[data-next]", box).focus();
+  });
+  start();
+  return box;
+}
+
+/* Checklists, saved in this browser. */
+function checklist(id, list, {onAll} = {}){
+  const box = document.createElement("div");
+  S.checks[id] = S.checks[id] || [];
+  const draw = () => {
+    const c = S.checks[id], n = list.filter((_, i) => c[i]).length;
+    box.innerHTML = `<div class="progress"><span>${n} of ${list.length}</span><span class="bar"><i style="width:${n / list.length * 100}%"></i></span></div>
+      <ul class="checks">${list.map((t, i) => `<li><label><input type="checkbox" data-i="${i}" ${c[i] ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>`;
+  };
+  draw();
+  box.addEventListener("change", e => {
+    const i = e.target.dataset.i; if(i == null) return;
+    S.checks[id][i] = e.target.checked; save();
+    const all = list.every((_, k) => S.checks[id][k]);
+    if(onAll) markDone(onAll, all);
+    const n = list.filter((_, k) => S.checks[id][k]).length;
+    $(".progress span", box).textContent = `${n} of ${list.length}`; $(".progress i", box).style.width = n / list.length * 100 + "%";
+  });
+  return box;
+}
+function card(html){ const c = document.createElement("section"); c.className = "card"; c.innerHTML = html; return c; }
+function mount(view, ...nodes){ nodes.forEach(n => view.appendChild(typeof n === "string" ? card(n) : n)); }
+function slot(cardEl, sel, node){ $(sel, cardEl).appendChild(node); return cardEl; }
+
+/* ============================================================
+   START HERE
+   ============================================================ */
+function buildStart(v){
+  v.innerHTML = `<section class="hero">
+    <div><h1>Academic literacy</h1>
+      <p class="hero-intro">If it's been a while since you last studied, start here. Short, hands-on activities on what master's-level writing expects, how to decode a task, find good sources and build each paragraph. Learn by doing, then try it out on a practice task.</p>
+      <p class="hero-intro" style="font-size:14.5px">You already bring a lot to your study: your experience is real evidence. This series helps you connect it with theory, research and critical thinking.</p>
+      <div class="btns"><button class="btn-white" data-go="back">Start with step 1</button><button class="btn-line" data-go="task">See the practice task</button></div></div>
+    <ol class="path">${STEPS.map(s => `<li><button data-go="${s.views[0]}"><span class="num" style="background:var(--${s.tone})">${s.n}</span><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><span class="st" data-step-status="${s.n}">Start</span></button></li>`).join("")}</ol>
+  </section>`;
+  mount(v,
+    `<div class="act-h"><div><h2>How it works</h2></div></div>
+     <div class="grid3 body">
+       <div class="mini t-sky"><b>Learn by doing</b><p>Each step has short activities: sort, label, highlight and quiz. You get feedback straight away, and you can try again as often as you like.</p></div>
+       <div class="mini t-lilac"><b>One example the whole way</b><p>Every step uses the same practice task on generative AI, so you can see a piece of writing come together from task to conclusion.</p></div>
+       <div class="mini t-mint"><b>Your progress stays with you</b><p>Ticks, notes and searches are saved in this browser only. Nothing is sent anywhere. Some browsers don't keep them inside an embedded page, so open the full page for longer sessions.</p></div>
+     </div>`,
+    `<div class="act-h"><div><h2>Handouts and slides</h2><p>The original resources from the academyEX Academic literacy series, to download, print or keep.</p></div></div>
+     <div class="files">${FILES.map(f => `<a class="file" href="files/${encodeURI(f.file)}" target="_blank" rel="noopener" download><span class="ft ${f.type === "PDF" ? "t-peach" : "t-lilac"}">${f.type}</span><span><b>${esc(f.title)}</b><small>${f.type === "PDF" ? "Handout" : "Slides with speaker notes"}</small></span></a>`).join("")}</div>`
+  );
+}
+
+/* ============================================================
+   1. BACK TO STUDY
+   ============================================================ */
+function buildBack(v){
+  v.innerHTML = viewHead(V("back"));
+  mount(v, `<div class="act-h"><div><h2>You already bring a lot to your study</h2></div></div>
+    <div class="grid3 body">${BRING.map(([t, d, tone]) => `<div class="mini t-${tone}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+    <h3 style="margin-top:22px;font-size:17px">What's changed since you last studied</h3>
+    <div class="grid4" style="margin-top:10px">${CHANGED.map(([t, d]) => `<div class="mini" style="background:var(--paper)"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>`);
+
+  const wa = card(actHead("sort", "Workplace writing or academic writing?", "Both kinds of writing share a lot, but they aim for different things. Sort each statement.", "mint", scoreBadge("workacad", WORK_ACAD.length)) + `<div class="body" data-s></div>`);
+  slot(wa, "[data-s]", choiceSet("workacad", WORK_ACAD.map(([q, a, sub]) => ({q, sub, opts:["Workplace", "Academic"], right:a === "work" ? 0 : 1, why:a === "work" ? "That's typical of workplace writing." : "That's what academic writing expects."}))));
+
+  const lad = card(actHead("quiz", "Climb the ladder", "Master's level means moving up from describing. Which step is each sentence on?", "mint", scoreBadge("ladder", LADDER_Q.length)) +
+    `<div class="grid2 body" style="align-items:start"><div class="ladder">${LADDER.map(([n, q, t]) => `<div class="rung t-${t}"><b>${n}</b><span>${esc(q)}</span></div>`).join("")}</div>
+     <div class="fb info" style="margin-top:0">${ico("info")}<div>Most master's writing lives in the top three steps. A little description sets the scene; the real value comes from analysis, evaluation and creating something new.</div></div></div><div class="body" data-s></div>`);
+  slot(lad, "[data-s]", choiceSet("ladder", LADDER_Q.map(([q, a, why]) => ({q, opts:LADDER.map(l => l[0]), right:LADDER.findIndex(l => l[0] === a), why, hint:"Ask yourself: does it describe, explain, analyse, judge or propose?"}))));
+
+  const crit = card(`<div class="act-h"><div><h2>Being critical doesn't mean being negative</h2><p>It means questioning. Compare these two sentences.</p></div></div>
+    <div class="grid2 body"><div class="mini" style="background:var(--paper)"><span class="pill t-blue">Descriptive</span><p style="margin-top:8px;font-size:15.5px">Many organisations now use generative AI to write documents.</p></div>
+    <div class="mini t-mint"><span class="pill" style="background:#fff">Critical</span><p style="margin-top:8px;font-size:15.5px">Generative AI can cut writing time substantially (Noy &amp; Zhang, 2023). However, those gains were measured on short, generic tasks, so they may not transfer to complex work such as writing case notes in community organisations.</p></div></div>
+    <h3 style="margin-top:18px;font-size:16px">Questions critical readers ask</h3>
+    <div class="chips" style="margin-top:10px">${CRITICAL_QS.map(q => `<span class="pill t-mint" style="font-size:14px;padding:6px 12px">${esc(q)}</span>`).join("")}</div>`);
+
+  const rank = card(actHead("order", "Not all sources carry the same weight", "Put these from strongest evidence (top) to weakest (bottom).", "mint") + `<div class="body" data-s></div>`);
+  slot(rank, "[data-s]", orderSet("rank", SOURCES_RANK.map(([t]) => [t, ""])));
+  rank.addEventListener("click", e => { if(e.target.closest("[data-check]") && S.done.rank){ const d = $("[data-fb]", rank); d.innerHTML += `<div class="items" style="margin-top:12px">${SOURCES_RANK.map(([t, w]) => `<div class="item right"><div class="q">${esc(t)}</div><div class="why">${esc(w)}</div></div>`).join("")}</div>`; } });
+
+  const voice = card(`<div class="act-h"><div><h2>Using your own voice</h2><p>Can you use "I"? It depends on the kind of writing.</p></div></div>
+    <div class="grid2 body"><div class="mini t-lilac"><b>Reflective writing</b><p>Use "I" freely. You are writing about your own experience and learning.</p><p style="margin-top:8px;font-style:italic">"When our team trialled an AI note-taking tool, I noticed that staff trusted its summaries more than they should."</p></div>
+    <div class="mini t-sky"><b>Analytical writing</b><p>Keep the focus on ideas and evidence. "I" is usually fine when you state your position, but check the guidance for each piece of work.</p><p style="margin-top:8px;font-style:italic">"This essay argues that leaders should co-design AI policies with the communities their data describes."</p></div></div>`);
+
+  const gen = card(actHead("sort", "Using GenAI in your study: OK or not?", "At academyEX you can use generative AI, as long as you use it <b>responsibly</b>, use it <b>ethically</b> and <b>disclose</b> it. Decide on each situation.", "mint", scoreBadge("genai", GENAI_Q.length)) + `<div class="body" data-s></div>`);
+  slot(gen, "[data-s]", choiceSet("genai", GENAI_Q.map(([q, ok, why]) => ({q, opts:["OK", "Not OK"], right:ok ? 0 : 1, why}))));
+
+  const proc = card(actHead("order", "The writing process", "Put the eight stages in order. In practice it's rarely a straight line: reading may change your plan, and drafting may send you back to search.", "mint") + `<div class="body" data-s></div>`);
+  slot(proc, "[data-s]", orderSet("process", PROCESS.map(p => [p, ""])));
+
+  mount(v, wa, lad, crit, rank, voice, gen, proc, nextCard("decode", "Next: Decode a task", "Work out exactly what a task is asking, using the practice task as the example."));
+}
+function nextCard(to, title, text){
+  return card(`<div class="act-h" style="align-items:center"><div><h2>${esc(title)}</h2><p>${esc(text)}</p></div><button class="solid-btn" data-go="${to}">Go</button></div>`);
+}
+
+/* ============================================================
+   2. DECODE A TASK
+   ============================================================ */
+const PENS = [["topic","What, who, where, when","hl-pink"],["instr","Instructions","hl-lime"],["src","Sources","hl-blue"],["","Rubber","eraser"]];
+function highlighter(segs, {id = null, checkable = true} = {}){
+  const box = document.createElement("div");
+  let pen = "topic"; const paint = segs.map(() => "");
+  const clickable = s => /[A-Za-zĀ-ž]/.test(s);
+  box.innerHTML = `<div class="pens" role="group" aria-label="Choose a highlighter">${PENS.map(([k, l, c]) => `<button class="pen" data-pen="${k}" aria-pressed="${k === pen}">${c === "eraser" ? ico("eraser") : `<i style="background:var(--${c})"></i>`}${l}</button>`).join("")}</div>
+    <div class="taskbox"><div class="tb-h">${checkable ? "Practice task (1,500 words, shortened)" : "Your task"}</div><div data-text>${segs.map(([t], i) => { if(!clickable(t)) return esc(t); const [, l, core, r] = t.match(/^(\s*)([\s\S]*?)(\s*)$/); return `${esc(l)}<span class="seg" role="button" tabindex="0" data-i="${i}">${esc(core)}</span>${esc(r)}`; }).join("")}</div></div>
+    <div class="legend"><span><i style="background:var(--hl-pink)"></i>Topic: what, who, where, when</span><span><i style="background:var(--hl-lime)"></i>Instructions: the verbs</span><span><i style="background:var(--hl-blue)"></i>Sources: how many and what type</span></div>
+    ${checkable ? `<div class="btns"><button class="solid-btn" data-check>${ico("check")}Check my highlights</button><button class="ghost-btn" data-model>Show the model answer</button><button class="ghost-btn" data-clear>${ico("reset")}Clear</button></div><div data-fb></div><div data-decoded></div>`
+      : `<div class="btns"><button class="ghost-btn" data-clear>${ico("reset")}Clear</button></div>`}`;
+  const cls = {topic:"h-topic", instr:"h-instr", src:"h-src"};
+  const setSeg = (i, k) => { paint[i] = k; const b = $(`.seg[data-i="${i}"]`, box); b.className = "seg" + (k ? " " + cls[k] : ""); b.setAttribute("aria-label", `${segs[i][0]}${k ? ", highlighted as " + PENS.find(p => p[0] === k)[1] : ""}`); };
+  const decoded = () => `<div class="decoded">${Object.entries(DECODED).map(([k, d]) => `<div style="background:var(--hl-${d.tone})"><b>${esc(d.title)}</b><ul>${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  box.addEventListener("click", e => {
+    const p = e.target.closest("[data-pen]");
+    if(p){ pen = p.dataset.pen; $$("[data-pen]", box).forEach(b => b.setAttribute("aria-pressed", b === p)); return; }
+    const s = e.target.closest(".seg");
+    if(s){ const i = +s.dataset.i; setSeg(i, paint[i] === pen ? "" : pen); s.classList.remove("miss","extra"); return; }
+    if(e.target.closest("[data-clear]")){ segs.forEach((_, i) => clickable(segs[i][0]) && setSeg(i, "")); const f = $("[data-fb]", box); if(f){ f.innerHTML = ""; $("[data-decoded]", box).innerHTML = ""; } return; }
+    if(e.target.closest("[data-model]")){ segs.forEach(([t, k], i) => clickable(t) && setSeg(i, k)); $("[data-fb]", box).innerHTML = fb("info", "Here's one way to highlight it. Compare it with yours, then read the summary below."); $("[data-decoded]", box).innerHTML = decoded(); return; }
+    if(e.target.closest("[data-check]")){
+      let right = 0, targets = 0, extra = 0;
+      segs.forEach(([t, k], i) => {
+        if(!clickable(t)) return;
+        const b = $(`.seg[data-i="${i}"]`, box); b.classList.remove("miss","extra");
+        if(k){ targets++; if(paint[i] === k) right++; else b.classList.add("miss"); }
+        else if(paint[i]){ extra++; b.classList.add("extra"); }
+      });
+      const all = right === targets && !extra;
+      $("[data-fb]", box).innerHTML = all ? fb("ok", "<b>Spot on.</b> You've found the topic, every instruction and the source requirements. Here's what they tell you.")
+        : fb("no", `<b>${right} of ${targets} key phrases highlighted in the right colour${extra ? `, and ${extra} highlighted that you don't need` : ""}.</b> Phrases with a red outline need a highlight or a different colour; crossed-out ones don't need one. Hint: look for the limits too, such as <i>one</i> and <i>at least</i>.`);
+      $("[data-decoded]", box).innerHTML = all ? decoded() : "";
+      if(all && id) markDone(id);
+    }
+  });
+  return box;
+}
+function buildDecode(v){
+  v.innerHTML = viewHead(V("decode"));
+  mount(v, `<div class="act-h"><div><h2>Why decode the task first?</h2></div></div>
+    <div class="grid3 body"><div class="mini t-lilac"><b>Answer the real question</b><p>The most common writing problem is a good answer to a different question.</p></div>
+    <div class="mini t-lilac"><b>Read with purpose</b><p>When you know what you need, you can skim sources quickly and skip what doesn't help.</p></div>
+    <div class="mini t-lilac"><b>Plan with confidence</b><p>The task's own words give you your structure and your search terms.</p></div></div>
+    <h3 style="margin-top:20px;font-size:16px">Before you start</h3>`);
+  const pre = v.lastElementChild; pre.appendChild(checklist("beforestart", BEFORE_START));
+
+  const hl = card(actHead("label", "Highlight the task", "Ask three questions of every task, and highlight each answer in its own colour. Pick a highlighter, then click the words in the task. Click again to remove.", "lilac") +
+    `<div class="grid3 body">${[["1","What, who, where and when?","The topic, the people, the place and the time period","hl-pink"],["2","What are the instructions?","The verbs that tell you what to do, such as discuss, examine or evaluate","hl-lime"],["3","What sources should I use?","The type and number of sources the task asks for","hl-blue"]].map(([n, t, d, c]) => `<div class="mini" style="background:var(--${c})"><b>${n}. ${t}</b><p>${d}</p></div>`).join("")}</div><div data-s></div>`);
+  slot(hl, "[data-s]", highlighter(TASK_SEGS, {id:"highlight"}));
+
+  const verbs = card(actHead("quiz", "Instruction words", "Each verb asks you to do something different. Which word matches each meaning?", "lilac") +
+    `<details style="margin-top:12px"><summary class="link-btn" style="list-style:none">See all the instruction words</summary><table class="cmp"><tbody>${VERBS.map(([w, m]) => `<tr><th style="color:var(--ink);width:120px">${w}</th><td>${esc(m)}</td></tr>`).join("")}</tbody></table></details><div data-s></div>`);
+  slot(verbs, "[data-s]", quizRound("verbs", () => VERBS.map(([w, m], i) => {
+    const opts = shuffle([w, ...shuffle(VERBS.filter((_, k) => k !== i)).slice(0, 3).map(x => x[0])]);
+    return {q:m, opts, right:opts.indexOf(w), why:`${w}: ${m}`};
+  }), {title:"Word"}));
+
+  const sum = card(actHead("write", "Sum it up in your own words", "Finish the sentence. If you can, you have decoded the task.", "lilac") +
+    `<div class="body"><label class="fld" for="sumup">To answer this task, I need to…</label><textarea id="sumup" rows="5" style="margin-top:6px" placeholder="…choose one sector I know, such as…">${esc(S.text.sumup || "")}</textarea>
+     <div class="wc"><span id="sumupWc"></span><span>Saved in this browser.</span></div>
+     <h3 style="margin-top:16px;font-size:15.5px">Does your summary…</h3><div data-c></div>
+     <div class="btns"><button class="solid-btn" data-compare>Compare with an example</button></div><div data-ex></div></div>`);
+  sum.querySelector("[data-c]").appendChild(checklist("sumupchecks", SUMUP_CHECKS));
+  const sumWc = () => { $("#sumupWc", sum).textContent = `${words($("#sumup", sum).value)} words`; };
+  sumWc();
+  sum.addEventListener("input", e => { if(e.target.id === "sumup"){ S.text.sumup = e.target.value; save(); sumWc(); } });
+  sum.addEventListener("click", e => {
+    if(!e.target.closest("[data-compare]")) return;
+    const n = words($("#sumup", sum).value);
+    $("[data-ex]", sum).innerHTML = n < 12 ? fb("no", "Write your own summary first (a sentence or two), then compare it.")
+      : fb("ok", `<b>Example: the practice task, summed up</b><br>${esc(SUMUP_EXAMPLE)}`);
+    if(n >= 12) markDone("sumup");
+  });
+
+  const own = card(actHead("tool", "Decode your own task", "Paste any writing task here and highlight it with the same three colours. Nothing is checked or saved; it's just for you.", "lilac") +
+    `<div class="body"><textarea id="ownTask" rows="4" placeholder="Paste a task from your course…"></textarea><div class="btns"><button class="solid-btn" data-own>Highlight this task</button></div><div data-own-out></div></div>`);
+  own.addEventListener("click", e => {
+    if(!e.target.closest("[data-own]")) return;
+    const t = $("#ownTask", own).value.trim(); const out = $("[data-own-out]", own);
+    if(!t){ out.innerHTML = fb("no", "Paste a task first."); return; }
+    const segs = t.split(/(\s+)/).filter(x => x !== "").map(x => [x, ""]);
+    out.innerHTML = ""; out.appendChild(highlighter(segs, {checkable:false}));
+  });
+
+  mount(v, hl, verbs, sum, own, nextCard("search", "Next: Search smarter", "Turn your highlighted topic words into search terms."));
+}
+
+/* ============================================================
+   3. SEARCH SMARTER
+   ============================================================ */
+const splitTerms = s => String(s || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+const quoteTerm = t => /\s/.test(t) && !/^".*"$/.test(t) ? `"${t}"` : t;
+function blankConcepts(){ return [0,1,2,3].map(() => ({kw:"", related:"", narrower:"", use:"related", on:true})); }
+function exampleConcepts(){ return SEARCH_EXAMPLE.map((c, i) => ({...c, use:"related", on:i !== 2})); }
+function buildQuery(cs, exclude){
+  const groups = cs.filter(c => c.on && (c.kw.trim() || splitTerms(c.related).length || splitTerms(c.narrower).length)).map(c => {
+    let terms = c.use === "narrower" ? splitTerms(c.narrower) : [c.kw.trim(), ...(c.use === "related" ? splitTerms(c.related) : [])];
+    terms = [...new Set(terms.filter(Boolean))];
+    return terms;
+  }).filter(t => t.length);
+  const ex = splitTerms(exclude.replace(/\s+/g, ",")).map(w => w.replace(/^-/, ""));
+  const plain = groups.map(t => t.length > 1 ? `(${t.map(quoteTerm).join(" OR ")})` : quoteTerm(t[0])).concat(ex.map(w => "-" + w)).join(" ");
+  const pretty = groups.map(t => {
+    const inner = t.map(x => `<span class="qq">${esc(quoteTerm(x))}</span>`).join(` <span class="qo">OR</span> `);
+    return t.length > 1 ? `<span class="qp">(</span>${inner}<span class="qp">)</span>` : inner;
+  }).concat(ex.map(w => `<span class="qx">-${esc(w)}</span>`)).join(" ");
+  return {plain, pretty, n:groups.length};
+}
+function buildSearch(v){
+  v.innerHTML = viewHead(V("search"));
+  if(!S.concepts) S.concepts = exampleConcepts();
+  const sb = card(actHead("tool", "Build your search", "Step 1: put a keyword from the task in each box (the words you highlighted in pink). Step 2: add <b>related</b> terms (roughly the same meaning) and <b>narrower</b> terms (more specific), separated by commas. The search is built for you.", "sky") +
+    `<div class="btns"><button class="ghost-btn" data-ex>Use the practice task example</button><button class="ghost-btn" data-blank>${ico("reset")}Start with my own</button></div>
+     <div class="concepts" data-concepts></div>
+     <div class="opt-row"><label class="fld">Leave out (optional)<input type="text" id="exclude" placeholder="e.g. medical"></label><label class="fld">From year (optional)<input type="number" id="fromYear" min="1900" max="2100" placeholder="e.g. 2020"></label></div>
+     <div class="query" data-query aria-live="polite"></div>
+     <div data-warn></div>
+     <div class="btns"><a class="solid-btn" data-run="Google Scholar" target="_blank" rel="noopener">${ico("search")}Search Google Scholar</a><a class="ghost-btn" data-run="CORE" target="_blank" rel="noopener">Search CORE</a><button class="ghost-btn" data-copy>${ico("copy")}Copy search</button><a class="ghost-btn" href="https://doaj.org/" target="_blank" rel="noopener">${ico("ext")}Open DOAJ</a></div>
+     <p class="note" style="margin-top:10px">Google Scholar: look for [PDF] links on the right for free full text, and click "Cited by" to find newer work on the same idea. CORE and DOAJ list open-access research.</p>`);
+  const drawConcepts = () => {
+    $("[data-concepts]", sb).innerHTML = S.concepts.map((c, i) => `<div class="concept ${c.on ? "" : "off"}" data-c="${i}">
+      <div class="c-top"><span>Keyword ${i + 1}</span><label><input type="checkbox" data-f="on" ${c.on ? "checked" : ""}> Use</label></div>
+      <input type="text" data-f="kw" value="${esc(c.kw)}" placeholder="e.g. generative AI" aria-label="Keyword ${i + 1}">
+      <span class="lbl">Related terms</span><input type="text" data-f="related" value="${esc(c.related)}" placeholder="comma, separated" aria-label="Related terms for keyword ${i + 1}">
+      <span class="lbl">Narrower terms</span><input type="text" data-f="narrower" value="${esc(c.narrower)}" placeholder="comma, separated" aria-label="Narrower terms for keyword ${i + 1}">
+      <select data-f="use" aria-label="What to search for keyword ${i + 1}"><option value="kw" ${c.use === "kw" ? "selected" : ""}>Search the keyword only</option><option value="related" ${c.use === "related" ? "selected" : ""}>Keyword OR related terms</option><option value="narrower" ${c.use === "narrower" ? "selected" : ""}>Narrower terms instead</option></select></div>`).join("");
+  };
+  const q = () => buildQuery(S.concepts, $("#exclude", sb).value);
+  const drawQuery = () => {
+    const r = q(), yr = $("#fromYear", sb).value.trim();
+    $("[data-query]", sb).innerHTML = r.plain ? r.pretty : `<span class="qp">Add a keyword to build your search.</span>`;
+    const enc = encodeURIComponent(r.plain);
+    $('[data-run="Google Scholar"]', sb).href = `https://scholar.google.com/scholar?q=${enc}${/^\d{4}$/.test(yr) ? "&as_ylo=" + yr : ""}`;
+    $('[data-run="CORE"]', sb).href = `https://core.ac.uk/search?q=${enc}`;
+    const warn = [];
+    if(r.plain.length > 256) warn.push(`Google Scholar only reads the first 256 characters, and this search is ${r.plain.length}. Turn off a keyword or use fewer related terms.`);
+    if(r.n > 3) warn.push("Four keywords at once can narrow your results a lot. If you get very few, turn one off.");
+    $("[data-warn]", sb).innerHTML = warn.length ? fb("no", warn.join(" ")) : "";
+  };
+  drawConcepts(); drawQuery();
+  sb.addEventListener("input", e => {
+    const c = e.target.closest("[data-c]");
+    if(c){ const i = +c.dataset.c, f = e.target.dataset.f; S.concepts[i][f] = f === "on" ? e.target.checked : e.target.value; if(f === "on") c.classList.toggle("off", !e.target.checked); save(); }
+    drawQuery();
+  });
+  sb.addEventListener("change", e => { if(e.target.matches('[data-f="use"],[data-f="on"]')) sb.dispatchEvent(new Event("input")); });
+  sb.addEventListener("click", e => {
+    if(e.target.closest("[data-ex]")){ S.concepts = exampleConcepts(); save(); drawConcepts(); drawQuery(); return; }
+    if(e.target.closest("[data-blank]")){ S.concepts = blankConcepts(); save(); drawConcepts(); drawQuery(); $('[data-f="kw"]', sb).focus(); return; }
+    if(e.target.closest("[data-copy]")){ copyText(q().plain); return; }
+    const run = e.target.closest("[data-run]");
+    if(run){
+      const r = q(); if(!r.plain){ e.preventDefault(); toast("Add a keyword first."); return; }
+      S.log.unshift({q:r.plain, tool:run.dataset.run, useful:"", t:Date.now()}); S.log = S.log.slice(0, 40); save(); drawLog(); markDone("builder");
+    }
+  });
+
+  const ops = card(actHead("quiz", "Search tips: which search does it?", "Small symbols change your results a lot.", "sky", scoreBadge("operators", OPERATORS_Q.length)) + `<div class="body" data-s></div>`);
+  slot(ops, "[data-s]", choiceSet("operators", OPERATORS_Q.map(([q, opts, right, why]) => ({q, opts, right, why})), {long:true}));
+
+  const log = card(actHead("tool", "My searches", "Every search you run from the builder is added here, so you can see what worked. Mark how useful each one was.", "sky") + `<div data-log></div>`);
+  const drawLog = () => {
+    $("[data-log]", log).innerHTML = S.log.length ? `<div style="overflow-x:auto"><table class="log"><thead><tr><th>Search I typed</th><th>Tool</th><th>Useful results?</th><th><span class="sr">Remove</span></th></tr></thead><tbody>${S.log.map((r, i) => `<tr><td class="qcell">${esc(r.q)}</td><td>${esc(r.tool)}</td><td><select data-useful="${i}" aria-label="How useful"><option value="">Not sure yet</option>${["Lots","A few","None"].map(o => `<option ${r.useful === o ? "selected" : ""}>${o}</option>`).join("")}</select></td><td><button class="x-btn" data-del-log="${i}" aria-label="Remove this search">${ico("x")}</button></td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="empty-row">No searches yet. Run one from the builder above.</p>`;
+  };
+  drawLog();
+  log.addEventListener("change", e => { const i = e.target.dataset.useful; if(i != null){ S.log[i].useful = e.target.value; save(); } });
+  log.addEventListener("click", e => { const d = e.target.closest("[data-del-log]"); if(d){ S.log.splice(+d.dataset.delLog, 1); save(); drawLog(); } });
+
+  const use = card(actHead("sort", "Check it's a good source", "Before you use a source, check it. How would you use each of these?", "sky", scoreBadge("srcuse", SOURCE_PRACTICE.length)) +
+    `<div class="grid3 body">${SOURCE_QS.map(([t, d]) => `<div class="mini" style="background:var(--sky)"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div><div class="body" data-s></div>`);
+  const useKeys = Object.keys(USE_LABELS);
+  slot(use, "[data-s]", choiceSet("srcuse", SOURCE_PRACTICE.map(([q, a, why]) => ({q, opts:useKeys.map(k => USE_LABELS[k]), right:useKeys.indexOf(a), why}))));
+
+  mount(v, sb, ops, log, use, sourceChecker(), nextCard("anatomy", "Next: Anatomy of academic writing", "Plan your structure and see how each paragraph works."));
+}
+function sourceChecker(){
+  const c = card(actHead("tool", "Source checker", "Check a source you've found, then keep it in your list. Your list is saved in this browser.", "sky") +
+    `<div class="body"><div class="grid2"><label class="fld">Source (author, year, title)<input type="text" id="srcName" placeholder="e.g. Carroll et al. (2020). The CARE principles…"></label><label class="fld">How it helps my task<input type="text" id="srcHow" placeholder="e.g. the ethical framework for body 3"></label></div>
+     <div style="margin-top:8px">${SOURCE_QS.map(([t, d], i) => `<div class="src-q"><div><b>${esc(t)}</b><small>${esc(d)}</small></div><div class="yn" role="group" aria-label="${esc(t)}">${["Yes","Not sure","No"].map(o => `<button class="opt" data-q="${i}" data-a="${o}" aria-pressed="false">${o}</button>`).join("")}</div></div>`).join("")}</div>
+     <div data-verdict></div><div class="btns"><button class="solid-btn" data-add-src>Add to my sources</button><button class="ghost-btn" data-reset-src>${ico("reset")}Clear</button></div>
+     <h3 style="margin-top:20px;font-size:16px">My sources</h3><div class="mysrc" data-mysrc></div>
+     <p class="note" style="margin-top:10px">Save time later: add each source to a free reference manager such as Zotero as you find it. It will build your APA 7 reference list for you.</p></div>`);
+  const ans = Array(SOURCE_QS.length).fill("");
+  const verdict = () => {
+    if(ans.some(a => !a)) return null;
+    const y = i => ans[i] === "Yes";
+    if(ans[5] === "No") return ["Doesn't fit your task", "However good it is, leave it out, or keep it for another piece of work.", "t-peach"];
+    if(y(2) && y(4) && y(5)) return ["Strong: use it as main evidence", "Peer-reviewed, evidence-based and on topic.", "t-mint"];
+    if(ans[4] === "No") return ["Starting point only", "Without evidence it's opinion. Follow its leads to real research.", "t-peach"];
+    return ["Use with care", "It may be useful for context or examples. Say what its limits are, and back it up with stronger sources.", "t-butter"];
+  };
+  const drawVerdict = () => { const v = verdict(); $("[data-verdict]", c).innerHTML = v ? `<div class="verdict ${v[2]}"><b>${esc(v[0])}</b>${esc(v[1])}</div>` : ""; };
+  const drawList = () => {
+    $("[data-mysrc]", c).innerHTML = S.sources.length ? S.sources.map((s, i) => `<div class="ms"><span><b>${esc(s.name)}</b><small>${esc(s.how || "")}</small></span><span class="pill ${s.cls}">${esc(s.verdict)}</span><button class="x-btn" data-del-src="${i}" aria-label="Remove ${esc(s.name)}">${ico("x")}</button></div>`).join("")
+      : `<p class="empty-row">Nothing yet. Check a source above and add it.</p>`;
+  };
+  drawList();
+  c.addEventListener("click", e => {
+    const b = e.target.closest("[data-q]");
+    if(b){ ans[+b.dataset.q] = b.dataset.a; $$(`[data-q="${b.dataset.q}"]`, c).forEach(o => o.setAttribute("aria-pressed", o === b)); drawVerdict(); return; }
+    if(e.target.closest("[data-reset-src]")){ ans.fill(""); $$("[data-q]", c).forEach(o => o.setAttribute("aria-pressed", "false")); $("#srcName", c).value = ""; $("#srcHow", c).value = ""; drawVerdict(); return; }
+    if(e.target.closest("[data-add-src]")){
+      const name = $("#srcName", c).value.trim(), v = verdict();
+      if(!name){ toast("Add the source's author, year and title first."); $("#srcName", c).focus(); return; }
+      if(!v){ toast("Answer all six questions first."); return; }
+      S.sources.push({name, how:$("#srcHow", c).value.trim(), verdict:v[0].split(":")[0], cls:v[2]}); save(); drawList();
+      c.dispatchEvent(new Event("reset-src")); $("[data-reset-src]", c).click(); toast("Added to your sources.");
+      return;
+    }
+    const d = e.target.closest("[data-del-src]"); if(d){ S.sources.splice(+d.dataset.delSrc, 1); save(); drawList(); }
+  });
+  return c;
+}
+
+/* ============================================================
+   4. ANATOMY OF ACADEMIC WRITING
+   ============================================================ */
+function labeller(key){
+  const P = PARAS[key], id = "lab-" + key, box = document.createElement("div");
+  let pen = P.parts[0][0]; const lab = P.s.map(() => "");
+  const col = k => (P.parts.find(p => p[0] === k) || [])[3];
+  box.innerHTML = `<p class="lead" style="margin-top:12px">${esc(P.label)}: ${esc(P.share)}. Pick a part, then click each sentence it belongs to.</p>
+    <div class="parts" role="group" aria-label="Choose a part">${P.parts.map(([k, l, d, c]) => `<button class="part t-${c === "green" ? "mint" : c === "lime" ? "butter" : c === "orange" ? "peach" : c === "pink" ? "lilac" : "blue"}" data-part="${k}" aria-pressed="${k === pen}" title="${esc(d)}"><i class="i-${c}"></i>${esc(l)}</button>`).join("")}</div>
+    <div class="para">${P.s.map(([t], i) => `<span class="sent" role="button" tabindex="0" data-i="${i}">${esc(t)}<sup>${i + 1}</sup></span> `).join("")}</div>
+    <div class="btns"><button class="solid-btn" data-check>${ico("check")}Check my labels</button><button class="ghost-btn" data-show>Show the answer</button></div><div data-fb></div>`;
+  const set = (i, k) => { lab[i] = k; const b = $(`.sent[data-i="${i}"]`, box); b.className = "sent" + (k ? ` lab c-${col(k)}` : ""); b.setAttribute("aria-label", `Sentence ${i + 1}${k ? ", labelled " + P.parts.find(p => p[0] === k)[1] : ""}`); };
+  box.addEventListener("click", e => {
+    const p = e.target.closest("[data-part]");
+    if(p){ pen = p.dataset.part; $$("[data-part]", box).forEach(b => b.setAttribute("aria-pressed", b === p)); return; }
+    const s = e.target.closest(".sent");
+    if(s){ const i = +s.dataset.i; set(i, lab[i] === pen ? "" : pen); return; }
+    if(e.target.closest("[data-show]")){ P.s.forEach(([, k], i) => set(i, k)); $("[data-fb]", box).innerHTML = fb("info", `<b>How it works:</b> ${esc(P.how)}`); return; }
+    if(e.target.closest("[data-check]")){
+      let right = 0;
+      P.s.forEach(([, k], i) => { const b = $(`.sent[data-i="${i}"]`, box); const ok = lab[i] === k; if(ok) right++; b.classList.toggle("miss", !ok); });
+      const all = right === P.s.length;
+      $("[data-fb]", box).innerHTML = all ? fb("ok", `<b>All ${right} sentences labelled correctly.</b> ${esc(P.how)}`) : fb("no", `<b>${right} of ${P.s.length} right.</b> Sentences with a red outline need a different label.`);
+      if(all) markDone(id);
+    }
+  });
+  return box;
+}
+function buildAnatomy(v){
+  v.innerHTML = viewHead(V("anatomy"));
+  const prop = card(actHead("tool", "Three parts, in proportion", "Most of your thinking and evidence belongs in the body. A long introduction or conclusion usually means the body is thin. Enter your word count to see how it might divide up.", "peach") +
+    `<div class="opt-row"><label class="fld">Total words<input type="number" id="wTotal" value="1500" min="200" step="100"></label><label class="fld">Body paragraphs<input type="number" id="wParas" value="4" min="1" max="12"></label></div>
+     <div class="wplan" data-wplan></div><div class="pgrid" data-pgrid></div>`);
+  const drawPlan = () => {
+    const t = Math.max(0, +$("#wTotal", prop).value || 0), n = Math.max(1, Math.min(12, +$("#wParas", prop).value || 1));
+    const i = Math.round(t * .1), c = Math.round(t * .1), b = t - i - c, r = x => Math.round(x / 5) * 5;
+    $("[data-wplan]", prop).innerHTML = `<div class="t-blue" style="flex:1"><b>${r(i)}</b>Intro 10%</div><div class="t-mint" style="flex:8"><b>${r(b)}</b>Body 80%</div><div class="t-peach" style="flex:1"><b>${r(c)}</b>Conclusion 10%</div>`;
+    $("[data-pgrid]", prop).innerHTML = Array.from({length:n}, (_, k) => `<div class="t-mint"><b>Body ${k + 1}</b>about ${r(b / n)} words</div>`).join("");
+  };
+  drawPlan(); prop.addEventListener("input", drawPlan);
+
+  const map = card(actHead("tool", "Plan first: map your ideas", "An ideas map connects the main ideas from your reading to the task. Each branch becomes a body paragraph. Click a branch to turn it into a topic sentence.", "peach") +
+    `<div class="map"><div class="centre">GenAI in community health and social services</div>${MAP.map((m, i) => `<button class="branch t-${m.tone}" aria-expanded="false" style="grid-column:${i % 2 ? 3 : 1};grid-row:${i < 2 ? 1 : 2}"><span class="hint">${esc(m.b)}</span><b>${esc(m.t)}</b><small>${esc(m.s)}</small><span class="ts">"${esc(m.ts)}"</span></button>`).join("")}</div>
+     <p class="note" style="margin-top:12px">Read just the four topic sentences and you can already see the shape of the whole piece. That's a good test of a strong structure.</p>`);
+  map.addEventListener("click", e => { const b = e.target.closest(".branch"); if(b) b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); });
+
+  const lab = card(actHead("label", "Label the parts", "Each kind of paragraph has common parts. Label every sentence in the three examples, written for the practice task.", "peach") +
+    `<div class="tabs" role="tablist">${Object.entries(PARAS).map(([k, p], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${esc(p.label)}</button>`).join("")}</div><div data-panels></div>`);
+  Object.keys(PARAS).forEach((k, i) => { const pnl = document.createElement("div"); pnl.dataset.panel = k; pnl.setAttribute("role", "tabpanel"); pnl.hidden = i > 0; pnl.appendChild(labeller(k)); $("[data-panels]", lab).appendChild(pnl); });
+  lab.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(!t) return; $$("[data-tab]", lab).forEach(b => b.setAttribute("aria-selected", b === t)); $$("[data-panel]", lab).forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab); });
+
+  const rb = card(actHead("order", "Rebuild the body paragraph", "The sentences of the example body paragraph are jumbled. Put them back in order: topic sentence, evidence, explain and apply, then reconnect.", "peach") + `<div class="body" data-s></div>`);
+  slot(rb, "[data-s]", orderSet("rebuild", PARAS.body.s.map(([t]) => [t, ""]), {checkLabel:"Check the paragraph"}));
+
+  const cm = CRITICAL_MOVE;
+  const crit = card(actHead("quiz", "The critical move: evidence, limits, so what", "The most important move in academic writing. Present the evidence, question its limits, then say what it means for your argument.", "peach", scoreBadge("critical", 2)) +
+    `<div class="mini t-mint" style="margin-top:14px"><b>Evidence</b><p style="font-size:15px">${esc(cm.evidence)}</p></div><div class="body" data-s></div>
+     <p class="note" style="margin-top:12px">Signal words for the critical move: however, although, yet, in contrast, this suggests, therefore.</p>`);
+  const mk = (list, sub, q) => { const o = shuffle(list.map((x, i) => i)); return {q, sub, opts:o.map(i => list[i][0]), right:o.findIndex(i => list[i][1]), why:list.find(x => x[1])[2], hint:null}; };
+  const items = [mk(cm.limits, "Limits", "Which sentence questions the limits of the evidence?"), mk(cm.sowhat, "So what", "Which sentence says what it means for the argument?")];
+  // A specific hint for each wrong option
+  items.forEach((it, k) => { const list = k ? cm.sowhat : cm.limits; it.hints = it.opts.map(o => list.find(x => x[0] === o)[2]); });
+  const critSet = choiceSet("critical", items, {long:true});
+  critSet.addEventListener("click", e => { const b = e.target.closest(".opt"); if(!b) return; const item = b.closest(".item"), it = items[+item.dataset.i], j = +b.dataset.j; if(j !== it.right) $(".why", item).innerHTML = `<b>Not quite.</b> ${esc(it.hints[j])}`; });
+  slot(crit, "[data-s]", critSet);
+
+  const ref = card(actHead("label", "Citing your sources in APA 7", "Every idea you take from a source needs a citation. First, label the parts of this reference list entry for a journal article.", "peach") + `<div data-ref></div><div class="body" data-s></div>`);
+  $("[data-ref]", ref).appendChild(refLabeller());
+  $("[data-s]", ref).innerHTML = `<h3 style="margin-top:8px;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center">In-text citations ${scoreBadge("cite", CITE_Q.length)}</h3>`;
+  $("[data-s]", ref).appendChild(choiceSet("cite", CITE_Q.map(([q, opts, right, why]) => ({q, opts, right, why})), {long:true}));
+  $("[data-s]", ref).insertAdjacentHTML("beforeend", `<p class="note" style="margin-top:12px">APA 7 is recommended for this series. Other recognised styles are fine; whichever you choose, use it consistently.</p>`);
+
+  const slips = card(actHead("check", "Check your draft for these common slips", "Use it when you have a draft. Your ticks are saved in this browser.", "peach") + `<div data-s></div>`);
+  slot(slips, "[data-s]", checklist("slips", SLIPS.map(([a, b]) => `${a}: ${b}`)));
+
+  mount(v, prop, map, lab, rb, crit, ref, slips, nextCard("starters", "Next: Sentence starters", "Draft your own introduction with help getting each sentence going."));
+}
+function refLabeller(){
+  const box = document.createElement("div");
+  const labels = [...new Set(REF_PARTS.map(p => p[1]).filter(Boolean))];
+  const tone = ["blue","green","lime","orange","pink"];
+  let pen = labels[0]; const lab = REF_PARTS.map(() => "");
+  box.innerHTML = `<div class="parts" role="group" aria-label="Choose a part">${labels.map((l, i) => `<button class="part t-${["blue","mint","butter","peach","lilac"][i]}" data-rp="${esc(l)}" aria-pressed="${i === 0}"><i class="i-${tone[i]}"></i>${esc(l)}</button>`).join("")}</div>
+    <div class="ref">${REF_PARTS.map(([t, l], i) => l ? `<span class="sent" role="button" tabindex="0" data-r="${i}">${i === 2 ? esc(t) : i === 4 ? `<em>Science</em>, <em>381</em>(6654), 187–192.` : esc(t)}</span>` : esc(t)).join("")}</div>
+    <div class="btns"><button class="solid-btn" data-rcheck>${ico("check")}Check</button><button class="ghost-btn" data-rshow>Show the answer</button></div><div data-rfb></div>`;
+  const set = (i, l) => { lab[i] = l; const b = $(`[data-r="${i}"]`, box); b.className = "sent" + (l ? ` lab c-${tone[labels.indexOf(l)]}` : ""); };
+  box.addEventListener("click", e => {
+    const p = e.target.closest("[data-rp]"); if(p){ pen = p.dataset.rp; $$("[data-rp]", box).forEach(b => b.setAttribute("aria-pressed", b === p)); return; }
+    const s = e.target.closest("[data-r]"); if(s){ const i = +s.dataset.r; set(i, lab[i] === pen ? "" : pen); return; }
+    if(e.target.closest("[data-rshow]")){ REF_PARTS.forEach(([, l], i) => l && set(i, l)); return; }
+    if(e.target.closest("[data-rcheck]")){
+      const t = REF_PARTS.map(([, l], i) => [l, i]).filter(([l]) => l);
+      const right = t.filter(([l, i]) => lab[i] === l).length;
+      t.forEach(([l, i]) => $(`[data-r="${i}"]`, box).classList.toggle("miss", lab[i] !== l));
+      $("[data-rfb]", box).innerHTML = right === t.length ? fb("ok", "<b>All five parts labelled.</b> Authors, year, title, journal details, then the DOI link. The journal name and volume are in italics.") : fb("no", `<b>${right} of ${t.length} right.</b> Try the ones with a red outline again.`);
+      if(right === t.length) markDone("refparts");
+    }
+  });
+  return box;
+}
+
+/* ============================================================
+   5. SENTENCE STARTERS
+   ============================================================ */
+function buildStarters(v){
+  v.innerHTML = viewHead(V("starters"));
+  let group = "all", q = "";
+  const c = card(actHead("tool", "Sentence starter bank", "Click a starter to add it to your scratchpad, then finish it with your own ideas and evidence. [Square brackets] show where your own words go. The colours match the parts of a paragraph in Anatomy of writing.", "butter") +
+    `<div class="gl-tools"><input type="search" id="stQ" placeholder="Search starters, e.g. however" aria-label="Search sentence starters"><div class="chips" data-groups></div></div>
+     <div class="bank body"><div data-bank></div>
+       <div class="pad"><div class="mini t-butter"><b>Scratchpad</b><p>Try your own introduction for the practice task. Saved in this browser.</p></div>
+         <textarea id="pad" style="margin-top:10px" placeholder="Click a starter to add it here…">${esc(S.text.pad || "")}</textarea>
+         <div class="wc"><span id="padWc"></span><span><button class="link-btn" data-copy-pad>${ico("copy")}Copy</button> <button class="link-btn" data-clear-pad>Clear</button></span></div></div></div>`);
+  const tones = {blue:"blue", green:"mint", orange:"peach", pink:"lilac", lime:"butter"};
+  const draw = () => {
+    $("[data-groups]", c).innerHTML = [["all","All"], ...STARTERS.map(g => [g[0], g[0]])].map(([k, l]) => `<button class="chip" data-g="${esc(k)}" aria-pressed="${group === k}">${esc(l)}</button>`).join("");
+    const nq = norm(q);
+    const html = STARTERS.filter(g => group === "all" || g[0] === group).map(([g, col, list]) => {
+      const items = list.filter(([sub, s]) => !nq || norm(sub + " " + s).includes(nq));
+      if(!items.length) return "";
+      return `<div class="sgroup"><h3><i class="i-${col}"></i>${esc(g)}</h3>${items.map(([sub, s]) => `<button class="starter" data-st="${esc(s)}"><span class="starter-row"><span class="sub">${esc(sub)}</span><span>${esc(s)}</span></span><span class="add">+ Add</span></button>`).join("")}</div>`;
+    }).join("");
+    $("[data-bank]", c).innerHTML = html || `<p class="empty-row">No starters match that. Try another word.</p>`;
+  };
+  const wc = () => { $("#padWc", c).textContent = `${words($("#pad", c).value)} words`; };
+  draw(); wc();
+  c.addEventListener("click", e => {
+    const g = e.target.closest("[data-g]"); if(g){ group = g.dataset.g; draw(); return; }
+    const s = e.target.closest("[data-st]");
+    if(s){ const pad = $("#pad", c); const add = s.dataset.st.replace(/\s*\(check that first person suits the task\)/, ""); pad.value = pad.value.replace(/\s*$/, "") + (pad.value.trim() ? " " : "") + add; S.text.pad = pad.value; save(); wc(); toast("Added to your scratchpad"); return; }
+    if(e.target.closest("[data-copy-pad]")){ copyText($("#pad", c).value); return; }
+    if(e.target.closest("[data-clear-pad]")){ $("#pad", c).value = ""; S.text.pad = ""; save(); wc(); }
+  });
+  c.addEventListener("input", e => { if(e.target.id === "stQ"){ q = e.target.value; draw(); } if(e.target.id === "pad"){ S.text.pad = e.target.value; save(); wc(); } });
+
+  const hedge = card(actHead("quiz", "Careful language (hedging)", "Academic writing avoids overclaiming. Choose the best way to say each one.", "butter", scoreBadge("hedge", HEDGE_Q.length)) + `<div class="body" data-s></div>`);
+  slot(hedge, "[data-s]", choiceSet("hedge", HEDGE_Q.map(([q, opts, right, why]) => ({q:`Instead of: "${q}"`, opts, right, why})), {long:true}));
+
+  const link = card(actHead("quiz", "Linking words", "Linking words show how your ideas connect. Fill each gap.", "butter", scoreBadge("link", LINK_Q.length)) +
+    `<div class="grid3 body" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${[["Add a point","also, in addition, furthermore, moreover"],["Show contrast","however, although, whereas, on the other hand"],["Show cause and effect","therefore, as a result, consequently, because of this"],["Give an example","for example, for instance, such as"],["Show sequence","first, then, next, finally"]].map(([a, b]) => `<div class="mini" style="background:var(--paper)"><b>${a}</b><p>${b}</p></div>`).join("")}</div><div class="body" data-s></div>
+     <p class="note" style="margin-top:12px">Want more? The <a href="https://www.phrasebank.manchester.ac.uk/" target="_blank" rel="noopener">Academic Phrasebank</a> (University of Manchester) has hundreds more phrases, organised by purpose.</p>`);
+  slot(link, "[data-s]", choiceSet("link", LINK_Q.map(([q, opts, right, why]) => ({q:q.replace("___", "_____"), sub:"", opts, right, why:`${opts[right]}: ${why.toLowerCase()}.`}))));
+
+  mount(v, c, hedge, link, nextCard("task", "Next: the practice task", "Put it all together, then check your draft."));
+}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+function buildGlossary(v){
+  v.innerHTML = viewHead(V("glossary"));
+  let q = "", letter = "";
+  const letters = [...new Set(GLOSSARY.map(([t]) => t[0].toUpperCase()))];
+  const c = card(`<div class="gl-tools" style="margin-top:0"><input type="search" id="glQ" placeholder="Search the glossary" aria-label="Search the glossary"><div class="az" data-az></div></div><div class="gl" data-gl aria-live="polite"></div>`);
+  const hi = (s, n) => { if(!n) return esc(s); const i = norm(s).indexOf(n); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + n.length)) + "</mark>" + esc(s.slice(i + n.length)); };
+  const draw = () => {
+    $("[data-az]", c).innerHTML = `<button data-l="" aria-pressed="${!letter}" style="width:auto;padding:0 10px">All</button>` + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => `<button data-l="${L}" aria-pressed="${letter === L}" ${letters.includes(L) ? "" : "disabled"}>${L}</button>`).join("");
+    const n = norm(q);
+    const list = GLOSSARY.filter(([t, d]) => (!letter || t[0].toUpperCase() === letter) && (!n || norm(t + " " + d).includes(n)));
+    $("[data-gl]", c).innerHTML = list.length ? list.map(([t, d]) => `<div class="term"><b>${hi(t, n)}</b><p>${hi(d, n)}</p></div>`).join("") : `<p class="empty-row">No terms match that. Try another word.</p>`;
+  };
+  draw();
+  c.addEventListener("input", e => { if(e.target.id === "glQ"){ q = e.target.value; letter = ""; draw(); } });
+  c.addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(b && !b.disabled){ letter = b.dataset.l; draw(); } });
+  const quiz = card(actHead("quiz", "Test yourself", "Read the meaning, then pick the term. Get six of eight right to complete it.", "blue") + `<div data-s></div>`);
+  slot(quiz, "[data-s]", quizRound("glossquiz", () => GLOSSARY.map(([t, d], i) => {
+    const opts = shuffle([t, ...shuffle(GLOSSARY.filter((_, k) => k !== i)).slice(0, 3).map(x => x[0])]);
+    // Hide the term itself if the meaning mentions it
+    const blank = d.replace(new RegExp(`(?<![/.\\w])${t.split(/[ /(]/)[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "ig"), "____");
+    return {q:blank, opts, right:opts.indexOf(t), why:`${t}: ${d}`};
+  }), {title:"Term"}));
+  mount(v, quiz, c);
+}
+
+/* ============================================================
+   PRACTICE TASK
+   ============================================================ */
+function buildTask(v){
+  v.innerHTML = viewHead(V("task"));
+  const panel = document.createElement("section"); panel.className = "task-panel";
+  panel.innerHTML = `<span class="tb-h">Practice task: Critical essay (1,500 words)</span><h2>Generative AI and the future of your sector</h2><p>${esc(PRACTICE_TASK)}</p><p>${esc(PRACTICE_TASK_2)}</p>
+    <div class="btns"><button class="btn-white" data-go="decode">Decode this task</button><button class="btn-line" data-go="anatomy">See an annotated example</button></div>`;
+  const why = card(`<div class="act-h"><div><h2>Why this task</h2><p>It is built like the writing you will meet across your master's study. It asks you to:</p></div></div><ul style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">${WHY_TASK.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    <h3 style="margin-top:20px;font-size:16px">A suggested plan</h3><p class="note">You don't have to follow this, but it shows how 1,500 words might divide up.</p>
+    <div style="overflow-x:auto"><table class="plan-t"><thead><tr><th>Section</th><th>About</th><th>What it does</th></tr></thead><tbody>${PLAN.map(([s, w, d]) => `<tr><td><b>${esc(s)}</b></td><td style="white-space:nowrap">${w ? w + " words" : "Not counted"}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div>`);
+  const steps = card(`<div class="act-h"><div><h2>How to use it with this series</h2></div></div><ol class="path" style="margin-top:14px">${STEPS.map(s => `<li><button data-go="${s.views[0]}" style="background:var(--paper);color:var(--ink)"><span class="num" style="background:var(--${s.tone})">${s.n}</span><span><b>${esc(s.name)}</b><small style="color:var(--ink-3)">${esc(s.sub)}</small></span><span class="st" data-step-status="${s.n}" style="background:#fff;color:var(--ink-2)">Start</span></button></li>`).join("")}</ol>`);
+  const xr = card(actHead("tool", "Draft X-ray", "Paste your draft to check its shape: word count, balance, topic sentences, citations and words that might overclaim. It runs in your browser only, and nothing is saved or sent anywhere.", "butter") +
+    `<div class="body"><textarea id="draft" rows="9" placeholder="Paste your draft here. Leave a blank line between paragraphs."></textarea>
+     <div class="opt-row"><label class="fld">Word limit<input type="number" id="limit" value="${TASK_WORDS}" min="100" step="50"></label><button class="solid-btn" data-xray>${ico("search")}X-ray my draft</button></div><div class="xray-out" data-out></div></div>`);
+  xr.addEventListener("click", e => { if(e.target.closest("[data-xray]")) xray(xr); });
+  const chk = card(actHead("check", "Check your draft", "When you have a draft, use this list to review it. These aren't marking criteria, just signs of strong academic writing.", "butter") + `<div data-s></div>`);
+  slot(chk, "[data-s]", checklist("draft", DRAFT_CHECKS, {onAll:"draftchecks"}));
+  v.append(panel, why, steps, xr, chk);
+}
+function xray(box){
+  const raw = $("#draft", box).value.replace(/\r/g, "").trim(), out = $("[data-out]", box);
+  if(!raw){ out.innerHTML = fb("no", "Paste your draft first."); return; }
+  let paras = raw.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+  if(paras.length === 1 && raw.includes("\n")) paras = raw.split(/\n/).map(p => p.trim()).filter(Boolean);
+  // Leave out a reference list at the end
+  const refAt = paras.findIndex(p => /^(references?|reference list|bibliography)\s*:?$/i.test(p));
+  const body = refAt >= 0 ? paras.slice(0, refAt) : paras;
+  const total = body.reduce((n, p) => n + words(p), 0), limit = +$("#limit", box).value || TASK_WORDS;
+  const diff = (total - limit) / limit, within = Math.abs(diff) <= .1;
+  const first = s => (s.match(/^.*?[.!?](?=\s+[A-Z“"'‘(]|\s*$)/) || [s])[0];
+  const text = body.join(" ");
+  const cites = (text.match(/\([^()]*?[A-Za-z][^()]*?\b\d{4}[a-z]?(?:,\s*pp?\.\s*[\d–-]+)?\)/g) || []).length + (text.match(/\b[A-Z][\w'’-]+(?:\s(?:et al\.|and|&)\s?(?:[A-Z][\w'’-]+)?)?\s\(\d{4}[a-z]?\)/g) || []).length;
+  const flagWords = OVERCLAIMS.map(w => [w, (text.match(new RegExp(`\\b${w}\\b`, "gi")) || []).length]).filter(([, n]) => n);
+  const iCount = (text.match(/\bI\b/g) || []).length;
+  const iShare = body.length > 2 ? words(body[0]) / total : 0, cShare = body.length > 2 ? words(body[body.length - 1]) / total : 0;
+  const pct = x => Math.round(x * 100) + "%";
+  out.innerHTML = `<div class="stats">
+      <div class="stat ${within ? "t-mint" : "t-peach"}"><b>${total.toLocaleString()}</b><span>words (${within ? "within" : diff > 0 ? "over" : "under"} 10% of ${limit.toLocaleString()})</span></div>
+      <div class="stat t-blue"><b>${body.length}</b><span>paragraphs</span></div>
+      <div class="stat ${cites >= 4 ? "t-mint" : "t-peach"}"><b>${cites}</b><span>in-text citations found</span></div>
+      <div class="stat t-butter"><b>${iCount}</b><span>uses of "I"</span></div></div>
+    ${body.length > 2 ? `<div><h3 style="font-size:16px">Balance</h3><div class="wplan"><div class="t-blue" style="flex:${Math.max(iShare, .09)}"><b>${pct(iShare)}</b>Intro</div><div class="t-mint" style="flex:${Math.max(1 - iShare - cShare, .1)}"><b>${pct(1 - iShare - cShare)}</b>Body</div><div class="t-peach" style="flex:${Math.max(cShare, .11)}"><b>${pct(cShare)}</b>Conclusion</div></div>
+      <p class="note" style="margin-top:6px">Aim for roughly 10%, 80%, 10%. ${iShare > .15 || cShare > .15 ? "Your introduction or conclusion looks long, which can mean the body is thin." : ""}</p></div>` : ""}
+    <div><h3 style="font-size:16px">Your topic sentences</h3><p class="note">The first sentence of each paragraph. Read them on their own: can you see the shape of your whole argument?</p>
+      <ol class="tslist" style="margin-top:8px">${body.map(p => `<li>${esc(first(p))} <span class="note">(${words(p)} words)</span></li>`).join("")}</ol></div>
+    <div><h3 style="font-size:16px">Words to double-check</h3>${flagWords.length ? `<p class="note">These can overclaim. Check each one is backed by evidence, or soften it (see Careful language in Sentence starters).</p><div class="flags">${flagWords.map(([w, n]) => `<span class="pill t-peach">${esc(w)} ×${n}</span>`).join("")}</div>` : `<p class="note">No common overclaiming words found.</p>`}</div>
+    <p class="note">The X-ray counts patterns, so it can miss things or count them twice. Use it as a prompt, alongside the checklist below.</p>`;
+}
+
+/* ---------- Copy ---------- */
+function copyText(t){
+  if(!t){ toast("Nothing to copy yet."); return; }
+  const done = () => toast("Copied");
+  const fallback = () => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Couldn't copy. Select the text and copy it instead."); } a.remove(); };
+  try{ navigator.clipboard.writeText(t).then(done, fallback); }catch(e){ fallback(); }
+}
+
+/* ---------- Navigation ---------- */
+const BUILD = {start:buildStart, back:buildBack, decode:buildDecode, search:buildSearch, anatomy:buildAnatomy, starters:buildStarters, glossary:buildGlossary, task:buildTask};
+function nav(){
+  const step = id => (VIEWS.find(v => v.id === id) || {}).step;
+  $("#nav").innerHTML = VIEWS.map((v, i) => `${i === 7 ? `<div class="nav-label">Keep handy</div>` : i === 1 ? `<div class="nav-label">The five steps</div>` : ""}<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span>${ACTS[v.id] ? `<i class="tick" aria-hidden="true">${ico("check", 3)}</i>` : ""}</button>`).join("");
+}
+function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){} }
+function go(id, opts = {}){
+  if(!BUILD[id]) id = "start";
+  let view = $("#view-" + id);
+  if(!view){ view = document.createElement("div"); view.className = "view"; view.id = "view-" + id; $("#main").appendChild(view); BUILD[id](view); }
+  $$(".view").forEach(v => v.classList.toggle("active", v === view));
+  $$("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if(history.replaceState) history.replaceState(null, "", "#" + id);
+  renderProgress();
+  if(!opts.initial) toTop();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const n = e.target.closest("#nav [data-view]"); if(n){ go(n.dataset.view); }
+});
+// Highlightable words and sentences work with the keyboard too
+document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest('[role="button"]'); if(t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); t.click(); } });
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+nav();
+go(location.hash.slice(1) || "start", {initial:true});
+</script>
+</body>
+</html>
