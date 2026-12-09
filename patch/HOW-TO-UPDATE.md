@@ -1,0 +1,76 @@
+# Patch, the Futures PlayLab helper
+
+Patch helps students find answers and the right page quickly. It comes in two forms, so the programme lead can choose one or use both:
+
+- **The widget:** an "Ask Patch" button in the bottom-right corner of every PlayLab page. It opens a small chat panel.
+- **The Ask Patch page** (`ask-patch/`): a full page with Patch, the chat and popular questions by topic. Embed it in Google Sites like the other pages.
+
+Patch isn't an AI. It searches what's already on the site and replies with a short answer and links to where to go next. Everything runs in the student's browser: nothing they type is saved or sent anywhere.
+
+## Where Patch's answers come from
+
+1. **Answers written for Patch**, in `patch/patch-answers.js` (`PATCH_ANSWERS`). These come first when they match.
+2. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
+   - Resources: FAQs, guides, external resources, policies and the AI prompting glossary
+   - My Journey: Where can I find…, How do I…, Who do I ask… and the people
+   - About: the courses, the three parts and the five pillars
+   - Play: the Playground tools
+   - Academic literacy: the glossary of academic terms
+   - Home: the site map
+   - Every page's sections
+3. **What's On events:** "What's on this week?" lists the next three events from `whats-on/data/events.json`.
+
+Patch remembers what it read for 6 hours, so a change to a page can take up to 6 hours to reach students who have already used Patch.
+
+## Adding or changing an answer
+
+1. Open `patch/patch-answers.js` on GitHub and click the pencil icon.
+2. Find `window.PATCH_ANSWERS` and copy an existing answer, from its `{q:` to its closing `},`.
+3. Change it:
+   - `q`: ways a student might ask. The first is shown as the answer's title. More ways help Patch match.
+   - `a`: the answer. Keep it to two or three sentences.
+   - `links`: where to go next. For a PlayLab page, use `page` and `view`, for example `{page: "resources", view: "faqs", label: "FAQs"}`. The `view` is the name after `#` in the page's address. For any other link, use `url`.
+4. Click **Commit changes**.
+
+Keep the quote marks, commas and brackets. If Patch stops appearing after an edit, a missing comma or quote mark is the usual cause: open the file's **History** to undo it.
+
+The page names for `page` are in `PATCH_PAGES`: `home`, `play`, `resources`, `whatson`, `community`, `journey`, `about`, `academic` and `ask`.
+
+## Other settings (in `PATCH_SETTINGS`)
+
+| Setting | What it does |
+|---|---|
+| `greeting` | What Patch says first |
+| `links` | `"site"` (default): links open the page on the Google Site, and the link says which section to choose. `"pages"`: links open the page itself, straight to the right section, in a new tab outside the Google Site. On the page a student is already on, Patch always jumps straight to the section. |
+| `fallback` | What Patch says, and where it sends students, when it can't find an answer |
+| `showOn` | The pages that show the widget. Leave it empty to show it on every page. For example, `showOn: ["home", "resources"]`, or `showOn: ["none"]` to switch the widget off everywhere and use only the Ask Patch page. |
+
+Also in `patch-answers.js`:
+
+- `PATCH_PAGES`: each page's Google Sites address. Add the Academic literacy and Ask Patch addresses once they have Google Sites pages.
+- `PATCH_SUGGESTIONS`: the questions shown as buttons when Patch opens.
+- `PATCH_TOPICS`: the popular questions on the Ask Patch page.
+- `PATCH_SYNONYMS`: words that mean the same thing to students, such as *referencing* and *citation*. When students use a word Patch doesn't recognise, add it to a group.
+- `PATCH_SMALLTALK`: replies to hello, thanks and so on.
+
+## Testing a question
+
+On any page with Patch, open the browser's console (F12) and type, for example:
+
+```
+PatchSearch("how do I reference")
+```
+
+It lists Patch's top matches with their scores. Patch answers when the top score is 4 or more; between 2 and 4 it offers the matches as suggestions.
+
+## Adding Patch to a new page
+
+Add this line before `</body>`, with the page's name from `PATCH_PAGES`:
+
+```html
+<script src="../patch/patch.js" data-page="resources" defer></script>
+```
+
+## Patch's pictures
+
+The frames are in `patch/images/`, made from the Patch presenter pack at 320 × 320 pixels. Patch blinks and glances around while idle, moves its mouth while it answers, smiles when it finds something and tilts its head when it isn't sure. It stays still for anyone who has reduced motion turned on.

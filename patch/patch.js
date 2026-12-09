@@ -1,0 +1,524 @@
+/* ============================================================
+   PATCH: the Futures PlayLab helper
+   Add Patch to a page with one line, before </body>:
+     <script src="../patch/patch.js" data-page="resources" defer></script>
+   data-page is the page's name in PATCH_PAGES (patch-answers.js).
+   The Ask Patch page uses data-mode="page" instead of the widget.
+   Settings and written answers are in patch-answers.js; you shouldn't
+   need to edit this file. See patch/HOW-TO-UPDATE.md.
+   ============================================================ */
+(function(){
+  "use strict";
+  const me = document.currentScript;
+  if(!me || window.__patchLoaded) return;
+  window.__patchLoaded = true;
+  const BASE = new URL(".", me.src).href;         // …/patch/
+  const ROOT = new URL("../", me.src).href;       // the repository's site root
+  const PAGE = me.dataset.page || "";
+  const MODE = me.dataset.mode || "widget";
+  const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CACHE_KEY = "patch-index-v1", CACHE_HOURS = 6;
+
+  /* ---------- Load the settings and answers, then start ---------- */
+  const s = document.createElement("script");
+  s.src = BASE + "patch-answers.js";
+  s.onload = start;
+  s.onerror = () => console.warn("Patch: couldn't load patch-answers.js");
+  document.head.appendChild(s);
+
+  let SET, PAGES;
+  function start(){
+    SET = window.PATCH_SETTINGS || {};
+    PAGES = window.PATCH_PAGES || {};
+    injectCSS();
+    if(MODE === "page") mountPage();
+    else if(!(SET.showOn || []).length || (SET.showOn || []).includes(PAGE)) mountWidget();
+  }
+
+  /* ============================================================
+     SEARCH ENGINE
+     ============================================================ */
+  const STOP = new Set(("a an the i im i'm me my we our us you your is are was were be been am to of in on for and or with at by from it its this that these those can could do does did how what what's whats which why there here please help need want get find about any some just should would will into out up so if then than as tell show know let like").split(" "));
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const flat = t => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’‘]/g, "'");
+  let SYN = new Map(), PHRASES = [];
+  function stem(w){
+    if(w.length > 5 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+    if(w.length > 5 && w.endsWith("ing")) return w.slice(0, -3);
+    if(w.length > 4 && w.endsWith("ed")) return w.slice(0, -2);
+    if(w.length > 4 && /(ses|xes|ches|shes)$/.test(w)) return w.slice(0, -2);
+    if(w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+    return w;
+  }
+  function buildSynonyms(){
+    SYN = new Map(); PHRASES = [];
+    (window.PATCH_SYNONYMS || []).forEach(group => {
+      const head = stem(flat(group[0]).replace(/[^a-z0-9]+/g, ""));
+      group.forEach(w => {
+        const f = flat(w).trim();
+        if(/\s/.test(f) || /[^a-z0-9]/.test(f.replace(/\s/g, ""))) PHRASES.push([new RegExp("\\b" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+") + "\\b", "g"), " " + head + " "]);
+        else { SYN.set(f, head); SYN.set(stem(f), head); }
+      });
+    });
+    PHRASES.sort((a, b) => b[0].source.length - a[0].source.length);
+  }
+  function tokens(text){
+    let t = " " + flat(text) + " ";
+    PHRASES.forEach(([re, rep]) => { t = t.replace(re, rep); });
+    return t.split(/[^a-z0-9]+/).filter(w => w && !STOP.has(w)).map(w => SYN.get(w) || SYN.get(stem(w)) || stem(w));
+  }
+  function edit1(a, b){   // true if a and b differ by at most one edit
+    if(Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, d = 0;
+    while(i < a.length && j < b.length){
+      if(a[i] === b[j]){ i++; j++; continue; }
+      if(++d > 1) return false;
+      if(a.length > b.length) i++; else if(b.length > a.length) j++; else { i++; j++; }
+    }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
+
+  let ENTRIES = [], IDF = new Map(), ready = null;
+  function indexEntries(list){
+    buildSynonyms();
+    ENTRIES = list.map((e, i) => {
+      const map = new Map();
+      const add = (txt, w) => tokens(txt).forEach(t => { if((map.get(t) || 0) < w) map.set(t, w); });
+      add(e.title, 3); (e.q || []).forEach(q => add(q, 3)); add(e.words || "", 2); add(e.text || "", 1);
+      return {...e, i, map, phr:(e.q || [e.title]).map(q => flat(q).replace(/[^a-z0-9 ]/g, "").trim())};
+    });
+    const df = new Map();
+    ENTRIES.forEach(e => e.map.forEach((_, t) => df.set(t, (df.get(t) || 0) + 1)));
+    IDF = new Map([...df].map(([t, n]) => [t, Math.log(1 + ENTRIES.length / n)]));
+  }
+  function search(query, n = 4){
+    const qt = [...new Set(tokens(query))];
+    const qflat = flat(query).replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+    if(!qt.length) return [];
+    const res = [];
+    for(const e of ENTRIES){
+      let sc = 0, hit = 0;
+      for(const t of qt){
+        let w = e.map.get(t) || 0, idf = IDF.get(t) || Math.log(1 + ENTRIES.length);
+        if(!w && t.length >= 5){ for(const [k, kw] of e.map){ if(k.length >= 4 && edit1(t, k)){ w = kw * .6; idf = IDF.get(k) || idf; break; } } }
+        if(w){ sc += w * idf; hit++; }
+      }
+      if(!hit) continue;
+      const cov = hit / qt.length;
+      sc = sc * (.35 + .65 * cov) * (e.boost || 1);
+      if(e.phr.some(p => p && (p === qflat || (qflat.length > 8 && p.includes(qflat))))) sc += 12;
+      res.push({e, sc, cov});
+    }
+    return res.sort((a, b) => b.sc - a.sc).slice(0, n);
+  }
+
+  /* ============================================================
+     KNOWLEDGE: written answers + the lists on each PlayLab page
+     ============================================================ */
+  function stripMd(t){ return String(t || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"); }
+  function mdLinks(t, page){ return [...String(t || "").matchAll(/\[([^\]]+)\]\(#([\w-]+)\)/g)].map(m => ({page, view:m[2], label:m[1]})); }
+  // Pull `const NAME = …;` blocks out of a page's source and evaluate them
+  function grab(src, name){
+    const m = new RegExp("(?:^|\\n)const " + name + "\\s*=\\s*").exec(src);
+    if(!m) return null;
+    let i = m.index + m[0].length, depth = 0, q = null, start = i;
+    for(; i < src.length; i++){
+      const c = src[i], n = src[i + 1];
+      if(q){ if(c === "\\"){ i++; continue; } if(c === q) q = null; continue; }
+      if(c === '"' || c === "'" || c === "`"){ q = c; continue; }
+      if(c === "/" && n === "/"){ i = src.indexOf("\n", i); if(i < 0) break; continue; }
+      if(c === "/" && n === "*"){ i = src.indexOf("*/", i + 2) + 1; continue; }
+      if(c === "[" || c === "{" || c === "(") depth++;
+      else if(c === "]" || c === "}" || c === ")") depth--;
+      else if(c === ";" && depth === 0) break;
+    }
+    return "const " + name + " = " + src.slice(start, i) + ";";
+  }
+  function evalConsts(src, names){
+    const parts = names.map(n => [n, grab(src, n)]).filter(([, c]) => c);
+    try{ return new Function(parts.map(p => p[1]).join("\n") + "\nreturn {" + parts.map(p => p[0]).join(",") + "};")(); }
+    catch(e){
+      const out = {};
+      parts.forEach(([n, c]) => { try{ out[n] = new Function(c + "\nreturn " + n + ";")(); }catch(err){} });
+      return out;
+    }
+  }
+  const viewsOf = (d, page, boost = 1.05) => (d.VIEWS || []).filter(v => v.label).map(v => ({title:`${PAGES[page] ? PAGES[page].name : page}: ${v.label}`, q:[v.label], text:v.desc || "", src:"Section", boost, links:[{page, view:v.id, label:v.label}]}));
+
+  const SOURCES = [
+    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","GUIDES","EXTERNAL","POLICIES","FAQS","PROMPTING","VIEWS"], build(d){
+      const out = viewsOf(d, "resources");
+      (d.FAQS || []).forEach(g => (g.items || []).forEach(([q, a]) => out.push({title:q, q:[q], text:stripMd(a), words:g.group, src:"FAQ", boost:1.12, links:[...mdLinks(a, "resources"), {page:"resources", view:"faqs", label:"FAQs"}]})));
+      (d.GUIDES || []).forEach(g => {
+        let l = /^https?:/.test(g.url || "") ? {url:g.url, label:"Open " + g.title} : null;
+        if(l && d.ACADEMIC_LITERACY && g.url.startsWith(d.ACADEMIC_LITERACY)) l = {page:"academic", view:(g.url.split("#")[1] || "start"), label:g.title};
+        out.push({title:g.title, text:g.summary, words:[g.topic, g.area, "guide tutorial"].join(" "), src:"Guide", boost:.95, links:[l, {page:"resources", view:"guides", label:"Guides and tutorials"}].filter(Boolean)});
+      });
+      (d.EXTERNAL || []).forEach(x => out.push({title:x.title, text:x.summary, words:[x.topic, x.source].join(" "), src:"External resource", boost:.8, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:`Open on ${x.source || "the web"}`} : null, {page:"resources", view:"external", label:"External resources"}].filter(Boolean)}));
+      (d.POLICIES || []).forEach(p => out.push({title:p.title, text:p.summary + " " + (p.points || []).join(". ") + ".", words:"policy rules guidelines", src:"Policy", boost:1, links:[/^https?:/.test(p.link || "") ? {url:p.link, label:"Read the full policy"} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
+      (d.PROMPTING || []).forEach(c => {
+        out.push({title:`AI prompting: ${c.name}`, q:["I want to " + c.outcome], text:c.intro, words:"ai prompt prompting", src:"AI prompting", boost:.9, links:[{page:"resources", view:"prompting", label:"AI prompting"}]});
+        (c.terms || []).forEach(([t, m, ex]) => out.push({title:t, q:["what is " + t], text:`${m} Try saying: "${ex}"`, words:"ai prompt " + c.outcome, src:"AI prompting term", boost:.72, links:[{page:"resources", view:"prompting", label:"AI prompting"}]}));
+      });
+      return out;
+    }},
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","VIEWS"], build(d){
+      const out = viewsOf(d, "journey", 1.1);
+      const link = (v, label) => !v || v === "#" ? null : String(v).startsWith("#") ? {page:"journey", view:v.slice(1), label} : /^https?:/.test(v) ? {url:v, label} : null;
+      (d.FIND || []).forEach(c => (c.items || []).forEach(([t, where, to]) => out.push({title:t, text:`${t}: ${where}.`, words:c.cat + " where find", src:"Where can I find…", boost:1, links:[link(to, where), {page:"journey", view:"find", label:"Where can I find…"}].filter(Boolean)})));
+      (d.HOW || []).forEach(h => out.push({title:h.t, q:["how do I " + h.t], text:[h.intro, h.use, h.approaches ? "Try: " + h.approaches.join(", ") + "." : "", h.tools ? "Tools: " + h.tools.join(", ") + "." : ""].join(" "), src:"How do I…", boost:.95, links:[{page:"journey", view:"how", label:"How do I…"}]}));
+      (d.ROUTES || []).forEach(r => {
+        const p = (d.PEOPLE || []).find(x => x.id === r.to);
+        out.push({title:r.label, q:["who do I ask about " + r.label], text:r.why + (p ? ` Ask ${p.name} (${p.role}).` : ""), words:"who ask contact", src:"Who do I ask…", boost:1.1, links:[{page:"journey", view:"who", label:"Who do I ask…"}]});
+      });
+      (d.PEOPLE || []).forEach(p => out.push({title:`${p.name}, ${p.role}`, q:["who is " + p.name], text:`${p.name} is the ${p.role}. ${p.name.split(" ")[0]} helps with: ${(p.helps || []).join("; ").toLowerCase()}.`, words:"who contact people staff", src:"People", boost:1, links:[{page:"journey", view:"who", label:"Who do I ask…"}]}));
+      return out;
+    }},
+    {page:"about", file:"about/index.html", consts:["COURSES","PILLARS","PARTS","VIEWS"], build(d){
+      const out = viewsOf(d, "about");
+      Object.entries(d.COURSES || {}).forEach(([code, name]) => out.push({title:`${code}: ${name}`, q:[code, name], text:`${code} is ${name}, one of the courses in the Master of Technological Futures.`, words:"course paper", src:"Course", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
+      (d.PARTS || []).forEach(p => out.push({title:`Part ${p.n}: ${p.name}`, q:["part " + p.n, p.name], text:`${p.q || ""} ${p.purpose || ""} ${p.credits ? `(${p.credits} credits, ${p.weeks} weeks)` : ""}`, words:"programme part mtf", src:"The MTF programme", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
+      (d.PILLARS || []).forEach(p => out.push({title:`Pillar ${p.n}: ${p.name}`, q:[p.name], text:`${p.q} ${(p.scope || []).join(", ")}.`, words:"pillar", src:"Five pillars", boost:.95, links:[{page:"about", view:"pillars", label:"Five pillars"}]}));
+      return out;
+    }},
+    {page:"play", file:"play/index.html", consts:["THEMES","TOOLS","VIEWS"], build(d){
+      const out = viewsOf(d, "play");
+      (d.TOOLS || []).forEach(t => out.push({title:t.name, q:["what is " + t.name], text:`${t.tagline} ${t.about}`, words:"tool playground experiment " + (t.theme || ""), src:"Playground tool", boost:1, links:[{page:"play", view:"tool-" + t.id, label:t.name}]}));
+      return out;
+    }},
+    {page:"whatson", file:"whats-on/index.html", consts:["VIEWS"], build:d => viewsOf(d, "whatson", 1.1)},
+    {page:"academic", file:"academic-literacy/index.html", consts:["GLOSSARY","VIEWS"], build(d){
+      const out = viewsOf(d, "academic", 1.05);
+      (d.GLOSSARY || []).forEach(([t, m]) => out.push({title:t, q:["what is " + t, "what does " + t + " mean"], text:m, words:"academic term glossary", src:"Glossary", boost:.85, links:[{page:"academic", view:"glossary", label:"Glossary of academic terms"}]}));
+      return out;
+    }},
+    {page:"home", file:"home/index.html", consts:["SITEMAP"], build(d){
+      const id = p => ({myjourney:"journey"})[p] || p;
+      return (d.SITEMAP || []).flatMap(g => (g.sections || []).map(sct => ({title:`${(PAGES[id(g.page)] || {name:g.page}).name}: ${sct.label}`, q:[sct.label], text:`${sct.label} is on the ${(PAGES[id(g.page)] || {name:g.page}).name} page.`, words:sct.words || "", src:"Site map", boost:.8, links:[{page:id(g.page), label:sct.label}]})));
+    }}
+  ];
+  function written(){
+    return (window.PATCH_ANSWERS || []).map(a => ({title:a.q[0], q:a.q, text:a.a, words:a.words || "", links:a.links || [], special:a.special, src:"Patch", boost:1.25}));
+  }
+  async function loadKnowledge(){
+    let cached = null;
+    try{ const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if(c && Date.now() - c.t < CACHE_HOURS * 36e5) cached = c.entries; }catch(e){}
+    let fromPages = cached;
+    if(!fromPages){
+      const lists = await Promise.all(SOURCES.map(async sr => {
+        try{
+          const r = await fetch(ROOT + sr.file, {cache:"no-cache"});
+          if(!r.ok) return [];
+          return sr.build(evalConsts(await r.text(), sr.consts)).map(e => ({...e, page:sr.page}));
+        }catch(e){ return []; }
+      }));
+      fromPages = lists.flat().map(({title, q, text, words, links, src, boost}) => ({title, q, text, words, links, src, boost}));
+      if(fromPages.length){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), entries:fromPages})); }catch(e){} }
+    }
+    indexEntries([...written(), ...fromPages]);
+  }
+  function whenReady(){ if(!ready) ready = loadKnowledge(); return ready; }
+
+  async function upcomingEvents(){
+    try{
+      const r = await fetch(ROOT + "whats-on/data/events.json", {cache:"no-cache"});
+      if(!r.ok) return [];
+      const d = await r.json(), now = new Date();
+      return (d.events || []).filter(e => e && e.start && new Date(e.end || e.start) >= now).sort((a, b) => new Date(a.start) - new Date(b.start)).slice(0, 3);
+    }catch(e){ return []; }
+  }
+  function fmtEvent(e){
+    const o = {timeZone:"Pacific/Auckland"};
+    const d = new Date(e.allDay ? e.start + "T12:00:00" : e.start);
+    const day = d.toLocaleDateString("en-NZ", {...o, weekday:"short", day:"numeric", month:"short"});
+    const time = e.allDay ? "all day" : d.toLocaleTimeString("en-NZ", {...o, hour:"numeric", minute:"2-digit"}).replace(" ", "").toLowerCase();
+    return `${day}, ${time}`;
+  }
+
+  /* ---------- Links ---------- */
+  function resolve(l){
+    if(l.url) return {href:l.url, target:"_blank", label:l.label || "Open link", ext:true};
+    const p = PAGES[l.page]; if(!p) return null;
+    const title = l.label || p.name;
+    if(l.page === PAGE && typeof window.go === "function"){
+      let view = l.view;
+      // A site-map link has no section name: find the section on this page by its label
+      if(!view && l.label){ try{ const v = (typeof VIEWS !== "undefined" ? VIEWS : []).find(x => flat(x.label) === flat(l.label)); if(v) view = v.id; }catch(e){} }
+      return {href:"#" + (view || ""), label:title, here:true, view:view || "", where:"On this page"};
+    }
+    const useSite = SET.links !== "pages" && p.site;
+    const href = useSite ? p.site : ROOT + p.path + (l.view ? "#" + l.view : "");
+    return {href, target:EMBEDDED ? "_blank" : "_self", label:title, hint:title === p.name ? "Opens the page" : `On the ${p.name} page`};
+  }
+
+  /* ============================================================
+     PATCH'S FACE
+     ============================================================ */
+  const FRAMES = ["idle","blink","half-blink","smile","look-left","look-right","head-tilt","nod","speak-open","speak-closed","speak-round","speak-wide"];
+  const img = f => BASE + "images/" + f + ".webp";
+  let preloaded = false;
+  function preload(){ if(preloaded) return; preloaded = true; FRAMES.forEach(f => { const i = new Image(); i.src = img(f); }); }
+  function Face(el){
+    let timer = null, mode = "idle", tok = 0;
+    const set = f => { el.src = img(f); };
+    const later = (fn, ms) => { const t = tok; timer = setTimeout(() => { if(t === tok) fn(); }, ms); };
+    const stop = () => { tok++; clearTimeout(timer); };
+    function idle(){
+      stop(); mode = "idle"; set("idle"); if(REDUCED) return;
+      const loop = () => later(() => {
+        const r = Math.random();
+        if(r < .72){ set("half-blink"); later(() => { set("blink"); later(() => { set("half-blink"); later(() => { set("idle"); loop(); }, 60); }, 110); }, 60); }
+        else { set(r < .86 ? "look-left" : "look-right"); later(() => { set("idle"); loop(); }, 900); }
+      }, 2200 + Math.random() * 3200);
+      loop();
+    }
+    function think(){
+      stop(); mode = "think"; if(REDUCED){ set("look-right"); return; }
+      let k = 0; const loop = () => { set(k++ % 2 ? "look-left" : "look-right"); later(loop, 380); }; loop();
+    }
+    function speak(ms, end = "smile"){
+      stop(); mode = "speak";
+      if(REDUCED){ set(end); later(idle, 1800); return; }
+      const seq = ["speak-open","speak-round","speak-closed","speak-wide","speak-open","speak-closed"]; let k = 0;
+      const t0 = Date.now();
+      const loop = () => { if(Date.now() - t0 > ms){ set(end); later(idle, 1600); return; } set(seq[k++ % seq.length]); later(loop, 110); };
+      loop();
+    }
+    function show(f, ms = 1600){ stop(); set(f); if(ms) later(idle, ms); }
+    return {idle, think, speak, show};
+  }
+
+  /* ============================================================
+     CHAT
+     ============================================================ */
+  function createChat(root, face, {onNav} = {}){
+    root.innerHTML = `<div class="px-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="px-form" autocomplete="off"><label class="px-sr" for="px-q-${root.dataset.k}">Ask ${esc(SET.name || "Patch")} a question</label>
+        <input id="px-q-${root.dataset.k}" class="px-input" type="text" placeholder="Ask a question…" maxlength="200">
+        <button class="px-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
+    const log = root.querySelector(".px-log"), form = root.querySelector(".px-form"), input = root.querySelector(".px-input");
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    const bubble = (who, html) => { const d = document.createElement("div"); d.className = "px-msg px-" + who; d.innerHTML = html; log.appendChild(d); scroll(); return d; };
+    const chips = (list, cls = "") => `<div class="px-chips ${cls}">${list.map(t => `<button type="button" class="px-chip" data-ask="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+    const linkHTML = links => {
+      const seen = new Set();
+      return links.map(resolve).filter(r => r && !seen.has(r.href + r.label) && seen.add(r.href + r.label)).map(r => r.here
+        ? `<a class="px-link" href="${esc(r.href)}" data-here="${esc(r.view || "")}"><span>${esc(r.label)}</span><small>${esc(r.where)}</small><i aria-hidden="true">→</i></a>`
+        : `<a class="px-link" href="${esc(r.href)}" target="${r.target}" rel="noopener"><span>${esc(r.label)}</span>${r.hint ? `<small>${esc(r.hint)}</small>` : r.ext ? `<small>Opens in a new tab</small>` : ""}<i aria-hidden="true">${r.ext ? "↗" : "→"}</i></a>`).join("");
+    };
+    async function type(el, text){
+      if(REDUCED){ el.textContent = text; return; }
+      const words = text.split(" "), step = Math.max(18, Math.min(45, 1400 / words.length));
+      for(let i = 0; i < words.length; i++){ el.textContent = words.slice(0, i + 1).join(" "); if(i % 4 === 0) scroll(); await new Promise(r => setTimeout(r, step)); }
+    }
+    async function say(text, {links = [], extra = "", after = "", mood = "smile"} = {}){
+      const b = bubble("bot", `<p class="px-text"></p>`);
+      face && face.speak(Math.min(2200, 300 + text.split(" ").length * 45), mood);
+      await type(b.querySelector(".px-text"), text);
+      if(extra) b.insertAdjacentHTML("beforeend", extra);
+      if(links.length) b.insertAdjacentHTML("beforeend", `<div class="px-links">${linkHTML(links)}</div>`);
+      if(after) b.insertAdjacentHTML("beforeend", after);
+      scroll();
+    }
+    function small(q){
+      const f = flat(q).replace(/[^a-z' ]/g, "").trim();
+      return (window.PATCH_SMALLTALK || []).find(s => s.q.some(p => f === flat(p) || (f.split(" ").length <= 4 && f.startsWith(flat(p) + " "))));
+    }
+    async function answer(e, alts){
+      let extra = "";
+      if(e.special === "events"){
+        const ev = await upcomingEvents();
+        extra = ev.length ? `<ul class="px-events">${ev.map(x => `<li><b>${esc(x.title)}</b><span>${esc(fmtEvent(x))}</span></li>`).join("")}</ul>` : "";
+      }
+      const also = alts.length ? `<div class="px-also"><span>You might also mean</span>${chips(alts.map(a => a.e.title), "px-alt")}</div>` : "";
+      await say(e.text, {links:e.links || [], extra, after:also});
+    }
+    async function ask(q){
+      q = q.trim(); if(!q) return;
+      bubble("me", `<p>${esc(q)}</p>`);
+      input.value = "";
+      const st = small(q);
+      if(st){ await say(st.a, {mood:"smile"}); return; }
+      face && face.think();
+      const typing = bubble("bot px-typing", `<span></span><span></span><span></span>`);
+      await Promise.all([whenReady(), new Promise(r => setTimeout(r, REDUCED ? 0 : 450))]);
+      typing.remove();
+      const res = search(q, 4);
+      const best = res[0];
+      if(best && best.sc >= 4 && best.cov >= .5){
+        const alts = res.slice(1).filter(r => r.sc >= Math.max(3, best.sc * .55) && r.e.title !== best.e.title).slice(0, 2);
+        await answer(best.e, alts);
+      } else if(best && best.sc >= 2){
+        face && face.show("head-tilt", 0);
+        await say("I'm not completely sure, but one of these might help:", {mood:"head-tilt", after:chips(res.filter(r => r.sc >= 2).slice(0, 3).map(r => r.e.title), "px-alt")});
+      } else {
+        const fb = SET.fallback || {};
+        await say(fb.text || "I couldn't find an answer to that.", {links:fb.links || [], mood:"head-tilt"});
+      }
+    }
+    // Clicking a suggestion asks it; picking an alternative shows that exact answer
+    root.addEventListener("click", async ev => {
+      const c = ev.target.closest("[data-ask]");
+      if(c){
+        if(c.closest(".px-alt")){ await whenReady(); const e = ENTRIES.find(x => x.title === c.dataset.ask); if(e){ bubble("me", `<p>${esc(e.title)}</p>`); await answer(e, []); return; } }
+        ask(c.dataset.ask); return;
+      }
+      const here = ev.target.closest("[data-here]");
+      if(here){ ev.preventDefault(); window.go(here.dataset.here); onNav && onNav(); }
+    });
+    form.addEventListener("submit", ev => { ev.preventDefault(); ask(input.value); });
+    return {
+      greet(){ say(SET.greeting || "Kia ora! What can I help you find?", {after:chips(window.PATCH_SUGGESTIONS || [])}); },
+      ask, focus(){ input.focus({preventScroll:true}); }
+    };
+  }
+
+  /* ============================================================
+     WIDGET
+     ============================================================ */
+  function mountWidget(){
+    const wrap = document.createElement("div");
+    wrap.className = "px-widget";
+    wrap.innerHTML = `
+      <button class="px-launch" type="button" aria-expanded="false" aria-controls="px-panel"><span class="px-ava"><img src="${img("idle")}" alt=""></span><span class="px-launch-txt">Ask ${esc(SET.name || "Patch")}</span></button>
+      <section class="px-panel" id="px-panel" role="dialog" aria-label="Ask ${esc(SET.name || "Patch")}" hidden>
+        <header class="px-head"><span class="px-ava big"><img alt="" data-face></span><div><b>${esc(SET.name || "Patch")}</b><small>${esc(SET.tagline || "")}</small></div>
+          <button class="px-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+        <div class="px-chat" data-k="w"></div>
+        <p class="px-foot">${esc(SET.name || "Patch")} searches this site to point you in the right direction. It's not an AI and doesn't keep what you type.</p>
+      </section>`;
+    document.body.appendChild(wrap);
+    const launch = wrap.querySelector(".px-launch"), panel = wrap.querySelector(".px-panel");
+    const smallFace = Face(launch.querySelector("img")), face = Face(panel.querySelector("[data-face]"));
+    smallFace.idle();
+    let chat = null;
+    const open = o => {
+      panel.hidden = !o; launch.setAttribute("aria-expanded", String(o)); wrap.classList.toggle("open", o);
+      if(o){
+        preload(); whenReady();
+        if(!chat){ chat = createChat(panel.querySelector(".px-chat"), face, {onNav:() => { if(matchMedia("(max-width:600px)").matches) open(false); }}); face.idle(); chat.greet(); }
+        setTimeout(() => chat.focus(), 50);
+      } else launch.focus({preventScroll:true});
+    };
+    launch.addEventListener("click", () => open(panel.hidden));
+    launch.addEventListener("mouseenter", () => { preload(); whenReady(); }, {once:true});
+    wrap.querySelector(".px-close").addEventListener("click", () => open(false));
+    document.addEventListener("keydown", e => { if(e.key === "Escape" && !panel.hidden) open(false); });
+  }
+
+  /* ============================================================
+     ASK PATCH PAGE
+     ============================================================ */
+  function mountPage(){
+    const root = document.getElementById("patchPage"); if(!root) return;
+    root.innerHTML = `
+      <section class="pp-hero">
+        <div class="pp-char"><img alt="${esc(SET.name || "Patch")}, a friendly robot with a screen for a face" data-face></div>
+        <div class="pp-intro"><h1>Ask ${esc(SET.name || "Patch")}</h1><p>${esc(SET.greeting || "")}</p>
+          <p class="pp-note">${esc(SET.name || "Patch")} searches the Futures PlayLab site, including the FAQs, guides, tools, course information and glossaries, and points you to the right place. It's not an AI, and nothing you type is saved or sent anywhere.</p></div>
+      </section>
+      <section class="pp-main"><div class="pp-chat px-chat" data-k="p"></div>
+        <aside class="pp-topics"><h2>Popular questions</h2>${(window.PATCH_TOPICS || []).map(t => `<details class="pp-topic t-${esc(t.tone || "blue")}"><summary>${esc(t.title)}</summary><div class="px-chips">${t.questions.map(q => `<button type="button" class="px-chip" data-ask="${esc(q)}">${esc(q)}</button>`).join("")}</div></details>`).join("")}</aside>
+      </section>`;
+    const face = Face(root.querySelector("[data-face]"));
+    preload(); face.idle(); whenReady();
+    const chat = createChat(root.querySelector(".pp-chat"), face);
+    chat.greet();
+    root.querySelector(".pp-topics").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if(b){ chat.ask(b.dataset.ask); if(matchMedia("(max-width:900px)").matches) root.querySelector(".pp-chat").scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"}); } });
+    const first = root.querySelector(".pp-topic"); if(first) first.open = true;
+  }
+
+  /* ============================================================
+     STYLES
+     ============================================================ */
+  function injectCSS(){
+    const css = `
+.px-widget{--px-ink:#000;--px-blue:#2A62C9;--px-soft:#DCE6FA;--px-paper:#F3F3F3;--px-line:#E3E3E3;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;position:fixed;right:18px;bottom:18px;z-index:900;color:#000}
+.px-launch{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:#000;color:#fff;border-radius:999px;padding:6px 18px 6px 6px;font:inherit;font-weight:700;font-size:15px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .15s ease}
+.px-launch:hover{transform:translateY(-2px)}
+.px-launch:focus-visible{outline:3px solid #4C85ED;outline-offset:3px}
+.px-ava{width:52px;height:52px;border-radius:50%;background:#F0F0A8;overflow:hidden;display:block;flex:none;position:relative}
+.px-ava img{position:absolute;width:175%;left:-37.5%;top:-6%;max-width:none}
+.px-ava.big{width:58px;height:58px;background:#fff}
+.px-widget.open .px-launch-txt{display:none}
+.px-widget.open .px-launch{padding:6px}
+.px-panel{position:absolute;right:0;bottom:76px;width:390px;max-width:calc(100vw - 36px);height:min(620px,calc(100vh - 110px));background:#fff;border-radius:22px;box-shadow:0 30px 70px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.px-panel[hidden]{display:none}
+.px-head{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--px-blue);color:#fff}
+.px-head b{display:block;font-size:17px;font-family:"Bricolage Grotesque","Figtree",sans-serif}
+.px-head small{opacity:.85;font-size:12.5px}
+.px-close{margin-left:auto;border:0;background:rgba(255,255,255,.16);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.px-close svg{width:18px;height:18px}
+.px-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.px-chat{flex:1;display:flex;flex-direction:column;min-height:0}
+.px-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F7F7F7}
+.px-msg{max-width:92%;border-radius:16px;padding:10px 13px;font-size:14.5px;line-height:1.5}
+.px-msg p{margin:0}
+.px-bot{background:#fff;align-self:flex-start;border-bottom-left-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 0 0 1px #EBEBEB}
+.px-me{background:#000;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.px-typing{display:flex;gap:4px;padding:13px 14px}
+.px-typing span{width:7px;height:7px;border-radius:50%;background:#B5B5B5;animation:pxdot 1s infinite}
+.px-typing span:nth-child(2){animation-delay:.15s}.px-typing span:nth-child(3){animation-delay:.3s}
+@keyframes pxdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.px-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.px-link{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-decoration:none;color:#2A62C9;background:#DCE6FA;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.3}
+.px-link:hover{background:#C9D8F7}
+.px-link:focus-visible{outline:3px solid #4C85ED;outline-offset:2px}
+.px-link small{grid-column:1;font-weight:500;font-size:12px;color:#1D4F99}
+.px-link i{grid-column:2;grid-row:1 / span 2;font-style:normal;font-size:16px}
+.px-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.px-chip{border:1.5px solid #E3E3E3;background:#fff;color:#4A4A4A;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.px-chip:hover{border-color:#4C85ED;color:#2A62C9}
+.px-chip:focus-visible{outline:3px solid #4C85ED;outline-offset:2px}
+.px-also{margin-top:10px;padding-top:8px;border-top:1px solid #EFEFEF}
+.px-also > span{font-size:12px;font-weight:700;color:#6B6B6B}
+.px-also .px-chips{margin-top:6px}
+.px-events{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.px-events li{background:#F3F3F3;border-radius:10px;padding:8px 10px;font-size:13.5px}
+.px-events b{display:block}
+.px-events span{color:#6B6B6B;font-size:12.5px}
+.px-form{display:flex;gap:8px;padding:10px;border-top:1px solid #EEE;background:#fff}
+.px-input{flex:1;min-width:0;border:1.5px solid #E3E3E3;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;color:#000;background:#fff}
+.px-input:focus{outline:none;border-color:#4C85ED;box-shadow:0 0 0 3px #DCE6FA}
+.px-send{border:0;background:#2A62C9;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+.px-send:hover{background:#1F4FA8}
+.px-send svg{width:20px;height:20px}
+.px-send:focus-visible{outline:3px solid #4C85ED;outline-offset:2px}
+.px-foot{margin:0;padding:6px 14px 10px;font-size:11.5px;color:#6B6B6B;background:#fff;line-height:1.35}
+.px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width:600px){
+  .px-widget{right:12px;bottom:12px}
+  .px-launch-txt{display:none}.px-launch{padding:5px}
+  .px-panel{position:fixed;inset:0;width:auto;max-width:none;height:auto;border-radius:0}
+  .px-widget.open .px-launch{display:none}
+}
+@media (prefers-reduced-motion:reduce){.px-launch{transition:none}.px-typing span{animation:none}}
+/* Ask Patch page */
+#patchPage{display:flex;flex-direction:column;gap:18px}
+.pp-hero{background:#000;color:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+.pp-char{background:#F0F0A8;border-radius:24px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pp-char img{width:100%;height:100%;object-fit:contain;display:block}
+.pp-intro h1{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0}
+.pp-intro p{color:rgba(255,255,255,.85);font-size:clamp(15.5px,1.1vw,18px);margin:14px 0 0;max-width:60ch}
+.pp-intro .pp-note{font-size:13.5px;color:rgba(255,255,255,.6)}
+.pp-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.pp-chat{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -12px rgba(42,98,201,.18);height:min(640px,calc(100vh - 60px));position:sticky;top:18px}
+.pp-chat .px-log{padding:18px}
+.pp-chat .px-msg{font-size:15.5px;max-width:86%}
+.pp-topics{background:#fff;border-radius:20px;padding:20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -12px rgba(42,98,201,.18)}
+.pp-topics h2{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-size:19px;margin:0 0 12px}
+.pp-topic{border-radius:14px;margin-top:8px;padding:2px 14px 12px}
+.pp-topic summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 0 2px;list-style:none;display:flex;justify-content:space-between}
+.pp-topic summary::after{content:"+";font-size:18px;line-height:1}
+.pp-topic[open] summary::after{content:"–"}
+.pp-topic summary::-webkit-details-marker{display:none}
+.pp-topic .px-chip{background:rgba(255,255,255,.85);border-color:transparent;color:#000}
+@media (max-width:900px){.pp-main{grid-template-columns:1fr}.pp-chat{position:static;height:560px}.pp-hero{grid-template-columns:1fr;text-align:left}.pp-char{max-width:200px}}
+`;
+    const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  }
+
+  // For testing in the browser console: PatchSearch("how do I reference")
+  window.PatchSearch = async q => { await whenReady(); return search(q, 5).map(r => [Math.round(r.sc * 10) / 10, Math.round(r.cov * 100) + "%", r.e.title, r.e.src]); };
+})();

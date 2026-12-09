@@ -11,6 +11,7 @@ Interactive pages for the Futures PlayLab Google Site (Master of Technological F
 | Resources | `resources/` | `https://YOUR-USERNAME.github.io/playlab-pages/resources/` |
 | Home | `home/` | `https://YOUR-USERNAME.github.io/playlab-pages/home/` |
 | Play | `play/` | `https://YOUR-USERNAME.github.io/playlab-pages/play/` |
+| Ask Patch | `ask-patch/` | `https://YOUR-USERNAME.github.io/playlab-pages/ask-patch/` |
 | Academic literacy | `academic-literacy/` | `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/` |
 
 ## Updating a page
@@ -38,6 +39,11 @@ Guides, external resources, policies and FAQs are lists in `resources/index.html
 ## Academic literacy
 
 An interactive version of the academyEX Academic literacy series: activities for Back to study, Decode a task, Search smarter, Anatomy of academic writing and the Sentence starter bank, plus the glossary and practice task. The original handouts and slides are in `academic-literacy/files/` for download. The Resources page links to it from Guides and tutorials > Academic skills. Step-by-step instructions: [`academic-literacy/HOW-TO-UPDATE.md`](academic-literacy/HOW-TO-UPDATE.md).
+
+
+## Patch
+
+Patch is a helper that answers students' questions and links them to the right place. It's an "Ask Patch" button on every page and a full Ask Patch page (`ask-patch/`). It reads the FAQs, guides, course information and glossaries from the other pages, plus answers written for it in `patch/patch-answers.js`. Step-by-step instructions: [`patch/HOW-TO-UPDATE.md`](patch/HOW-TO-UPDATE.md).
 
 
 ## Home
