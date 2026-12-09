@@ -52,6 +52,16 @@ If you change the practice task, update `TASK_SEGS` too. It's the same task spli
 
 To add a new file, upload it, then add a line to `const FILES` in `index.html` with its title, type (`"PDF"` or `"PPTX"`), file name and the section it belongs to.
 
+## Pictures
+
+- **Slides:** each section shows its slides in a slide viewer, with the presenter's notes. The pictures are in `academic-literacy/images/slides/`, one folder per deck, named `s-01.jpg`, `s-02.jpg` and so on. The notes are in `const DECKS`, one per slide, in order. If you change a deck, export its slides as pictures (in PowerPoint: **File → Export → JPEG**), rename them to match, upload them over the old ones and update the notes. `const SLIDES_IN` says which slides each section shows.
+- **Handout previews:** the first page of each PDF, in `academic-literacy/images/handouts/`.
+- **Card pictures on the Resources page:** screenshots of each section, in `academic-literacy/images/covers/`. Replace one by uploading a new picture with the same name (16:9, about 800 × 450 pixels).
+
+## Back to Resources
+
+The **Back to Resources** button and the link at the top of Start here go to the address in `resourcesPage` in `SETTINGS`, near the top of the CONTENT section. Inside the Google Site they open in a new tab, because an embedded page can't change the page around it.
+
 ## Where it's linked from
 
 The Resources page lists each section under **Guides and tutorials → Academic skills**, topic *Academic literacy*. The links are in `resources/index.html`: search for `ACADEMIC_LITERACY`. If you give the page its own Google Sites page, paste that page's address into `ACADEMIC_LITERACY` so the links open inside the site.
