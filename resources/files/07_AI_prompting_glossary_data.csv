@@ -1,0 +1,115 @@
+﻿Section number,Section,I want to…,Term,What it does,Try saying,Start here
+1,Prompt foundations,get a useful first answer,Role (persona),Tells the AI which expertise and point of view to draw on.,Act as an experienced policy analyst in Aotearoa New Zealand.,Yes
+1,Prompt foundations,get a useful first answer,Context,"Background the AI can’t know: your situation, organisation, purpose.",We are a 40-person community health provider in Northland.,Yes
+1,Prompt foundations,get a useful first answer,Task,"The specific job, led by a clear verb.",Summarise… / Draft… / Compare… / Critique…,Yes
+1,Prompt foundations,get a useful first answer,Audience,"Who the output is for, which shapes tone and detail.",for a board of non-specialists,Yes
+1,Prompt foundations,get a useful first answer,Constraints,Limits the answer must respect.,"Under 200 words, no jargon, NZ English spelling.",Yes
+1,Prompt foundations,get a useful first answer,Output format,The shape you want the answer in.,Give it as a table with three columns.,Yes
+1,Prompt foundations,get a useful first answer,Examples (few-shot),One or more samples of what good looks like.,Here are two examples of the style I want: …,
+1,Prompt foundations,get a useful first answer,Success criteria,"How you will judge the answer, so the AI can aim for it.",A good answer names two risks and a fix for each.,
+1,Prompt foundations,get a useful first answer,Clarifying questions,Lets the AI fill gaps before it starts.,"Before you begin, ask me up to three questions.",
+1,Prompt foundations,get a useful first answer,Step by step,"Asks for reasoning in stages, which helps with complex problems.","Work through this step by step, then give your recommendation.",
+1,Prompt foundations,get a useful first answer,Delimiters,Marks that show where pasted text starts and ends.,Summarise the text between the ### marks.,
+1,Prompt foundations,get a useful first answer,Iterate (refine),Improve a draft with targeted changes instead of starting again.,"Keep the structure, but make paragraph two more concise.",
+2,Tone and voice,sound right for my reader,Formal,Professional and polished; no slang or contractions.,Use a formal tone suitable for a government submission.,Yes
+2,Tone and voice,sound right for my reader,Conversational,"Friendly and natural, like speaking to someone.","Write in a warm, conversational tone.",Yes
+2,Tone and voice,sound right for my reader,Persuasive,"Aims to convince, with strong reasons and a call to action.","Make a persuasive case for funding, ending with a clear ask.",Yes
+2,Tone and voice,sound right for my reader,Neutral (objective),"Balanced, without taking a side.","Present both sides neutrally, without a recommendation.",Yes
+2,Tone and voice,sound right for my reader,Empathetic,Acknowledges the reader’s feelings and situation.,Use an empathetic tone; the reader has just had bad news.,Yes
+2,Tone and voice,sound right for my reader,Authoritative,"Confident and expert, without hedging.","Write with an authoritative, expert voice.",
+2,Tone and voice,sound right for my reader,Register,The overall level of formality for a setting.,Match the register of an internal staff newsletter.,
+2,Tone and voice,sound right for my reader,Active voice,"The doer comes first, so sentences are direct (“The team made…”).",Use active voice throughout.,Yes
+2,Tone and voice,sound right for my reader,"First, second or third person","Writing as I/we, you, or he/she/they.","Write in second person, speaking directly to the reader.",
+2,Tone and voice,sound right for my reader,Hedged,"Careful about certainty: may, suggests, likely.",Use hedged language where the evidence is limited.,
+2,Tone and voice,sound right for my reader,NZ English,"New Zealand spelling and usage, with te reo Māori macrons.",Use NZ English spelling and correct macrons for te reo Māori.,
+3,Audience and readability,make it easy to understand,Plain language,"Everyday words, short sentences, clear structure.",Rewrite this in plain language.,Yes
+3,Audience and readability,make it easy to understand,Reading age,Sets how complex the vocabulary and sentences are.,Write for a reading age of 12.,Yes
+3,Audience and readability,make it easy to understand,Lay audience,Readers with no specialist knowledge.,Explain this for a lay audience.,Yes
+3,Audience and readability,make it easy to understand,Technical audience,"Readers who know the field, so detail and terms are welcome.",Write for a technical audience of data engineers.,
+3,Audience and readability,make it easy to understand,Jargon-free,"No specialist terms, or each one defined on first use.","Avoid jargon, or define each technical term the first time.",Yes
+3,Audience and readability,make it easy to understand,Analogy,Explains a new idea by comparing it to a familiar one.,Explain blockchain using an everyday analogy.,Yes
+3,Audience and readability,make it easy to understand,Worked example,Shows an idea applied step by step to a real case.,Include a worked example from a small business.,Yes
+3,Audience and readability,make it easy to understand,Explain like I’m new to this,"Asks for basics first, with no assumed knowledge.",Explain machine learning like I’m new to this.,
+3,Audience and readability,make it easy to understand,Glossary,A short list of key terms with meanings.,Add a short glossary of key terms at the end.,
+3,Audience and readability,make it easy to understand,Alt text,A text description of an image for people using screen readers.,Write alt text for this chart in under 125 characters.,
+4,Structure and format,shape the output,Bullet points,"Short, separate points with no set order.",List the key risks as bullet points.,Yes
+4,Structure and format,shape the output,Numbered steps,"Points in a set order, such as instructions.",Give the process as numbered steps.,
+4,Structure and format,shape the output,Table,Rows and columns for comparing items on the same features.,"Make a table with columns for option, cost and risk.",Yes
+4,Structure and format,shape the output,Headings,Labelled sections that make longer text easy to scan.,Use headings for each section.,
+4,Structure and format,shape the output,Executive summary,"The key points and decision first, for busy readers.",Start with a three-sentence executive summary.,Yes
+4,Structure and format,shape the output,TL;DR,A one-line summary at the very top (too long; didn’t read).,Begin with a one-line TL;DR.,
+4,Structure and format,shape the output,Inverted pyramid,"Most important information first, details after.",Structure it as an inverted pyramid.,Yes
+4,Structure and format,shape the output,Word or character limit,A precise length the output must fit.,Exactly 100 words. / Under 280 characters.,Yes
+4,Structure and format,shape the output,Template,A set structure the output must follow.,Use this template: Problem / Impact / Recommendation.,
+4,Structure and format,shape the output,Genre,A recognised type of document with its own conventions.,Write this as a briefing paper. / …as a press release.,Yes
+4,Structure and format,shape the output,FAQ,Frequently asked questions with short answers.,Turn this policy into an FAQ with eight questions.,
+4,Structure and format,shape the output,Markdown,"Simple formatting code for headings, bold and lists.",Format the answer in Markdown.,
+5,Analysis and critical thinking,think more deeply,Compare and contrast,Shows similarities and differences.,Compare and contrast these two policies.,Yes
+5,Analysis and critical thinking,think more deeply,Pros and cons,Lists advantages and disadvantages.,Give the pros and cons of each option.,
+5,Analysis and critical thinking,think more deeply,SWOT analysis,"Strengths, Weaknesses, Opportunities, Threats.",Do a SWOT analysis of our plan to adopt AI chatbots.,Yes
+5,Analysis and critical thinking,think more deeply,PESTLE analysis,"Political, Economic, Social, Technological, Legal and Environmental factors.",Run a PESTLE analysis for EV charging in rural NZ.,
+5,Analysis and critical thinking,think more deeply,Root cause analysis (5 whys),Asks “why?” repeatedly to find the underlying cause.,Use the 5 whys to find the root cause of low uptake.,Yes
+5,Analysis and critical thinking,think more deeply,Stakeholder analysis,Identifies who is affected and how much influence they have.,Map the stakeholders by interest and influence.,
+5,Analysis and critical thinking,think more deeply,Steelman,States the strongest version of a view you disagree with.,Steelman the argument against this proposal.,Yes
+5,Analysis and critical thinking,think more deeply,Devil’s advocate,Argues against an idea to test it.,Play devil’s advocate on my recommendation.,
+5,Analysis and critical thinking,think more deeply,Assumptions,Beliefs taken for granted that may not be true.,List the assumptions this plan relies on.,Yes
+5,Analysis and critical thinking,think more deeply,Trade-offs,What you gain and give up with each choice.,Explain the trade-offs between speed and accuracy.,
+5,Analysis and critical thinking,think more deeply,Second-order effects,The consequences of the consequences.,What are the second-order effects of a four-day week?,Yes
+5,Analysis and critical thinking,think more deeply,Prioritisation matrix,"Ranks options on two measures, such as impact and effort.",Place these ideas on an impact–effort matrix.,
+6,Futures and strategy,explore what could happen,Horizon scanning,Systematically looking for early signs of change.,Do a horizon scan of AI developments affecting local government.,Yes
+6,Futures and strategy,explore what could happen,Weak signals,"Small, early signs of a change that could grow.",Identify weak signals of change in how people bank.,
+6,Futures and strategy,explore what could happen,Megatrends,"Large, long-term forces of change, such as ageing populations.",Which megatrends will shape NZ’s workforce by 2040?,Yes
+6,Futures and strategy,explore what could happen,Scenario planning,Developing several plausible futures to test strategy against.,Write four scenarios for tertiary education in 2035.,Yes
+6,Futures and strategy,explore what could happen,Futures cone,"Sorts futures into possible, plausible, probable and preferable.",Use the futures cone to sort these outcomes.,
+6,Futures and strategy,explore what could happen,Backcasting,Starts from a desired future and works back to today.,Backcast from a zero-waste city in 2050 to today’s first steps.,Yes
+6,Futures and strategy,explore what could happen,Three Horizons,"A framework for the current system, the transition and the emerging future.",Apply the Three Horizons framework to remote work.,
+6,Futures and strategy,explore what could happen,Wildcard (black swan),"A low-probability, high-impact event.",Suggest three wildcards that could upend our strategy.,
+6,Futures and strategy,explore what could happen,Theory of change,How activities lead to short- and long-term outcomes.,Draft a theory of change for our digital skills programme.,Yes
+6,Futures and strategy,explore what could happen,Pre-mortem,"Imagines a project has failed, then asks why.",Run a pre-mortem: it’s 2027 and the project failed. Why?,Yes
+6,Futures and strategy,explore what could happen,Roadmap,A timeline of planned stages and milestones.,Create a three-year roadmap with quarterly milestones.,
+7,Research and evidence,get trustworthy information,Peer-reviewed,Research checked by other experts before publication.,Focus on peer-reviewed research.,Yes
+7,Research and evidence,get trustworthy information,Cite sources,"Asks for the origin of each claim, ideally with links.",Cite a source with a link for each claim.,Yes
+7,Research and evidence,get trustworthy information,APA 7,A common referencing style using author and year.,Format the references in APA 7.,
+7,Research and evidence,get trustworthy information,Primary source,"Original material or data, such as a study, dataset or policy.","Point me to the primary source, not news coverage.",
+7,Research and evidence,get trustworthy information,Date range,Limits information to a time period.,Only use sources published since 2023.,Yes
+7,Research and evidence,get trustworthy information,Confidence level,How sure the AI is about each point.,"Rate your confidence in each claim: high, medium or low.",Yes
+7,Research and evidence,get trustworthy information,Flag uncertainty,Asks the AI to say when it doesn’t know.,"If you’re unsure, say so rather than guessing.",Yes
+7,Research and evidence,get trustworthy information,Synthesise,Combines several sources to show where they agree and differ.,Synthesise these three articles into key themes.,
+7,Research and evidence,get trustworthy information,Key findings,The main results of a study.,List the key findings and the sample size.,
+7,Research and evidence,get trustworthy information,Limitations,Weaknesses in a study or argument.,What are the limitations of this study?,Yes
+7,Research and evidence,get trustworthy information,Methodology,How a study collected and analysed its data.,Explain the methodology in plain language.,
+8,Images and visual style,create or describe an image,Close-up / wide shot,How much of the scene is in frame.,A close-up of hands typing on a laptop.,Yes
+8,Images and visual style,create or describe an image,Bird’s-eye / low angle,Where the camera looks from: above or below.,Bird’s-eye view of a busy co-working space.,
+8,Images and visual style,create or describe an image,Rule of thirds,Places the subject off-centre for a balanced image.,"Subject on the left third, following the rule of thirds.",
+8,Images and visual style,create or describe an image,Negative space,"Empty space around the subject, often used for text.",Leave negative space on the right for a headline.,Yes
+8,Images and visual style,create or describe an image,Golden hour,"Warm, soft light just after sunrise or before sunset.",Golden hour light over a rural landscape.,
+8,Images and visual style,create or describe an image,Soft (diffused) light,Gentle light with soft shadows.,"Soft, diffused lighting; calm and welcoming.",
+8,Images and visual style,create or describe an image,Photorealistic,Looks like a real photograph.,A photorealistic image of…,Yes
+8,Images and visual style,create or describe an image,Flat illustration,"Simple shapes and solid colours, no depth or shading.","A flat illustration in a modern, minimal style.",Yes
+8,Images and visual style,create or describe an image,Isometric,A 3D-looking view drawn at an angle without perspective.,An isometric illustration of a smart city.,
+8,Images and visual style,create or describe an image,Line art,"Drawn with lines only, little or no colour.",Simple black line art icons.,
+8,Images and visual style,create or describe an image,Colour palette (hex codes),"Exact colours, given as six-digit codes.","Use only #000000, #FF6100 and #E1E146.",Yes
+8,Images and visual style,create or describe an image,Aspect ratio,The shape of the image: width to height.,"16:9 for slides, 1:1 for social posts, 9:16 for stories.",Yes
+8,Images and visual style,create or describe an image,Transparent background,"No background, so the image sits on any colour.",An icon on a transparent background.,
+9,Data and charts,analyse or show numbers,Bar chart,Compares amounts across categories.,Show survey results by region as a bar chart.,Yes
+9,Data and charts,analyse or show numbers,Line chart,Shows change over time.,Plot monthly sign-ups as a line chart.,Yes
+9,Data and charts,analyse or show numbers,Scatter plot,Shows the relationship between two measures.,Scatter plot of training hours against productivity.,
+9,Data and charts,analyse or show numbers,Axis labels and units,Names and units on each axis so the chart is readable.,"Label both axes and include units ($NZ, %).",
+9,Data and charts,analyse or show numbers,Trend,The general direction of data over time.,Describe the trend over the last five years.,Yes
+9,Data and charts,analyse or show numbers,Outlier,A value far from the rest.,Identify and explain any outliers.,Yes
+9,Data and charts,analyse or show numbers,Mean vs median,Average vs middle value; the median resists outliers.,"Report the median salary, not the mean.",
+9,Data and charts,analyse or show numbers,Percentage change vs percentage points,Relative change vs simple difference between percentages.,Give the change in percentage points.,
+9,Data and charts,analyse or show numbers,Correlation vs causation,Things moving together doesn’t mean one causes the other.,Is this correlation or causation? Explain.,Yes
+9,Data and charts,analyse or show numbers,Clean the data,"Fix duplicates, gaps and errors before analysis.",Clean the data: remove duplicates and flag missing values.,Yes
+9,Data and charts,analyse or show numbers,Segment (break down by),Splits results into groups to compare.,Break down results by age group and region.,
+9,Data and charts,analyse or show numbers,Pivot table,A spreadsheet summary that groups and totals data.,Create a pivot table of spend by team and month.,
+10,Presentations and layout,communicate visually,One idea per slide,Each slide makes a single point.,"Plan 8 slides, one idea per slide.",Yes
+10,Presentations and layout,communicate visually,Visual hierarchy,"Size, weight and position show what matters most.","Create a clear visual hierarchy: headline, then key stat.",Yes
+10,Presentations and layout,communicate visually,Whitespace,Empty space that makes a layout calm and readable.,Use generous whitespace; avoid crowding.,
+10,Presentations and layout,communicate visually,Grid,Invisible columns that keep elements aligned.,Lay it out on a three-column grid.,
+10,Presentations and layout,communicate visually,Storyboard,A slide-by-slide outline of the story before design.,"Storyboard a 10-slide pitch, one line per slide.",Yes
+10,Presentations and layout,communicate visually,Narrative arc,"A story shape: situation, problem, resolution.",Structure the talk as a narrative arc.,
+10,Presentations and layout,communicate visually,Call to action,The specific thing you want the audience to do next.,End with a clear call to action.,Yes
+10,Presentations and layout,communicate visually,Speaker notes,"What the presenter says, kept off the slide.","Put the detail in speaker notes, not on slides.",Yes
+10,Presentations and layout,communicate visually,Key stat callout,One large number with a short label.,Show 40% as a key stat callout.,Yes
+10,Presentations and layout,communicate visually,Brand guidelines,"Your organisation’s set fonts, colours and logo rules.",Follow these brand guidelines: …,

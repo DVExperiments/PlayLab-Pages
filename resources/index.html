@@ -310,6 +310,129 @@ mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
   .dlg-body{padding:18px}
 }
 
+
+
+/* ---------- AI prompting ---------- */
+#promptingApp{display:flex;flex-direction:column;gap:18px}
+.pr-card > h2{font-size:20px}
+.pr-lead{color:var(--ink-2);margin-top:6px;max-width:72ch}
+.pr-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.vp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:16px}
+.vp > div{border-radius:16px;padding:16px 18px}
+.vp b{display:block;font-family:var(--display);font-size:15px;margin-bottom:6px}
+.vp p{font-size:15.5px;line-height:1.7}
+.vp-v{background:var(--paper)}
+.vp-v p{color:var(--ink-2)}
+.vp-p{background:var(--peach);box-shadow:inset 0 0 0 1.5px #FFC6A6}
+mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.finder-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.search-big{flex:1;min-width:240px;position:relative}
+.search-big svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--ink-3)}
+.search-big input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);background:#fff;padding:13px 16px 13px 46px;font:inherit;font-size:16px;border-radius:999px}
+.search-big input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.key-only{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.key-only input{width:18px;height:18px;accent-color:var(--blue-deep)}
+.want-h{font-family:var(--display);font-weight:700;font-size:15px;margin:18px 0 8px}
+.wants{display:flex;flex-wrap:wrap;gap:8px}
+.want{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:600;color:var(--ink-2);border:1.5px solid transparent}
+.want:hover{border-color:var(--blue);color:var(--blue-deep)}
+.want:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.want[aria-pressed="true"]{background:var(--ink);color:#fff}
+.want[data-cat="all"]{padding-left:14px}
+.wn{width:24px;height:24px;border-radius:8px;background:var(--lilac);color:var(--lilac-ink);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.want[aria-pressed="true"] .wn{background:#fff;color:#000}
+.wn.big{width:38px;height:38px;border-radius:12px;font-size:16px;font-family:var(--display)}
+.pr-count{font-size:13px;font-weight:600;color:var(--ink-3);margin-top:16px}
+.pr-sec{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.pr-sec-h{display:flex;gap:12px;align-items:flex-start}
+.pr-sec-h h3{font-size:18px}
+.pr-sec-h p{color:var(--ink-2);font-size:14px;margin-top:3px;max-width:75ch}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.pterm{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.pterm.key{border-color:#D8D86A}
+.pt-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pt-h b{font-family:var(--display);font-size:16.5px;line-height:1.2}
+.pterm > p{font-size:14px;color:var(--ink-2)}
+.try{background:var(--paper);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.45}
+.try span{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.pterm mark,.try mark{background:var(--butter);color:inherit;border-radius:3px}
+.pt-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.pt-btns .link-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:13px}
+.pt-btns .link-btn svg{width:14px;height:14px}
+.pr-empty{color:var(--ink-3);padding:14px 0}
+.pb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+.pb-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pb .fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600}
+.pb .fld > span{display:flex;align-items:center;gap:8px}
+.pb textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;font-weight:400;resize:vertical;background:#fff}
+.pb textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.pb-n{width:22px;height:22px;border-radius:7px;background:var(--lilac);color:var(--lilac-ink);display:grid;place-items:center;font-size:12px;font-weight:800}
+.pb-out{position:sticky;top:18px;background:var(--ink);color:#fff;border-radius:18px;padding:18px}
+.pb-out-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.6)}
+.pb-out-h b{font-family:var(--display);font-size:16px;color:#fff}
+.pb-text{margin-top:10px;font-size:15.5px;line-height:1.65;min-height:120px;white-space:pre-wrap}
+.pb-text .ph{color:rgba(255,255,255,.5)}
+.pb-missing{margin-top:12px;font-size:13px;color:rgba(255,255,255,.7);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pb-out .ghost-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.pb-out .ghost-btn:hover{border-color:#fff;color:#fff}
+.pb-out .solid-btn{background:#fff;color:var(--blue-deep)}
+.pb-out .solid-btn:hover{background:var(--blue-soft)}
+.pr-used{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+.pr-used th,.pr-used td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.15)}
+.pr-quiz{margin-top:16px;border-radius:18px;padding:22px;background:var(--paper)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3);font-weight:600}
+.qtxt{font-size:17px;font-weight:600;margin:6px 0 14px;max-width:62ch}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{all:unset;cursor:pointer;font-size:15px;padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.qopt:hover{border-color:var(--blue);color:var(--blue-deep)}
+.qopt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qopt.is-right{background:#DDEBE3;border-color:#194641;color:#194641;font-weight:700}
+.qopt.is-wrong{background:var(--peach);border-color:#A33A00;color:#A33A00;text-decoration:line-through}
+.pr-fb{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:14.5px}
+.pr-fb.ok{background:#DDEBE3;color:#194641}.pr-fb.no{background:var(--peach);color:#A33A00}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:16px;align-items:start}
+.sv-stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line)}
+.sv-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.sv-stage:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sv-arrow{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center}
+.sv-arrow:hover{background:#000}
+.sv-arrow svg{width:22px;height:22px}
+.sv-arrow.prev{left:12px}.sv-arrow.prev svg{transform:rotate(90deg)}
+.sv-arrow.next{right:12px}.sv-arrow.next svg{transform:rotate(-90deg)}
+.sv-arrow[disabled]{opacity:0;pointer-events:none}
+.sv-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sv-count{font-family:var(--display);font-weight:800;font-size:15px}
+.sv-notes{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink-2);max-height:300px;overflow:auto;line-height:1.55}
+.sv-notes b{display:block;color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sv-thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;grid-column:1 / -1}
+.sv-thumbs button{all:unset;cursor:pointer;flex:none;width:120px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);position:relative;background:#fff}
+.sv-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.sv-thumbs button[aria-current="true"]{box-shadow:0 0 0 3px var(--blue-deep)}
+.sv-thumbs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sv-thumbs button span{position:absolute;left:5px;bottom:4px;font-size:11px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 5px}
+.pr-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.pr-mini{border-radius:14px;padding:16px}
+.pr-mini b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.pr-mini p{font-size:14px}
+.pr-tip{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:14.5px;background:var(--sky);color:var(--sky-ink)}
+.pr-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.pr-file{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);overflow:hidden;background:#fff}
+.pr-file:hover{border-color:var(--blue)}
+.pf-img{aspect-ratio:4/3;background:var(--paper);overflow:hidden;display:block;border-bottom:1px solid var(--line)}
+.pf-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pf-img.portrait img{width:78%;height:auto;margin:14px auto 0;box-shadow:0 6px 18px -6px rgba(0,0,0,.25);border-radius:3px}
+.pf-img.slide{background:#000}.pf-img.slide img{object-fit:contain}
+.pf-img.sheet{display:grid;place-items:center;background:var(--mint)}
+.sheet-ph{display:grid;grid-template-columns:repeat(4,34px);gap:3px;padding:8px;background:#fff;border-radius:6px;box-shadow:0 6px 18px -6px rgba(0,0,0,.25)}
+.sheet-ph i{height:12px;background:var(--paper);border-radius:2px}
+.sheet-ph i:nth-child(-n+4){background:var(--mint-ink)}
+.pf-txt{padding:12px 14px}
+.pf-txt b{display:block;font-size:14px}
+.pf-txt small{color:var(--ink-3);font-size:12.5px}
+.pr-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:1200}
+.pr-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:1180px){.pb,.sv{grid-template-columns:1fr}.pb-out{position:static}.pr-grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.vp,.pb-fields,.pr-grid4{grid-template-columns:1fr}}
 /* ---------- Guides submenu: inline list and hover flyout ---------- */
 .nav-group{display:flex;flex-direction:column}
 .nav-row{position:relative;display:flex}
@@ -439,6 +562,11 @@ mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
     </section>
 
     <!-- ===== Tools ===== -->
+    <section class="view" id="view-prompting" aria-labelledby="h-pr">
+      <div class="view-head"><div class="vh-title"><span class="badge t-peach" data-ico="chat"></span><div><h1 id="h-pr">AI prompting</h1><p>Descriptive and technical words for getting the result you want. Find the outcome you want, then use the words that get you there with fewer rewrites.</p></div></div></div>
+      <div id="promptingApp"></div>
+    </section>
+
     <section class="view" id="view-tools" aria-labelledby="h-tl">
       <div class="view-head"><div class="vh-title"><span class="badge t-sky" data-ico="tools"></span><div><h1 id="h-tl">Tools and software</h1><p>Creative and digital tools organised by what you want to do. Select a tool for what it does, what's free, what costs money and how to get started.</p></div></div></div>
       <div class="toolbar">
@@ -590,6 +718,250 @@ const GUIDES = [
 ];
 
 /* ============================================================
+   AI PROMPTING
+   The AI prompting glossary, from files/07_AI_prompting_glossary_data.json.
+   Each section is organised around an outcome ("I want to…"). Each term:
+   [term, what it does, try saying, true if it's a "start here" term].
+   before/after: the vague prompt and the precise one; in after, each piece
+   is [text, true if it's a glossary term].
+   ============================================================ */
+const PROMPTING = [
+  {id:"foundations", name:"Prompt foundations", outcome:"get a useful first answer",
+   intro:"The building blocks of any prompt. Most weak results come from a missing block, not a weak tool.",
+   terms:[
+      ["Role (persona)", "Tells the AI which expertise and point of view to draw on.", "Act as an experienced policy analyst in Aotearoa New Zealand.", true],
+      ["Context", "Background the AI can't know: your situation, organisation, purpose.", "We are a 40-person community health provider in Northland.", true],
+      ["Task", "The specific job, led by a clear verb.", "Summarise… / Draft… / Compare… / Critique…", true],
+      ["Audience", "Who the output is for, which shapes tone and detail.", "for a board of non-specialists", true],
+      ["Constraints", "Limits the answer must respect.", "Under 200 words, no jargon, NZ English spelling.", true],
+      ["Output format", "The shape you want the answer in.", "Give it as a table with three columns.", true],
+      ["Examples (few-shot)", "One or more samples of what good looks like.", "Here are two examples of the style I want: …", false],
+      ["Success criteria", "How you will judge the answer, so the AI can aim for it.", "A good answer names two risks and a fix for each.", false],
+      ["Clarifying questions", "Lets the AI fill gaps before it starts.", "Before you begin, ask me up to three questions.", false],
+      ["Step by step", "Asks for reasoning in stages, which helps with complex problems.", "Work through this step by step, then give your recommendation.", false],
+      ["Delimiters", "Marks that show where pasted text starts and ends.", "Summarise the text between the ### marks.", false],
+      ["Iterate (refine)", "Improve a draft with targeted changes instead of starting again.", "Keep the structure, but make paragraph two more concise.", false]
+   ],
+   before:"Write something about AI for my team.",
+   after:[["Act as a change manager", true], [". ", false], ["Draft", true], [" a 150-word email ", false], ["for frontline staff", true], [" at a community health provider, ", false], ["explaining", true], [" our new AI note-taking trial. ", false], ["Use a warm tone and no jargon", true], [". ", false], ["End with two bullet points", true], [" on what changes for them.", false]],
+   notes:"Prompt foundations are the building blocks of any good prompt: a role, context, a task led by a clear verb, an audience, constraints and an output format. Most weak results come from a missing block, not a weak tool. Look at the difference between the vague prompt and the stronger one: same request, but the second gives the AI everything it needs to get it right first time."},
+  {id:"tone", name:"Tone and voice", outcome:"sound right for my reader",
+   intro:"Words that set how the writing feels and sounds.",
+   terms:[
+      ["Formal", "Professional and polished; no slang or contractions.", "Use a formal tone suitable for a government submission.", true],
+      ["Conversational", "Friendly and natural, like speaking to someone.", "Write in a warm, conversational tone.", true],
+      ["Persuasive", "Aims to convince, with strong reasons and a call to action.", "Make a persuasive case for funding, ending with a clear ask.", true],
+      ["Neutral (objective)", "Balanced, without taking a side.", "Present both sides neutrally, without a recommendation.", true],
+      ["Empathetic", "Acknowledges the reader's feelings and situation.", "Use an empathetic tone; the reader has just had bad news.", true],
+      ["Authoritative", "Confident and expert, without hedging.", "Write with an authoritative, expert voice.", false],
+      ["Register", "The overall level of formality for a setting.", "Match the register of an internal staff newsletter.", false],
+      ["Active voice", "The doer comes first, so sentences are direct (\"The team made…\").", "Use active voice throughout.", true],
+      ["First, second or third person", "Writing as I/we, you, or he/she/they.", "Write in second person, speaking directly to the reader.", false],
+      ["Hedged", "Careful about certainty: may, suggests, likely.", "Use hedged language where the evidence is limited.", false],
+      ["NZ English", "New Zealand spelling and usage, with te reo Māori macrons.", "Use NZ English spelling and correct macrons for te reo Māori.", false]
+   ],
+   before:"Make this email better.",
+   after:[["Rewrite this email in a ", false], ["conversational but professional register", true], [". Use ", false], ["active voice", true], [", ", false], ["second person", true], [" and ", false], ["NZ English spelling", true], [". Keep it ", false], ["empathetic", true], ["; the reader missed out on funding.", false]],
+   notes:"Tone and voice words set how your writing feels. Better is vague; formal, conversational, persuasive, neutral or empathetic all tell the AI exactly what you mean. Register describes the overall level of formality, and asking for active voice or second person changes how direct the writing feels. If you write for Aotearoa, ask for NZ English and correct macrons."},
+  {id:"readability", name:"Audience and readability", outcome:"make it easy to understand",
+   intro:"Words that match the content to what your reader already knows.",
+   terms:[
+      ["Plain language", "Everyday words, short sentences, clear structure.", "Rewrite this in plain language.", true],
+      ["Reading age", "Sets how complex the vocabulary and sentences are.", "Write for a reading age of 12.", true],
+      ["Lay audience", "Readers with no specialist knowledge.", "Explain this for a lay audience.", true],
+      ["Technical audience", "Readers who know the field, so detail and terms are welcome.", "Write for a technical audience of data engineers.", false],
+      ["Jargon-free", "No specialist terms, or each one defined on first use.", "Avoid jargon, or define each technical term the first time.", true],
+      ["Analogy", "Explains a new idea by comparing it to a familiar one.", "Explain blockchain using an everyday analogy.", true],
+      ["Worked example", "Shows an idea applied step by step to a real case.", "Include a worked example from a small business.", true],
+      ["Explain like I'm new to this", "Asks for basics first, with no assumed knowledge.", "Explain machine learning like I'm new to this.", false],
+      ["Glossary", "A short list of key terms with meanings.", "Add a short glossary of key terms at the end.", false],
+      ["Alt text", "A text description of an image for people using screen readers.", "Write alt text for this chart in under 125 characters.", false]
+   ],
+   before:"Explain AI hallucinations.",
+   after:[["Explain", true], [" AI hallucinations ", false], ["for a lay audience", true], [" of community board members. Use ", false], ["plain language", true], [", ", false], ["one everyday analogy", true], [" and ", false], ["a short worked example", true], [". Write for a ", false], ["reading age of 12", true], [".", false]],
+   notes:"Audience and readability words match your content to what the reader already knows. Plain language, a reading age, and the phrase lay audience all tell the AI to simplify. An analogy or a worked example makes new ideas stick. And if your output includes images, ask the AI to write alt text, so it's accessible to people using screen readers."},
+  {id:"structure", name:"Structure and format", outcome:"shape the output",
+   intro:"Words that control the layout and genre of what you get back.",
+   terms:[
+      ["Bullet points", "Short, separate points with no set order.", "List the key risks as bullet points.", true],
+      ["Numbered steps", "Points in a set order, such as instructions.", "Give the process as numbered steps.", false],
+      ["Table", "Rows and columns for comparing items on the same features.", "Make a table with columns for option, cost and risk.", true],
+      ["Headings", "Labelled sections that make longer text easy to scan.", "Use headings for each section.", false],
+      ["Executive summary", "The key points and decision first, for busy readers.", "Start with a three-sentence executive summary.", true],
+      ["TL;DR", "A one-line summary at the very top (too long; didn't read).", "Begin with a one-line TL;DR.", false],
+      ["Inverted pyramid", "Most important information first, details after.", "Structure it as an inverted pyramid.", true],
+      ["Word or character limit", "A precise length the output must fit.", "Exactly 100 words. / Under 280 characters.", true],
+      ["Template", "A set structure the output must follow.", "Use this template: Problem / Impact / Recommendation.", false],
+      ["Genre", "A recognised type of document with its own conventions.", "Write this as a briefing paper. / …as a press release.", true],
+      ["FAQ", "Frequently asked questions with short answers.", "Turn this policy into an FAQ with eight questions.", false],
+      ["Markdown", "Simple formatting code for headings, bold and lists.", "Format the answer in Markdown.", false]
+   ],
+   before:"Summarise this report.",
+   after:[["Summarise this report as a ", false], ["briefing paper", true], [" for our CEO. Start with a ", false], ["three-sentence executive summary", true], [", then use ", false], ["headings", true], [" and a ", false], ["table", true], [" comparing the three options. ", false], ["Maximum 400 words", true], [".", false]],
+   notes:"Structure and format words control the shape of what you get back. Naming a genre, such as briefing paper or press release, brings a whole set of conventions with it. An executive summary or the inverted pyramid puts the key points first. And a precise word or character limit saves you trimming afterwards."},
+  {id:"analysis", name:"Analysis and critical thinking", outcome:"think more deeply",
+   intro:"Names of thinking methods. Naming the method gets you a structured analysis rather than a general opinion.",
+   terms:[
+      ["Compare and contrast", "Shows similarities and differences.", "Compare and contrast these two policies.", true],
+      ["Pros and cons", "Lists advantages and disadvantages.", "Give the pros and cons of each option.", false],
+      ["SWOT analysis", "Strengths, Weaknesses, Opportunities, Threats.", "Do a SWOT analysis of our plan to adopt AI chatbots.", true],
+      ["PESTLE analysis", "Political, Economic, Social, Technological, Legal and Environmental factors.", "Run a PESTLE analysis for EV charging in rural NZ.", false],
+      ["Root cause analysis (5 whys)", "Asks \"why?\" repeatedly to find the underlying cause.", "Use the 5 whys to find the root cause of low uptake.", true],
+      ["Stakeholder analysis", "Identifies who is affected and how much influence they have.", "Map the stakeholders by interest and influence.", false],
+      ["Steelman", "States the strongest version of a view you disagree with.", "Steelman the argument against this proposal.", true],
+      ["Devil's advocate", "Argues against an idea to test it.", "Play devil's advocate on my recommendation.", false],
+      ["Assumptions", "Beliefs taken for granted that may not be true.", "List the assumptions this plan relies on.", true],
+      ["Trade-offs", "What you gain and give up with each choice.", "Explain the trade-offs between speed and accuracy.", false],
+      ["Second-order effects", "The consequences of the consequences.", "What are the second-order effects of a four-day week?", true],
+      ["Prioritisation matrix", "Ranks options on two measures, such as impact and effort.", "Place these ideas on an impact–effort matrix.", false]
+   ],
+   before:"Is this plan any good?",
+   after:[["Critique this plan. First, ", false], ["list the assumptions", true], [" it relies on. Then ", false], ["steelman the strongest objection", true], [", and identify ", false], ["second-order effects", true], [" for staff. Finish with a ", false], ["SWOT analysis", true], [" in a table.", false]],
+   notes:"Analysis words name a thinking method. Asking whether a plan is any good gets you a general opinion. Asking the AI to list assumptions, steelman the strongest objection, find second-order effects or run a SWOT analysis gets you a structured analysis you can actually use and check."},
+  {id:"futures", name:"Futures and strategy", outcome:"explore what could happen",
+   intro:"Futures-thinking methods for exploring change, uncertainty and long-term strategy.",
+   terms:[
+      ["Horizon scanning", "Systematically looking for early signs of change.", "Do a horizon scan of AI developments affecting local government.", true],
+      ["Weak signals", "Small, early signs of a change that could grow.", "Identify weak signals of change in how people bank.", false],
+      ["Megatrends", "Large, long-term forces of change, such as ageing populations.", "Which megatrends will shape NZ's workforce by 2040?", true],
+      ["Scenario planning", "Developing several plausible futures to test strategy against.", "Write four scenarios for tertiary education in 2035.", true],
+      ["Futures cone", "Sorts futures into possible, plausible, probable and preferable.", "Use the futures cone to sort these outcomes.", false],
+      ["Backcasting", "Starts from a desired future and works back to today.", "Backcast from a zero-waste city in 2050 to today's first steps.", true],
+      ["Three Horizons", "A framework for the current system, the transition and the emerging future.", "Apply the Three Horizons framework to remote work.", false],
+      ["Wildcard (black swan)", "A low-probability, high-impact event.", "Suggest three wildcards that could upend our strategy.", false],
+      ["Theory of change", "How activities lead to short- and long-term outcomes.", "Draft a theory of change for our digital skills programme.", true],
+      ["Pre-mortem", "Imagines a project has failed, then asks why.", "Run a pre-mortem: it's 2027 and the project failed. Why?", true],
+      ["Roadmap", "A timeline of planned stages and milestones.", "Create a three-year roadmap with quarterly milestones.", false]
+   ],
+   before:"What will happen with AI in education?",
+   after:[["Use ", false], ["scenario planning", true], [" to describe four plausible futures for AI in NZ tertiary education in 2035. Base them on two ", false], ["megatrends", true], [" and note one ", false], ["weak signal", true], [" for each. Then ", false], ["backcast", true], [" from the most preferable scenario.", false]],
+   notes:"Futures and strategy words come from the field of futures thinking, which sits at the heart of technological futures. Rather than asking the AI to predict what will happen, which it can't, use methods like scenario planning, megatrends, weak signals, backcasting or a pre-mortem to explore possibilities in a structured way."},
+  {id:"research", name:"Research and evidence", outcome:"get trustworthy information",
+   intro:"Words that push for evidence and honesty about uncertainty. Always check sources yourself: AI tools can invent references that look real.",
+   terms:[
+      ["Peer-reviewed", "Research checked by other experts before publication.", "Focus on peer-reviewed research.", true],
+      ["Cite sources", "Asks for the origin of each claim, ideally with links.", "Cite a source with a link for each claim.", true],
+      ["APA 7", "A common referencing style using author and year.", "Format the references in APA 7.", false],
+      ["Primary source", "Original material or data, such as a study, dataset or policy.", "Point me to the primary source, not news coverage.", false],
+      ["Date range", "Limits information to a time period.", "Only use sources published since 2023.", true],
+      ["Confidence level", "How sure the AI is about each point.", "Rate your confidence in each claim: high, medium or low.", true],
+      ["Flag uncertainty", "Asks the AI to say when it doesn't know.", "If you're unsure, say so rather than guessing.", true],
+      ["Synthesise", "Combines several sources to show where they agree and differ.", "Synthesise these three articles into key themes.", false],
+      ["Key findings", "The main results of a study.", "List the key findings and the sample size.", false],
+      ["Limitations", "Weaknesses in a study or argument.", "What are the limitations of this study?", true],
+      ["Methodology", "How a study collected and analysed its data.", "Explain the methodology in plain language.", false]
+   ],
+   before:"Tell me about AI and productivity.",
+   after:[["Summarise the ", false], ["key findings", true], [" of ", false], ["peer-reviewed", true], [" studies on generative AI and workplace productivity ", false], ["published since 2023", true], [". ", false], ["Cite each with a link", true], [", note one ", false], ["limitation", true], [" per study and ", false], ["flag anything you're unsure of", true], [".", false]],
+   notes:"Research and evidence words push the AI for sources and for honesty about uncertainty. Ask for peer-reviewed research, a date range and a citation for each claim, and ask it to flag anything it's unsure of. One important warning: AI tools can invent references that look completely real, so always check every source yourself."},
+  {id:"images", name:"Images and visual style", outcome:"create or describe an image",
+   intro:"Photography and design words that give image tools precise direction.",
+   terms:[
+      ["Close-up / wide shot", "How much of the scene is in frame.", "A close-up of hands typing on a laptop.", true],
+      ["Bird's-eye / low angle", "Where the camera looks from: above or below.", "Bird's-eye view of a busy co-working space.", false],
+      ["Rule of thirds", "Places the subject off-centre for a balanced image.", "Subject on the left third, following the rule of thirds.", false],
+      ["Negative space", "Empty space around the subject, often used for text.", "Leave negative space on the right for a headline.", true],
+      ["Golden hour", "Warm, soft light just after sunrise or before sunset.", "Golden hour light over a rural landscape.", false],
+      ["Soft (diffused) light", "Gentle light with soft shadows.", "Soft, diffused lighting; calm and welcoming.", false],
+      ["Photorealistic", "Looks like a real photograph.", "A photorealistic image of…", true],
+      ["Flat illustration", "Simple shapes and solid colours, no depth or shading.", "A flat illustration in a modern, minimal style.", true],
+      ["Isometric", "A 3D-looking view drawn at an angle without perspective.", "An isometric illustration of a smart city.", false],
+      ["Line art", "Drawn with lines only, little or no colour.", "Simple black line art icons.", false],
+      ["Colour palette (hex codes)", "Exact colours, given as six-digit codes.", "Use only #000000, #FF6100 and #E1E146.", true],
+      ["Aspect ratio", "The shape of the image: width to height.", "16:9 for slides, 1:1 for social posts, 9:16 for stories.", true],
+      ["Transparent background", "No background, so the image sits on any colour.", "An icon on a transparent background.", false]
+   ],
+   before:"Make a picture about teamwork.",
+   after:[["A ", false], ["flat illustration", true], [" of a diverse team around a table, ", false], ["wide shot", true], [", using only ", false], ["#000000, #FF6100 and #EBC8F5", true], [". Leave ", false], ["negative space", true], [" on the right for a headline. ", false], ["16:9 aspect ratio", true], [".", false]],
+   notes:"Image tools respond to the language of photography and design. Instead of describing a picture about teamwork, name the shot, the style, the colours and the shape: a flat illustration, a wide shot, exact hex colour codes, negative space for text, and a 16 by 9 aspect ratio for slides. Check that any image you create doesn't copy a real brand, artwork or person."},
+  {id:"data", name:"Data and charts", outcome:"analyse or show numbers",
+   intro:"Data and chart words that get the right analysis and the right picture.",
+   terms:[
+      ["Bar chart", "Compares amounts across categories.", "Show survey results by region as a bar chart.", true],
+      ["Line chart", "Shows change over time.", "Plot monthly sign-ups as a line chart.", true],
+      ["Scatter plot", "Shows the relationship between two measures.", "Scatter plot of training hours against productivity.", false],
+      ["Axis labels and units", "Names and units on each axis so the chart is readable.", "Label both axes and include units ($NZ, %).", false],
+      ["Trend", "The general direction of data over time.", "Describe the trend over the last five years.", true],
+      ["Outlier", "A value far from the rest.", "Identify and explain any outliers.", true],
+      ["Mean vs median", "Average vs middle value; the median resists outliers.", "Report the median salary, not the mean.", false],
+      ["Percentage change vs percentage points", "Relative change vs simple difference between percentages.", "Give the change in percentage points.", false],
+      ["Correlation vs causation", "Things moving together doesn't mean one causes the other.", "Is this correlation or causation? Explain.", true],
+      ["Clean the data", "Fix duplicates, gaps and errors before analysis.", "Clean the data: remove duplicates and flag missing values.", true],
+      ["Segment (break down by)", "Splits results into groups to compare.", "Break down results by age group and region.", false],
+      ["Pivot table", "A spreadsheet summary that groups and totals data.", "Create a pivot table of spend by team and month.", false]
+   ],
+   before:"Analyse this spreadsheet.",
+   after:[["Clean the data", true], [" first (remove duplicates, flag gaps). Then ", false], ["segment", true], [" survey responses by region, describe the ", false], ["trend", true], [" since 2022 and explain any ", false], ["outliers", true], [". Show regional results as a ", false], ["bar chart", true], [" with ", false], ["labelled axes", true], [".", false]],
+   notes:"Data and chart words get you the right analysis and the right picture. Name the chart: bar charts compare categories, line charts show change over time. Ask the AI to clean the data first, segment results into groups, and explain trends and outliers. And remember the classic trap: correlation doesn't mean causation."},
+  {id:"presentations", name:"Presentations and layout", outcome:"communicate visually",
+   intro:"Design words for slides, posters and pages.",
+   terms:[
+      ["One idea per slide", "Each slide makes a single point.", "Plan 8 slides, one idea per slide.", true],
+      ["Visual hierarchy", "Size, weight and position show what matters most.", "Create a clear visual hierarchy: headline, then key stat.", true],
+      ["Whitespace", "Empty space that makes a layout calm and readable.", "Use generous whitespace; avoid crowding.", false],
+      ["Grid", "Invisible columns that keep elements aligned.", "Lay it out on a three-column grid.", false],
+      ["Storyboard", "A slide-by-slide outline of the story before design.", "Storyboard a 10-slide pitch, one line per slide.", true],
+      ["Narrative arc", "A story shape: situation, problem, resolution.", "Structure the talk as a narrative arc.", false],
+      ["Call to action", "The specific thing you want the audience to do next.", "End with a clear call to action.", true],
+      ["Speaker notes", "What the presenter says, kept off the slide.", "Put the detail in speaker notes, not on slides.", true],
+      ["Key stat callout", "One large number with a short label.", "Show 40% as a key stat callout.", true],
+      ["Brand guidelines", "Your organisation's set fonts, colours and logo rules.", "Follow these brand guidelines: …", false]
+   ],
+   before:"Make slides about our project.",
+   after:[["Storyboard", true], [" a 10-slide project update for our board, following a ", false], ["narrative arc", true], [". ", false], ["One idea per slide", true], [", with a ", false], ["key stat callout", true], [" where we have data. Put the detail in ", false], ["speaker notes", true], [" and end with a ", false], ["call to action", true], [".", false]],
+   notes:"Presentation and layout words help when you're asking AI to plan or design slides, posters and pages. Start with a storyboard and a narrative arc, keep to one idea per slide, use key stat callouts for numbers, and move the detail into speaker notes. End with a clear call to action."}
+];
+// The six building blocks, for the prompt builder: [label, placeholder]
+const PROMPT_BLOCKS = [
+  ["Role (persona)", "Act as an experienced policy analyst in Aotearoa New Zealand."],
+  ["Context", "We are a 40-person community health provider in Northland."],
+  ["Task", "Summarise… / Draft… / Compare… / Critique…"],
+  ["Audience", "for a board of non-specialists"],
+  ["Constraints", "Under 200 words, no jargon, NZ English spelling."],
+  ["Output format", "Give it as a table with three columns."]
+];
+// "Putting it together": the example the builder loads
+const PROMPT_EXAMPLE = {
+  blocks:["Act as a strategy adviser to a regional council.", "We plan to introduce an AI chatbot for ratepayer enquiries.", "Run a pre-mortem on this plan: imagine it's 2028 and the project has failed. List the assumptions behind the plan, then present the five most likely causes of failure.", "Write for a lay audience of elected members, in plain language.", "Under 400 words. Flag anything you're unsure of.", "Use a table with columns for cause, early warning sign and prevention."],
+  extra:"",
+  used:[["Act as a strategy adviser (role)", "1. Prompt foundations"], ["Pre-mortem", "6. Futures and strategy"], ["List the assumptions", "5. Analysis and critical thinking"], ["Table; under 400 words", "4. Structure and format"], ["Lay audience; plain language", "3. Audience and readability"], ["Flag anything you're unsure of", "7. Research and evidence"]]
+};
+const AI_RESPONSIBLY = [
+  ["Check everything", "Precise prompts get better answers, not guaranteed ones. Verify facts, figures and every reference."],
+  ["Protect people's data", "Keep private, client and community information, including Māori data, out of AI tools unless you have permission."],
+  ["Keep the thinking yours", "Use AI to support your work, not replace your judgement."],
+  ["Disclose it", "Say which tool you used and what you used it for."]
+];
+// The handout, slides and spreadsheet, in the files folder next to this page
+const PROMPT_FILES = [
+  {title:"AI prompting glossary", type:"PDF", sub:"Handout", file:"files/07_AI_prompting_glossary.pdf", image:"images/prompting/handout.jpg"},
+  {title:"AI prompting glossary (slides)", type:"PPTX", sub:"Slides with speaker notes", file:"files/07_AI_prompting_glossary.pptx", image:"images/prompting/slides/s-01.jpg"},
+  {title:"AI prompting glossary (spreadsheet)", type:"CSV", sub:"Every term, for Excel or Sheets", file:"files/07_AI_prompting_glossary_data.csv"}
+];
+// The slides: one picture per slide in images/prompting/slides (s-01.jpg …), and the speaker notes in order
+const PROMPT_DECK = {title:"AI prompting glossary", folder:"images/prompting/slides", file:"files/07_AI_prompting_glossary.pptx", notes:[
+  "Kia ora. This resource is about the words you use when you prompt generative AI. AI is a tool, and like any tool it works best when the person using it knows the language of the field they're working in. The right descriptive and technical words get you closer to what you want first time, with less rewriting.",
+  "Here's an example. Make a picture about teamwork will get you something, but probably not what you had in mind. The precise version uses words from design and photography: flat illustration, wide shot, exact colour codes, negative space and aspect ratio. The AI can only work with what you give it, and words from the right field tell it exactly what you mean.",
+  "Vague prompts cost you time. You get a generic answer, rewrite the prompt, get closer, rewrite again, and eventually get something usable. With a precise prompt you get a close first draft, make one targeted tweak, and you're done. Domain knowledge, knowing the words experts use, is the shortcut.",
+  "Most strong prompts include six building blocks. A role, which tells the AI what expertise to draw on. Context: background it can't know. The task, led by a clear verb. The audience. Constraints, such as length or spelling. And the output format. You don't need all six every time, but when a result is weak, it's often because one is missing.",
+  "Here's how to use the glossary. Start with your outcome: what are you trying to do? Pick two or three terms from that section. Combine them with the six building blocks. And if the result isn't quite right, refine it by changing one thing at a time with a more precise word, rather than starting again.",
+  "The glossary has ten sections, each organised around something you might want to do: get a useful first answer, sound right for your reader, make it easy to understand, shape the output, think more deeply, explore what could happen, get trustworthy information, create an image, analyse numbers, and communicate visually. Let's look at each one.",
+  "Prompt foundations are the building blocks of any good prompt: a role, context, a task led by a clear verb, an audience, constraints and an output format. Most weak results come from a missing block, not a weak tool. Look at the difference between the vague prompt and the stronger one: same request, but the second gives the AI everything it needs to get it right first time.",
+  "Tone and voice words set how your writing feels. Better is vague; formal, conversational, persuasive, neutral or empathetic all tell the AI exactly what you mean. Register describes the overall level of formality, and asking for active voice or second person changes how direct the writing feels. If you write for Aotearoa, ask for NZ English and correct macrons.",
+  "Audience and readability words match your content to what the reader already knows. Plain language, a reading age, and the phrase lay audience all tell the AI to simplify. An analogy or a worked example makes new ideas stick. And if your output includes images, ask the AI to write alt text, so it’s accessible to people using screen readers.",
+  "Structure and format words control the shape of what you get back. Naming a genre, such as briefing paper or press release, brings a whole set of conventions with it. An executive summary or the inverted pyramid puts the key points first. And a precise word or character limit saves you trimming afterwards.",
+  "Analysis words name a thinking method. Asking whether a plan is any good gets you a general opinion. Asking the AI to list assumptions, steelman the strongest objection, find second-order effects or run a SWOT analysis gets you a structured analysis you can actually use and check.",
+  "Futures and strategy words come from the field of futures thinking, which sits at the heart of technological futures. Rather than asking the AI to predict what will happen, which it can’t, use methods like scenario planning, megatrends, weak signals, backcasting or a pre-mortem to explore possibilities in a structured way.",
+  "Research and evidence words push the AI for sources and for honesty about uncertainty. Ask for peer-reviewed research, a date range and a citation for each claim, and ask it to flag anything it’s unsure of. One important warning: AI tools can invent references that look completely real, so always check every source yourself.",
+  "Image tools respond to the language of photography and design. Instead of describing a picture about teamwork, name the shot, the style, the colours and the shape: a flat illustration, a wide shot, exact hex colour codes, negative space for text, and a 16 by 9 aspect ratio for slides. Check that any image you create doesn’t copy a real brand, artwork or person.",
+  "Data and chart words get you the right analysis and the right picture. Name the chart: bar charts compare categories, line charts show change over time. Ask the AI to clean the data first, segment results into groups, and explain trends and outliers. And remember the classic trap: correlation doesn’t mean causation.",
+  "Presentation and layout words help when you’re asking AI to plan or design slides, posters and pages. Start with a storyboard and a narrative arc, keep to one idea per slide, use key stat callouts for numbers, and move the detail into speaker notes. End with a clear call to action.",
+  "Strong prompts often combine terms from several sections. This one uses a role from prompt foundations, a pre-mortem from futures and strategy, assumptions from analysis, a table and a word limit from structure and format, a lay audience and plain language from readability, and a request to flag uncertainty from research and evidence. Each term does a specific job.",
+  "Precise prompts are powerful, so use them responsibly. Check everything: better prompts get better answers, not guaranteed ones. Protect people's data, including Māori data. Keep the thinking yours. And disclose your use of AI: say which tool you used and what for.",
+  "To finish: keep the full glossary open when you prompt. Try rewriting one of your recent prompts using three new terms and compare the results. And every field has its own vocabulary, so add words from your own area of work as you discover them. The more domain knowledge you bring, the less you'll need to iterate. Ka kite anō."
+]};
+
+/* ============================================================
    EXTERNAL RESOURCES
    Talks, videos, articles and courses from other websites. YouTube,
    TED and Vimeo links play on this page; everything else opens in a
@@ -729,12 +1101,15 @@ const ICONS = {
   doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
   chev:'<path d="m6 9 6 6 6-6"/>',
   hands:'<path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21Z"/><path d="M9 12.5h6M12 9.5v6"/>',
-  upload:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>'
+  upload:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  copytext:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
   {id:"overview", label:"Overview", ico:"home"},
   {id:"guides", label:"Guides and tutorials", ico:"play", tone:"lilac", desc:"Step-by-step videos and walkthroughs from the Futures PlayLab team"},
+  {id:"prompting", label:"AI prompting", ico:"chat", tone:"peach", desc:"Find the words that get the result you want from AI, then build your prompt"},
   {id:"tools", label:"Tools and software", ico:"tools", tone:"sky", desc:"Find the right tool for what you want to make"},
   {id:"external", label:"External resources", ico:"globe", tone:"peach", desc:"Talks, videos and articles from elsewhere worth your time"},
   {id:"student", label:"Made by students", ico:"hands", tone:"blue", desc:"Guides, templates and examples shared by MTF learners"},
@@ -779,6 +1154,7 @@ function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollInt
 function go(id, opts = {}){
   if(typeof guidesMenu !== "undefined") guidesMenu.sync(id);
   if(!VIEWS.some(v => v.id === id)) id = "overview";
+  if(id === "prompting") prompting.build();
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
   document.querySelectorAll("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(history.replaceState) history.replaceState(null, "", "#" + id);
@@ -1011,8 +1387,8 @@ function renderResults(q){
 }
 function renderOverview(){
   $("#intents").innerHTML = INTENTS.map(([l, q]) => `<button data-intent="${esc(q)}" aria-pressed="${state.intent === q}">${esc(l)}</button>`).join("");
-  const counts = {guides:GUIDES.length, tools:state.tools ? state.tools.length : "…", external:EXTERNAL.length, student:studentList().filter(r => !r.sample).length || "New", policies:POLICIES.length + LAWS.reduce((a, g) => a + g.links.length, 0), faqs:FAQS.reduce((a, g) => a + g.items.length, 0)};
-  const unit = {guides:"guides", tools:"tools", external:"resources", student:"shared", policies:"policies and laws", faqs:"answers"};
+  const counts = {prompting:prompting.total(), guides:GUIDES.length, tools:state.tools ? state.tools.length : "…", external:EXTERNAL.length, student:studentList().filter(r => !r.sample).length || "New", policies:POLICIES.length + LAWS.reduce((a, g) => a + g.links.length, 0), faqs:FAQS.reduce((a, g) => a + g.items.length, 0)};
+  const unit = {prompting:"terms", guides:"guides", tools:"tools", external:"resources", student:"shared", policies:"policies and laws", faqs:"answers"};
   $("#cats").innerHTML = VIEWS.slice(1).map(v => `<button class="cat t-${v.tone}" data-go="${v.id}"><span class="c-ico">${ico(v.ico)}</span><b>${esc(v.label)}</b><span>${esc(v.desc)}</span><span class="c-n">${counts[v.id]}${counts[v.id] === "New" ? "" : " " + unit[v.id]}</span></button>`).join("");
   const feat = [...GUIDES.map((r, i) => [r, i, "guide"]), ...EXTERNAL.map((r, i) => [r, i, "ext"]), ...studentList().map((r, i) => [r, i, "stu"])].filter(([r]) => !r.sample && (r.featured || isNew(r.added))).slice(0, 6);
   $("#featured").innerHTML = feat.length ? feat.map(([r, i, l]) => mediaCard(r, i, l)).join("") : `<p class="note">Featured guides and resources will appear here.</p>`;
@@ -1080,6 +1456,197 @@ const guidesMenu = (() => {
   function sync(id){ setOpen(manual !== null ? manual : id === "guides"); if(id !== "guides") manual = null; render(); }
   function toggle(){ manual = !isOpen(); setOpen(manual); hide(true); }
   return {init, render, sync, toggle, hide, clear:() => { manual = null; }};
+})();
+
+
+/* ---------- AI prompting ----------
+   The glossary (PROMPTING), a prompt builder, a quiz and the slides.
+   Builds the first time the AI prompting section opens. */
+const prompting = (() => {
+  let built = false, cat = "all", q = "", keyOnly = true;
+  const KEY = "playlab-ai-prompting-v1";
+  let pb = {blocks:PROMPT_BLOCKS.map(() => ""), extra:""};
+  try{ const raw = localStorage.getItem(KEY); if(raw) pb = Object.assign(pb, JSON.parse(raw)); }catch(e){}
+  const savePb = () => { try{ localStorage.setItem(KEY, JSON.stringify(pb)); }catch(e){} };
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const inEl = (s, r) => r.querySelector(s);
+  const wc = s => (String(s).match(/[A-Za-zÀ-ÿĀ-ž0-9’'-]+/g) || []).length;
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const total = () => PROMPTING.reduce((s, c) => s + c.terms.length, 0);
+  const afterHTML = parts => parts.map(([t, k]) => k ? `<mark class="hl">${esc(t)}</mark>` : esc(t)).join("");
+  const hit = (s, n) => { if(!n) return esc(s); const i = norm(s).indexOf(n); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + n.length)) + "</mark>" + esc(s.slice(i + n.length)); };
+  let toastT;
+  function toast(msg){
+    let t = document.getElementById("prToast");
+    if(!t){ t = document.createElement("div"); t.id = "prToast"; t.className = "pr-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+  function copy(text){
+    if(!text){ toast("Nothing to copy yet."); return; }
+    const fallback = () => { const a = document.createElement("textarea"); a.value = text; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); toast("Copied"); }catch(e){ toast("Couldn't copy. Select the text and copy it instead."); } a.remove(); };
+    try{ navigator.clipboard.writeText(text).then(() => toast("Copied"), fallback); }catch(e){ fallback(); }
+  }
+
+  function build(){
+    if(built) return; built = true;
+    const root = $("#promptingApp");
+    root.innerHTML = `
+      <section class="card pr-card"><h2>Why the right words matter</h2>
+        <p class="pr-lead">Generative AI is a tool, and like any tool it works best in skilled hands. Vague prompts get generic answers, and generic answers lead to rounds of rewriting. Descriptive and technical words from the right field tell the AI exactly what you mean, so you get closer to what you want first time.</p>
+        <div class="vp"><div class="vp-v"><b>Vague</b><p>${esc(PROMPTING[7].before)}</p></div><div class="vp-p"><b>Precise</b><p>${afterHTML(PROMPTING[7].after)}</p></div></div>
+        <p class="note" style="margin-top:8px">Highlighted words are terms from the glossary.</p></section>
+
+      <section class="card pr-card" id="prFinder"><h2>Find the right words</h2>
+        <p class="pr-lead">Start with what you want to do, or search for a word. Each term has a phrase you can copy straight into your prompt, or add to the prompt builder below.</p>
+        <div class="finder-top"><div class="search-big">${ico("search")}<input type="search" id="prQ" placeholder="Search, e.g. tone, SWOT, slides, chart, sources" aria-label="Search the AI prompting glossary" autocomplete="off"></div>
+          <label class="key-only" title="Applies when no outcome is picked"><input type="checkbox" id="prKey" checked> Start here terms only</label></div>
+        <p class="want-h">I want to…</p><div class="wants" data-wants role="group" aria-label="What do you want to do?"></div>
+        <div class="pr-count" aria-live="polite" data-count></div><div data-results></div></section>
+
+      <section class="card pr-card" id="prBuilder"><h2>Prompt builder</h2>
+        <p class="pr-lead">Fill in the six building blocks. You don't need all six every time, but a weak result often means one is missing. Terms you add from the glossary go in Extra terms. Saved in this browser.</p>
+        <div class="pb"><div class="pb-fields">${PROMPT_BLOCKS.map(([l, ph], i) => `<label class="fld"><span><span class="pb-n">${i + 1}</span>${esc(l)}</span><textarea rows="2" data-pb="${i}" placeholder="${esc(ph)}"></textarea></label>`).join("")}
+          <label class="fld" style="grid-column:1 / -1"><span><span class="pb-n">+</span>Extra terms from the glossary</span><textarea rows="3" data-pb="extra" placeholder="Click + Add to my prompt on any term above"></textarea></label></div>
+        <div class="pb-out"><div class="pb-out-h"><b>Your prompt</b><span data-pbwc></span></div><div class="pb-text" data-pbtext aria-live="polite"></div><div class="pb-missing" data-missing></div>
+          <div class="pr-btns"><button class="solid-btn" data-pbcopy>${ico("copytext")}Copy prompt</button><button class="ghost-btn" data-pbex>Load an example</button><button class="ghost-btn" data-pbclear>Clear</button></div>
+          <div data-used></div></div></div></section>
+
+      <section class="card pr-card" id="prQuiz"><h2>Which word gets you there?</h2>
+        <p class="pr-lead">Read what you want to do, then pick the term that belongs in your prompt.</p><div class="pr-quiz" data-quiz></div></section>
+
+      <section class="card pr-card" id="prSlides"><h2>The slides</h2>
+        <p class="pr-lead">Flick through the AI prompting glossary slides, with the presenter's notes alongside. Use the arrows, the thumbnails or your arrow keys.</p><div data-sv></div></section>
+
+      <section class="card pr-card"><h2>Use AI responsibly</h2>
+        <p class="pr-lead">At academyEX you can use generative AI in your study, as long as you use it responsibly and ethically, and disclose it.</p>
+        <div class="pr-grid4">${AI_RESPONSIBLY.map(([t, d], i) => `<div class="pr-mini t-${["peach","lilac","mint","sky"][i]}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+        <div class="pr-tip"><b>Add your own terms.</b> Every field has its own vocabulary. When you notice a word that gets you a better result in your area of work, add it to your own list. The more domain knowledge you bring, the less you'll need to iterate.</div></section>
+
+      <section class="card pr-card"><h2>Download</h2>
+        <div class="pr-files">${PROMPT_FILES.map(f => `<a class="pr-file" href="${esc(f.file)}" target="_blank" rel="noopener" download><span class="pf-img ${f.type === "PDF" ? "portrait" : f.type === "PPTX" ? "slide" : "sheet"}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="sheet-ph" aria-hidden="true">${"<i></i>".repeat(24)}</span>`}</span><span class="pf-txt"><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></span></a>`).join("")}</div></section>`;
+    finder(); builder(); quiz(); slides();
+  }
+
+  function finder(){
+    const f = $("#prFinder");
+    const drawWants = () => {
+      inEl("[data-wants]", f).innerHTML = [{id:"all", outcome:"see everything"}, ...PROMPTING].map((c, i) => `<button class="want" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.id === "all" ? "" : `<span class="wn">${i}</span>`}<span>${esc(c.outcome)}</span></button>`).join("");
+    };
+    const draw = () => {
+      const n = norm(q.trim()); let count = 0;
+      const secs = PROMPTING.map((c, ci) => {
+        if(cat !== "all" && c.id !== cat) return "";
+        const catHit = n && norm([c.name, c.outcome, c.intro].join(" ")).includes(n);
+        const terms = c.terms.filter(([t, m, ex, key]) => (!keyOnly || key || n || cat !== "all") && (!n || catHit || norm([t, m, ex].join(" ")).includes(n)));
+        if(!terms.length) return "";
+        count += terms.length;
+        const showEx = cat !== "all" && !n;
+        return `<section class="pr-sec"><div class="pr-sec-h"><span class="wn big">${ci + 1}</span><div><h3>I want to ${esc(c.outcome)}</h3><p>${esc(c.name)}. ${esc(c.intro)}</p></div></div>
+          <div class="terms">${terms.map(([t, m, ex, key]) => `<div class="pterm ${key ? "key" : ""}"><div class="pt-h"><b>${hit(t, n)}</b>${key ? `<span class="pill t-butter">Start here</span>` : ""}</div><p>${hit(m, n)}</p>
+            <div class="try"><span>Try saying</span>${hit(ex, n)}</div>
+            <div class="pt-btns"><button class="link-btn" data-copy-ex="${esc(ex)}">${ico("copytext")}Copy</button><button class="link-btn" data-add-ex="${esc(ex)}" data-term="${esc(t)}">+ Add to my prompt</button></div></div>`).join("")}</div>
+          ${showEx ? `<div class="vp" style="margin-top:16px"><div class="vp-v"><b>Vague</b><p>${esc(c.before)}</p></div><div class="vp-p"><b>Precise</b><p>${afterHTML(c.after)}</p></div></div><p class="note" style="margin-top:10px">${esc(c.notes)}</p>` : ""}
+        </section>`;
+      }).join("");
+      inEl("[data-results]", f).innerHTML = secs || `<p class="pr-empty"><b>No terms match "${esc(q)}".</b> Try a broader word, or pick an outcome above.</p>`;
+      inEl("[data-count]", f).textContent = `${count} ${keyOnly && !n && cat === "all" ? "start-here " : ""}term${count === 1 ? "" : "s"}${cat !== "all" ? " in this section" : ""}${n ? ` matching "${q.trim()}" (searching every term)` : keyOnly && cat === "all" ? `. Pick an outcome, search, or untick Start here terms only to see all ${total()}.` : ""}`;
+    };
+    drawWants(); draw();
+    f.addEventListener("input", e => {
+      if(e.target.id === "prQ"){ q = e.target.value; draw(); }
+      if(e.target.id === "prKey"){ keyOnly = e.target.checked; draw(); }
+    });
+    f.addEventListener("click", e => {
+      const w = e.target.closest("[data-cat]"); if(w){ cat = cat === w.dataset.cat && w.dataset.cat !== "all" ? "all" : w.dataset.cat; drawWants(); draw(); return; }
+      const c = e.target.closest("[data-copy-ex]"); if(c){ copy(c.dataset.copyEx); return; }
+      const a = e.target.closest("[data-add-ex]"); if(a){ addToPrompt(a.dataset.addEx); toast(`Added "${a.dataset.term}" to your prompt`); }
+    });
+  }
+
+  let drawOut = () => {}, fill = () => {};
+  function prompt(){ return [...pb.blocks.map(s => (s || "").trim()), (pb.extra || "").trim()].filter(Boolean).map(s => /[.!?…:]$/.test(s) ? s : s + ".").join(" "); }
+  function addToPrompt(ex){
+    const t = ex.replace(/…/g, "").trim();
+    pb.extra = (pb.extra || "").trim() ? pb.extra.trim().replace(/[.]?$/, ".") + " " + t : t;
+    savePb(); fill(); drawOut();
+  }
+  function builder(){
+    const b = $("#prBuilder");
+    fill = () => { $$("[data-pb]", b).forEach(t => t.value = t.dataset.pb === "extra" ? pb.extra || "" : pb.blocks[+t.dataset.pb] || ""); };
+    drawOut = (used = null) => {
+      const t = prompt();
+      inEl("[data-pbtext]", b).innerHTML = t ? esc(t) : `<span class="ph">Your prompt builds here as you type.</span>`;
+      inEl("[data-pbwc]", b).textContent = t ? `${wc(t)} words` : "";
+      const miss = PROMPT_BLOCKS.filter((_, i) => !(pb.blocks[i] || "").trim()).map(x => x[0]);
+      inEl("[data-missing]", b).innerHTML = t && miss.length ? `Not used yet: ${miss.map(m => `<span class="pill t-lilac">${esc(m)}</span>`).join(" ")}` : t ? `<span class="pill t-mint">All six building blocks used</span>` : "";
+      inEl("[data-used]", b).innerHTML = used ? `<table class="pr-used"><thead><tr><th>Term used</th><th>Section</th></tr></thead><tbody>${used.map(([a, s]) => `<tr><td>${esc(a)}</td><td>${esc(s)}</td></tr>`).join("")}</tbody></table>` : "";
+    };
+    fill(); drawOut();
+    b.addEventListener("input", e => { const k = e.target.dataset.pb; if(k == null) return; if(k === "extra") pb.extra = e.target.value; else pb.blocks[+k] = e.target.value; savePb(); drawOut(); });
+    b.addEventListener("click", e => {
+      if(e.target.closest("[data-pbcopy]")){ copy(prompt()); return; }
+      if(e.target.closest("[data-pbex]")){ pb.blocks = PROMPT_EXAMPLE.blocks.slice(); pb.extra = PROMPT_EXAMPLE.extra; savePb(); fill(); drawOut(PROMPT_EXAMPLE.used); return; }
+      if(e.target.closest("[data-pbclear]")){ pb.blocks = PROMPT_BLOCKS.map(() => ""); pb.extra = ""; savePb(); fill(); drawOut(); }
+    });
+  }
+
+  function quiz(){
+    const box = inEl("[data-quiz]", $("#prQuiz"));
+    let qs, n, right, answered;
+    const pool = () => PROMPTING.flatMap((c, ci) => c.terms.filter(t => t[3]).map(([t, m, ex]) => {
+      const others = shuffle(PROMPTING.filter((_, k) => k !== ci)).slice(0, 3).map(o => shuffle(o.terms.filter(x => x[3]))[0][0]);
+      const opts = shuffle([t, ...others]);
+      return {q:`I want to ${c.outcome}. Which term is this? "${m}"`, opts, right:opts.indexOf(t), why:`${t} is in ${c.name}. Try saying: "${ex}"`};
+    }));
+    const start = () => { qs = shuffle(pool()).slice(0, 8); n = 0; right = 0; draw(); };
+    const draw = () => {
+      answered = false;
+      if(n >= qs.length){
+        box.innerHTML = `<div class="qmeta"><span>Round complete</span><span>${right} of ${qs.length} right</span></div><p class="qtxt">${right >= 6 ? "Great round. You know your prompting words." : "Good effort. Another round will help them stick."}</p><div class="pr-btns"><button class="solid-btn" data-again>Play another round</button></div>`;
+        return;
+      }
+      const x = qs[n];
+      box.innerHTML = `<div class="qmeta"><span>Question ${n + 1} of ${qs.length}</span><span>${right} right so far</span></div><p class="qtxt">${esc(x.q)}</p>
+        <div class="qopts">${x.opts.map((o, j) => `<button class="qopt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div data-fb aria-live="polite"></div>`;
+    };
+    box.addEventListener("click", e => {
+      if(e.target.closest("[data-again]")){ start(); return; }
+      if(e.target.closest("[data-next]")){ n++; draw(); const o = inEl(".qopt", box); if(o) o.focus(); return; }
+      const b = e.target.closest(".qopt"); if(!b || answered) return;
+      answered = true;
+      const x = qs[n], ok = +b.dataset.j === x.right; if(ok) right++;
+      $$(".qopt", box).forEach((o, k) => { if(k === x.right) o.classList.add("is-right"); else if(o === b) o.classList.add("is-wrong"); });
+      inEl("[data-fb]", box).innerHTML = `<div class="pr-fb ${ok ? "ok" : "no"}">${ok ? "<b>Right.</b>" : "<b>Not this time.</b>"} ${esc(x.why)}</div><div class="pr-btns"><button class="solid-btn" data-next>${n + 1 < qs.length ? "Next question" : "See your score"}</button></div>`;
+      inEl("[data-next]", box).focus();
+    });
+    start();
+  }
+
+  function slides(){
+    const c = $("#prSlides"), d = PROMPT_DECK, nn = i => String(i).padStart(2, "0");
+    const src = i => `${d.folder}/s-${nn(i)}.jpg`;
+    let cur = 1;
+    inEl("[data-sv]", c).innerHTML = `<div class="sv"><div class="sv-stage" tabindex="0" aria-label="${esc(d.title)} slides"><img alt="" data-img><button class="sv-arrow prev" data-sv="-1" aria-label="Previous slide">${ico("chev", 2.4)}</button><button class="sv-arrow next" data-sv="1" aria-label="Next slide">${ico("chev", 2.4)}</button></div>
+      <div class="sv-side"><span class="sv-count" aria-live="polite" data-svcount></span><div class="sv-notes" data-notes></div><div class="pr-btns" style="margin-top:0"><a class="link-btn" data-full target="_blank" rel="noopener">Open full size</a><a class="link-btn" href="${esc(d.file)}" download>Download slides</a></div></div>
+      <div class="sv-thumbs" role="group" aria-label="All slides">${d.notes.map((_, k) => `<button data-k="${k + 1}" aria-label="Slide ${k + 1}"><img src="${src(k + 1)}" alt="" loading="lazy"><span>${k + 1}</span></button>`).join("")}</div></div>`;
+    const draw = (focusThumb = false) => {
+      const img = inEl("[data-img]", c); img.src = src(cur); img.alt = `Slide ${cur} of ${d.title}`;
+      inEl("[data-full]", c).href = src(cur);
+      inEl("[data-svcount]", c).textContent = `Slide ${cur} of ${d.notes.length}`;
+      inEl("[data-notes]", c).innerHTML = `<b>Presenter's notes</b>${esc(d.notes[cur - 1] || "No notes for this slide.")}`;
+      inEl('[data-sv="-1"]', c).disabled = cur === 1; inEl('[data-sv="1"]', c).disabled = cur === d.notes.length;
+      $$("[data-k]", c).forEach(b => b.setAttribute("aria-current", String(+b.dataset.k === cur)));
+      const t = inEl(`[data-k="${cur}"]`, c), box = inEl(".sv-thumbs", c);
+      if(t){ box.scrollTo({left:t.offsetLeft - box.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior:"smooth"}); if(focusThumb) t.focus({preventScroll:true}); }
+      if(cur < d.notes.length){ const pre = new Image(); pre.src = src(cur + 1); }
+    };
+    const step = k => { cur = Math.max(1, Math.min(d.notes.length, cur + k)); };
+    c.addEventListener("click", e => { const a = e.target.closest("[data-sv]"); if(a){ step(+a.dataset.sv); draw(); return; } const t = e.target.closest("[data-k]"); if(t){ cur = +t.dataset.k; draw(); } });
+    c.addEventListener("keydown", e => { if(!e.target.closest(".sv-stage, .sv-thumbs")) return; if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); draw(!!e.target.closest(".sv-thumbs")); } });
+    draw();
+  }
+
+  return {build, total};
 })();
 
 /* ---------- Wiring ---------- */

@@ -226,3 +226,14 @@ Hover over **Guides and tutorials** in the sidebar to see every area in a panel 
 ## Pictures on guide cards
 
 Add `image:"…"` to a guide to give its card a picture, for example `image:"../academic-literacy/images/covers/back.jpg"`. A 16:9 picture about 800 × 450 pixels works best. Videos from YouTube and Google Drive get a picture automatically, so they don't need one.
+
+
+## AI prompting
+
+**AI prompting** has its own section in the sidebar. It holds the AI prompting glossary: a search by word or by outcome ("I want to…"), a prompt builder with the six building blocks, a quiz, the slides with their notes, and downloads.
+
+- The terms are in `const PROMPTING` in `resources/index.html`, copied from `files/07_AI_prompting_glossary_data.json`. To change a term, edit it there (search for the term's name).
+- The handout, slides and spreadsheet are in `resources/files/`. The slide pictures are in `resources/images/prompting/slides/` (`s-01.jpg`, `s-02.jpg` …) and the speaker notes are in `const PROMPT_DECK`. If you change the deck, export the slides as pictures (in PowerPoint: **File → Export → JPEG**), rename them to match and update the notes.
+- Students' prompt builder text is saved in their own browser only.
+
+You can link straight to it by adding `#prompting` to the Resources page address.
