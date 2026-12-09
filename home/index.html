@@ -17,17 +17,17 @@
    bottom. See home/HOW-TO-UPDATE.md.
    ============================================================ */
 :root{
-  --paper:#EEF1F7; --card:#FFFFFF; --ink:#172038; --ink-2:#4A5372; --ink-3:#7D86A3; --line:#E1E5EF;
-  --blue:#3651F5; --blue-deep:#2238C4; --blue-soft:#E4E8FF;
-  --peach:#FFD5C2; --peach-ink:#9A3B12;
-  --lilac:#DDD7FF; --lilac-ink:#4B3AB0;
-  --mint:#CBEFD8;  --mint-ink:#1D6B3E;
-  --butter:#FFEDA8; --butter-ink:#7A5A00;
-  --sky:#CFE6FF;   --sky-ink:#1B4F8A;
+  --paper:#F3F3F3; --card:#FFFFFF; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00;
+  --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0;  --mint-ink:#194641;
+  --butter:#F0F0A8; --butter-ink:#555500;
+  --sky:#EDF3FD;   --sky-ink:#1D4F99;
   /* brighter versions for use on the dark panel */
-  --mint-glow:#7FDCA4; --sky-glow:#8EC5FF; --butter-glow:#FFD84D; --lilac-glow:#B9AEFF; --peach-glow:#FFB59A; --blue-glow:#9AA8FF;
+  --mint-glow:#7FC4B8; --sky-glow:#93B8F5; --butter-glow:#E1E146; --lilac-glow:#E46FDE; --peach-glow:#FF6100; --blue-glow:#C9D8F7;
   --r-xl:28px; --r-lg:20px; --r-md:14px;
-  --shadow:0 1px 0 rgba(23,32,56,.04), 0 8px 24px -12px rgba(34,56,196,.18);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
   --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -44,7 +44,7 @@ p{margin:0}
 
 /* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
-.side{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
 .brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
@@ -63,7 +63,7 @@ p{margin:0}
 .card{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);min-width:0}
 .card h2{font-size:19px;font-weight:700}
 .link-btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:7px 13px;border-radius:999px;background:var(--blue-soft);text-decoration:none;white-space:nowrap}
-.link-btn:hover{background:#d4daff}
+.link-btn:hover{background:#C9D8F7}
 .link-btn svg{width:15px;height:15px}
 a.is-off{opacity:.5;cursor:not-allowed}
 .note{font-size:13px;color:var(--ink-3)}
@@ -126,7 +126,7 @@ a.sm-page[href]:hover{color:var(--blue-deep);background:var(--blue-soft)}
 a.sm-page[href]:hover .go{opacity:1}
 .wf-root .wf-win{min-width:230px}
 .wf-root .sm-page{justify-content:center;font-size:16px;padding:9px 14px}
-.sm-here{display:inline-block;font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.02em;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
+.sm-here{display:inline-block;font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.02em;background:var(--blue-deep);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
 /* Sections: outlined blocks on a dashed connector */
 .sm-list{list-style:none;margin:10px 0 0 12px;padding:0}
 .sm-list li{position:relative;padding:3px 0 3px 12px}
@@ -167,7 +167,7 @@ a.sm-page[href]:hover .go{opacity:1}
 /* ---------- Start exploring ---------- */
 .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .page{position:relative;border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;min-height:190px;transition:transform .15s ease, box-shadow .15s ease}
-.page:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(23,32,56,.45)}
+.page:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(0,0,0,.45)}
 .page:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .page .p-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.65);display:grid;place-items:center;margin-bottom:6px}
 .page .p-ico svg{width:24px;height:24px}
@@ -212,7 +212,7 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
 .pillars-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 4px 0}
 
 /* ---------- Visit ---------- */
-.visit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:24px 28px}
+.visit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:24px 28px}
 .visit .v-ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.15);display:grid;place-items:center}
 .visit .v-ico svg{width:26px;height:26px}
 .visit h2{font-size:20px;font-weight:800}
@@ -288,7 +288,7 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
   <aside class="side" aria-label="Futures PlayLab pages">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="#3651F5" stroke-width="3.2" stroke-linecap="round"><path d="M6 23c3-9 7-13 10-13s4.5 3.2 2.2 6.6-6.7 3.3-6.7 0 5.5-6.6 11-5.5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="#4C85ED" stroke-width="3.2" stroke-linecap="round"><path d="M6 23c3-9 7-13 10-13s4.5 3.2 2.2 6.6-6.7 3.3-6.7 0 5.5-6.6 11-5.5"/></svg>
       </div>
       <div><b>Futures PlayLab</b><small>Master of Technological Futures</small></div>
     </div>

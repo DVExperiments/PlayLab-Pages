@@ -17,21 +17,21 @@
    dates, links and contacts. No build step needed.
    ============================================================ */
 :root{
-  --paper:#EEF1F7;
+  --paper:#F3F3F3;
   --card:#FFFFFF;
-  --ink:#172038;
-  --ink-2:#4A5372;
-  --ink-3:#7D86A3;
-  --line:#E1E5EF;
-  --blue:#3651F5;
-  --blue-deep:#2238C4;
-  --blue-soft:#E4E8FF;
-  --peach:#FFD5C2;   --peach-ink:#9A3B12;
-  --lilac:#DDD7FF;   --lilac-ink:#4B3AB0;
-  --mint:#CBEFD8;    --mint-ink:#1D6B3E;
-  --butter:#FFEDA8;  --butter-ink:#7A5A00;
+  --ink:#000000;
+  --ink-2:#4A4A4A;
+  --ink-3:#6B6B6B;
+  --line:#E3E3E3;
+  --blue:#4C85ED;
+  --blue-deep:#2A62C9;
+  --blue-soft:#DCE6FA;
+  --peach:#FFE7D9;   --peach-ink:#A33A00;
+  --lilac:#EBC8F5;   --lilac-ink:#8E2A89;
+  --mint:#CED4D0;    --mint-ink:#194641;
+  --butter:#F0F0A8;  --butter-ink:#555500;
   --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px;
-  --shadow:0 1px 0 rgba(23,32,56,.04), 0 8px 24px -12px rgba(34,56,196,.18);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
   --display:"Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -46,7 +46,7 @@ p{margin:0}
 
 /* ---------- App shell ---------- */
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
-.side{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center}
 .brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
@@ -83,7 +83,7 @@ p{margin:0}
 .wk-auto small{font-size:11.5px;color:var(--ink-3);font-weight:500}
 .week-picker[hidden]{display:none}
 [hidden]{display:none!important}
-.cohort-prompt{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:22px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cohort-prompt{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cohort-prompt h2{font-size:20px;font-weight:700}
 .cohort-prompt p{opacity:.85;font-size:14px;margin-top:2px}
 .cohort-prompt .opts{display:flex;gap:8px;flex-wrap:wrap}
@@ -103,7 +103,7 @@ p{margin:0}
 .card h2{font-size:19px;font-weight:700}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 .link-btn{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:6px 12px;border-radius:999px;background:var(--blue-soft)}
-.link-btn:hover{background:#d4daff}
+.link-btn:hover{background:#C9D8F7}
 .grid>.s12{grid-column:span 12}.grid>.s8{grid-column:span 8}.grid>.s7{grid-column:span 7}.grid>.s6{grid-column:span 6}.grid>.s5{grid-column:span 5}.grid>.s4{grid-column:span 4}.grid>.s3{grid-column:span 3}
 
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -138,7 +138,7 @@ p{margin:0}
 .node:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .strip-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:rgba(255,255,255,.7)}
 .strip-legend i{display:inline-block;width:14px;height:10px;border-radius:4px;margin-right:6px;vertical-align:middle}
-.you{position:absolute;top:-30px;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.you{position:absolute;top:-30px;transform:translateX(-50%);background:var(--blue-deep);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1)}
 .you::after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--blue);border-bottom:0}
 
 /* ---------- Week detail ---------- */
@@ -231,7 +231,7 @@ p{margin:0}
 .wcard p{font-size:13.5px;color:var(--ink-2)}
 .wcard .wc-a{font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
 .wcard .wc-a b{color:var(--ink-2);font-weight:600}
-.now-tag{font-size:11.5px;font-weight:700;background:var(--blue);color:#fff;padding:3px 8px;border-radius:999px}
+.now-tag{font-size:11.5px;font-weight:700;background:var(--blue-deep);color:#fff;padding:3px 8px;border-radius:999px}
 
 /* ---------- Checklist view ---------- */
 .ms{background:var(--card);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
@@ -243,11 +243,11 @@ p{margin:0}
 .ms.is-now{box-shadow:0 0 0 2px var(--blue), var(--shadow)}
 .check{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer;font-size:14px}
 .check:hover{background:var(--paper)}
-.check input{appearance:none;flex:none;width:20px;height:20px;border:2px solid #C3C9DB;border-radius:7px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.check input{appearance:none;flex:none;width:20px;height:20px;border:2px solid #C4C4C4;border-radius:7px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:#fff}
 .check input:checked{background:var(--mint-ink);border-color:var(--mint-ink)}
 .check input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .check input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(125,134,163,.5)}
+.check input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(107,107,107,.5)}
 .ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .callout{background:var(--blue-soft);color:var(--blue-deep);border-radius:var(--r-lg);padding:16px 18px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
 .callout svg{flex:none;width:22px;height:22px;margin-top:1px}
@@ -342,7 +342,7 @@ details.how[open] .chev{transform:rotate(180deg)}
 .seg-bar i{display:block;height:100%;background:rgba(255,255,255,.55);border-radius:999px}
 .seg.current .seg-bar{height:34px;border-radius:12px;box-shadow:0 0 0 3px var(--blue)}
 .seg.current .seg-bar i{background:var(--peach)}
-.seg em{font-style:normal;position:absolute;top:-28px;left:0;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.seg em{font-style:normal;position:absolute;top:-28px;left:0;background:var(--blue-deep);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 /* items in a week */
 .it-head{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-3);margin:18px 0 8px}
 .its{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -379,14 +379,14 @@ details.part-dates summary:focus-visible{outline:3px solid var(--blue);outline-o
 .dates li.dk-due.dk-formative .date-chip b{color:var(--mint-ink)}
 .dates li.dk-day .date-chip b{color:var(--peach-ink)}
 .dates li.dk-break{background:transparent;border:1px dashed var(--line)}
-.next-pill{background:var(--blue);color:#fff;font-size:11.5px;padding:2px 8px;vertical-align:1px;margin-left:4px}
+.next-pill{background:var(--blue-deep);color:#fff;font-size:11.5px;padding:2px 8px;vertical-align:1px;margin-left:4px}
 .sessions{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;background:var(--paper);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px}
 .sessions b{display:block;font-size:14px}
 .sessions span{font-size:12.5px;color:var(--ink-3)}
 .s-dates{display:flex;flex-wrap:wrap;gap:6px}
 .s-dates span{background:var(--card);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--lilac-ink)}
 .s-dates span.past{opacity:.45;text-decoration:line-through}
-.s-dates span.next{background:var(--blue);color:#fff}
+.s-dates span.next{background:var(--blue-deep);color:#fff}
 /* week cards */
 .part-tabs{margin-top:12px}
 .wcard .wc-date{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:-4px}
@@ -463,7 +463,7 @@ div.wcard:hover{border-color:transparent}
   <aside class="side" aria-label="Student Journey sections">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 18c3-8 6-12 9-12s4 3 2 6-6 3-6 0 5-6 11-5" fill="none" stroke="#3651F5" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 18c3-8 6-12 9-12s4 3 2 6-6 3-6 0 5-6 11-5" fill="none" stroke="#4C85ED" stroke-width="2.6" stroke-linecap="round"/></svg>
       </div>
       <div><b>My Journey</b><small id="brandSub">Master of Technological Futures</small></div>
     </div>

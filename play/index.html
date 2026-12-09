@@ -17,15 +17,15 @@
    bottom. See play/HOW-TO-UPDATE.md.
    ============================================================ */
 :root{
-  --paper:#EEF1F7; --card:#FFFFFF; --ink:#172038; --ink-2:#4A5372; --ink-3:#7D86A3; --line:#E1E5EF;
-  --blue:#3651F5; --blue-deep:#2238C4; --blue-soft:#E4E8FF;
-  --peach:#FFD5C2; --peach-ink:#9A3B12;
-  --lilac:#DDD7FF; --lilac-ink:#4B3AB0;
-  --mint:#CBEFD8;  --mint-ink:#1D6B3E;
-  --butter:#FFEDA8; --butter-ink:#7A5A00;
-  --sky:#CFE6FF;   --sky-ink:#1B4F8A;
+  --paper:#F3F3F3; --card:#FFFFFF; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00;
+  --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0;  --mint-ink:#194641;
+  --butter:#F0F0A8; --butter-ink:#555500;
+  --sky:#EDF3FD;   --sky-ink:#1D4F99;
   --r-xl:28px; --r-lg:20px; --r-md:14px;
-  --shadow:0 1px 0 rgba(23,32,56,.04), 0 8px 24px -12px rgba(34,56,196,.18);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
   --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -41,7 +41,7 @@ p{margin:0}
 
 /* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
-.side{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
 .brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
@@ -74,10 +74,10 @@ p{margin:0}
 .card{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);min-width:0}
 .card h2{font-size:19px;font-weight:700}
 .link-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:7px 13px;border-radius:999px;background:var(--blue-soft);text-decoration:none}
-.link-btn:hover{background:#d4daff}
+.link-btn:hover{background:#C9D8F7}
 .link-btn svg{width:15px;height:15px}
-.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none}
-.solid-btn:hover{background:var(--blue-deep)}
+.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--blue-deep);color:#fff;text-decoration:none}
+.solid-btn:hover{background:#1F4FA8}
 .solid-btn svg,.ghost-btn svg{width:17px;height:17px}
 .ghost-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);text-decoration:none}
 .ghost-btn:hover{border-color:var(--blue);color:var(--blue-deep)}
@@ -123,8 +123,8 @@ a.is-off{opacity:.5;cursor:not-allowed}
 /* Studio Card feature: the blank card shown as a physical card, cropped by its frame */
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;padding:0;overflow:hidden}
 .feature .f-stage{position:relative;background:var(--butter);overflow:hidden;min-height:340px}
-.feature .f-stage::before{content:"";position:absolute;width:clamp(220px,62%,400px);aspect-ratio:800/1355;left:50%;top:44px;transform:translateX(-46%) rotate(4deg);background:#F3F1EA;border-radius:14px;box-shadow:0 18px 40px -18px rgba(122,90,0,.45)}
-.feature .f-card{position:absolute;width:clamp(220px,62%,400px);left:50%;top:34px;transform:translateX(-54%) rotate(-3deg);border-radius:14px;box-shadow:0 24px 50px -16px rgba(23,32,56,.4), 0 2px 6px rgba(23,32,56,.12);display:block;background:#FBFAF7}
+.feature .f-stage::before{content:"";position:absolute;width:clamp(220px,62%,400px);aspect-ratio:800/1355;left:50%;top:44px;transform:translateX(-46%) rotate(4deg);background:#F3F1EA;border-radius:14px;box-shadow:0 18px 40px -18px rgba(85,85,0,.45)}
+.feature .f-card{position:absolute;width:clamp(220px,62%,400px);left:50%;top:34px;transform:translateX(-54%) rotate(-3deg);border-radius:14px;box-shadow:0 24px 50px -16px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.12);display:block;background:#FBFAF7}
 .feature .f-body{padding:28px 30px;display:flex;flex-direction:column;gap:12px}
 .feature h2{font-size:26px;font-weight:800}
 .feature p{color:var(--ink-2);max-width:60ch}
@@ -142,7 +142,7 @@ a.is-off{opacity:.5;cursor:not-allowed}
 @media (max-width:1000px){.theme-row .tools,#tools{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .tool{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
-.tool:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(23,32,56,.04), 0 14px 30px -14px rgba(34,56,196,.35)}
+.tool:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.04), 0 14px 30px -14px rgba(42,98,201,.35)}
 .tool:hover h4{color:var(--blue-deep)}
 .tool:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
@@ -172,7 +172,7 @@ a.is-off{opacity:.5;cursor:not-allowed}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .stage .loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);color:#fff;transition:opacity .3s ease;z-index:1}
 .stage .loading img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:blur(3px)}
-.stage .loading span{position:relative;background:rgba(23,32,56,.85);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+.stage .loading span{position:relative;background:rgba(0,0,0,.85);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
 .stage .loading span::before{content:"";width:14px;height:14px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
 .stage.ready .loading{opacity:0;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -282,7 +282,7 @@ a.is-off{opacity:.5;cursor:not-allowed}
   <aside class="side" aria-label="Play sections">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3651F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5v7l6-3.5z" fill="#3651F5"/><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C85ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5v7l6-3.5z" fill="#4C85ED"/><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
       </div>
       <div><b>Play</b><small>Try it, then reflect</small></div>
     </div>
@@ -309,22 +309,22 @@ a.is-off{opacity:.5;cursor:not-allowed}
         </div>
         <div class="loop" aria-label="How play turns into portfolio evidence, as a cycle: try a tool, notice what changes, reflect with a Studio Card, add it to your portfolio, then go round again.">
           <svg class="ring" viewBox="0 0 560 400" aria-hidden="true">
-            <defs><marker id="ah-m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7FDCA4"/></marker><marker id="ah-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8EC5FF"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFD84D"/></marker><marker id="ah-l" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#B9AEFF"/></marker><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
+            <defs><marker id="ah-m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7FC4B8"/></marker><marker id="ah-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#93B8F5"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#E1E146"/></marker><marker id="ah-l" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#E46FDE"/></marker><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
             <circle cx="280" cy="200" r="130" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/>
-            <path d="M 221.0 84.2 A 130 130 0 0 1 332.9 81.2" fill="none" stroke="#7FDCA4" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-m)"/>
-            <path d="M 395.8 141.0 A 130 130 0 0 1 398.8 252.9" fill="none" stroke="#8EC5FF" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-s)"/>
-            <path d="M 339.0 315.8 A 130 130 0 0 1 227.1 318.8" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-b)"/>
-            <path d="M 164.2 259.0 A 130 130 0 0 1 161.2 147.1" fill="none" stroke="#B9AEFF" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-l)"/>
+            <path d="M 221.0 84.2 A 130 130 0 0 1 332.9 81.2" fill="none" stroke="#7FC4B8" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-m)"/>
+            <path d="M 395.8 141.0 A 130 130 0 0 1 398.8 252.9" fill="none" stroke="#93B8F5" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-s)"/>
+            <path d="M 339.0 315.8 A 130 130 0 0 1 227.1 318.8" fill="none" stroke="#E1E146" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-b)"/>
+            <path d="M 164.2 259.0 A 130 130 0 0 1 161.2 147.1" fill="none" stroke="#E46FDE" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-l)"/>
             <g><circle r="9" fill="#fff" opacity=".55" filter="url(#glow)"/><circle r="4.5" fill="#fff"/><animateMotion dur="12s" repeatCount="indefinite" path="M 188.1 108.1 A 130 130 0 1 1 188.1 291.9 A 130 130 0 0 1 188.1 108.1"/></g>
-            <circle cx="188.1" cy="108.1" r="27" fill="#7FDCA4" stroke="#172038" stroke-width="5"/><g transform="translate(176.1 96.1)" fill="none" stroke="#172038" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5v9l7.5-4.5z"/></g>
-            <circle cx="371.9" cy="108.1" r="27" fill="#8EC5FF" stroke="#172038" stroke-width="5"/><g transform="translate(359.9 96.1)" fill="none" stroke="#172038" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></g>
-            <circle cx="371.9" cy="291.9" r="27" fill="#FFD84D" stroke="#172038" stroke-width="5"/><g transform="translate(359.9 279.9)" fill="none" stroke="#172038" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></g>
-            <circle cx="188.1" cy="291.9" r="27" fill="#B9AEFF" stroke="#172038" stroke-width="5"/><g transform="translate(176.1 279.9)" fill="none" stroke="#172038" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></g>
+            <circle cx="188.1" cy="108.1" r="27" fill="#7FC4B8" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5v9l7.5-4.5z"/></g>
+            <circle cx="371.9" cy="108.1" r="27" fill="#93B8F5" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></g>
+            <circle cx="371.9" cy="291.9" r="27" fill="#E1E146" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></g>
+            <circle cx="188.1" cy="291.9" r="27" fill="#E46FDE" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></g>
           </svg>
-          <div class="lab l1"><b><span style="background:#7FDCA4">1</span>Try</b><p>Open a tool and poke at it. Nothing breaks.</p></div>
-          <div class="lab l2"><b><span style="background:#8EC5FF">2</span>Notice</b><p>What surprised you? What didn't work?</p></div>
-          <div class="lab l3"><b><span style="background:#FFD84D">3</span>Reflect</b><p>Answer five questions on a Studio Card.</p></div>
-          <div class="lab l4"><b><span style="background:#B9AEFF">4</span><em class="wide" style="font-style:normal">Add to portfolio</em><em class="narrow" style="font-style:normal">Portfolio</em></b><p>Export it as evidence of your learning.</p></div>
+          <div class="lab l1"><b><span style="background:#7FC4B8">1</span>Try</b><p>Open a tool and poke at it. Nothing breaks.</p></div>
+          <div class="lab l2"><b><span style="background:#93B8F5">2</span>Notice</b><p>What surprised you? What didn't work?</p></div>
+          <div class="lab l3"><b><span style="background:#E1E146">3</span>Reflect</b><p>Answer five questions on a Studio Card.</p></div>
+          <div class="lab l4"><b><span style="background:#E46FDE">4</span><em class="wide" style="font-style:normal">Add to portfolio</em><em class="narrow" style="font-style:normal">Portfolio</em></b><p>Export it as evidence of your learning.</p></div>
           <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>and again</div>
         </div>
       </div>
@@ -336,10 +336,10 @@ a.is-off{opacity:.5;cursor:not-allowed}
           <h2>Make your learning visible</h2>
           <p>Use a Studio Card whenever an activity, project or experiment changes how you think. It works for any part of the programme, not just Futures PlayLab tools.</p>
           <ol class="qs" aria-label="The five Studio Card questions">
-            <li><span style="background:#DCEFE5">01</span>What did you explore?</li>
-            <li><span style="background:#E5E0FA">02</span>What did you make or test?</li>
-            <li><span style="background:#FFE0D3">03</span>What surprised you or what did you notice?</li>
-            <li><span style="background:#DCE8F6">04</span>What changed?</li>
+            <li><span style="background:#E6EAE7">01</span>What did you explore?</li>
+            <li><span style="background:#EBC8F5">02</span>What did you make or test?</li>
+            <li><span style="background:#FFE7D9">03</span>What surprised you or what did you notice?</li>
+            <li><span style="background:#EDF3FD">04</span>What changed?</li>
             <li><span style="background:#E6F68C">05</span>What would you do next?</li>
           </ol>
           <div class="f-btns">
@@ -618,7 +618,7 @@ function toolCard(t){
     <span class="t-go">Try it here ${ico("arrow")}</span></div></button>`;
 }
 function renderStart(){
-  const dot = {mint:"#7FDCA4", sky:"#8EC5FF", lilac:"#B9AEFF", butter:"#FFD84D", peach:"#FFB59A", blue:"#9AA8FF"};
+  const dot = {mint:"#7FC4B8", sky:"#93B8F5", lilac:"#E46FDE", butter:"#E1E146", peach:"#FF6100", blue:"#C9D8F7"};
   $("#jumpList").innerHTML = TOOLS.map(t => `<button type="button" data-go="tool-${esc(t.id)}"><i style="background:${dot[themeOf(t).tone] || "#fff"}"></i>${esc(t.name)}</button>`).join("");
   $("#startThemes").innerHTML = THEMES.map(th => {
     const list = TOOLS.filter(t => t.theme === th.id);

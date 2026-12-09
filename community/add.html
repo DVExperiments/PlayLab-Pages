@@ -13,12 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF1F7; --card:#fff; --ink:#172038; --ink-2:#4A5372; --ink-3:#7D86A3; --line:#E1E5EF;
-  --blue:#3651F5; --blue-deep:#2238C4; --blue-soft:#E4E8FF;
-  --peach:#FFD5C2; --peach-ink:#9A3B12; --lilac:#DDD7FF; --lilac-ink:#4B3AB0;
-  --mint:#CBEFD8; --mint-ink:#1D6B3E; --butter:#FFEDA8; --butter-ink:#7A5A00;
+  --paper:#F3F3F3; --card:#fff; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00; --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0; --mint-ink:#194641; --butter:#F0F0A8; --butter-ink:#555500;
   --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --shadow:0 1px 0 rgba(23,32,56,.04), 0 8px 24px -12px rgba(34,56,196,.18);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2{font-family:var(--display);margin:0;letter-spacing:-.01em;line-height:1.15}
 p{margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px;display:flex;flex-direction:column;gap:18px}
-.head{background:var(--blue);color:#fff;border-radius:28px;padding:28px 30px}
+.head{background:var(--blue-deep);color:#fff;border-radius:28px;padding:28px 30px}
 .head h1{font-size:clamp(26px,3.6vw,38px);font-weight:800}
 .head p{opacity:.88;margin-top:8px;max-width:64ch}
 .private{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
@@ -52,13 +52,13 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:var(--blue);bo
 .fields label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
 .fields label.wide{grid-column:span 2}
 .fields small{font-weight:500;color:var(--ink-3)}
-.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;min-height:120px;background:#0F1A33;color:#E4E8FF;border:0}
+.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;min-height:120px;background:#111111;color:#DCE6FA;border:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.btn{all:unset;cursor:pointer;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
-.btn:hover{background:var(--blue-deep)}
+.btn{all:unset;cursor:pointer;background:var(--blue-deep);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
+.btn:hover{background:#1F4FA8}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .where{background:var(--blue-soft);color:var(--blue-deep);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
-code{background:rgba(54,81,245,.1);border-radius:6px;padding:1px 6px;font-size:.92em}
+code{background:rgba(76,133,237,.1);border-radius:6px;padding:1px 6px;font-size:.92em}
 .notes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .notes li{border-radius:12px;padding:10px 14px;font-size:14px}
 .notes li.todo{background:var(--butter);color:var(--butter-ink)}

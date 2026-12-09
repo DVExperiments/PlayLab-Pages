@@ -17,15 +17,15 @@
    SETTINGS in the <script> at the bottom.
    ============================================================ */
 :root{
-  --paper:#EEF1F7; --card:#FFFFFF; --ink:#172038; --ink-2:#4A5372; --ink-3:#7D86A3; --line:#E1E5EF;
-  --blue:#3651F5; --blue-deep:#2238C4; --blue-soft:#E4E8FF;
-  --peach:#FFD5C2; --peach-ink:#9A3B12;
-  --lilac:#DDD7FF; --lilac-ink:#4B3AB0;
-  --mint:#CBEFD8;  --mint-ink:#1D6B3E;
-  --butter:#FFEDA8; --butter-ink:#7A5A00;
-  --sky:#CFE6FF;   --sky-ink:#1B4F8A;
+  --paper:#F3F3F3; --card:#FFFFFF; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00;
+  --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0;  --mint-ink:#194641;
+  --butter:#F0F0A8; --butter-ink:#555500;
+  --sky:#EDF3FD;   --sky-ink:#1D4F99;
   --r-xl:28px; --r-lg:20px; --r-md:14px;
-  --shadow:0 1px 0 rgba(23,32,56,.04), 0 8px 24px -12px rgba(34,56,196,.18);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
   --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -41,7 +41,7 @@ p{margin:0}
 
 /* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
-.side{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
 .brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
@@ -73,9 +73,9 @@ p{margin:0}
 .body-text{color:var(--ink-2);font-size:15px;max-width:68ch}
 .body-text+.body-text{margin-top:10px}
 .link-btn{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:6px 12px;border-radius:999px;background:var(--blue-soft);text-decoration:none;display:inline-block}
-.link-btn:hover{background:#d4daff}
-.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none}
-.solid-btn:hover{background:var(--blue-deep)}
+.link-btn:hover{background:#C9D8F7}
+.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--blue-deep);color:#fff;text-decoration:none}
+.solid-btn:hover{background:#1F4FA8}
 .solid-btn svg{width:17px;height:17px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -96,7 +96,7 @@ p{margin:0}
 .cycle .arc{fill:none;stroke-width:3;stroke-linecap:round}
 .cycle .node circle{stroke:var(--ink);stroke-width:4}
 .cycle .node text{font-family:var(--display);font-weight:700;font-size:17px;fill:var(--ink)}
-.cycle .num{font-family:var(--body);font-weight:700;font-size:11px;fill:rgba(23,32,56,.6)}
+.cycle .num{font-family:var(--body);font-weight:700;font-size:11px;fill:rgba(0,0,0,.6)}
 .cycle .centre-t{font-family:var(--display);font-weight:800;font-size:22px;fill:#fff}
 .cycle .centre-s{font-family:var(--body);font-weight:600;font-size:12.5px;fill:rgba(255,255,255,.65)}
 .cycle .runner{fill:#fff}
@@ -112,7 +112,7 @@ p{margin:0}
 .jump span{font-size:13.5px;opacity:.85}
 
 /* ---------- Programme ---------- */
-.prop{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:30px}
+.prop{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:30px}
 .prop .quote{max-width:34ch}
 .prop .tagline{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.8)}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -135,7 +135,7 @@ p{margin:0}
 .master button:focus-visible,.master a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .loop{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:l}
 .loop li{counter-increment:l;background:var(--paper);border-radius:var(--r-md);padding:12px 10px 14px;font-size:13.5px;font-weight:600;color:var(--ink);position:relative;display:flex;flex-direction:column;gap:6px}
-.loop li::before{content:counter(l);width:26px;height:26px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
+.loop li::before{content:counter(l);width:26px;height:26px;border-radius:9px;background:var(--blue-deep);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
 .loop li:last-child{background:var(--blue-soft)}
 .loop-note{margin-top:12px;font-size:14px;color:var(--ink-2)}
 .byoc{display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:var(--peach-ink);font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
@@ -305,7 +305,7 @@ p{margin:0}
   <aside class="side" aria-label="About sections">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3651F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="#3651F5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C85ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="#4C85ED"/></svg>
       </div>
       <div><b>About</b><small>Futures PlayLab and the MTF</small></div>
     </div>
@@ -599,7 +599,7 @@ document.addEventListener("click", e => { const g = e.target.closest("[data-go]"
 
 /* Futures PlayLab cycle */
 function renderCycle(){
-  const C = 210, R = 150, H = 22, GAP = 9, tones = ["#CFE6FF","#FFEDA8","#CBEFD8","#FFD5C2","#DDD7FF","#BFD0FF"];
+  const C = 210, R = 150, H = 22, GAP = 9, tones = ["#EDF3FD","#F0F0A8","#CED4D0","#FFE7D9","#EBC8F5","#C9D8F7"];
   const ang = i => -Math.PI/2 + i * 2*Math.PI/6;
   const at = a => [C + R*Math.cos(a), C + R*Math.sin(a)];
   const halfW = CYCLE.map(s => (s.length * 10 + 34) / 2);
@@ -618,7 +618,7 @@ function renderCycle(){
     arcs += `<path class="arc" d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="rgba(255,255,255,.55)" marker-end="url(#ah)"/>`;
   }
   const nodes = CYCLE.map((s, i) => { const [x,y] = at(ang(i)); const w = halfW[i] * 2;
-    return `<g class="node" data-step="${i}"><rect x="${(x - w/2).toFixed(1)}" y="${(y - H).toFixed(1)}" width="${w}" height="${H*2}" rx="${H}" fill="${tones[i]}" stroke="#172038" stroke-width="4"/>
+    return `<g class="node" data-step="${i}"><rect x="${(x - w/2).toFixed(1)}" y="${(y - H).toFixed(1)}" width="${w}" height="${H*2}" rx="${H}" fill="${tones[i]}" stroke="#000000" stroke-width="4"/>
       <text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${s}</text></g>`; }).join("");
   // The runner starts at Explore (top) and goes clockwise round the ring. Its own position
   // stays at 0,0: the motion path supplies the whole position.
