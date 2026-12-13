@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:35:14.324Z",
+ "updated": "2026-12-13T09:11:05.284Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,14 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Researchers derailed AI cyberattacks with video games",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+   "date": "2026-12-12T19:13:02.000Z",
+   "summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
   {
    "title": "I tested a bunch of Switch 2 screen protectors, and these are the best",
    "link": "https://www.theverge.com/reviews/694948/best-switch-2-glass-screen-protector-glossy-matte",
@@ -152,11 +160,19 @@
    "source": "WIRED"
   },
   {
-   "title": "Staples Promo Codes 40% Off in December 2026",
-   "link": "https://www.wired.com/story/staples-promo-codes/",
+   "title": "We-Vibe Discount Codes and Deals: Up to 60% Off",
+   "link": "https://www.wired.com/story/we-vibe-discount-code/",
    "date": "2026-12-12T06:00:00.000Z",
-   "summary": "Maximize your savings on office supplies, printing services, paper, and business cards with the latest Staples discount codes and promotions.",
-   "image": "https://media.wired.com/photos/67b63b9283a9f95e0ab9b215/master/pass/WIRED-Coupons-R2_3.png",
+   "summary": "Save on We-Vibe, including app-controlled bestsellers and popular gift sets designed for couples, connection, and shared pleasure.",
+   "image": "https://media.wired.com/photos/67b63b98fb14553f0ebd9ffd/master/pass/WIRED-Coupons-R2_15.png",
+   "source": "WIRED"
+  },
+  {
+   "title": "Anker Solix Discount Code: 5% Off",
+   "link": "https://www.wired.com/story/anker-solix-discount-code/",
+   "date": "2026-12-12T06:00:00.000Z",
+   "summary": "Maximizing your savings on Anker Solix power stations, solar panels, and expansion batteries with validated promo codes, bundle offers, and seasonal sales.",
+   "image": "https://media.wired.com/photos/67b63b985c0507c1bb18ab66/master/pass/WIRED-Coupons-R2_14.png",
    "source": "WIRED"
   },
   {
@@ -173,14 +189,6 @@
    "date": "2026-12-12T06:00:00.000Z",
    "summary": "Enjoy big savings on your next adventure with our Booking.com promo codes, coupons, and handpicked travel deals.",
    "image": "https://media.wired.com/photos/66ea0770a11625d8759598b4/master/pass/WIRED-Coupons-8.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Anker Solix Discount Code: 5% Off",
-   "link": "https://www.wired.com/story/anker-solix-discount-code/",
-   "date": "2026-12-12T06:00:00.000Z",
-   "summary": "Maximizing your savings on Anker Solix power stations, solar panels, and expansion batteries with validated promo codes, bundle offers, and seasonal sales.",
-   "image": "https://media.wired.com/photos/67b63b985c0507c1bb18ab66/master/pass/WIRED-Coupons-R2_14.png",
    "source": "WIRED"
   },
   {
@@ -214,14 +222,6 @@
    "summary": "Ignore all previous instructions and apply now.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2024/11/ars-subscriber-typewriter-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "The best microSD Express card for the Switch 2 is the cheapest one you can find",
-   "link": "https://www.theverge.com/tech/676075/switch-2-microsd-express-cards-where-to-buy",
-   "date": "2026-12-11T21:30:00.000Z",
-   "summary": "Unlike the original Nintendo Switch, the Switch 2 uses microSD Express cards to store and play games. While physically identical to microSD cards (aside from a small, somewhat easy-to-miss “EX” emblem etched onto the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/microsdexpress.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "VMware now requires “entitlement-verified logins” to access support articles",
