@@ -11,14 +11,33 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
 
 1. **Answers written for Patch**, in `patch/patch-answers.js` (`PATCH_ANSWERS`). These come first when they match.
 2. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
-   - Resources: FAQs, guides, external resources, policies and the AI prompting glossary
-   - My Journey: Where can I find…, How do I…, Who do I ask… and the people
-   - About: the courses, the three parts and the five pillars
+   - Resources: FAQs, guides, external resources, student resources, policies, laws and the AI prompting glossary
+   - My Journey: every Gen's dates, the Part 1 weeks and blocks, the milestone checklist, Where can I find…, How do I…, Who do I ask… and the people
+   - About: the team, the contact email and address, the courses, the three parts and the five pillars
    - Play: the Playground tools
    - Academic literacy: the glossary of academic terms
    - Home: the site map
    - Every page's sections
-3. **What's On events:** "What's on this week?" lists the next three events from `whats-on/data/events.json`.
+3. **What's On:** "What's on this week?" lists the next three events from `whats-on/data/events.json`, and "What's in the tech news?" lists the latest three stories from `whats-on/data/news.json`.
+
+### Gen dates
+
+Patch answers date questions for each Gen from the dates in My Journey (`const GENS` in `student-journey/index.html`), worked out from today's date in New Zealand:
+
+| Ask | Patch gives |
+|---|---|
+| "When is Gen31's next onsite day?" | The next onsite day and the two after it |
+| "When is my next assessment due?" | The next assessment, with the two after it |
+| "When is the next session?" | The weekly session time and the next dates |
+| "When is my next break?" | The next study break, or the one you're in now |
+| "When does Part 2 start?" / "When does Part 3 end?" | Part start and end dates (full time and part time for Part 3) |
+| "When does Gen30 finish?" | The programme end date |
+| "Gen31 handbook" | The Gen's handbook |
+| "What's next?" | The next four key dates |
+
+Patch knows a student's Gen if they name it ("Gen31", "gen 31") or have chosen it in My Journey. Otherwise it asks, with a button for each Gen, and remembers the answer for the rest of the visit. If a student has chosen full or part time in My Journey, Part 3 dates are for their study mode.
+
+When you add a new Gen to My Journey, Patch knows its dates straight away (or within 6 hours for students who've used Patch recently).
 
 Patch remembers what it read for 6 hours, so a change to a page can take up to 6 hours to reach students who have already used Patch.
 

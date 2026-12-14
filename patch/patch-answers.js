@@ -58,7 +58,7 @@ window.PATCH_SUGGESTIONS = [
 
 /* Topics for the Ask Patch page: each opens a few popular questions. */
 window.PATCH_TOPICS = [
-  {title: "My programme", tone: "butter", questions: ["Where do I find my assessment briefs?", "When is my next onsite day?", "How do I ask for an extension?", "What are the three parts of the MTF?"]},
+  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next onsite day?", "When is my next assessment due?", "When is my next study break?", "How do I ask for an extension?", "What should I have done by week 10?"]},
   {title: "Getting help", tone: "mint", questions: ["Who do I ask about my course?", "I need support or wellbeing help", "I can't log in", "Where is the Futures PlayLab?"]},
   {title: "Academic writing", tone: "lilac", questions: ["How do I reference in APA?", "How do I decode an assignment task?", "How do I find peer-reviewed articles?", "How do I write a good introduction?"]},
   {title: "AI", tone: "peach", questions: ["Can I use AI in my study?", "How do I write a better AI prompt?", "What is a SWOT analysis?", "How do I disclose AI use?"]},
@@ -114,8 +114,9 @@ window.PATCH_ANSWERS = [
    a: "You can book a time with the Futures PlayLab team on the What's On page.",
    links: [{page: "whatson", view: "meet", label: "Book a meeting"}]},
 
-  {q: ["What is the tech news?", "tech news", "news brief", "latest technology news"],
-   a: "Each week the What's On page collects a short brief of tech news worth knowing about.",
+  {q: ["What is the tech news?", "tech news", "news brief", "latest technology news", "what's in the news", "technology news this week"],
+   a: "Here are the latest tech stories. The What's On page collects more each week from sources like WIRED and MIT Technology Review.",
+   special: "news",
    links: [{page: "whatson", view: "news", label: "Tech news"}]},
 
   {q: ["How do I ask for an extension?", "I need more time for my assignment", "can I get an extension"],
@@ -138,8 +139,8 @@ window.PATCH_ANSWERS = [
    a: "Assessment briefs, due dates and submission are in the LMS, under each course. Your Gen's key dates are also in My Journey.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
-  {q: ["When is my next onsite day?", "onsite days", "when do we meet in person", "key dates for my gen"],
-   a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen. Choose your Gen and it shows what's next.",
+  {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen"],
+   a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen. You can also ask me, for example \"When is Gen31's next onsite day?\"",
    links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
 
   {q: ["Am I on track?", "what should I have done by now", "milestone checklist"],
@@ -209,6 +210,10 @@ window.PATCH_ANSWERS = [
   {q: ["How do I join Slack?", "slack channel", "where is the slack"],
    a: "The Futures PlayLab Slack channel is where the team and your cohort answer questions about tools and resources. The Community page has the details.",
    links: [{page: "community", label: "Community"}]},
+
+  {q: ["Can I use images I find online?", "can I use pictures from google", "using other people's images", "copyright images", "music and video copyright", "can I use this image"],
+   a: "Only if you have permission. Look for images with a licence that allows reuse, such as Creative Commons, and credit the source. If you're not sure, use your own images or ones from a free stock library, or ask the creator. Policies and laws has the copyright rules for New Zealand.",
+   links: [{page: "resources", view: "policies", label: "Policies and laws"}]},
 
   {q: ["Can you suggest a resource?", "request a resource", "I can't find what I need"],
    a: "Tell the Futures PlayLab team what you're looking for and they'll find it for you.",
@@ -378,7 +383,7 @@ window.PATCH_PAGE_SUGGESTIONS = {
   resources: ["How do I write a better AI prompt?", "How do I make a video?"],
   whatson: ["How do I book a meeting with the team?", "What is the tech news?"],
   community: ["How do I join Slack?", "Where can I meet other students?"],
-  journey: ["When is my next onsite day?", "Am I on track?"],
+  journey: ["What's next for my Gen?", "When is my next assessment due?"],
   about: ["What are the five pillars?", "What are the three parts of the MTF?"],
   academic: ["How do I decode an assignment task?", "How do I reference in APA?"]
 };

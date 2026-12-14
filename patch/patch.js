@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v2", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v3", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   const s = document.createElement("script");
@@ -147,8 +147,13 @@
   const viewsOf = (d, page, boost = 1.05) => (d.VIEWS || []).filter(v => v.label).map(v => ({title:`${PAGES[page] ? PAGES[page].name : page}: ${v.label}`, q:[v.label], text:v.desc || "", src:"Section", boost, links:[{page, view:v.id, label:v.label}]}));
 
   const SOURCES = [
-    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","GUIDES","EXTERNAL","POLICIES","FAQS","PROMPTING","VIEWS"], build(d){
+    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
       const out = viewsOf(d, "resources");
+      (d.LAWS || []).forEach(g => {
+        out.push({title:`${g.group}: the rules`, q:[g.group], text:g.intro, words:"law laws rules legal " + g.group, src:"Laws", boost:.95, links:[{page:"resources", view:"policies", label:"Policies and laws"}]});
+        (g.links || []).forEach(([t, org, desc, url]) => out.push({title:t, text:`${desc} (${org})`, words:"law legal rules " + g.group + " " + g.intro, src:"Laws", boost:.9, links:[/^https?:/.test(url || "") ? {url, label:`Open on ${org}`} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
+      });
+      (d.STUDENT || []).filter(x => !x.sample).forEach(x => out.push({title:x.title, text:`${x.summary} Shared by ${x.by}${x.gen ? ", " + x.gen : ""}.`, words:"student made resource " + (x.topic || ""), src:"Student resource", boost:.85, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:"Open " + x.title} : null, {page:"resources", view:"student", label:"Student resources"}].filter(Boolean)}));
       (d.FAQS || []).forEach(g => (g.items || []).forEach(([q, a]) => out.push({title:q, q:[q], text:stripMd(a), words:g.group, src:"FAQ", boost:1.12, links:[...mdLinks(a, "resources"), {page:"resources", view:"faqs", label:"FAQs"}]})));
       (d.GUIDES || []).forEach(g => {
         let l = /^https?:/.test(g.url || "") ? {url:g.url, label:"Open " + g.title} : null;
@@ -163,8 +168,12 @@
       });
       return out;
     }},
-    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","VIEWS"], build(d){
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","GENS","PARTS_INFO","WEEKS","BLOCKS","CHECKLIST","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
+      if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
+      (d.WEEKS || []).forEach(w => out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, w.t], text:`${w.d}${w.len ? " " + w.len + "." : w.mode === "online" ? " Online." : ""}${w.a ? " Assessment: " + w.a + "." : ""}`, words:"week topic part 1 " + (w.mode || ""), src:"Weeks", boost:1, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
+      (d.BLOCKS || []).forEach(b => out.push({title:b.name, q:[b.name], text:`Weeks ${b.weeks[0]} to ${b.weeks[1]} of Part 1. ${b.q}`, words:"block part 1", src:"Weeks", boost:.95, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
+      (d.CHECKLIST || []).forEach(c => out.push({title:`Am I on track by week ${c.by}?`, q:[`what should I have done by week ${c.by}`, `on track week ${c.by}`, `checklist week ${c.by}`], text:`By week ${c.by} you should have: ${(c.items || []).map(t => t.replace(/\.$/, "")).join("; ")}.`, words:"milestone checklist on track progress", src:"Am I on track?", boost:1.05, links:[{page:"journey", view:"checklist", label:"Am I on track?"}]}));
       const link = (v, label) => !v || v === "#" ? null : String(v).startsWith("#") ? {page:"journey", view:v.slice(1), label} : /^https?:/.test(v) ? {url:v, label} : null;
       (d.FIND || []).forEach(c => (c.items || []).forEach(([t, where, to]) => out.push({title:t, text:`${t}: ${where}.`, words:c.cat + " where find", src:"Where can I find…", boost:1, links:[link(to, where), {page:"journey", view:"find", label:"Where can I find…"}].filter(Boolean)})));
       (d.HOW || []).forEach(h => out.push({title:h.t, q:["how do I " + h.t], text:[h.intro, h.use, h.approaches ? "Try: " + h.approaches.join(", ") + "." : "", h.tools ? "Tools: " + h.tools.join(", ") + "." : ""].join(" "), src:"How do I…", boost:.95, links:[{page:"journey", view:"how", label:"How do I…"}]}));
@@ -175,8 +184,11 @@
       (d.PEOPLE || []).forEach(p => out.push({title:`${p.name}, ${p.role}`, q:["who is " + p.name], text:`${p.name} is the ${p.role}. ${p.name.split(" ")[0]} helps with: ${(p.helps || []).join("; ").toLowerCase()}.`, words:"who contact people staff", src:"People", boost:1, links:[{page:"journey", view:"who", label:"Who do I ask…"}]}));
       return out;
     }},
-    {page:"about", file:"about/index.html", consts:["COURSES","PILLARS","PARTS","VIEWS"], build(d){
+    {page:"about", file:"about/index.html", consts:["SETTINGS","COURSES","PILLARS","PARTS","VIEWS"], build(d){
       const out = viewsOf(d, "about");
+      const S0 = d.SETTINGS || {};
+      if(S0.email) out.push({title:"Email the Futures PlayLab team", q:["what is the playlab email", "email address", "contact the playlab", "how do I contact the team"], text:`Email the Futures PlayLab team at ${S0.email}.${S0.address ? " Or visit us at " + S0.address.join(", ") + "." : ""}`, words:"email contact address", src:"Visit and contact", boost:1.15, links:[{url:"mailto:" + S0.email, label:"Email " + S0.email}, {page:"about", view:"visit", label:"Visit and contact"}]});
+      (S0.people || []).forEach(pp => out.push({title:`${pp.name}, ${pp.role}`, q:["who is " + pp.name, "who is " + pp.name.replace(/^Dr\s+/, "").split(" ")[0]], text:`${pp.name} is ${/^(the|a|an)\b/i.test(pp.role) ? "" : "the "}${pp.role}.${pp.focus ? " Focus: " + pp.focus + "." : ""} ${(pp.bio || "").split(/(?<=\.)\s/)[0] || ""}`, words:"people team staff who", src:"People", boost:1, links:[{page:"about", view:"people", label:"People"}]}));
       Object.entries(d.COURSES || {}).forEach(([code, name]) => out.push({title:`${code}: ${name}`, q:[code, name], text:`${code} is ${name}, one of the courses in the Master of Technological Futures.`, words:"course paper", src:"Course", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
       (d.PARTS || []).forEach(p => out.push({title:`Part ${p.n}: ${p.name}`, q:["part " + p.n, p.name], text:`${p.q || ""} ${p.purpose || ""} ${p.credits ? `(${p.credits} credits, ${p.weeks} weeks)` : ""}`, words:"programme part mtf", src:"The MTF programme", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
       (d.PILLARS || []).forEach(p => out.push({title:`Pillar ${p.n}: ${p.name}`, q:[p.name], text:`${p.q} ${(p.scope || []).join(", ")}.`, words:"pillar", src:"Five pillars", boost:.95, links:[{page:"about", view:"pillars", label:"Five pillars"}]}));
@@ -203,7 +215,7 @@
   }
   async function loadKnowledge(){
     let cached = null;
-    try{ const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if(c && Date.now() - c.t < CACHE_HOURS * 36e5) cached = c.entries; }catch(e){}
+    try{ const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if(c && Date.now() - c.t < CACHE_HOURS * 36e5 && c.side){ cached = c.entries; SIDE = c.side; } }catch(e){}
     let fromPages = cached;
     if(!fromPages){
       const lists = await Promise.all(SOURCES.map(async sr => {
@@ -214,12 +226,20 @@
         }catch(e){ return []; }
       }));
       fromPages = lists.flat().map(({title, q, text, words, links, src, boost}) => ({title, q, text, words, links, src, boost}));
-      if(fromPages.length){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), entries:fromPages})); }catch(e){} }
+      if(fromPages.length){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), entries:fromPages, side:SIDE})); }catch(e){} }
     }
     indexEntries([...written(), ...fromPages]);
   }
   function whenReady(){ if(!ready) ready = loadKnowledge(); return ready; }
 
+  async function latestNews(){
+    try{
+      const r = await fetch(ROOT + "whats-on/data/news.json", {cache:"no-cache"});
+      if(!r.ok) return [];
+      const d = await r.json();
+      return (d.stories || []).slice(0, 3);
+    }catch(e){ return []; }
+  }
   async function upcomingEvents(){
     try{
       const r = await fetch(ROOT + "whats-on/data/events.json", {cache:"no-cache"});
@@ -250,6 +270,125 @@
     const useSite = SET.links !== "pages" && p.site;
     const href = useSite ? p.site : ROOT + p.path + (l.view ? "#" + l.view : "");
     return {href, target:EMBEDDED ? "_blank" : "_self", label:title, hint:title === p.name ? "Opens the page" : `On the ${p.name} page`};
+  }
+
+
+  /* ============================================================
+     GEN DATES: answers worked out from My Journey's dates for each Gen
+     ============================================================ */
+  let SIDE = {gens:[], partsInfo:{}};
+  const TZ = "Pacific/Auckland";
+  const dayNZ = (d = new Date()) => d.toLocaleDateString("en-CA", {timeZone:TZ});   // YYYY-MM-DD
+  const parseD = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
+  function fmtD(s){
+    const d = parseD(s), today = parseD(dayNZ());
+    const diff = Math.round((d - today) / 864e5);
+    const sameYear = d.getUTCFullYear() === today.getUTCFullYear();
+    const label = d.toLocaleDateString("en-NZ", {timeZone:"UTC", weekday:"short", day:"numeric", month:"short", ...(sameYear ? {} : {year:"numeric"})});
+    const rel = diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff > 1 && diff < 14 ? `in ${diff} days` : diff >= 14 && diff < 60 ? `in ${Math.round(diff / 7)} weeks` : "";
+    return {label, rel};
+  }
+  function genItems(g){
+    const out = [];
+    (g.parts || []).forEach(p => {
+      const pname = (SIDE.partsInfo[p.n] || {}).name || "";
+      out.push({t:`Part ${p.n} starts${pname ? ": " + pname : ""}`, type:"start", part:p.n, d:p.start});
+      if(p.end) out.push({t:`Part ${p.n} ends`, type:"end", part:p.n, d:p.end});
+      if(p.endFT) out.push({t:`Part ${p.n} ends (full time)`, type:"end", part:p.n, d:p.endFT, mode:"ft"});
+      if(p.endPT) out.push({t:`Part ${p.n} ends (part time)`, type:"end", part:p.n, d:p.endPT, mode:"pt"});
+      (p.days || []).forEach(x => out.push({t:x.t, time:x.time, type:"day", kind:x.kind || "onsite", part:p.n, d:x.d, wk:x.wk, mode:x.mode}));
+      (p.due || []).forEach(x => out.push({t:x.t, type:"due", kind:x.kind, part:p.n, d:x.d, mode:x.mode}));
+      (p.events || []).forEach(x => out.push({t:x.t, type:"event", part:p.n, d:x.d, end:x.end, mode:x.mode}));
+      (p.sessions || []).forEach(s => (s.dates || []).forEach(d => out.push({t:s.label || (s.kind === "onsite" ? "Onsite session" : "Online session"), time:s.time, when:s.when, type:"session", kind:s.kind, part:p.n, d})));
+    });
+    (g.breaks || []).forEach(([t, a, b]) => out.push({t, type:"break", d:a, end:b}));
+    return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  }
+  function savedJourney(k){ try{ const v = localStorage.getItem("mtf-sj-" + k); return v === null ? null : JSON.parse(v); }catch(e){ return null; } }
+  const genById = id => SIDE.gens.find(g => g.id === id);
+  function genFrom(q){
+    const m = flat(q).match(/\b(?:gen|generation|cohort)\s*-?\s*(\d{1,3})\b/);
+    return m ? {id:"gen" + m[1], name:"Gen" + m[1]} : null;
+  }
+  const DATE_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|onsite|on-site|on site|in person|campus|session|sessions|class|classes|zoom|break|breaks|holiday|holidays|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|workshop|workshops|assessment|assessments|assignment|assignments|submit|submission|handbook|schedule|timetable|calendar|upcoming|coming up|whats next|what's next|key dates|this week|next week)\b/;
+  const COURSE_WORDS = /\b(onsite|on-site|on site|in person|session|sessions|class|classes|due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|break|breaks|holiday|holidays|part [123]|handbook|key dates|my gen|my cohort|finish|graduate|graduation|programme start|programme end)\b/;
+  function dateTopic(f){
+    if(/\bhandbook\b/.test(f)) return "handbook";
+    if(/\bpart\s*([123])\b/.test(f) && /\b(start|starts|begin|begins|end|ends|finish|finishes)\b/.test(f)) return "part";
+    if(/\b(finish|graduat\w*|programme end|end of the programme|end of my programme)\b/.test(f) || (/\bend\b/.test(f) && !/\bweekend\b/.test(f) && !/\bpart\b/.test(f))) return "finish";
+    if(/\b(break|breaks|holiday|holidays)\b/.test(f)) return "break";
+    if(/\b(due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|submission)\b/.test(f)) return "due";
+    if(/\bworkshops?\b/.test(f)) return "workshop";
+    if(/\b(onsite|on-site|on site|in person|campus)\b/.test(f)) return "onsite";
+    if(/\b(session|sessions|class|classes|zoom|weekly)\b/.test(f)) return "session";
+    if(/\b(start|starts|starting|begin|begins|intake)\b/.test(f)) return "start";
+    return "next";
+  }
+  // Returns {text, extra, links} or null
+  function genAnswer(g, f){
+    const mode = savedJourney("mode");
+    const today = dayNZ();
+    const items = genItems(g).filter(i => !i.mode || !mode || i.mode === mode);
+    const upcoming = items.filter(i => (i.end || i.d) >= today);
+    const modeTag = i => i.mode && !mode ? (i.mode === "ft" ? " (full time)" : " (part time)") : "";
+    const line = i => { const x = fmtD(i.d); const e = i.end && i.end !== i.d ? " to " + fmtD(i.end).label : ""; return `<li><b>${esc(i.t + modeTag(i))}</b><span>${esc(x.label + e + (i.time ? ", " + i.time : "") + (x.rel ? " · " + x.rel : ""))}</span></li>`; };
+    const list = arr => arr.length ? `<ul class="px-events">${arr.map(line).join("")}</ul>` : "";
+    const links = [{page:"journey", view:"dates", label:"Key dates"}];
+    const topic = dateTopic(f);
+    const say1 = (i, what) => { const x = fmtD(i.d); return `${g.name}'s ${what} is ${x.rel === "today" ? "today" : x.label}${i.time ? ", " + i.time : ""}${x.rel && x.rel !== "today" ? " (" + x.rel + ")" : ""}.`; };
+    if(topic === "handbook"){
+      return {text:`Here's the ${g.name} handbook. It has everything about your programme, including the dates.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
+    }
+    if(topic === "onsite" || topic === "workshop"){
+      const want = topic === "workshop" ? (i => i.type === "day" && i.kind === "workshop") : (i => i.type === "day" && i.kind !== "online");
+      const next = upcoming.filter(want);
+      if(!next.length) return {text:`${g.name} has no more ${topic === "workshop" ? "Part 3 workshops" : "onsite days"} in My Journey.`, links};
+      return {text:say1(next[0], topic === "workshop" ? "next Part 3 workshop" : "next onsite day") + (next[1] ? " After that:" : ""), extra:list(next.slice(1, 3)), links};
+    }
+    if(topic === "session"){
+      const next = upcoming.filter(i => i.type === "session");
+      if(!next.length) return {text:`${g.name} has no more weekly sessions in My Journey. In Part 3 there are no weekly sessions: you work with your supervisor and come together for workshops.`, links};
+      return {text:`${g.name}'s weekly sessions are ${next[0].when ? next[0].when + ", " : ""}${next[0].kind === "onsite" ? "onsite" : "online"}. ` + say1(next[0], "next session").replace(g.name + "'s next session", "The next one"), extra:list(next.slice(1, 3)), links};
+    }
+    if(topic === "due"){
+      const next = upcoming.filter(i => i.type === "due");
+      if(!next.length) return {text:`${g.name} has no more assessments due in My Journey.`, links};
+      const x = fmtD(next[0].d);
+      return {text:`${g.name}'s next assessment is ${next[0].t}${modeTag(next[0])}, due ${x.label}${x.rel ? " (" + x.rel + ")" : ""}. Check the LMS for the brief and the exact time.`, extra:list(next.slice(1, 3)), links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
+    }
+    if(topic === "break"){
+      const now = items.find(i => i.type === "break" && i.d <= today && i.end >= today);
+      if(now) return {text:`${g.name} is on a study break now, until ${fmtD(now.end).label}. Enjoy it!`, links};
+      const next = upcoming.filter(i => i.type === "break");
+      if(!next.length) return {text:`${g.name} has no more study breaks in My Journey.`, links};
+      return {text:`${g.name}'s next study break is ${fmtD(next[0].d).label} to ${fmtD(next[0].end).label}${fmtD(next[0].d).rel ? " (starts " + fmtD(next[0].d).rel + ")" : ""}.`, links};
+    }
+    if(topic === "part"){
+      const n = +f.match(/\bpart\s*([123])\b/)[1];
+      const ends = /\b(end|ends|finish|finishes)\b/.test(f);
+      const hits = items.filter(i => i.part === n && i.type === (ends ? "end" : "start"));
+      if(!hits.length) return {text:`I couldn't find when Part ${n} ${ends ? "ends" : "starts"} for ${g.name}.`, links};
+      const past = hits[0].d < today;
+      const pname = (SIDE.partsInfo[n] || {}).name;
+      const when = h => `${fmtD(h.d).label}${fmtD(h.d).rel ? " (" + fmtD(h.d).rel + ")" : ""}`;
+      const text = ends && hits.length > 1
+        ? `For ${g.name}, Part ${n}${pname ? " (" + pname + ")" : ""} ends ${hits.map(h => `${when(h)} ${h.mode === "pt" ? "if you study part time" : "if you study full time"}`).join(", or ")}.`
+        : `For ${g.name}, Part ${n}${pname ? " (" + pname + ")" : ""} ${ends ? "ends" : past ? "started" : "starts"} ${when(hits[0])}.`;
+      return {text, links};
+    }
+    if(topic === "finish"){
+      const ends = items.filter(i => i.type === "end" && i.part === Math.max(...(g.parts || []).map(p => p.n)));
+      if(!ends.length) return {text:`I couldn't find ${g.name}'s end date.`, links};
+      return {text:`${g.name}'s programme ends ${ends.map(e => `${fmtD(e.d).label}${e.mode ? (e.mode === "ft" ? " if you study full time" : " if you study part time") : ""}`).join(", or ")}.`, links};
+    }
+    if(topic === "start"){
+      const first = items.find(i => i.type === "start");
+      return {text:`${g.name}${g.intake ? ` is the ${g.intake} intake. It` : ""} started on ${fmtD(first.d).label}.` + (first.d > today ? "" : " Ask me what's next for the dates coming up."), links};
+    }
+    // What's next: the next few key dates
+    const key = upcoming.filter(i => ["day","due","event","break","start","end"].includes(i.type)).slice(0, 4);
+    if(!key.length) return {text:`${g.name} has no more key dates in My Journey.`, links};
+    return {text:`Here's what's coming up for ${g.name}:`, extra:list(key), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
   }
 
   /* ============================================================
@@ -315,9 +454,9 @@
     }
     const wait = ms => new Promise(r => setTimeout(r, ms));
     // " | " in a reply is a pause: Patch stops, glances away, then carries on (deadpan).
-    async function say(text, {links = [], extra = "", after = "", mood = "smile", tag = ""} = {}){
+    async function say(text, {links = [], extra = "", after = "", mood = "smile", tag = "", head = ""} = {}){
       const beats = String(text).split(/\s*\|\s*/).filter(Boolean);
-      const b = bubble("bot", `<p class="px-text"></p>`);
+      const b = bubble("bot", `${head ? `<p class="px-head-t">${esc(head)}</p>` : ""}<p class="px-text"></p>`);
       for(let i = 0; i < beats.length; i++){
         let el = b.querySelector(".px-text");
         if(i > 0){
@@ -366,7 +505,40 @@
       }
       return null;
     }
-    let userName = "", lastGroup = null, pokes = 0;
+    let userName = "", lastGroup = null, pokes = 0, userGen = "", pendingQ = "";
+    const genChips = () => `<div class="px-chips">${SIDE.gens.map(g => `<button type="button" class="px-chip" data-gen="${esc(g.id)}">${esc(g.name)}</button>`).join("")}</div>`;
+    // Course dates for a Gen. Returns true if it answered.
+    async function gen(q){
+      const f = flat(q);
+      const named = genFrom(q);
+      const dateish = DATE_WORDS.test(f);
+      if(!named && !dateish) return false;
+      await whenReady();
+      if(!SIDE.gens.length) return false;
+      if(named && !genById(named.id)){
+        await say(`I don't have dates for ${named.name}. I know ${SIDE.gens.map(g => g.name).join(", ")}. Which one are you in?`, {mood:"head-tilt", after:genChips()});
+        pendingQ = q; return true;
+      }
+      if(named){
+        userGen = named.id;
+        const rest = tokens(q.replace(/\b(?:gen|generation|cohort)\s*-?\s*\d{1,3}\b/ig, " ")).filter(t => !/^(in|im|i|my|is|am|part|of)$/.test(t));
+        if(!dateish && rest.length <= 2){
+          await say(`Got it: ${named.name}. Ask me about your onsite days, sessions, assessments, breaks or what's next.`, {mood:"nod", after:chips(["What's next?", "When is my next onsite day?", "When is my next assessment due?", "When is my next break?"])});
+          return true;
+        }
+      }
+      const topic = dateTopic(f);
+      const g0 = named ? named.id : (userGen || savedJourney("cohort") || "");
+      const courseQ = named || COURSE_WORDS.test(f) || (g0 && /\b(my|our|we|next|whats next|what's next|coming up|upcoming)\b/.test(f));
+      if(!courseQ) return false;
+      if(topic === "workshop" && !named && !/part\s*3/.test(f)) return false;   // probably a Futures PlayLab workshop
+      if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can give you your dates.", {mood:"head-tilt", after:genChips()}); return true; }
+      const r = genAnswer(genById(g0), f);
+      if(!r) return false;
+      face && face.think(); await wait(REDUCED ? 0 : 350);
+      await say(r.text, {extra:r.extra || "", links:r.links || [], mood:"smile"});
+      return true;
+    }
     const usedP = {};
     function pickFrom(list, key, dflt){
       list = list && list.length ? list : dflt;
@@ -404,8 +576,13 @@
         const ev = await upcomingEvents();
         extra = ev.length ? `<ul class="px-events">${ev.map(x => `<li><b>${esc(x.title)}</b><span>${esc(fmtEvent(x))}</span></li>`).join("")}</ul>` : "";
       }
+      if(e.special === "news"){
+        const st = await latestNews();
+        extra = st.length ? `<ul class="px-events">${st.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a><span>${esc(x.source || "")}</span></li>`).join("")}</ul>` : "";
+      }
       const also = alts.length ? `<div class="px-also"><span>You might also mean</span>${chips(alts.map(a => a.e.title), "px-alt")}</div>` : "";
-      await say(e.text, {links:e.links || [], extra, after:also});
+      const head = ["Patch", "FAQ", "Who do I ask…", "Visit and contact", "People"].includes(e.src) ? "" : e.title;
+      await say(e.text, {links:e.links || [], extra, after:also, head});
     }
     async function ask(q){
       q = q.trim(); if(!q) return;
@@ -420,6 +597,7 @@
       const st = small(q);
       if(st && st.search){ q = st.search; }
       else if(st){ await chat(st); return; }
+      if(await gen(q)) return;
       face && face.think();
       const typing = bubble("bot px-typing", `<span></span><span></span><span></span>`);
       await Promise.all([whenReady(), new Promise(r => setTimeout(r, REDUCED ? 0 : 450))]);
@@ -440,6 +618,15 @@
     }
     // Clicking a suggestion asks it; picking an alternative shows that exact answer
     root.addEventListener("click", async ev => {
+      const gc = ev.target.closest("[data-gen]");
+      if(gc){
+        userGen = gc.dataset.gen; const g = genById(userGen);
+        bubble("me", `<p>${esc(g ? g.name : userGen)}</p>`);
+        const q0 = pendingQ; pendingQ = "";
+        if(q0 && !genFrom(q0)){ const r = genAnswer(g, flat(q0)); if(r){ await say(r.text, {extra:r.extra || "", links:r.links || [], mood:"smile"}); return; } }
+        await say(`Got it: ${g.name}. Ask me about your onsite days, sessions, assessments, breaks or what's next.`, {mood:"nod", after:chips(["What's next?", "When is my next onsite day?", "When is my next assessment due?", "When is my next break?"])});
+        return;
+      }
       const c = ev.target.closest("[data-ask]");
       if(c){
         if(c.closest(".px-alt")){ await whenReady(); const e = ENTRIES.find(x => x.title === c.dataset.ask); if(e){ bubble("me", `<p>${esc(e.title)}</p>`); await answer(e, []); return; } }
@@ -554,6 +741,7 @@
 button.px-ava{border:0;padding:0;cursor:pointer}
 button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .px-beat{margin-top:6px!important}
+.px-head-t{font-weight:800;font-size:13px;margin:0 0 3px!important;color:#2A62C9}
 .px-tag{margin-top:6px!important;color:#6B6B6B;font-style:italic}
 .px-teaser{position:absolute;right:4px;bottom:74px;white-space:nowrap;border:0;cursor:pointer;background:#fff;color:#000;font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
 .px-teaser.show{opacity:1;transform:none}
@@ -594,7 +782,9 @@ button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outlin
 .px-events{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .px-events li{background:#F3F3F3;border-radius:10px;padding:8px 10px;font-size:13.5px}
 .px-events b{display:block}
-.px-events span{color:#6B6B6B;font-size:12.5px}
+.px-events span{color:#6B6B6B;font-size:12.5px;display:block}
+.px-events a{color:#000;text-decoration:none}
+.px-events a:hover b{text-decoration:underline}
 .px-form{display:flex;gap:8px;padding:10px;border-top:1px solid #EEE;background:#fff}
 .px-input{flex:1;min-width:0;border:1.5px solid #E3E3E3;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;color:#000;background:#fff}
 .px-input:focus{outline:none;border-color:#4C85ED;box-shadow:0 0 0 3px #DCE6FA}
