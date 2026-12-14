@@ -105,6 +105,19 @@ Everything here is in `patch/patch-answers.js`.
 
 Patch never repeats a reply until it has used every reply in that group.
 
+## Outfits
+
+Patch dresses for the season by itself, and students can change its outfit.
+
+- **Seasonal:** Christmas (1 to 30 December), New Year (31 December to 10 January), Easter (the week either side of Easter Sunday, worked out each year), Matariki (the week either side of the Matariki public holiday) and Halloween (24 to 31 October). Outside those dates Patch wears its everyday look.
+- **Student choice:** the coat-hanger button in Patch's panel, or **Change Patch's outfit** on the Ask Patch page, opens the wardrobe: *Let Patch choose* (seasonal), *Everyday*, or any outfit. Students can also ask: "wear your Halloween outfit", "what are you wearing?", "take it off". The choice is remembered in their browser.
+- In an outfit, Patch's face is part of the picture, so instead of blinking it changes pose each time it answers, bobs gently while idle and bounces while it talks. It keeps still for anyone with reduced motion on.
+- Each outfit has its own greeting, such as "Mānawatia a Matariki!", and a line when a student puts it on.
+
+The outfits are in `PATCH_OUTFITS` in `patch-answers.js`, and the Matariki holiday dates (to 2040) are in `PATCH_MATARIKI`. `outfits` in `PATCH_SETTINGS` can be `"on"`, `"season"` (seasonal only, no wardrobe) or `"off"`.
+
+**Adding an outfit or a pose:** make a folder in `patch/images/outfits/`. Each pose needs two pictures: the full picture (`pose.webp`, about 380 pixels tall) and a square head-and-shoulders crop for the button (`pose-head.webp`, 160 × 160 pixels, with Patch's screen in the middle). Then add the outfit to `PATCH_OUTFITS` with its folder, poses and season.
+
 ## Testing a question
 
 On any page with Patch, open the browser's console (F12) and type, for example:

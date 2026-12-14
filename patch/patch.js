@@ -398,6 +398,48 @@
     return {text:`Here's what's coming up for ${g.name}:`, extra:list(key), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
   }
 
+
+  /* ============================================================
+     OUTFITS: seasonal, or chosen by the student
+     ============================================================ */
+  const OUTFIT_KEY = "patch-outfit";
+  let poseIx = Math.floor(Math.random() * 4);
+  function easterSunday(y){   // the Gregorian computus
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(y, month - 1, day, 12);
+  }
+  function inSeason(o, today){
+    const s = o.season || {}, [y, mo, d] = today.split("-").map(Number), t = Date.UTC(y, mo - 1, d, 12), md = today.slice(5);
+    const near = (c, [before, after]) => t >= c + before * 864e5 && t <= c + after * 864e5;
+    if(s.dates) return s.dates.some(([a, b]) => a <= b ? md >= a && md <= b : (md >= a || md <= b));
+    if(s.easter) return near(easterSunday(y), s.easter);
+    if(s.matariki) return (window.PATCH_MATARIKI || []).some(ds => { const [Y, M, D] = ds.split("-").map(Number); return near(Date.UTC(Y, M - 1, D, 12), s.matariki); });
+    return false;
+  }
+  const outfitsOn = () => (SET.outfits || "on") !== "off";
+  const wardrobeOn = () => (SET.outfits || "on") === "on";
+  const OUTFITS = () => window.PATCH_OUTFITS || [];
+  function seasonalOutfit(){ if(!outfitsOn()) return null; const t = dayNZ(); return OUTFITS().find(o => inSeason(o, t)) || null; }
+  function chosenOutfit(){ if(!wardrobeOn()) return "auto"; try{ return localStorage.getItem(OUTFIT_KEY) || "auto"; }catch(e){ return "auto"; } }
+  function currentOutfit(){
+    if(!outfitsOn()) return null;
+    const c = chosenOutfit();
+    if(c === "everyday") return null;
+    return (c !== "auto" && OUTFITS().find(o => o.id === c)) || seasonalOutfit();
+  }
+  function setOutfit(id){ try{ localStorage.setItem(OUTFIT_KEY, id); }catch(e){} window.dispatchEvent(new Event("patch-outfit")); }
+  const outfitImg = (o, pose, head) => `${BASE}images/outfits/${o.folder}/${pose}${head ? "-head" : ""}.webp`;
+  function wardrobeHTML(){
+    const c = chosenOutfit(), s = seasonalOutfit();
+    const opt = (id, label, sub, src) => `<button type="button" class="px-wopt" data-outfit="${id}" aria-pressed="${c === id}"><span class="px-wimg">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ""}</span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+    return `<div class="px-wgrid" role="group" aria-label="Patch's outfits">
+      ${opt("auto", "Let Patch choose", s ? `Now: ${s.name}` : "Seasonal", s ? outfitImg(s, s.poses[0], true) : img("smile"))}
+      ${opt("everyday", "Everyday", "", img("idle"))}
+      ${OUTFITS().map(o => opt(o.id, o.name, "", outfitImg(o, o.poses[0], true))).join("")}</div>`;
+  }
+
   /* ============================================================
      PATCH'S FACE
      ============================================================ */
@@ -405,13 +447,22 @@
   const img = f => BASE + "images/" + f + ".webp";
   let preloaded = false;
   function preload(){ if(preloaded) return; preloaded = true; FRAMES.forEach(f => { const i = new Image(); i.src = img(f); }); }
-  function Face(el){
-    let timer = null, mode = "idle", tok = 0;
-    const set = f => { el.src = img(f); };
+  function Face(el, {full = false} = {}){
+    let timer = null, mode = "idle", tok = 0, outfit = currentOutfit();
+    const box = el.parentElement, baseAlt = el.alt;
+    const cls = (c, on) => { if(box) box.classList.toggle(c, !!on); };
+    // In an outfit Patch's face is part of the picture, so it changes pose and moves instead of blinking
+    const set = f => {
+      if(outfit){ el.src = outfitImg(outfit, outfit.poses[poseIx % outfit.poses.length], !full); el.classList.add("px-outfit"); if(full) el.alt = outfit.alt || baseAlt; }
+      else { el.classList.remove("px-outfit"); el.src = img(f); if(full) el.alt = baseAlt; }
+    };
+    window.addEventListener("patch-outfit", () => idle());
     const later = (fn, ms) => { const t = tok; timer = setTimeout(() => { if(t === tok) fn(); }, ms); };
     const stop = () => { tok++; clearTimeout(timer); };
     function idle(){
-      stop(); mode = "idle"; set("idle"); if(REDUCED) return;
+      stop(); mode = "idle"; outfit = currentOutfit(); set("idle");
+      cls("px-talk", false); cls("px-think", false); cls("px-bob", outfit && !REDUCED);
+      if(REDUCED || outfit) return;
       const loop = () => later(() => {
         const r = Math.random();
         if(r < .72){ set("half-blink"); later(() => { set("blink"); later(() => { set("half-blink"); later(() => { set("idle"); loop(); }, 60); }, 110); }, 60); }
@@ -420,10 +471,16 @@
       loop();
     }
     function think(){
+      if(outfit){ stop(); cls("px-think", true); return; }
       stop(); mode = "think"; if(REDUCED){ set("look-right"); return; }
       let k = 0; const loop = () => { set(k++ % 2 ? "look-left" : "look-right"); later(loop, 380); }; loop();
     }
     function speak(ms, end = "smile"){
+      if(outfit){
+        stop(); cls("px-think", false); poseIx++; set();
+        if(!REDUCED){ cls("px-talk", true); later(() => cls("px-talk", false), ms); }
+        return;
+      }
       stop(); mode = "speak";
       if(REDUCED){ set(end); later(idle, 1800); return; }
       const seq = ["speak-open","speak-round","speak-closed","speak-wide","speak-open","speak-closed"]; let k = 0;
@@ -431,7 +488,10 @@
       const loop = () => { if(Date.now() - t0 > ms){ set(end); later(idle, 1600); return; } set(seq[k++ % seq.length]); later(loop, 110); };
       loop();
     }
-    function show(f, ms = 1600){ stop(); set(f); if(ms) later(idle, ms); }
+    function show(f, ms = 1600){
+      if(outfit){ stop(); cls("px-think", f === "head-tilt" || /^look/.test(f)); if(ms) later(idle, ms); return; }
+      stop(); set(f); if(ms) later(idle, ms);
+    }
     return {idle, think, speak, show};
   }
 
@@ -592,6 +652,32 @@
       const head = ["Patch", "FAQ", "Who do I ask…", "Visit and contact", "People"].includes(e.src) ? "" : e.title;
       await say(e.text, {links:e.links || [], extra, after:also, head});
     }
+    // "Wear your Halloween outfit", "change your outfit", "take it off"
+    async function outfitCommand(q){
+      if(!wardrobeOn()) return false;
+      const f = " " + flat(q).replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ") + " ";
+      const verb = /\b(wear|wearing|put on|dress|dressed|change|switch|try on|get into|outfit|outfits|costume|costumes|wardrobe|dress up|take (it|that|this|the \w+) off|take off)\b/.test(f);
+      if(!verb) return false;
+      if(/\b(take (it|that|this) off|take off|everyday|normal|no outfit|no costume|regular)\b/.test(f)){
+        setOutfit("everyday"); await say("Back to my everyday look. The tape stays on, though.", {mood:"nod"}); return true;
+      }
+      if(/\b(let you choose|you choose|seasonal|season|auto|surprise me)\b/.test(f)){
+        setOutfit("auto"); const s = seasonalOutfit();
+        await say(s ? `Seasonal it is: I'll wear my ${s.name} outfit.` : "Seasonal it is. Nothing's in season right now, so I'll wear my everyday look until the next one.", {mood:"smile"}); return true;
+      }
+      const o = OUTFITS().find(x => [x.name, x.id, ...(x.words || [])].some(w => f.includes(" " + flat(w) + " ")));
+      if(o){ setOutfit(o.id); await say(pickFrom(o.lines, "lines-" + o.id, [`${o.name} outfit on!`]), {mood:"smile"}); return true; }
+      const cur = currentOutfit();
+      await say(cur ? `I'm wearing my ${cur.name} outfit. Want me to change?` : "I'm in my everyday look. Want me to dress up?", {mood:"smile", extra:wardrobeHTML()});
+      return true;
+    }
+    async function chooseOutfit(id){
+      setOutfit(id);
+      const o = OUTFITS().find(x => x.id === id), s = seasonalOutfit();
+      if(o) await say(pickFrom(o.lines, "lines-" + o.id, [`${o.name} outfit on!`]), {mood:"smile"});
+      else if(id === "everyday") await say("Back to my everyday look. The tape stays on, though.", {mood:"nod"});
+      else await say(s ? `I'll dress for the season: ${s.name} it is.` : "I'll dress for the season. Nothing's in season right now, so it's my everyday look for now.", {mood:"smile"});
+    }
     function lookupTerm(q){
       const m = flat(q).replace(/[?!.]+$/, "").match(/^(?:what(?:'s| is| are| does)|whats|define|definition of|meaning of|explain|tell me about)\s+(?:a |an |the )?(.{2,60}?)(?:\s+mean)?$/);
       return m ? m[1] : "";
@@ -606,6 +692,7 @@
       if(nm){ userName = nm[1].charAt(0).toUpperCase() + nm[1].slice(1); await say(pickFrom(P.nameReplies, "nameReplies", ["Nice to meet you, {name}!"]).replace(/\{name\}/g, userName), {mood:"smile"}); return; }
       // "Another one", "one more", "again": more from the last small-talk group
       if(lastGroup && /^(another( one)?|one more|again|more|go on|tell me another( one)?|another joke)[.!?]*$/i.test(flat(q).trim())){ await chat(lastGroup); return; }
+      if(await outfitCommand(q)) return;
       const st = small(q);
       if(st && st.search){ q = st.search; }
       else if(st){ await chat(st); return; }
@@ -637,6 +724,8 @@
     }
     // Clicking a suggestion asks it; picking an alternative shows that exact answer
     root.addEventListener("click", async ev => {
+      const ob = ev.target.closest("[data-outfit]");
+      if(ob && root.contains(ob)){ await chooseOutfit(ob.dataset.outfit); return; }
       const gc = ev.target.closest("[data-gen]");
       if(gc){
         userGen = gc.dataset.gen; const g = genById(userGen);
@@ -659,8 +748,12 @@
       greet(){
         const own = ((window.PATCH_PAGE_SUGGESTIONS || {})[PAGE] || []).slice(0, 2);
         const rest = (window.PATCH_SUGGESTIONS || []).filter(s => !own.includes(s));
-        say(SET.greeting || "Kia ora! What can I help you find?", {after:chips(own.length ? [...own, ...rest.slice(0, 4 - own.length)] : rest)});
+        const o = currentOutfit();
+        const g0 = SET.greeting || "Kia ora! What can I help you find?";
+        const greet = o && o.greeting ? `${o.greeting} ${g0.replace(/^Kia ora,?\s*I'm [^!.]+[!.]\s*/i, "")}` : g0;
+        say(greet, {after:chips(own.length ? [...own, ...rest.slice(0, 4 - own.length)] : rest)});
       },
+      chooseOutfit: id => chooseOutfit(id),
       async poke(){
         const P = window.PATCH_PERSONALITY || {};
         pokes++;
@@ -681,7 +774,9 @@
       <button class="px-launch" type="button" aria-expanded="false" aria-controls="px-panel"><span class="px-ava"><img src="${img("idle")}" alt=""></span><span class="px-launch-txt">Ask ${esc(SET.name || "Patch")}</span></button>
       <section class="px-panel" id="px-panel" role="dialog" aria-label="Ask ${esc(SET.name || "Patch")}" hidden>
         <header class="px-head"><button type="button" class="px-ava big px-poke" aria-label="Poke ${esc(SET.name || "Patch")}"><img alt="" data-face></button><div><b>${esc(SET.name || "Patch")}</b><small>${esc(SET.tagline || "")}</small></div>
+          ${wardrobeOn() ? `<button class="px-close px-ward" type="button" aria-label="Change ${esc(SET.name || "Patch")}'s outfit" aria-expanded="false" title="Change outfit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2c0 1-2 1.5-2 3"/><path d="M12 8 3 15a1.5 1.5 0 0 0 1 2.7h16a1.5 1.5 0 0 0 1-2.7z"/></svg></button>` : ""}
           <button class="px-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+        <div class="px-wardrobe" hidden><p>Patch's outfits</p><div data-wlist></div></div>
         <div class="px-chat" data-k="w"></div>
         <p class="px-foot">${esc(SET.name || "Patch")} searches this site to point you in the right direction. It's not an AI and doesn't keep what you type.</p>
       </section>`;
@@ -700,7 +795,14 @@
     };
     launch.addEventListener("click", () => open(panel.hidden));
     launch.addEventListener("mouseenter", () => { preload(); whenReady(); }, {once:true});
-    wrap.querySelector(".px-close").addEventListener("click", () => open(false));
+    wrap.querySelector(".px-close:not(.px-ward)").addEventListener("click", () => open(false));
+    const ward = wrap.querySelector(".px-ward"), wpanel = wrap.querySelector(".px-wardrobe");
+    if(ward){
+      const wopen = o => { wpanel.hidden = !o; ward.setAttribute("aria-expanded", String(o)); if(o){ wpanel.querySelector("[data-wlist]").innerHTML = wardrobeHTML(); const b = wpanel.querySelector('[aria-pressed="true"]') || wpanel.querySelector("button"); b && b.focus(); } };
+      ward.addEventListener("click", () => wopen(wpanel.hidden));
+      wpanel.addEventListener("click", async e => { const b = e.target.closest("[data-outfit]"); if(!b) return; wopen(false); ward.focus(); chat && chat.chooseOutfit(b.dataset.outfit); });
+      document.addEventListener("keydown", e => { if(e.key === "Escape" && !wpanel.hidden){ e.stopImmediatePropagation(); wopen(false); ward.focus(); } }, true);
+    }
     wrap.querySelector(".px-poke").addEventListener("click", () => chat && chat.poke());
     // A little "Need a hand?" bubble next to the button, once per visit
     const P = window.PATCH_PERSONALITY || {};
@@ -731,16 +833,22 @@
       <section class="pp-hero">
         <button type="button" class="pp-char px-poke" aria-label="Poke ${esc(SET.name || "Patch")}"><img alt="${esc(SET.name || "Patch")}, a friendly robot with a screen for a face" data-face></button>
         <div class="pp-intro"><h1>Ask ${esc(SET.name || "Patch")}</h1><p>${esc(SET.greeting || "")}</p>
+          ${wardrobeOn() ? `<details class="pp-ward"><summary>Change ${esc(SET.name || "Patch")}'s outfit</summary><div data-wlist></div></details>` : ""}
           <p class="pp-note">${esc(SET.name || "Patch")} searches the Futures PlayLab site, including the FAQs, guides, tools, course information and glossaries, and points you to the right place. It's not an AI, and nothing you type is saved or sent anywhere.</p></div>
       </section>
       <section class="pp-main"><div class="pp-chat px-chat" data-k="p"></div>
         <aside class="pp-topics"><h2>Popular questions</h2>${(window.PATCH_TOPICS || []).map(t => `<details class="pp-topic t-${esc(t.tone || "blue")}"><summary>${esc(t.title)}</summary><div class="px-chips">${t.questions.map(q => `<button type="button" class="px-chip" data-ask="${esc(q)}">${esc(q)}</button>`).join("")}</div></details>`).join("")}</aside>
       </section>`;
-    const face = Face(root.querySelector("[data-face]"));
+    const face = Face(root.querySelector("[data-face]"), {full:true});
     preload(); face.idle(); whenReady();
     const chat = createChat(root.querySelector(".pp-chat"), face);
     chat.greet();
     root.querySelector(".px-poke").addEventListener("click", () => chat.poke());
+    const pw = root.querySelector(".pp-ward");
+    if(pw){
+      pw.addEventListener("toggle", () => { if(pw.open) pw.querySelector("[data-wlist]").innerHTML = wardrobeHTML(); });
+      pw.addEventListener("click", e => { const b = e.target.closest("[data-outfit]"); if(!b) return; chat.chooseOutfit(b.dataset.outfit); pw.querySelector("[data-wlist]").innerHTML = wardrobeHTML(); });
+    }
     root.querySelector(".pp-topics").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if(b){ chat.ask(b.dataset.ask); if(matchMedia("(max-width:900px)").matches) root.querySelector(".pp-chat").scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"}); } });
     const first = root.querySelector(".pp-topic"); if(first) first.open = true;
   }
@@ -758,6 +866,27 @@
 .px-ava img{position:absolute;width:175%;left:-37.5%;top:-6%;max-width:none}
 .px-ava.big{width:58px;height:58px;background:#fff}
 button.px-ava{border:0;padding:0;cursor:pointer}
+.px-ava img.px-outfit{width:100%;height:100%;left:0;top:0;object-fit:cover}
+.px-bob img{animation:pxbob 3.2s ease-in-out infinite}
+.px-talk img{animation:pxtalk .34s ease-in-out infinite}
+.px-think img{transform:rotate(-7deg);transition:transform .3s ease}
+@keyframes pxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes pxtalk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.5deg)}}
+.px-ward{margin-left:auto}
+.px-ward + .px-close{margin-left:6px}
+.px-wardrobe{position:absolute;top:82px;left:10px;right:10px;z-index:3;background:#fff;border-radius:18px;padding:12px;box-shadow:0 20px 50px -16px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);max-height:calc(100% - 100px);overflow:auto}
+.px-wardrobe > p{margin:2px 4px 10px;font-weight:800;font-size:14px}
+.px-wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.px-wopt{border:1.5px solid #E3E3E3;background:#fff;border-radius:14px;padding:8px 6px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#000}
+.px-wopt:hover{border-color:#4C85ED}
+.px-wopt:focus-visible{outline:3px solid #4C85ED;outline-offset:2px}
+.px-wopt[aria-pressed="true"]{border-color:#2A62C9;background:#DCE6FA}
+.px-wimg{width:56px;height:56px;border-radius:50%;background:#F0F0A8;overflow:hidden;position:relative;display:block}
+.px-wimg img{width:100%;height:100%;object-fit:cover;display:block}
+.px-wopt[data-outfit="everyday"] .px-wimg img,.px-wopt[data-outfit="auto"] .px-wimg img[src*="/smile"]{position:absolute;width:175%;height:auto;left:-37.5%;top:-6%}
+.px-wopt b{font-size:12.5px;line-height:1.2}
+.px-wopt small{font-size:11px;color:#6B6B6B}
+.px-bot .px-wgrid{margin-top:10px}
 button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .px-beat{margin-top:6px!important}
 .px-try{margin:8px 0 0!important;background:#F0F0A8;border-radius:10px;padding:8px 11px;font-size:13.5px}
@@ -820,12 +949,18 @@ button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outlin
   .px-panel{position:fixed;inset:0;width:auto;max-width:none;height:auto;border-radius:0}
   .px-widget.open .px-launch{display:none}
 }
-@media (prefers-reduced-motion:reduce){.px-launch{transition:none}.px-typing span{animation:none}}
+@media (prefers-reduced-motion:reduce){.px-launch{transition:none}.px-typing span{animation:none}.px-bob img,.px-talk img{animation:none}.px-think img{transition:none}}
 /* Ask Patch page */
 #patchPage{display:flex;flex-direction:column;gap:18px}
 .pp-hero{background:#000;color:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:clamp(18px,3vw,40px);align-items:center}
 .pp-char{background:#F0F0A8;border-radius:24px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:0;padding:0;cursor:pointer;width:100%}
 .pp-char img{width:100%;height:100%;object-fit:contain;display:block}
+.pp-char img.px-outfit{padding:7%}
+.pp-ward{margin-top:14px}
+.pp-ward summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#000;background:#F0F0A8;border-radius:999px;padding:8px 16px;list-style:none}
+.pp-ward summary::-webkit-details-marker{display:none}
+.pp-ward summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pp-ward[open] .px-wgrid{margin-top:12px;background:#fff;border-radius:18px;padding:12px;max-width:640px}
 .pp-intro h1{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0}
 .pp-intro p{color:rgba(255,255,255,.85);font-size:clamp(15.5px,1.1vw,18px);margin:14px 0 0;max-width:60ch}
 .pp-intro .pp-note{font-size:13.5px;color:rgba(255,255,255,.6)}

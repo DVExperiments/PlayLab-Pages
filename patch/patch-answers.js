@@ -28,7 +28,10 @@ window.PATCH_SETTINGS = {
   },
   // Show the widget on these pages (the page names in PAGES below). Leave
   // the list empty to show it on every page that loads Patch.
-  showOn: []
+  showOn: [],
+  // Outfits: "on" (Patch dresses for the season, and students can change it),
+  // "season" (seasonal only, no wardrobe button) or "off" (always everyday Patch)
+  outfits: "on"
 };
 
 /* The PlayLab pages. site: the page's address on the Google Site (leave ""
@@ -387,3 +390,62 @@ window.PATCH_PAGE_SUGGESTIONS = {
   about: ["What are the five pillars?", "What are the three parts of the MTF?"],
   academic: ["How do I decode an assignment task?", "How do I reference in APA?"]
 };
+
+/* ---------- Outfits ----------
+   Patch dresses for the season by itself, and students can change its
+   outfit with the coat-hanger button (or by asking: "wear your Halloween
+   outfit"). A student's choice is remembered in their browser.
+     id:       a short name (no spaces)
+     name:     what students see
+     folder:   the outfit's folder in patch/images/outfits/
+     poses:    the pictures in that folder. Each has a full picture (pose.webp)
+               and a head-and-shoulders crop for the button (pose-head.webp).
+               Patch changes pose each time it answers.
+     season:   when Patch wears it by itself. Either fixed dates
+               (["12-01", "12-30"], month-day, can repeat for several ranges),
+               or "easter" / "matariki" with days before and after.
+     words:    words students might use to ask for it
+     greeting: what Patch says first while wearing it
+     lines:    what Patch says when a student puts it on (one at random)
+     alt:      a description for screen readers
+   Set `outfits` in PATCH_SETTINGS to "off" to keep Patch in its everyday look. */
+window.PATCH_OUTFITS = [
+  {id: "christmas", name: "Christmas", folder: "christmas",
+   poses: ["santa-wave", "string-lights", "wrapped-present", "star-ornament"],
+   season: {dates: [["12-01", "12-30"]]},
+   words: ["christmas", "xmas", "santa", "festive", "kirihimete"],
+   greeting: "Meri Kirihimete! I'm Patch, in my festive best.",
+   lines: ["Santa hat on. I'm told it's mandatory in December.", "The lights are battery powered. So am I. We get along."],
+   alt: "Patch in a Santa hat and Christmas decorations"},
+  {id: "new-year", name: "New Year", folder: "new-year",
+   poses: ["celebration", "party-blower", "countdown", "star-wand"],
+   season: {dates: [["12-31", "12-31"], ["01-01", "01-10"]]},
+   words: ["new year", "newyear", "party", "countdown", "nye"],
+   greeting: "Happy New Year! I'm Patch, and this year I'm going to be even more helpful. Probably.",
+   lines: ["Party hat on. My resolution is to answer every question by the deadline.", "Three, two, one… still me. Happy New Year!"],
+   alt: "Patch in a party hat, celebrating the New Year"},
+  {id: "easter", name: "Easter", folder: "easter",
+   poses: ["bunny-wave", "egg-basket", "painting-an-egg", "striped-egg"],
+   season: {easter: [-7, 7]},
+   words: ["easter", "bunny", "eggs", "egg"],
+   greeting: "Happy Easter! I'm Patch. The ears are temporary.",
+   lines: ["Bunny ears on. I painted the eggs myself. Mostly the left side.", "I've hidden some eggs around the site. That's not true, but it would be fun."],
+   alt: "Patch in bunny ears with Easter eggs"},
+  {id: "matariki", name: "Matariki", folder: "matariki",
+   poses: ["stargazing", "telescope", "star-card", "reflection-notebook"],
+   season: {matariki: [-7, 7]},
+   words: ["matariki", "stars", "stargazing", "maori new year", "puanga"],
+   greeting: "Mānawatia a Matariki! I'm Patch. It's a time to remember, celebrate and look ahead.",
+   lines: ["Telescope ready. Matariki is a time to reflect on the year and plan for the next one.", "I've been writing down my reflections for the year. Mostly about the ants."],
+   alt: "Patch stargazing for Matariki"},
+  {id: "halloween", name: "Halloween", folder: "halloween",
+   poses: ["jack-o-lantern", "witch-and-potion", "vampire-cape", "ghost-puppet"],
+   season: {dates: [["10-24", "10-31"]]},
+   words: ["halloween", "spooky", "costume", "pumpkin", "witch", "vampire"],
+   greeting: "Happy Halloween! I'm Patch. Don't be scared, I'm still helpful.",
+   lines: ["Cape on. I'm a vampire who only wants your questions.", "I made a potion. It's mostly coffee."],
+   alt: "Patch in a Halloween costume"}
+];
+// Matariki public holidays (always a Friday). Patch wears its Matariki outfit
+// around these dates. Add more years as they're confirmed.
+window.PATCH_MATARIKI = ["2027-06-25", "2028-07-14", "2029-07-06", "2030-06-21", "2031-07-11", "2032-07-02", "2033-06-24", "2034-07-07", "2035-06-29", "2036-07-18", "2037-07-10", "2038-06-25", "2039-07-15", "2040-07-06"];
