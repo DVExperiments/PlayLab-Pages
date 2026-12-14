@@ -74,13 +74,15 @@ window.PATCH_TOPICS = [
 window.PATCH_SYNONYMS = [
   ["reference", "referencing", "references", "citation", "citations", "cite", "citing", "apa", "bibliography"],
   ["extension", "extensions", "extend", "late", "overdue", "more time"],
-  ["assessment", "assessments", "assignment", "assignments", "brief", "briefs", "essay", "submission", "submit"],
+  ["assessment", "assessments", "assignment", "assignments", "essay", "submission", "submit"],
+  ["ithelp", "it help", "it support", "it department", "helpdesk", "help desk", "tech support", "technical support"],
+  ["parttime", "part time", "part-time", "full time", "full-time", "fulltime", "study mode"],
   ["ai", "genai", "chatgpt", "claude", "copilot", "gemini", "artificial intelligence", "generative"],
   ["prompt", "prompts", "prompting"],
   ["event", "events", "workshop", "workshops", "drop-in", "dropin", "calendar", "whats on", "what's on", "happening"],
   ["onsite", "on-site", "campus", "in person", "venue"],
   ["wellbeing", "wellness", "stress", "stressed", "anxious", "struggling", "counselling", "support"],
-  ["login", "log in", "password", "sign in", "it", "access"],
+  ["login", "log in", "password", "sign in", "access"],
   ["lms", "canvas", "moodle", "learning platform"],
   ["portfolio", "portfolios", "google sites"],
   ["video", "videos", "film", "filming", "editing"],
@@ -134,13 +136,37 @@ window.PATCH_ANSWERS = [
    a: "Dylan Verdonkschot in Student Support can help with support while you study and point you to wellbeing services. If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
-  {q: ["I can't log in", "login problems", "IT help", "technical problem", "forgot password"],
+  {q: ["I can't log in", "login problems", "IT help", "how do I contact IT", "technical problem", "forgot password"],
    a: "Contact IT help for log-in and technical support.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
    a: "Assessment briefs, due dates and submission are in the LMS, under each course. Your Gen's key dates are also in My Journey.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}]},
+
+  {q: ["What is Te Ara Kōtihi?", "te ara kotihi", "the tohu", "what is the koru", "niho taniwha", "kotihi", "academyex values framework"],
+   a: "Te Ara Kōtihi is academyEX's values-based teaching and learning framework. Its tohu has three parts: the Koru (students at the centre), Niho taniwha (the people, structures and processes that support you) and Kōtihi (the summit shape that holds it all together as a pathway to success).",
+   links: [{page: "about", view: "values", label: "Our values"}]},
+
+  {q: ["What are the MTF values?", "our values", "rangatiratanga manaaki ako pono"],
+   a: "The MTF has four values: Self-determination (Rangatiratanga), Care (Manaaki), Reciprocal teaching and learning (Ako), and Transparency and integrity (Pono).",
+   links: [{page: "about", view: "values", label: "Our values"}]},
+
+  {q: ["Do I need to know how to code?", "do I need to be technical", "I'm not technical", "I can't code", "you don't need to code"],
+   a: "No. You don't need to code. You need curiosity and the ambition to experiment. The Futures PlayLab pairs tools with facilitation, support and a community to learn with.",
+   links: [{page: "about", view: "overview", label: "Futures PlayLab"}, {page: "play", view: "playground", label: "Playground"}]},
+
+  {q: ["How do I submit my assignment?", "where do I submit", "submit my assessment", "hand in my assignment", "upload my assignment"],
+   a: "Submit your assessments in the LMS, under each course. The brief, due date and submission link are all there. If you need more time, ask for an extension before the due date.",
+   links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
+
+  {q: ["Can I study part time?", "full time or part time", "study mode", "how long is part 3"],
+   a: "Parts 1 and 2 are the same for everyone. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). Choose your study mode in My Journey to see your Part 3 dates.",
+   links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
+
+  {q: ["What happens in Part 3?", "part 3", "work-based research project", "what is part 3"],
+   a: "Part 3 is your work-based research project. There are no weekly sessions: you work on your project with your supervisor and come together for workshops. It can be full time or part time.",
+   links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
   {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen"],
    a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen. You can also ask me, for example \"When is Gen31's next onsite day?\"",

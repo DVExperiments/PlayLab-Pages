@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v3", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v4", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -40,7 +40,7 @@
   /* ============================================================
      SEARCH ENGINE
      ============================================================ */
-  const STOP = new Set(("a an the i im i'm me my we our us you your is are was were be been am to of in on for and or with at by from it its this that these those can could do does did how what what's whats which why there here please help need want get find about any some just should would will into out up so if then than as tell show know let like").split(" "));
+  const STOP = new Set(("a an the i im i'm me my we our us you your is are was were be been am to of in on for and or with at by from it its this that these those can could do does did how what what's whats which why there here please help need want get find about any some just should would will into out up so if then than as tell show know let like mean means meaning").split(" "));
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const flat = t => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’‘]/g, "'");
   let SYN = new Map(), PHRASES = [];
@@ -65,7 +65,8 @@
     PHRASES.sort((a, b) => b[0].source.length - a[0].source.length);
   }
   function tokens(text){
-    let t = " " + flat(text) + " ";
+    // "IT" (capitals) means IT support, not "it"; "Part 3" and "week 5" stay together
+    let t = " " + flat(String(text ?? "").replace(/\bIT\b/g, " ithelp ")).replace(/\b(part|week|pillar|step|gen)\s+(\d{1,3})\b/g, "$1$2") + " ";
     PHRASES.forEach(([re, rep]) => { t = t.replace(re, rep); });
     return t.split(/[^a-z0-9]+/).filter(w => w && !STOP.has(w)).map(w => SYN.get(w) || SYN.get(stem(w)) || stem(w));
   }
@@ -145,6 +146,28 @@
       return out;
     }
   }
+  // The written text of a page whose sections are in its HTML: one entry per heading
+  function pageText(src, page){
+    const out = [];
+    try{
+      const doc = new DOMParser().parseFromString(src, "text/html");
+      doc.querySelectorAll('section.view[id^="view-"]').forEach(sec => {
+        const view = sec.id.slice(5);
+        sec.querySelectorAll("h2, h3, h4").forEach(h => {
+          const title = h.textContent.replace(/\s+/g, " ").trim();
+          if(!title || title.length > 80) return;
+          let text = "", n = h.nextElementSibling;
+          while(n && !/^H[1-4]$/.test(n.tagName) && text.length < 600){ if(!n.querySelector("h2, h3, h4")) text += " " + n.textContent; n = n.nextElementSibling; }
+          if(!text.trim() && h.parentElement){ text = h.parentElement.textContent.replace(h.textContent, ""); }
+          text = text.replace(/\s+/g, " ").trim().slice(0, 600);
+          if(text.length < 30) return;
+          const cut = text.length >= 600 ? text.slice(0, text.lastIndexOf(". ") + 1 || 600) : text;
+          out.push({title, q:[title], text:cut, src:"About page", boost:.9, links:[{page, view, label:(sec.querySelector("h1") || h).textContent.trim()}]});
+        });
+      });
+    }catch(e){}
+    return out;
+  }
   const viewsOf = (d, page, boost = 1.05) => (d.VIEWS || []).filter(v => v.label).map(v => ({title:`${PAGES[page] ? PAGES[page].name : page}: ${v.label}`, q:[v.label], text:v.desc || "", src:"Section", boost, links:[{page, view:v.id, label:v.label}]}));
 
   const SOURCES = [
@@ -185,8 +208,10 @@
       (d.PEOPLE || []).forEach(p => out.push({title:`${p.name}, ${p.role}`, q:["who is " + p.name], text:`${p.name} is the ${p.role}. ${p.name.split(" ")[0]} helps with: ${(p.helps || []).join("; ").toLowerCase()}.`, words:"who contact people staff", src:"People", boost:1, links:[{page:"journey", view:"who", label:"Who do I ask…"}]}));
       return out;
     }},
-    {page:"about", file:"about/index.html", consts:["SETTINGS","COURSES","PILLARS","PARTS","VIEWS"], build(d){
+    {page:"about", file:"about/index.html", consts:["SETTINGS","COURSES","PILLARS","PARTS","CYCLE","VIEWS"], build(d, src){
       const out = viewsOf(d, "about");
+      if(d.CYCLE) out.push({title:"The Futures PlayLab cycle", q:["explore make test break reflect adapt", "the playlab cycle", "how does the playlab work"], text:`The Futures PlayLab works in a cycle: ${d.CYCLE.join(", ")}, and again. You try things, learn from what breaks, reflect and adapt.`, words:"cycle iterate method approach", src:"About", boost:1.1, links:[{page:"about", view:"overview", label:"Futures PlayLab"}]});
+      out.push(...pageText(src, "about"));
       const S0 = d.SETTINGS || {};
       if(S0.email) out.push({title:"Email the Futures PlayLab team", q:["what is the playlab email", "email address", "contact the playlab", "how do I contact the team"], text:`Email the Futures PlayLab team at ${S0.email}.${S0.address ? " Or visit us at " + S0.address.join(", ") + "." : ""}`, words:"email contact address", src:"Visit and contact", boost:1.15, links:[{url:"mailto:" + S0.email, label:"Email " + S0.email}, {page:"about", view:"visit", label:"Visit and contact"}]});
       (S0.people || []).forEach(pp => out.push({title:`${pp.name}, ${pp.role}`, q:["who is " + pp.name, "who is " + pp.name.replace(/^Dr\s+/, "").split(" ")[0]], text:`${pp.name} is ${/^(the|a|an)\b/i.test(pp.role) ? "" : "the "}${pp.role}.${pp.focus ? " Focus: " + pp.focus + "." : ""} ${(pp.bio || "").split(/(?<=\.)\s/)[0] || ""}`, words:"people team staff who", src:"People", boost:1, links:[{page:"about", view:"people", label:"People"}]}));
@@ -200,9 +225,31 @@
       (d.TOOLS || []).forEach(t => out.push({title:t.name, q:["what is " + t.name], text:`${t.tagline} ${t.about}`, words:"tool playground experiment " + (t.theme || ""), src:"Playground tool", boost:1, links:[{page:"play", view:"tool-" + t.id, label:t.name}]}));
       return out;
     }},
-    {page:"whatson", file:"whats-on/index.html", consts:["VIEWS"], build:d => viewsOf(d, "whatson", 1.1)},
-    {page:"academic", file:"academic-literacy/index.html", consts:["GLOSSARY","VIEWS"], build(d){
+    {page:"whatson", file:"whats-on/index.html", consts:["SETTINGS","VIEWS"], build(d){
+      const out = viewsOf(d, "whatson", 1.1), S0 = d.SETTINGS || {};
+      if(S0.meetingForm) out.push({title:"Book a meeting with the Futures PlayLab team", q:["book a meeting", "meet with the team", "book a time", "one on one"], text:"Book a time with the Futures PlayLab team using the booking form, or see the options on the What's On page.", words:"meeting appointment book", src:"What's On", boost:1.15, links:[{url:S0.meetingForm, label:"Book a meeting"}, {page:"whatson", view:"meet", label:"Book a meeting"}]});
+      if(S0.calendarSubscribe) out.push({title:"Add the Futures PlayLab calendar to your own calendar", q:["add the calendar", "subscribe to the calendar", "google calendar", "sync events"], text:"You can add the Futures PlayLab calendar to your own Google Calendar, so events show up alongside everything else.", words:"calendar subscribe events", src:"What's On", boost:1.05, links:[{url:S0.calendarSubscribe, label:"Add to my calendar"}, {page:"whatson", view:"calendar", label:"Futures PlayLab calendar"}]});
+      if(S0.aexEvents) out.push({title:"academyEX events", q:["academyex events", "wider events"], text:"Events across academyEX, beyond the Futures PlayLab.", words:"events academyex", src:"What's On", boost:1, links:[{url:S0.aexEvents, label:"academyEX events"}, {page:"whatson", view:"aex", label:"academyEX events"}]});
+      return out;
+    }},
+    {page:"community", file:"community/index.html", consts:["SETTINGS","SLACK_SETUP","ROOMS"], build(d){
+      const out = [], S0 = d.SETTINGS || {}, F = S0.forms || {};
+      (d.ROOMS || []).filter(r => r.desc).forEach(r => out.push({title:`Community: ${r.label}`, q:[r.label, r.sub || ""], text:`${r.desc}.`, words:"community " + (r.sub || ""), src:"Community", boost:1, links:[{page:"community", view:r.id, label:r.label}]}));
+      if((d.SLACK_SETUP || []).length) out.push({title:"Setting up Slack", q:["how do I set up slack", "slack setup", "slack profile", "get started on slack"], text:"Getting started: " + d.SLACK_SETUP.map(x => x.title).join("; ") + ".", words:"slack setup profile", src:"Community", boost:1.1, links:[S0.slackJoin && /^https?:/.test(S0.slackJoin) ? {url:S0.slackJoin, label:"Open Slack"} : null, {page:"community", view:"commons", label:"The Commons"}].filter(Boolean)});
+      const form = (k, title, q, text, room) => { if(F[k]) out.push({title, q, text, words:"community form share add", src:"Community", boost:1.1, links:[{url:F[k], label:title}, {page:"community", view:room, label:(d.ROOMS || []).find(r => r.id === room)?.label || "Community"}]}); };
+      form("profile", "Add yourself to The Lounge", ["add my profile", "add myself to the lounge", "community profile"], "Fill in the profile form to appear in The Lounge, where students, alumni and staff meet.", "lounge");
+      form("gallery", "Share your work in The Gallery", ["share my work", "add to the gallery", "submit work to the gallery"], "Share work and moments from your studies in The Gallery using the gallery form.", "gallery");
+      form("shoutout", "Give someone a shout-out", ["shout out", "shout-out", "thank someone", "give a shoutout"], "Shout-outs celebrate someone in the community. Send one with the shout-out form.", "foyer");
+      form("pin", "Add your pin to The Map Wall", ["add my pin", "map wall", "where I'm from"], "Add a pin to The Map Wall to show where you're from and where you call home.", "map");
+      if(S0.frame && S0.frame.url) out.push({title:"The Portal: our FrameVR space", q:["framevr", "virtual space", "the portal", "vr space"], text:"Step into the Futures PlayLab's FrameVR space, a shared virtual room you can visit in your browser.", words:"vr virtual frame portal", src:"Community", boost:1.05, links:[{url:S0.frame.url, label:"Open FrameVR"}, {page:"community", view:"portal", label:"The Portal"}]});
+      return out;
+    }},
+    {page:"academic", file:"academic-literacy/index.html", consts:["GLOSSARY","VERBS","STARTERS","PRACTICE_TASK","PLAN","DRAFT_CHECKS","VIEWS"], build(d){
       const out = viewsOf(d, "academic", 1.05);
+      (d.VERBS || []).forEach(([w, m]) => out.push({title:`"${w}" in an assignment task`, q:[`what does ${w} mean`, `what does ${w} mean in an assignment`, `${w} instruction word`], text:`${w}: ${m}`, words:"instruction word task verb assignment", src:"Instruction words", boost:1.05, links:[{page:"academic", view:"decode", label:"Decode a task"}]}));
+      (d.STARTERS || []).forEach(([g, , list]) => out.push({title:`Sentence starters: ${g}`, q:[`sentence starters for ${g}`, `how do I start ${g}`, `phrases for ${g}`], text:"For example: " + (list || []).slice(0, 4).map(x => `"${x[1]}"`).join(" "), words:"sentence starter phrase how to begin writing " + g, src:"Sentence starters", boost:1, links:[{page:"academic", view:"starters", label:"Sentence starters"}]}));
+      if(d.PRACTICE_TASK) out.push({title:"The practice task", q:["practice task", "practice essay", "something to practise on"], text:`A practice essay with no marking and no deadline: ${d.PRACTICE_TASK.split(". ")[0]}.${(d.PLAN || []).length ? " A suggested plan: " + d.PLAN.filter(x => x[1]).map(x => `${x[0]} (about ${x[1]} words)`).join(", ") + "." : ""}`, words:"practice task essay plan", src:"Academic literacy", boost:1.05, links:[{page:"academic", view:"task", label:"Practice task"}]});
+      if((d.DRAFT_CHECKS || []).length) out.push({title:"Check your draft", q:["check my draft", "draft checklist", "before I submit", "is my essay ready"], text:"Before you submit: " + d.DRAFT_CHECKS.slice(0, 5).map(t => t.replace(/^I have /, "").replace(/\.$/, "")).join("; ") + ". The full checklist and the Draft X-ray are on the Practice task page.", words:"draft checklist proofread submit", src:"Academic literacy", boost:1.05, links:[{page:"academic", view:"task", label:"Check your draft"}]});
       (d.GLOSSARY || []).forEach(([t, m]) => out.push({title:t, q:["what is " + t, "what does " + t + " mean"], text:m, words:"academic term glossary", src:"Glossary", boost:.85, links:[{page:"academic", view:"glossary", label:"Glossary of academic terms"}]}));
       return out;
     }},
@@ -228,7 +275,8 @@
         try{
           const r = await fetch(ROOT + sr.file, {cache:"no-cache"});
           if(!r.ok) return [];
-          return sr.build(evalConsts(await r.text(), sr.consts)).map(e => ({...e, page:sr.page}));
+          const src = await r.text();
+          return sr.build(evalConsts(src, sr.consts), src).map(e => ({...e, page:sr.page}));
         }catch(e){ return []; }
       }));
       fromPages = lists.flat().map(({title, q, text, words, links, src, boost}) => ({title, q, text, words, links, src, boost}));

@@ -139,3 +139,21 @@ Add this line before `</body>`, with the page's name from `PATCH_PAGES`:
 ## Patch's pictures
 
 The frames are in `patch/images/`, made from the Patch presenter pack at 320 × 320 pixels. Patch blinks and glances around while idle, moves its mouth while it answers, smiles when it finds something and tilts its head when it isn't sure. It stays still for anyone who has reduced motion turned on.
+
+
+## What Patch reads from each page (December update)
+
+As well as the lists above, Patch now reads:
+
+- **About:** the written text under each heading (values, tohu, overview, visit), plus the PlayLab cycle.
+- **Community:** the rooms, the Slack setup steps, and the form links in `SETTINGS.forms` (profile, gallery, shout-out, map pin) and the FrameVR link.
+- **What's On:** `SETTINGS.meetingForm`, the calendar subscribe link and academyEX events.
+- **Academic literacy:** instruction words (VERBS), sentence starters (STARTERS), the practice task and plan, and the draft checklist.
+
+Change those settings on their own page and Patch picks the change up (within 6 hours, or straight away in a new browser).
+
+### Search notes
+
+- "IT" in capitals means IT help. Lowercase "it" is still ignored.
+- "Part 3", "week 5", "Gen 31" and "pillar 2" are read as one word, so Part 3 questions don't match week 3.
+- If you change what Patch reads, change `CACHE_KEY` in patch.js (it is now `patch-index-v4`) so everyone gets the new index.
