@@ -680,7 +680,7 @@
       }
       let text = pick(st);
       if(st.id === "hello"){ const t = Math.random() < .5 ? timeGreeting() : ""; if(t) text = t; }
-      if(userName) text = text.replace(/^(Kia ora|Hey there|Mōrena|Ka pai|Hey)([!,])/, `$1, ${userName}!`).replace(new RegExp(`, ${userName}!!`), `, ${userName}!`);
+      if(userName) text = text.replace(/^(Hey there|Hey|Hi|Hello|Merry Christmas|Happy New Year|Happy Easter|Happy Halloween|Good morning|Morning|Good afternoon|Afternoon|Evening|Glad that helped|Doing well|Pretty good|Happy Matariki)([!,])/, `$1, ${userName}!`).replace(new RegExp(`, ${userName}!!`), `, ${userName}!`);
       const tag = st.joke && Math.random() < .35 ? pickFrom(P.jokeTags, "jokeTags", []) : "";
       const sug = st.suggest ? chips(shuffle(window.PATCH_SUGGESTIONS || []).slice(0, 3)) : "";
       await say(text, {mood:st.mood || "smile", after:sug, tag});
@@ -797,8 +797,8 @@
         const own = ((window.PATCH_PAGE_SUGGESTIONS || {})[PAGE] || []).slice(0, 2);
         const rest = (window.PATCH_SUGGESTIONS || []).filter(s => !own.includes(s));
         const o = currentOutfit();
-        const g0 = SET.greeting || "Kia ora! What can I help you find?";
-        const greet = o && o.greeting ? `${o.greeting} ${g0.replace(/^Kia ora,?\s*I'm [^!.]+[!.]\s*/i, "")}` : g0;
+        const g0 = SET.greeting || "Hi! What can I help you find?";
+        const greet = o && o.greeting ? `${o.greeting} ${g0.replace(/^(Kia ora|Hi|Hello),?\s*I'm [^!.]+[!.]\s*/i, "")}` : g0;
         say(greet, {after:chips(own.length ? [...own, ...rest.slice(0, 4 - own.length)] : rest)});
       },
       chooseOutfit: id => chooseOutfit(id),

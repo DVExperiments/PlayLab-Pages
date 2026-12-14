@@ -11,7 +11,7 @@
 window.PATCH_SETTINGS = {
   name: "Patch",
   tagline: "Quick help for the Futures PlayLab",
-  greeting: "Kia ora, I'm Patch! Ask me anything about the Futures PlayLab, your programme, or where to find things on this site.",
+  greeting: "Hi, I'm Patch! Ask me anything about the Futures PlayLab, your programme, or where to find things on this site.",
   // Where links go:
   //  "site":  the page on the Google Site (stays inside the site, but opens
   //           the top of the page; Patch says which section to choose)
@@ -279,11 +279,11 @@ window.PATCH_SMALLTALK = [
   {id: "how", mood: "smile", suggest: false,
    q: ["how are you", "how are u", "how r u", "how's it going", "hows it going", "how is it going", "how are things", "how have you been", "how you doing", "how's your day", "hows your day", "you ok", "are you ok", "are you well", "kei te pehea koe", "kei te pēhea koe", "sup", "what's up", "whats up"],
    a: [
-     "Kei te pai, thanks for asking! My battery's at 100% and my screen's freshly polished. How can I help?",
+     "Doing well, thanks for asking! My battery's at 100% and my screen's freshly polished. How can I help?",
      "Pretty good! The ants in the Formicarium are thriving, so it's a good day. What can I find for you?",
      "All systems go. Slightly overexcited about the Playground, but that's normal. What do you need?",
      "Great, thanks! I just answered a question about APA referencing and nailed it. What's yours?",
-     "Ka pai! A little dusty, but cheerful. What are you working on?",
+     "Pretty good! A little dusty, but cheerful. What are you working on?",
      "I'm good! Every time someone says hello my face does the smiley thing. See? Now, how can I help?"
    ]},
   {id: "name", mood: "smile",
@@ -351,16 +351,16 @@ window.PATCH_SMALLTALK = [
    ]},
   {id: "thanks", mood: "nod",
    q: ["thanks", "thank you", "thx", "cheers", "ka pai", "awesome", "perfect", "great thanks", "that helps", "that helped"],
-   a: ["Ka pai! Anything else I can help with?", "Happy to help! Back to watching the ants.", "No worries at all. I'm here if you need anything else.", "Anytime! That's what the tape is for."]},
+   a: ["Glad that helped! Anything else I can help with?", "Happy to help! Back to watching the ants.", "No worries at all. I'm here if you need anything else.", "Anytime! That's what the tape is for."]},
   {id: "bye", mood: "smile",
    q: ["bye", "goodbye", "see you", "see ya", "ka kite", "good night", "goodnight", "catch you later"],
-   a: ["Ka kite anō! I'm here whenever you need me.", "See you soon! I'll keep the What's On calendar warm.", "Mā te wā! Good luck with your mahi."]},
+   a: ["See you later! I'm here whenever you need me.", "See you soon! I'll keep the What's On calendar warm.", "Bye for now! Good luck with your work."]},
   {id: "here", special: "here",
    q: ["where am i", "what page is this", "what's on this page", "whats on this page", "what can i do here", "what is this page"],
    a: ["You're on the {page} page. Here's what's on it:"]},
   {id: "hello", mood: "smile", suggest: true,
    q: ["hi", "hello", "kia ora", "hey", "heya", "hiya", "morena", "mōrena", "good morning", "good afternoon", "good evening", "gidday", "yo", "talofa", "malo e lelei"],
-   a: ["Kia ora! What can I help you find?", "Hey there! What are you looking for today?", "Mōrena, or good afternoon, or whatever time it is for you! How can I help?", "Kia ora! I was just tidying the glossary. What do you need?"]}
+   a: ["Hi! What can I help you find?", "Hey there! What are you looking for today?", "Good morning, or good afternoon, or whatever time it is for you! How can I help?", "Hello! I was just tidying the glossary. What do you need?"]}
 ];
 
 /* ---------- More personality ---------- */
@@ -375,14 +375,14 @@ window.PATCH_PERSONALITY = {
   ],
   // Greetings by time of day (New Zealand time). Patch uses these some of the time.
   timeGreetings: {
-    morning: ["Mōrena! Bright and early. What can I help with?", "Mōrena! I've had my morning charge. What do you need?"],
-    afternoon: ["Kia ora! Good afternoon. What are you working on?", "Afternoon! Prime study time. How can I help?"],
-    evening: ["Kia ora! Studying in the evening, nice. What can I find for you?", "Evening! I've dimmed my screen a little. How can I help?"],
+    morning: ["Good morning! Bright and early. What can I help with?", "Morning! I've had my morning charge. What do you need?"],
+    afternoon: ["Hi! Good afternoon. What are you working on?", "Afternoon! Prime study time. How can I help?"],
+    evening: ["Hi! Studying in the evening, nice. What can I find for you?", "Evening! I've dimmed my screen a little. How can I help?"],
     late: ["It's late! I'm in low-power mode, but I'm still here. What do you need?", "Burning the midnight oil? Me too, technically. How can I help?"],
-    weekend: ["Kia ora! Weekend study, respect. What can I help with?"]
+    weekend: ["Hi! Weekend study, respect. What can I help with?"]
   },
   // When a student tells Patch their name ("my name is…", "call me…")
-  nameReplies: ["Nice to meet you, {name}! I'm Patch. What can I help you with?", "Kia ora, {name}! I'll remember that while you're on this page. What are you looking for?"],
+  nameReplies: ["Nice to meet you, {name}! I'm Patch. What can I help you with?", "Hi, {name}! I'll remember that while you're on this page. What are you looking for?"],
   // When a student taps Patch's face
   pokes: ["Hey, that tickles.", "Boop received.", "That's my screen. It's where I keep my face.", "Careful, I've only just polished that.", "I'm going to need you to stop that. Kindly.", "Beep. Sorry, reflex."],
   pokeLimit: "Okay, that's enough poking. The ants are watching.",
@@ -440,7 +440,7 @@ window.PATCH_OUTFITS = [
    poses: ["santa-wave", "string-lights", "wrapped-present", "star-ornament"],
    season: {dates: [["12-01", "12-30"]]},
    words: ["christmas", "xmas", "santa", "festive", "kirihimete"],
-   greeting: "Meri Kirihimete! I'm Patch, in my festive best.",
+   greeting: "Merry Christmas! I'm Patch, in my festive best.",
    lines: ["Santa hat on. I'm told it's mandatory in December.", "The lights are battery powered. So am I. We get along."],
    alt: "Patch in a Santa hat and Christmas decorations"},
   {id: "new-year", name: "New Year", folder: "new-year",
@@ -461,7 +461,7 @@ window.PATCH_OUTFITS = [
    poses: ["stargazing", "telescope", "star-card", "reflection-notebook"],
    season: {matariki: [-7, 7]},
    words: ["matariki", "stars", "stargazing", "maori new year", "puanga"],
-   greeting: "Mānawatia a Matariki! I'm Patch. It's a time to remember, celebrate and look ahead.",
+   greeting: "Happy Matariki! I'm Patch. It's a time to remember, celebrate and look ahead.",
    lines: ["Telescope ready. Matariki is a time to reflect on the year and plan for the next one.", "I've been writing down my reflections for the year. Mostly about the ants."],
    alt: "Patch stargazing for Matariki"},
   {id: "halloween", name: "Halloween", folder: "halloween",
