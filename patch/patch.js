@@ -21,9 +21,10 @@
   const CACHE_KEY = "patch-index-v3", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
+  // Load the settings and answers, then the concepts (Patch still works without them)
   const s = document.createElement("script");
   s.src = BASE + "patch-answers.js";
-  s.onload = start;
+  s.onload = () => { const c = document.createElement("script"); c.src = BASE + "patch-concepts.js"; c.onload = c.onerror = start; document.head.appendChild(c); };
   s.onerror = () => console.warn("Patch: couldn't load patch-answers.js");
   document.head.appendChild(s);
 
@@ -211,7 +212,12 @@
     }}
   ];
   function written(){
-    return (window.PATCH_ANSWERS || []).map(a => ({title:a.q[0], q:a.q, text:a.a, words:a.words || "", links:a.links || [], special:a.special, src:"Patch", boost:1.25}));
+    const answers = (window.PATCH_ANSWERS || []).map(a => ({title:a.q[0], q:a.q, text:a.a, words:a.words || "", links:a.links || [], special:a.special, src:"Patch", boost:1.25}));
+    const concepts = (window.PATCH_CONCEPTS || []).map(c => {
+      const names = [c.term, ...(c.aka || [])];
+      return {title:c.term, q:names.flatMap(n => [n, "what is " + n, "what are " + n, "what does " + n + " mean", "how do I do " + n, "explain " + n]), text:c.a, tryit:c.try || "", words:names.join(" "), links:c.links || [], src:"Concept", boost:1.2};
+    });
+    return [...answers, ...concepts];
   }
   async function loadKnowledge(){
     let cached = null;
@@ -311,6 +317,7 @@
     return m ? {id:"gen" + m[1], name:"Gen" + m[1]} : null;
   }
   const DATE_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|onsite|on-site|on site|in person|campus|session|sessions|class|classes|zoom|break|breaks|holiday|holidays|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|workshop|workshops|assessment|assessments|assignment|assignments|submit|submission|handbook|schedule|timetable|calendar|upcoming|coming up|whats next|what's next|key dates|this week|next week)\b/;
+  const TIME_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|upcoming|coming up|whats next|what's next|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|schedule|timetable|key dates|this week|next week|handbook|break|breaks|holiday|holidays|how long|how many weeks)\b/;
   const COURSE_WORDS = /\b(onsite|on-site|on site|in person|session|sessions|class|classes|due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|break|breaks|holiday|holidays|part [123]|handbook|key dates|my gen|my cohort|finish|graduate|graduation|programme start|programme end)\b/;
   function dateTopic(f){
     if(/\bhandbook\b/.test(f)) return "handbook";
@@ -530,7 +537,7 @@
       const topic = dateTopic(f);
       const g0 = named ? named.id : (userGen || savedJourney("cohort") || "");
       const courseQ = named || COURSE_WORDS.test(f) || (g0 && /\b(my|our|we|next|whats next|what's next|coming up|upcoming)\b/.test(f));
-      if(!courseQ) return false;
+      if(!courseQ || !TIME_WORDS.test(f)) return false;   // "Where do I find my assessment briefs?" isn't a date question
       if(topic === "workshop" && !named && !/part\s*3/.test(f)) return false;   // probably a Futures PlayLab workshop
       if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can give you your dates.", {mood:"head-tilt", after:genChips()}); return true; }
       const r = genAnswer(genById(g0), f);
@@ -581,8 +588,13 @@
         extra = st.length ? `<ul class="px-events">${st.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a><span>${esc(x.source || "")}</span></li>`).join("")}</ul>` : "";
       }
       const also = alts.length ? `<div class="px-also"><span>You might also mean</span>${chips(alts.map(a => a.e.title), "px-alt")}</div>` : "";
+      if(e.tryit) extra += `<p class="px-try"><b>Try it:</b> ${esc(e.tryit)}</p>`;
       const head = ["Patch", "FAQ", "Who do I ask…", "Visit and contact", "People"].includes(e.src) ? "" : e.title;
       await say(e.text, {links:e.links || [], extra, after:also, head});
+    }
+    function lookupTerm(q){
+      const m = flat(q).replace(/[?!.]+$/, "").match(/^(?:what(?:'s| is| are| does)|whats|define|definition of|meaning of|explain|tell me about)\s+(?:a |an |the )?(.{2,60}?)(?:\s+mean)?$/);
+      return m ? m[1] : "";
     }
     async function ask(q){
       q = q.trim(); if(!q) return;
@@ -604,16 +616,23 @@
       typing.remove();
       const res = search(q, 4);
       const best = res[0];
-      if(best && best.sc >= 4 && best.cov >= .5){
-        const alts = res.slice(1).filter(r => r.sc >= Math.max(3, best.sc * .55) && r.e.title !== best.e.title).slice(0, 2);
+      // Short questions must match every word to count as a sure answer ("quantum computing" shouldn't land on "computing")
+      const nq = new Set(tokens(q)).size;
+      if(best && best.sc >= 4 && best.cov >= (nq <= 3 ? .99 : .5)){
+        const seenT = new Set([flat(best.e.title)]);
+        const alts = res.slice(1).filter(r => r.sc >= Math.max(3, best.sc * .55) && !seenT.has(flat(r.e.title).replace(/^[^:]+: /, "")) && !seenT.has(flat(r.e.title)) && seenT.add(flat(r.e.title))).slice(0, 2);
         await answer(best.e, alts);
       } else if(best && best.sc >= 2){
         face && face.show("head-tilt", 0);
-        await say(pickFrom((window.PATCH_PERSONALITY || {}).unsure, "unsure", ["I'm not completely sure, but one of these might help:"]), {mood:"head-tilt", after:chips(res.filter(r => r.sc >= 2).slice(0, 3).map(r => r.e.title), "px-alt")});
+        const wm = lookupTerm(q);
+        await say(pickFrom((window.PATCH_PERSONALITY || {}).unsure, "unsure", ["I'm not completely sure, but one of these might help:"]), {links:wm ? [{url:"https://scholar.google.com/scholar?q=" + encodeURIComponent(wm), label:`Or look up "${wm}" on Google Scholar`}] : [], mood:"head-tilt", extra:chips(res.filter(r => r.sc >= 2).slice(0, 3).map(r => r.e.title), "px-alt")});
       } else {
         const fb = SET.fallback || {}, P = window.PATCH_PERSONALITY || {};
         const opener = (P.notFound || []).length ? pickFrom(P.notFound, "notFound") + " " : "";
-        await say(opener + (fb.text || "I couldn't find an answer to that.").replace(/^I couldn't find an answer to that one\.\s*/, ""), {links:fb.links || [], mood:"head-tilt"});
+        // "What is X?": offer to look X up, so the student isn't left with nothing
+        const wm = lookupTerm(q), m = wm ? [0, wm] : null;
+        const look = m ? [{url:"https://scholar.google.com/scholar?q=" + encodeURIComponent(m[1]), label:`Look up "${m[1]}" on Google Scholar`}] : [];
+        await say(opener + (m ? `"${m[1]}" isn't in my notes yet. You could look it up, or the Futures PlayLab team can help.` : (fb.text || "I couldn't find an answer to that.").replace(/^I couldn't find an answer to that one\.\s*/, "")), {links:[...look, ...(fb.links || [])], mood:"head-tilt"});
       }
     }
     // Clicking a suggestion asks it; picking an alternative shows that exact answer
@@ -741,6 +760,7 @@
 button.px-ava{border:0;padding:0;cursor:pointer}
 button.px-ava:focus-visible,.pp-char:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .px-beat{margin-top:6px!important}
+.px-try{margin:8px 0 0!important;background:#F0F0A8;border-radius:10px;padding:8px 11px;font-size:13.5px}
 .px-head-t{font-weight:800;font-size:13px;margin:0 0 3px!important;color:#2A62C9}
 .px-tag{margin-top:6px!important;color:#6B6B6B;font-style:italic}
 .px-teaser{position:absolute;right:4px;bottom:74px;white-space:nowrap;border:0;cursor:pointer;background:#fff;color:#000;font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}

@@ -10,7 +10,8 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
 ## Where Patch's answers come from
 
 1. **Answers written for Patch**, in `patch/patch-answers.js` (`PATCH_ANSWERS`). These come first when they match.
-2. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
+2. **Concepts**, in `patch/patch-concepts.js` (`PATCH_CONCEPTS`): short explanations of ideas and methods taught in the MTF, such as prototyping, wireframes, brainstorming, mind mapping, design thinking, systems thinking, futures methods, emerging technologies and research approaches. Each has a "Try it" tip and links to the right tool or guide.
+3. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
    - Resources: FAQs, guides, external resources, student resources, policies, laws and the AI prompting glossary
    - My Journey: every Gen's dates, the Part 1 weeks and blocks, the milestone checklist, Where can I find…, How do I…, Who do I ask… and the people
    - About: the team, the contact email and address, the courses, the three parts and the five pillars
@@ -18,7 +19,7 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
    - Academic literacy: the glossary of academic terms
    - Home: the site map
    - Every page's sections
-3. **What's On:** "What's on this week?" lists the next three events from `whats-on/data/events.json`, and "What's in the tech news?" lists the latest three stories from `whats-on/data/news.json`.
+4. **What's On:** "What's on this week?" lists the next three events from `whats-on/data/events.json`, and "What's in the tech news?" lists the latest three stories from `whats-on/data/news.json`.
 
 ### Gen dates
 
@@ -54,6 +55,23 @@ Patch remembers what it read for 6 hours, so a change to a page can take up to 6
 Keep the quote marks, commas and brackets. If Patch stops appearing after an edit, a missing comma or quote mark is the usual cause: open the file's **History** to undo it.
 
 The page names for `page` are in `PATCH_PAGES`: `home`, `play`, `resources`, `whatson`, `community`, `journey`, `about`, `academic` and `ask`.
+
+## Adding a concept
+
+When students ask about something taught in class that Patch doesn't know, add it to `patch/patch-concepts.js`:
+
+```js
+  {term: "Wireframe", aka: ["wireframes", "wireframing", "mock-up"],
+   a: "A wireframe is a simple black-and-white layout of a screen or page…",
+   try: "Draw boxes for each part of your page on paper…",
+   links: [{page: "resources", view: "tools", label: "Design tools"}]},
+```
+
+- `term`: the name. Patch answers "What is…?", "What does… mean?", "Explain…" and "How do I…?" for it automatically.
+- `aka`: other names and spellings students use, including abbreviations (`"mvp"`, `"xr"`).
+- `a`: two or three plain sentences. `try` (optional): a quick way to try it. `links` (optional): where to go next.
+
+When Patch can't find a "What is…?" answer, it says the term isn't in its notes yet and offers a Google Scholar search for it, as well as the team. Those questions are good candidates for new concepts.
 
 ## Other settings (in `PATCH_SETTINGS`)
 
