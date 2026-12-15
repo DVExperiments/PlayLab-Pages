@@ -11,7 +11,9 @@ Live link: `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/`
 | Start here | See the five steps and their progress, and download the handouts and slides |
 | Back to study | Sort workplace and academic writing, place sentences on the thinking ladder, rank sources, decide whether GenAI uses are OK, order the writing process |
 | Decode a task | Highlight the practice task in three colours and check it, quiz the instruction words, sum the task up in their own words, highlight their own task |
+| Research questions | Sort area, topic and question, pick the stronger question, choose PICO or SPIDER, match questions to study designs, spot pitfalls, and build their own question step by step (the worksheet), then send its parts to Search smarter |
 | Search smarter | Build a Google Scholar or CORE search from keywords and related terms, keep a search log, practise judging sources, check and save their own sources |
+| Finding sources | Order the five-step search plan, browse and search the directory of tools, try Google search tricks, practise citation chaining, judge AI research tools, order the ways to get full text free, spot red flags, tick off Zotero set-up |
 | Anatomy of writing | Plan word counts, turn an ideas map into topic sentences, label an introduction, body paragraph and conclusion, rebuild a paragraph, practise the critical move, label an APA reference and quiz in-text citations |
 | Sentence starters | Search and add starters to a scratchpad, practise hedging and linking words |
 | Practice task | Read the task and plan, run the Draft X-ray on a draft, tick off the draft checklist |
@@ -39,6 +41,8 @@ Some lists you might change:
 | The highlighted version of the task in Decode a task | `const TASK_SEGS` |
 | The example paragraphs to label | `const PARAS` |
 | The draft checklist | `const DRAFT_CHECKS` |
+| Research questions | `const RQ_LEVEL_Q`, `const RQ_FOCUS`, `const PICO`, `const SPIDER`, `const FRAMEWORK_Q`, `const DESIGN_Q`, `const RQ_PITFALL_Q`, `const RQ_CHECKS` |
+| Finding sources | `const SEARCH_PLAN`, `const WHERE` (the directory, with links), `const WHICH_TOOL_Q`, `const TRICKS_Q`, `const CHAIN_Q`, `const WORKED`, `const RED_FLAG_Q`, `const AI_TOOLS_Q`, `const ZOTERO` |
 | Quiz questions | `const LADDER_Q`, `const GENAI_Q`, `const OPERATORS_Q`, `const CITE_Q`, `const HEDGE_Q`, `const LINK_Q` |
 
 In quiz lists, the number after the options is the position of the right answer, counting from 0. For example, in `["Question", ["A", "B", "C"], 1, "Why"]` the right answer is B.
@@ -66,7 +70,7 @@ The **Back to Resources** button and the link at the top of Start here go to the
 
 The Resources page lists each section under **Guides and tutorials → Academic skills**, topic *Academic literacy*. The links are in `resources/index.html`: search for `ACADEMIC_LITERACY`. If you give the page its own Google Sites page, paste that page's address into `ACADEMIC_LITERACY` so the links open inside the site.
 
-You can link straight to any section by adding its name after `#`: `#back`, `#decode`, `#search`, `#anatomy`, `#starters`, `#task` or `#glossary`.
+You can link straight to any section by adding its name after `#`: `#back`, `#decode`, `#questions`, `#search`, `#sources`, `#anatomy`, `#starters`, `#task` or `#glossary`.
 
 ## Adding it to the Google Site
 

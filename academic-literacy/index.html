@@ -468,6 +468,76 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weigh
   .side.open > .side-foot{display:block;margin-top:auto}
   html.menu-lock,html.menu-lock body{overflow:hidden}
 }
+
+/* ---------- Research questions and Finding sources ---------- */
+.funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.funnel li{width:var(--w);box-sizing:border-box;background:var(--paper);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.funnel li:last-child{background:var(--lilac);color:var(--lilac-ink)}
+.funnel b{font-family:var(--display);font-size:16.5px;line-height:1.3}
+.funnel small{color:var(--ink-3);font-size:13px}
+.funnel li:last-child small{color:inherit;opacity:.85}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-family:var(--display);font-weight:800;font-size:18px;display:flex;flex-direction:column}
+.tabs button small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.tabs button[aria-selected="true"]{background:var(--lilac);border-color:var(--lilac);color:var(--lilac-ink)}
+.tabs button[aria-selected="true"] small{color:inherit}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fw-grid{display:flex;flex-direction:column;gap:8px}
+.fw-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.fw-row small{display:block;color:var(--ink-3);font-size:13px}
+.fw-ex{font-size:14px;color:var(--ink-2)}
+.fw-l{width:44px;height:44px;border-radius:12px;background:var(--peach);color:var(--peach-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px}
+.fw-l.sm{display:inline-grid;width:26px;height:26px;border-radius:8px;font-size:13px;vertical-align:middle;margin-right:4px}
+.rq-steps{display:flex;flex-direction:column;gap:14px}
+.rq-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.rq-step .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px}
+.rq-step h3{font-size:17px;margin-bottom:4px}
+.rq-step label.fld small.note{font-weight:500}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-top:10px}
+.seg button{all:unset;cursor:pointer;padding:6px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--lilac);color:var(--lilac-ink)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.sowhat{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+details.finer{margin-top:12px}
+details.finer summary{cursor:pointer;font-weight:600;color:var(--blue-deep)}
+.srch-all{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.wcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.wcard .wtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.wcard b{font-family:var(--display);font-size:16px}
+.wcard p{font-size:14px}
+.wcard small{font-size:13px;color:var(--ink-3)}
+.wcard .btns{margin-top:auto;padding-top:8px}
+.solid-btn.sm{font-size:13px;padding:7px 13px}
+.tricks{display:flex;flex-direction:column;gap:8px}
+.trick{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.trick b{display:block;font-size:14px}
+.trick code,.qchip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--paper);padding:2px 8px;border-radius:8px;display:inline-block;margin-top:4px;word-break:break-word}
+.checks-inline{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px}
+.checks-inline label{display:flex;gap:8px;align-items:center}
+.checks-inline input{width:auto}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;align-items:stretch}
+.chain-mid{background:var(--ink);color:#fff;border-radius:16px;display:grid;place-items:center;text-align:center;padding:14px}
+.chain-mid b{font-family:var(--display)}
+.chain .mini b{display:flex;align-items:center;gap:6px}
+.chain .mini b svg{width:16px;height:16px}
+.worked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:w}
+.worked li{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 12px 56px;position:relative;counter-increment:w}
+.worked li::before{content:counter(w);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:10px;background:var(--sky);color:var(--sky-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.worked li b{font-family:var(--display);font-size:15.5px}
+.worked li p{font-size:14px;color:var(--ink-2);margin-top:2px}
+.rules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+@media (max-width:1100px){ .where{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){
+  .where,.chain{grid-template-columns:1fr}
+  .fw-row{grid-template-columns:44px 1fr}
+  .fw-row .fw-ex{grid-column:2}
+  .rq-step{grid-template-columns:1fr}
+  .funnel li{width:100%!important}
+}
 </style>
 </head>
 <body>
@@ -514,6 +584,11 @@ const FILES = [
   {title:"Decode a task and search smarter (slides)", type:"PPTX", file:"03_Decode_a_task_and_search_smarter.pptx", step:"decode", image:"images/slides/03_Decode_a_task_and_search_smarter/s-01.jpg"},
   {title:"Decode a task checklist", type:"PDF", file:"03_Decode_a_task_checklist.pdf", step:"decode", image:"images/handouts/03_Decode_a_task_checklist.jpg"},
   {title:"Search smarter worksheet", type:"PDF", file:"04_Search_smarter_worksheet.pdf", step:"search", image:"images/handouts/04_Search_smarter_worksheet.jpg"},
+  {title:"Finding sources (slides)", type:"PPTX", file:"08_Finding_sources.pptx", step:"sources", image:"images/slides/08_Finding_sources/s-01.jpg"},
+  {title:"Finding sources guide", type:"PDF", file:"08_Finding_sources_guide.pdf", step:"sources", image:"images/handouts/08_Finding_sources_guide.jpg"},
+  {title:"Writing research questions (slides)", type:"PPTX", file:"09_Writing_research_questions.pptx", step:"questions", image:"images/slides/09_Writing_research_questions/s-01.jpg"},
+  {title:"Writing research questions guide", type:"PDF", file:"09_Writing_research_questions_guide.pdf", step:"questions", image:"images/handouts/09_Writing_research_questions_guide.jpg"},
+  {title:"Research question worksheet", type:"PDF", file:"09_Research_question_worksheet.pdf", step:"questions", image:"images/handouts/09_Research_question_worksheet.jpg"},
   {title:"Anatomy of academic writing (slides)", type:"PPTX", file:"05_Anatomy_of_academic_writing.pptx", step:"anatomy", image:"images/slides/05_Anatomy_of_academic_writing/s-01.jpg"},
   {title:"Annotated example", type:"PDF", file:"05_Anatomy_of_academic_writing_-_annotated_example.pdf", step:"anatomy", image:"images/handouts/05_Anatomy_of_academic_writing_-_annotated_example.jpg"},
   {title:"Sentence starter bank", type:"PDF", file:"06_Sentence_starter_bank.pdf", step:"starters", image:"images/handouts/06_Sentence_starter_bank.jpg"}
@@ -574,8 +649,37 @@ const DECKS = {
     "When you have a draft, check it for these common slips. One idea per paragraph. Topic sentence first. Every claim backed up with a source or clear reasoning. Your own voice, not just a string of quotes. Nothing new in the conclusion. And a balanced word count.",
     "Now it's your turn. Read the full annotated example in the handout, then try drafting your own introduction for the practice task. If you get stuck on how to begin a sentence, the Sentence starter bank has plenty of options. Ka kite anō."
   ]},
+  sources:{title:"Finding sources", folder:"08_Finding_sources", file:"08_Finding_sources.pptx", notes:[
+    "Kia ora. This resource picks up where Search smarter left off. You know how to turn a task into search terms; now we'll look at where to search, how to follow a trail of research from one good source to many, how to get full text for free, and which red flags to watch out for.",
+    "Here's a simple five-step plan. First, get your bearings: read a general overview, such as Te Ara or Wikipedia, to learn the key terms. Use it for orientation, not as a source to cite. Second, search two or three academic tools. Third, add local sources: Aotearoa research and government or iwi reports. Fourth, follow the trail through reference lists and Cited by. And fifth, check each source's quality and save it straight away.",
+    "These academic search tools are all free. Google Scholar has the widest coverage, but not everything in it is peer-reviewed. Semantic Scholar finds papers by meaning and gives short AI summaries, but always read the paper itself. CORE and DOAJ focus on open access, so you can read everything you find. DOAJ is also a quick way to check that a journal is legitimate. And BASE is good for theses and reports held in university repositories.",
+    "For local context, look closer to home. NZ Research on DigitalNZ holds New Zealand theses and research papers; it replaced the old NZresearch.org site, which closed in 2023. MAI Journal publishes open-access, peer-reviewed Indigenous scholarship from Ngā Pae o te Māramatanga, the Māori Centre of Research Excellence. Stats NZ, government ministries and iwi or Māori organisations publish data and reports. And many public libraries offer free online resources with a library card.",
+    "These Google search tricks are especially useful for grey literature: reports from government and other organisations. Add site colon govt dot nz to search only government websites. Add filetype colon pdf to find reports rather than web pages. Search for literature reviews first, because a review summarises many studies at once. And use site colon to search inside one website, such as MAI Journal.",
+    "AI research assistants such as Elicit and Consensus can find papers from a plain-language question and summarise them. They're useful for discovery, but follow four rules. Use them to discover papers, then read each paper yourself. Check every reference exists, because general chatbots can invent references that look real. Check the findings in the paper, not in the AI's summary. And disclose your use of these tools, as you would for any generative AI.",
+    "Once you find one strong source, use it to find more. This is called citation chaining. Look back by reading its reference list, which shows the earlier studies it relied on. Look forward by clicking Cited by in Google Scholar or Semantic Scholar, which shows newer work that builds on or challenges it. If several sources keep citing the same study, it's probably one you need to read.",
+    "Hit a paywall? Try these in order. Look for a PDF link on the right of Google Scholar results, or click All versions. Install the free Unpaywall browser extension, which shows a tab when a legal free copy exists. Search the title in CORE. Email the author, since most researchers are happy to share their work. And check your public library. One rule: if you've only read the abstract, don't cite the findings in detail.",
+    "Watch for these red flags. Preprints are shared before peer review, so say when you're citing one and look for a published version. Predatory journals charge authors to publish with little real review; check the journal is listed in DOAJ. Retracted papers have been withdrawn for serious errors; the Retraction Watch Database is free to search. AI tools can invent realistic references, so click every DOI. In a fast-moving field like AI, prefer recent work. And overviews like Wikipedia and Te Ara are for getting your bearings, not for citing.",
+    "Here's how a search for the practice task might go. Start with a Google Scholar search for Indigenous data sovereignty and artificial intelligence. That brings up work citing the CARE principles. Look back: the CARE principles article by Carroll and colleagues cites Kukutai and Taylor's open-access book on Indigenous data sovereignty. Look forward: Cited by leads to newer work applying CARE to AI. Go local with MAI Journal and NZ Research on DigitalNZ. And a site search of govt dot nz finds public sector guidance on AI. One search has become a whole set of sources.",
+    "One last habit that will save you hours: organise your sources as you find them. Zotero is a free reference manager. Install the desktop app and create a free account so your library syncs. Add the Zotero Connector to your browser. When you find a good source, click the Connector to save it in one click. Make a collection for each project, and add a note on how each source helps. Then, when you write, use the Zotero tab in Word or the Zotero menu in Google Docs to insert citations in APA 7, and your reference list builds itself. Keep the Zotero app open while you cite, and check each saved reference, because details are sometimes picked up wrongly from web pages.",
+    "Now it's your turn. Keep the Finding sources guide handy as a directory. Find one strong source for the practice task, then follow the trail from it in both directions. And save every source to Zotero as you find it, so your reference list is ready when you need it. Ka kite anō."
+  ]},
+  questions:{title:"Writing research questions", folder:"09_Writing_research_questions", file:"09_Writing_research_questions.pptx", notes:[
+    "Kia ora. A good research question is the foundation of any research project. It tells you what to read, what data to collect and what your findings need to answer. In this resource we'll narrow a broad interest into a clear question, use two frameworks to shape it, and test it before you start.",
+    "Most people start with an area they care about, like AI in public services. That's too broad to research, so narrow it in two steps. First to a topic: one part of the area, in a particular setting, such as AI chatbots in local government customer service. Then to a question: one focused question you can answer with evidence. For example, how do residents of one New Zealand council experience AI chatbot responses, compared with responses from staff?",
+    "A strong research question has six qualities. It's specific: it names who, what and where. It's aligned with your project's objectives. It's feasible with the time, access and resources you have. It's relevant to your field or community. It's clear and concise. And it's open and neutral: it starts with how or what, and doesn't assume the answer.",
+    "Let's see the difference. What's the impact of technology on health is too broad: which technology, which part of health, who? The focused version names the technology, AI-based diagnostic tools, the outcome, diagnostic accuracy, and the population. Notice it says affect, not improve, so it doesn't assume the answer. Why is air pollution bad is vague. The focused version names the pollutant, the place, the group and a measurable outcome.",
+    "Two more. How is AI changing work is far too big. The focused version names the sector, the role and the setting. And do people spend money in games is a yes or no question. The focused version is open, and names the game type, the factor being studied and the players.",
+    "Frameworks break a question into parts so you don't miss anything. PICO was developed for clinical research, and works well when you want to measure or compare an effect. P is the population: who is the study about? I is the intervention or exposure: what is being studied? C is the comparison: what is it compared with? And O is the outcome: what will you measure? Here's an example about video game spending, and the question it builds. The parts also become your search terms.",
+    "SPIDER adapts PICO for qualitative and mixed-methods research, when you want to understand experiences, views or meanings rather than measure an effect. S is the sample: who you're learning from. PI is the phenomenon of interest: what you're exploring. D is the design: how you'll gather data. E is evaluation: what you want to understand. And R is the research type. Here, the example explores how visitors experience interactive art installations. Use PICO to measure or compare; use SPIDER to understand.",
+    "Your question should decide your study design, not the other way round. Observational studies describe how common something is, or how things relate, without changing anything: how common is generative AI use among staff in community health organisations? Experimental studies test whether changing one thing affects another: what effect does more audio detail have on immersion in augmented reality? Qualitative studies explore experiences and meanings: how do people experience interactive installations?",
+    "Before you commit, test your question with FINER, from Hulley and colleagues. Is it feasible within your time and resources? Is it interesting to the people involved in or affected by your project? Is it novel: does it add something new? Is it ethical? And is it relevant to current practice? For the games example: you'd need access to players or spending data, and you'd need to take care with players who may be vulnerable to overspending.",
+    "A quick final test is the so what test, adapted from The Craft of Research. Finish this sentence: I am studying a topic, because I want to find out a question, in order to help solve or understand a real-world problem. For example: I am studying friction points in free-to-play games, because I want to find out how they influence adult players' spending, in order to help designers create fairer monetisation. If you can't finish the last line, your question may not matter enough yet.",
+    "Watch out for these common pitfalls. A yes or no question: start with how, what or to what extent instead. A question that assumes the answer, like how does remote work improve productivity: use neutral verbs like affect or influence. Several questions in one: pick one main question, and use sub-questions if you need to. Vague terms like impact or technology: name exactly what you mean. And a question that's too big for your timeframe: narrow it to a setting and group you can reach.",
+    "One more consideration. If your research involves Māori or other communities, think about whose question it is. Questions shaped with the people affected are more likely to be relevant, and more likely to be ethical. The CARE principles for Indigenous data governance, collective benefit, authority to control, responsibility and ethics, are a useful guide.",
+    "Now it's your turn. Work through the research question worksheet to build your own question. Test it with FINER and the so what test. Then turn the parts of your question into search terms, and use the Finding sources guide to start your reading. Expect to refine your question as you read: that's a normal part of research. Ka kite anō."
+  ]},
 };
-const SLIDES_IN = {back:["back", 1, 12], decode:["decode", 1, 9], search:["decode", 10, 15], anatomy:["anatomy", 1, 14]};
+const SLIDES_IN = {back:["back", 1, 12], decode:["decode", 1, 9], search:["decode", 10, 15], anatomy:["anatomy", 1, 14], questions:["questions", 1, 13], sources:["sources", 1, 12]};
 
 /* ---------- 1. Back to study ---------- */
 const BRING = [
@@ -704,6 +808,243 @@ const SOURCE_PRACTICE = [
 ];
 const USE_LABELS = {main:"Main evidence", care:"Use with care", start:"Starting point only"};
 
+
+/* ---------- Research questions (from 09 Writing research questions) ---------- */
+// [level, what it is, example]
+const RQ_LEVELS = [
+  ["Research area", "The broad field you're interested in", "AI in public services"],
+  ["Research topic", "One part of that area, in a particular setting", "AI chatbots in local government customer service"],
+  ["Research question", "One focused question you can answer with evidence", "How do residents of one New Zealand council experience AI chatbot responses, compared with responses from staff, when making service requests?"]
+];
+// Area, topic or question? [text, "area" | "topic" | "question", why]
+const RQ_LEVEL_Q = [
+  ["AI in public services", "area", "A broad field. Too big to research as it is."],
+  ["AI chatbots in local government customer service", "topic", "One part of the area (chatbots), in a setting (local government customer service). Not yet a question."],
+  ["How do residents of one New Zealand council experience AI chatbot responses, compared with responses from staff, when making service requests?", "question", "One focused question, answerable with evidence."],
+  ["Generative AI at work", "area", "A broad field. Which work, where, and what about it?"],
+  ["Generative AI tools in small accounting firms in Aotearoa", "topic", "One part of the area, in a setting. It still needs a question."],
+  ["How have small accounting firms in Aotearoa changed junior staff roles since adopting generative AI tools?", "question", "It names the sector, the role, the setting and the change."]
+];
+// [quality, ask yourself]
+const RQ_QUALITIES = [
+  ["Specific", "Have I named who, what and where? Have I avoided vague words like impact, technology or better?"],
+  ["Aligned", "Does the question match the objectives of my project?"],
+  ["Feasible", "Can I answer it with the time, access and resources I have?"],
+  ["Relevant", "Does the answer matter to my field, my organisation or my community?"],
+  ["Clear and concise", "Could someone outside my field understand it in one reading?"],
+  ["Open", "Does it start with how, what or why, rather than invite a yes or no answer?"],
+  ["Neutral", "Does it leave the answer open? How does X affect Y, not How does X improve Y."]
+];
+// Broad or focused? [too broad, focused, what changed]
+const RQ_FOCUS = [
+  ["What's the impact of technology on health?", "How does the use of AI-based diagnostic tools affect the accuracy of skin cancer diagnosis in underserved rural communities?", "it names the technology, the outcome and the population, and uses neutral wording (affect, not improve)"],
+  ["Why is air pollution bad?", "How do levels of fine particulate matter (PM2.5) in Auckland relate to childhood asthma hospital admissions?", "it names the pollutant, the place, the group and a measurable outcome"],
+  ["How is AI changing work?", "How have small accounting firms in Aotearoa changed junior staff roles since adopting generative AI tools?", "it names the sector, the role, the setting and the change"],
+  ["Do people spend money in games?", "How do monetisation friction points in free-to-play online action games influence spending by adult players?", "it's open rather than yes/no, and names the game type, the factor and the players"]
+];
+// Frameworks: [letter, element, ask yourself, example]
+const PICO = {
+  name:"PICO", use:"For comparing, measuring or testing", cite:"Richardson et al., 1995",
+  intro:"Developed for clinical research, PICO works well for questions about the effect of something on a group.",
+  parts:[
+    ["P", "Population", "Who is the study about?", "Adult players (18+) of online action games"],
+    ["I", "Intervention (or exposure)", "What is being studied: a treatment, exposure, application or feature?", "Monetisation friction points, such as wait timers and paywalls"],
+    ["C", "Comparison", "What is it compared with: a control, an alternative or a baseline?", "Free-to-play games compared with pay-to-play games"],
+    ["O", "Outcome", "What will you measure? How will you know you've found something?", "Player spending and retention"]
+  ],
+  together:"Among adult players of online action games, how do monetisation friction points in free-to-play games, compared with pay-to-play games, influence player spending and retention?"
+};
+const SPIDER = {
+  name:"SPIDER", use:"For exploring experiences and perceptions", cite:"Cooke et al., 2012",
+  intro:"SPIDER adapts PICO for qualitative and mixed-methods research. Use it when you want to understand how people experience or think about something.",
+  parts:[
+    ["S", "Sample", "Who are you learning from?", "Adult visitors to interactive art installations"],
+    ["PI", "Phenomenon of interest", "What experience, behaviour or issue are you exploring?", "Installations that allow free exploration"],
+    ["D", "Design", "How will you gather data?", "Interviews and observation"],
+    ["E", "Evaluation", "What are you trying to understand?", "Experiences, engagement and meaning-making"],
+    ["R", "Research type", "Qualitative, quantitative or mixed methods?", "Qualitative"]
+  ],
+  together:"How do adult visitors experience interactive art installations that allow free exploration?"
+};
+// PICO or SPIDER? [what you want to do, "pico" | "spider", why]
+const FRAMEWORK_Q = [
+  ["Compare error rates between staff who use an AI transcription tool and staff who type notes by hand.", "pico", "You're measuring an effect (error rates) and comparing two groups."],
+  ["Understand how older adults feel about having health appointments by video call.", "spider", "You want to understand experiences and feelings, not measure an effect."],
+  ["Measure whether a four-day week affects staff wellbeing scores, compared with a five-day week.", "pico", "There's a population, an intervention, a comparison and a measurable outcome."],
+  ["Explore what designers think about using AI image tools in their creative process.", "spider", "You're exploring views and meanings, which suits qualitative research."],
+  ["Test what effect captions on training videos have on quiz scores, compared with no captions.", "pico", "You're testing an effect, with a comparison and a measurable outcome."],
+  ["Find out what small business owners in one region see as the barriers to moving to cloud software.", "spider", "You're learning about people's views and experiences."]
+];
+// Study designs: [design, used for, typical wording, example]
+const DESIGNS = [
+  ["Observational", "Describing how common something is, or how things relate, without changing anything", "How common…? What is the relationship between…?", "How common is generative AI use among staff in New Zealand community health organisations?", "sky"],
+  ["Experimental", "Testing whether changing one thing affects another", "What effect does… have on…?", "What effect does increasing audio detail have on users' sense of immersion in augmented reality?", "butter"],
+  ["Qualitative", "Understanding experiences, perceptions and meanings", "How do… experience…? What are… perceptions of…?", "How do people experience interactive installations that allow free exploration?", "lilac"]
+];
+// Which design fits? [question, design, why]
+const DESIGN_Q = [
+  ["How common is generative AI use among staff in New Zealand community health organisations?", "Observational", "It describes how common something is, without changing anything."],
+  ["What effect does increasing audio detail have on users' sense of immersion in augmented reality?", "Experimental", "It changes one thing (audio detail) to see the effect on another (immersion)."],
+  ["How do people experience interactive installations that allow free exploration?", "Qualitative", "It explores experiences and meanings."],
+  ["What is the relationship between hours of screen time and sleep quality in university students?", "Observational", "It looks at how two things relate, without changing either."],
+  ["What effect does a five-minute onboarding video have on how quickly new users complete their first task?", "Experimental", "It introduces a change (the video) and measures its effect."],
+  ["What are nurses' perceptions of AI-generated shift rosters?", "Qualitative", "It asks about perceptions, so you'd talk with people or observe them."]
+];
+// Spot the pitfall: [question, pitfall, fix]
+const RQ_PITFALLS = ["A yes/no question", "Assumes the answer", "Several questions in one", "Vague terms", "Too big for your timeframe"];
+const RQ_PITFALL_Q = [
+  ["Does AI help small businesses?", 0, "Start with how, what or to what extent."],
+  ["How does remote work improve productivity?", 1, "Use neutral verbs: affect, influence, relate to."],
+  ["How does AI affect jobs, wages and wellbeing in NZ and Australia?", 2, "Choose one main question; use sub-questions if needed."],
+  ["What is the impact of technology on young people?", 3, "Name the technology, the group and what you will measure."],
+  ["How will AI change education worldwide?", 4, "Narrow it to a setting and group you can reach."]
+];
+const RQ_NARROW = [
+  ["Focus", "On one population, one setting or one intervention."],
+  ["Set boundaries", "Decide who and what is included and excluded, for example players aged 18+, or games released since 2020."],
+  ["Standardise your terms", "Use the same key terms in your question and your searches, so your reading matches your focus."],
+  ["Read first, then refine", "A quick look at existing research shows what's already known, and where the gaps are."]
+];
+// Step 4 of the worksheet
+const RQ_CHECKS = [
+  "Specific: names who, what and where",
+  "Open: not a yes/no question",
+  "Neutral: doesn't assume the answer",
+  "One main question, not several",
+  "Feasible within my time and resources",
+  "Interesting to the people involved",
+  "Novel: adds something new",
+  "Ethical: meets research ethics guidelines",
+  "Relevant to current practice",
+  "Matches a study design (observational, experimental or qualitative)"
+];
+const FINER = [
+  ["F", "Feasible", "Can I realistically study this within my resources and timeframe?", "Can I reach enough players, or get spending data?"],
+  ["I", "Interesting", "Will it engage the people involved in, or affected by, my project?", "Players, developers and designers care about fair monetisation."],
+  ["N", "Novel", "Does it add something new to existing research?", "Has friction-point design in this genre already been studied in depth?"],
+  ["E", "Ethical", "Does it meet ethical research guidelines?", "Consent, privacy of spending data, care with players who may be vulnerable to overspending."],
+  ["R", "Relevant", "Is it meaningful to current practice?", "It could inform fairer game design and consumer guidance."]
+];
+const SO_WHAT_EXAMPLE = ["friction points in free-to-play games", "how they influence adult players' spending", "designers create fairer monetisation"];
+const CARE = [["Collective benefit", "The research benefits the community it involves."], ["Authority to control", "The community has a say over its data and how it's used."], ["Responsibility", "Researchers are accountable to the people the research involves."], ["Ethics", "People's rights and wellbeing come first, now and in future."]];
+
+/* ---------- Finding sources (from 08 Finding sources) ---------- */
+// The five-step search plan, in order: [step, what to do]
+const SEARCH_PLAN = [
+  ["Get your bearings", "Read a general overview, such as Te Ara or Wikipedia, to learn the key terms. Use it for orientation only, not as a source to cite."],
+  ["Search academic tools", "Search two or three academic tools with your keywords and related terms."],
+  ["Add local and grey literature", "Look for Aotearoa research, government reports and iwi or Māori organisation reports."],
+  ["Follow the trail", "Check the reference lists of your best sources, and the newer work that cites them."],
+  ["Check and save", "Check each source's quality, then save it to Zotero or your search log straight away."]
+];
+/* Where to look. group: academic, nz or ai. tags: free (free full text), theses, check (check a journal).
+   search: the address to search the tool, with {q} where the search goes. Leave "" if it can't be searched from here. */
+const WHERE = [
+  {name:"Google Scholar", group:"academic", best:"The widest coverage of academic work across every field", tip:"Use \"Cited by\" and the year filter. Not everything listed is peer-reviewed.", url:"https://scholar.google.com/", search:"https://scholar.google.com/scholar?q={q}", tags:[]},
+  {name:"Semantic Scholar", group:"academic", best:"Finding papers by meaning, with short AI summaries", tip:"Read the paper itself, not just the summary.", url:"https://www.semanticscholar.org/", search:"https://www.semanticscholar.org/search?q={q}", tags:[]},
+  {name:"CORE", group:"academic", best:"Open-access research from repositories worldwide", tip:"Everything links to free full text.", url:"https://core.ac.uk/", search:"https://core.ac.uk/search?q={q}", tags:["free"]},
+  {name:"DOAJ", group:"academic", best:"Peer-reviewed open-access journals", tip:"Also a quick way to check a journal is legitimate.", url:"https://doaj.org/", search:"", tags:["free","check"]},
+  {name:"BASE", group:"academic", best:"Theses, reports and papers held in university repositories", tip:"Filter by \"Access: Open Access\".", url:"https://www.base-search.net/", search:"https://www.base-search.net/Search/Results?lookfor={q}", tags:["theses","free"]},
+  {name:"NZ Research on DigitalNZ", group:"nz", best:"New Zealand theses and research papers", tip:"This replaced NZresearch.org, which closed in 2023.", url:"https://digitalnz.org/nzresearch", search:"", tags:["theses"]},
+  {name:"MAI Journal", group:"nz", best:"Open-access, peer-reviewed Indigenous scholarship in Aotearoa", tip:"Published by Ngā Pae o te Māramatanga, the Māori Centre of Research Excellence.", url:"https://www.journal.mai.ac.nz/", search:"", tags:["free"]},
+  {name:"Government reports", group:"nz", best:"Local data, policy and guidance", tip:"Search Stats NZ for data, or add site:govt.nz to a Google search.", url:"https://www.stats.govt.nz/", search:"https://www.google.com/search?q={q}%20site%3Agovt.nz", tags:[]},
+  {name:"Iwi and Māori organisations", group:"nz", best:"Reports and perspectives from Māori communities", tip:"Check the organisation's own website for reports and publications.", url:"", search:"", tags:[]},
+  {name:"Your public library", group:"nz", best:"Online magazines, news and some research databases", tip:"Many New Zealand public libraries offer free online resources with a library card. Check their eResources page.", url:"", search:"", tags:["free"]},
+  {name:"Elicit", group:"ai", best:"Finding and summarising papers from a plain-language question", tip:"Free and paid plans. Draws mostly on Semantic Scholar, so it misses some sources.", url:"https://elicit.com/", search:"", tags:[]},
+  {name:"Consensus", group:"ai", best:"Finding and summarising papers from a plain-language question", tip:"Free and paid plans. Check every finding in the paper itself.", url:"https://consensus.app/", search:"", tags:[]}
+];
+const WHERE_FILTERS = [["all","All"], ["academic","Academic search tools"], ["nz","Aotearoa New Zealand"], ["ai","AI research assistants"], ["free","Free full text"], ["theses","Theses"], ["check","Check a journal"]];
+// Which tool? [what you need, options, index of the best one, why]
+const WHICH_TOOL_Q = [
+  ["You want New Zealand master's theses on digital inclusion.", ["NZ Research on DigitalNZ", "Semantic Scholar", "DOAJ"], 0, "NZ Research on DigitalNZ holds New Zealand theses and research papers."],
+  ["You've found a journal you've never heard of, and want to check it's legitimate.", ["Google Scholar", "DOAJ", "BASE"], 1, "DOAJ lists peer-reviewed open-access journals, so it's a quick legitimacy check."],
+  ["You want the widest coverage, and to see who has cited a key article.", ["CORE", "MAI Journal", "Google Scholar"], 2, "Google Scholar has the widest coverage, and \"Cited by\" shows newer work."],
+  ["You only want research you can read in full, for free.", ["CORE", "Elicit", "Google Scholar"], 0, "Everything in CORE links to free full text."],
+  ["You want peer-reviewed Indigenous scholarship from Aotearoa.", ["BASE", "MAI Journal", "Semantic Scholar"], 1, "MAI Journal publishes open-access, peer-reviewed Indigenous scholarship in Aotearoa."],
+  ["You want New Zealand data on internet use.", ["Stats NZ", "DOAJ", "Consensus"], 0, "Stats NZ is the place for New Zealand data."]
+];
+// Google search tricks: [what it does, example]
+const TRICKS = [
+  ["Search government sites only", "\"generative AI\" site:govt.nz"],
+  ["Find reports, not web pages", "\"digital inclusion\" report filetype:pdf"],
+  ["Find review articles first", "\"data sovereignty\" \"literature review\""],
+  ["Search a specific site", "\"data sovereignty\" site:journal.mai.ac.nz"],
+  ["Exact phrases and alternatives", "\"generative AI\" OR \"large language models\""]
+];
+const TRICKS_Q = [
+  ["Find public sector guidance on AI from New Zealand government websites.", ["\"generative AI\" govt", "\"generative AI\" site:govt.nz", "\"generative AI\" filetype:govt"], 1, "site:govt.nz searches government websites only."],
+  ["Find reports saved as PDFs, not web pages.", ["\"digital inclusion\" report filetype:pdf", "\"digital inclusion\" report site:pdf", "\"digital inclusion\" -pdf"], 0, "filetype:pdf finds PDF files, which is how most reports are published."],
+  ["Start with an article that summarises many studies at once.", ["\"data sovereignty\" -review", "\"data sovereignty\" site:review", "\"data sovereignty\" \"literature review\""], 2, "A literature review summarises many studies at once, so it's a good place to start."],
+  ["Search only within MAI Journal.", ["\"data sovereignty\" MAI Journal", "\"data sovereignty\" site:journal.mai.ac.nz", "\"data sovereignty\" filetype:mai"], 1, "site: followed by a web address searches inside that one site."]
+];
+// Look back or look forward? [what you want, "back" | "forward", why]
+const CHAIN_Q = [
+  ["You want the earlier studies this article relied on.", "back", "Its reference list points to the earlier work the author relied on."],
+  ["You want newer work that builds on this 2020 article.", "forward", "\"Cited by\" in Google Scholar or Semantic Scholar shows newer work that cites it."],
+  ["You want to know whether anyone has challenged this study since it was published.", "forward", "Newer work that cites it may build on it, or challenge it."],
+  ["You found a recent review, and want the original studies it summarises.", "back", "A review's reference list leads to the studies it summarises."],
+  ["You want the key studies in the field that this author built on.", "back", "Reference lists often point to the key studies in the field."]
+];
+// Worked example: the practice task. [step, what happened, search to try (optional), where]
+const WORKED = [
+  ["Search", "A Google Scholar search brings up work citing the CARE principles.", "\"Indigenous data sovereignty\" \"artificial intelligence\"", "scholar"],
+  ["Look back", "The CARE principles article (Carroll et al., 2020) cites Indigenous Data Sovereignty: Toward an Agenda (Kukutai & Taylor, 2016), an open-access book.", "", ""],
+  ["Look forward", "\"Cited by\" on Carroll et al. (2020) leads to newer work applying the principles to AI.", "", ""],
+  ["Aotearoa sources", "A site search of MAI Journal and a search of NZ Research on DigitalNZ add local, Māori-led research and theses.", "\"data sovereignty\" site:journal.mai.ac.nz", "google"],
+  ["Grey literature", "A government site search for PDFs finds public sector guidance on using AI.", "\"generative AI\" site:govt.nz filetype:pdf", "google"],
+  ["Check and save", "Each source goes into Zotero, with a note on how it helps the task.", "", ""]
+];
+// Getting the full text for free, in the order to try them: [what to do, detail]
+const FULLTEXT = [
+  ["Look for a [PDF] link", "On the right of Google Scholar results, or click \"All versions\"."],
+  ["Install Unpaywall", "A free browser extension that shows a tab when a free, legal version is available."],
+  ["Search the title in CORE", "It may have a repository copy."],
+  ["Email the author", "Most researchers are happy to share a copy of their own work."],
+  ["Check your public library", "Some offer online access with a library card."]
+];
+// Red flags: [flag, why it matters, what to do]
+const RED_FLAGS = [
+  ["Preprints", "Research shared before peer review, for example on arXiv or SSRN. Findings can change.", "Say it's a preprint, and look for a published version."],
+  ["Predatory journals", "Journals that charge authors to publish with little or no real peer review.", "Check the journal is in DOAJ, or use the Think. Check. Submit. checklist."],
+  ["Retracted papers", "Papers withdrawn because of serious errors or misconduct.", "Search the free Retraction Watch Database, or look for a retraction notice on the article page."],
+  ["AI-invented references", "Chatbots can produce realistic citations that don't exist.", "Click every DOI or search every title before you use it."],
+  ["Out-of-date sources", "Fast-moving fields like AI change yearly.", "Prefer recent work, and say when an older source is still the key study."],
+  ["Overviews as evidence", "Wikipedia and Te Ara are for getting your bearings.", "Use them to learn the key terms, then find a scholarly source to cite."]
+];
+// Which red flag? [situation, index in RED_FLAGS]
+const RED_FLAG_Q = [
+  ["The article you want to cite is on arXiv and hasn't been peer-reviewed yet.", 0],
+  ["A journal offers authors fast publication for a fee, and you can't find it in DOAJ.", 1],
+  ["The page for a paper you planned to use has a notice saying it was withdrawn.", 2],
+  ["A chatbot gives you a perfect-looking reference, but its DOI doesn't open anything.", 3],
+  ["Your main source on AI chatbots in customer service is from 2015.", 4],
+  ["You plan to cite Wikipedia for the definition of a key term.", 5]
+];
+// AI research assistants: OK or not? [situation, ok?, why]
+const AI_TOOLS_Q = [
+  ["You ask Elicit a plain-language question to discover papers, then open and read the ones that look useful.", true, "Use AI tools to discover papers, then read each paper yourself."],
+  ["You copy Consensus's summary of what a paper found straight into your essay.", false, "Don't rely on an AI summary of what a paper found. Check the findings in the paper."],
+  ["A chatbot suggests five references, so you click each DOI to check they exist.", true, "Check every reference exists. General chatbots can invent references that look real."],
+  ["You use an AI research assistant to find papers and say so in your AI disclosure.", true, "Disclose your use of AI tools, as you would for any other GenAI use."],
+  ["You only search Elicit, because it covers all the research there is.", false, "Most AI research assistants draw their papers from Semantic Scholar, so they miss some sources. Use them alongside other tools."]
+];
+const AI_TOOL_RULES = ["Use them to discover papers, then open and read each paper yourself.", "Check every reference exists: click the DOI or search the title.", "Check the findings in the paper, not in an AI summary.", "Disclose your use of AI tools, as for any other GenAI use."];
+// Zotero, step by step
+const ZOTERO = [
+  ["Install Zotero", "Download the free desktop app from zotero.org/download and create a free account, so your library syncs across devices."],
+  ["Add the Zotero Connector", "Install the browser extension for Chrome, Firefox, Edge or Safari from the same page."],
+  ["Save with one click", "When you find a source, click the Connector button. Zotero saves the details and, where it can, the PDF."],
+  ["Organise into collections", "Make a collection for each project (for example, \"Practice task\"). Add a note or tag on how each source helps."],
+  ["Cite as you write", "Use the Zotero tab in Word or the Zotero menu in Google Docs. Choose APA 7, and your reference list updates as you go."]
+];
+const LINKS = {
+  unpaywall:"https://unpaywall.org/products/extension",
+  retraction:"https://retractiondatabase.org/",
+  thinkcheck:"https://thinkchecksubmit.org/",
+  zotero:"https://www.zotero.org/download/",
+  teara:"https://teara.govt.nz/"
+};
+
 /* ---------- 4. Anatomy of academic writing ---------- */
 const MAP = [
   {b:"Opportunity", t:"Less admin workload", s:"Noy & Zhang (2023); Brynjolfsson et al. (2023)", ts:"The clearest opportunity generative AI offers community health and social service organisations is a reduction in administrative workload.", tone:"mint"},
@@ -821,11 +1162,13 @@ const GLOSSARY = [
   ["APA 7","The 7th edition of the American Psychological Association referencing style. It uses the author's name and year in the text, for example (Smith, 2024). The recommended style for this series."],
   ["Argument","The main position your writing takes, supported by reasons and evidence. Not a disagreement."],
   ["Citation (in-text)","A short reference in your writing that shows where an idea came from, for example (Noy & Zhang, 2023)."],
+  ["Citation chaining","Using one good source to find more: look back through its reference list for earlier work, and forward with \"Cited by\" for newer work that cites it."],
   ["Critical / critically","Questioning and weighing ideas and evidence rather than accepting them. Critical doesn't mean negative."],
   ["Database","A searchable collection of academic sources. Google Scholar is a free search tool that works in a similar way."],
   ["DOI","Digital Object Identifier. A permanent web link for an article, such as https://doi.org/10.1126/science.adh2586. Include it in your reference list when there is one."],
   ["Evaluate","Judge the value, strength or success of something, using evidence, and reach a conclusion."],
   ["Evidence","Information that supports a claim: research findings, data, examples or expert views."],
+  ["FINER criteria","A test for a research question: is it feasible, interesting, novel, ethical and relevant? (Hulley et al., 2007)"],
   ["Generative AI (GenAI)","AI tools that create text, images or other content, such as ChatGPT, Claude, Copilot or Gemini. At academyEX you can use them responsibly and ethically, as long as you disclose it."],
   ["Grey literature","Reports and documents published outside academic journals, such as government, iwi organisation, NGO or industry reports."],
   ["Hedging","Careful language that avoids overclaiming, such as suggests, may or appears to."],
@@ -835,14 +1178,21 @@ const GLOSSARY = [
   ["Open access","Research that is free for anyone to read online."],
   ["Paraphrase","Putting someone else's idea into your own words and sentence structure. You still need a citation."],
   ["Peer review","A check by other experts before an article is published. Peer-reviewed articles are among the most trusted sources."],
+  ["PICO","A framework for research questions that measure or compare an effect: population, intervention, comparison and outcome."],
   ["Plagiarism","Presenting someone else's words or ideas as your own, whether on purpose or by accident."],
+  ["Predatory journal","A journal that charges authors to publish with little or no real peer review. Check a journal is listed in DOAJ before you rely on it."],
+  ["Preprint","Research shared before peer review, for example on arXiv or SSRN. Its findings can change, so say when you cite one."],
   ["Primary and secondary sources","A primary source is original material or data (an interview, a dataset, a policy). A secondary source discusses or interprets primary sources."],
   ["Qualitative and quantitative","Qualitative research explores experiences and meanings, often through words. Quantitative research measures things with numbers."],
   ["Quote","Someone's exact words in quotation marks, with a citation that includes the page number. Use quotes sparingly."],
   ["Reference list","The full list of every source you cited, at the end of your writing, in alphabetical order by author in APA 7."],
   ["Reference manager","Software that stores your sources and formats citations and reference lists. Zotero is free."],
   ["Reflective writing","Writing that explores your own experience and what you learned from it, linked to theory or research."],
+  ["Research question","The one focused question your research sets out to answer with evidence. It should be specific, open, neutral and feasible."],
+  ["Retraction","When a published paper is withdrawn because of serious errors or misconduct. Don't use a retracted paper as evidence."],
   ["Scholarly source","A source written by experts for an academic audience, usually with references. Also called an academic source."],
+  ["SPIDER","A framework for qualitative research questions: sample, phenomenon of interest, design, evaluation and research type."],
+  ["Study design","The overall plan for how research answers its question: for example observational, experimental or qualitative."],
   ["Summarise","Give the main points of a source briefly, in your own words."],
   ["Synthesis","Combining ideas from several sources to show where they agree, differ or build on each other."],
   ["Theory / theoretical framework","A set of ideas that explains how something works. A framework is a theory or model you use to organise your analysis."],
@@ -911,7 +1261,9 @@ const ICONS = {
   reset:'<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
   eraser:'<path d="m7 21-4-4 10-10 7 7-7 7z"/><path d="M14 21h7"/>',
   prev:'<path d="m15 6-6 6 6 6"/>',
-  next:'<path d="m9 6 6 6-6 6"/>'
+  next:'<path d="m9 6 6 6-6 6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'
 };
 const ico = (n, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
@@ -920,10 +1272,14 @@ const VIEWS = [
   {id:"start", label:"Start here", ico:"home"},
   {id:"back", label:"Back to study", ico:"compass", tone:"mint", step:1, stepName:"Get ready",
    desc:"What academic writing expects at master's level, and how it differs from the writing you do at work."},
-  {id:"decode", label:"Decode a task", ico:"marker", tone:"lilac", step:2, stepName:"Decode the task",
+  {id:"decode", label:"Decode a task", ico:"marker", tone:"lilac", step:2, stepName:"Decode and focus",
    desc:"Work out exactly what a writing task is asking before you start searching or writing."},
+  {id:"questions", label:"Research questions", ico:"target", tone:"lilac", step:2, stepName:"Decode and focus",
+   desc:"Narrow a broad interest into a clear, answerable question, shape it with a framework, and test it before you start."},
   {id:"search", label:"Search smarter", ico:"search", tone:"sky", step:3, stepName:"Find sources",
    desc:"Turn the task into search terms, run your searches and check that your sources are good."},
+  {id:"sources", label:"Finding sources", ico:"map", tone:"sky", step:3, stepName:"Find sources",
+   desc:"Where to look, how to follow a trail of research, how to get full text for free, and what to avoid."},
   {id:"anatomy", label:"Anatomy of writing", ico:"layers", tone:"peach", step:4, stepName:"Plan and write",
    desc:"How introductions, body paragraphs and conclusions work, taken apart sentence by sentence."},
   {id:"starters", label:"Sentence starters", ico:"pen", tone:"butter", step:4, stepName:"Plan and write",
@@ -937,7 +1293,9 @@ const VIEWS = [
 const ACTS = {
   back:["workacad","ladder","rank","genai","process"],
   decode:["highlight","verbs","sumup"],
+  questions:["levels","focus","framework","design","pitfalls","rqbuilder"],
   search:["operators","builder","srcuse"],
+  sources:["plan","whichtool","tricks","chain","aitools","fulltext","redflags"],
   anatomy:["lab-intro","lab-body","lab-concl","rebuild","critical","refparts","cite"],
   starters:["hedge","link"],
   glossary:["glossquiz"],
@@ -945,8 +1303,8 @@ const ACTS = {
 };
 const STEPS = [
   {n:1, name:"Get ready", sub:"Back to study and the glossary", views:["back","glossary"], tone:"mint"},
-  {n:2, name:"Decode the task", sub:"Highlight what the task is asking", views:["decode"], tone:"lilac"},
-  {n:3, name:"Find sources", sub:"Build searches and check sources", views:["search"], tone:"sky"},
+  {n:2, name:"Decode and focus", sub:"Decode a task and shape a research question", views:["decode","questions"], tone:"lilac"},
+  {n:3, name:"Find sources", sub:"Build searches, then find and check sources", views:["search","sources"], tone:"sky"},
   {n:4, name:"Plan and write", sub:"Anatomy of writing and sentence starters", views:["anatomy","starters"], tone:"peach"},
   {n:5, name:"Check", sub:"The practice task and its checklist", views:["task"], tone:"butter"}
 ];
@@ -1158,7 +1516,7 @@ function slideViewer(viewId){
 function buildStart(v){
   v.innerHTML = `<section class="hero">
     <div><nav class="crumbs" aria-label="Breadcrumb"><a data-resources>Resources</a><span aria-hidden="true">/</span><span>Guides and tutorials</span><span aria-hidden="true">/</span><span>Academic literacy</span></nav><h1>Academic literacy</h1>
-      <p class="hero-intro">If it's been a while since you last studied, start here. Short, hands-on activities on what master's-level writing expects, how to decode a task, find good sources and build each paragraph. Learn by doing, then try it out on a practice task.</p>
+      <p class="hero-intro">If it's been a while since you last studied, start here. Short, hands-on activities on what master's-level writing expects, how to decode a task, shape a research question, find good sources and build each paragraph. Learn by doing, then try it out on a practice task.</p>
       <p class="hero-intro" style="font-size:14.5px">You already bring a lot to your study: your experience is real evidence. This series helps you connect it with theory, research and critical thinking.</p>
       <div class="btns"><button class="btn-white" data-go="back">Start with step 1</button><button class="btn-line" data-go="task">See the practice task</button></div></div>
     <ol class="path">${STEPS.map(s => `<li><button data-go="${s.views[0]}"><span class="num" style="background:var(--${s.tone})">${s.n}</span><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><span class="st" data-step-status="${s.n}">Start</span></button></li>`).join("")}</ol>
@@ -1308,7 +1666,7 @@ function buildDecode(v){
     out.innerHTML = ""; out.appendChild(highlighter(segs, {checkable:false}));
   });
 
-  mount(v, hl, verbs, sum, own, nextCard("search", "Next: Search smarter", "Turn your highlighted topic words into search terms."));
+  mount(v, hl, verbs, sum, own, nextCard("questions", "Next: Research questions", "Turn a broad interest into a clear question you can answer. Writing a task rather than doing research? Skip ahead to Search smarter."));
 }
 
 /* ============================================================
@@ -1399,7 +1757,7 @@ function buildSearch(v){
   const useKeys = Object.keys(USE_LABELS);
   slot(use, "[data-s]", choiceSet("srcuse", SOURCE_PRACTICE.map(([q, a, why]) => ({q, opts:useKeys.map(k => USE_LABELS[k]), right:useKeys.indexOf(a), why}))));
 
-  mount(v, sb, ops, log, use, sourceChecker(), nextCard("anatomy", "Next: Anatomy of academic writing", "Plan your structure and see how each paragraph works."));
+  mount(v, sb, ops, log, use, sourceChecker(), nextCard("sources", "Next: Finding sources", "Where to look, how to follow the trail, and what to avoid."));
 }
 function sourceChecker(){
   const c = card(actHead("tool", "Source checker", "Check a source you've found, then keep it in your list. Your list is saved in this browser.", "sky") +
@@ -1438,6 +1796,252 @@ function sourceChecker(){
     const d = e.target.closest("[data-del-src]"); if(d){ S.sources.splice(+d.dataset.delSrc, 1); save(); drawList(); }
   });
   return c;
+}
+
+/* ============================================================
+   RESEARCH QUESTIONS
+   ============================================================ */
+function rqHints(q){
+  const t = q.trim(), lo = norm(t), out = [];
+  if(!t) return out;
+  const first = lo.split(/\s+/)[0];
+  if(/^(does|do|is|are|can|could|will|would|should|has|have|did|was|were)$/.test(first)) out.push(["no", "It reads as a yes/no question. Try starting with how, what or to what extent."]);
+  else if(/^(how|what|to what extent|why|in what ways|which)\b/.test(lo)) out.push(["ok", "Open: it doesn't invite a yes or no answer."]);
+  const assume = lo.match(/\b(improv\w*|enhanc\w*|benefit\w*|boost\w*|harm\w*|damag\w*|worsen\w*|hinder\w*)\b/);
+  if(assume) out.push(["no", `"${assume[0]}" may assume the answer. Neutral verbs such as affect, influence or relate to keep it open.`]);
+  const vague = lo.match(/\b(impact|technology|technologies|better|things|stuff|society)\b/g);
+  if(vague) out.push(["no", `Vague: ${[...new Set(vague)].join(", ")}. Can you name exactly what you mean?`]);
+  if((t.match(/\?/g) || []).length > 1) out.push(["no", "There's more than one question here. Choose one main question, and use sub-questions if you need them."]);
+  const w = words(t);
+  if(w > 45) out.push(["no", `It's ${w} words long. Could someone outside your field understand it in one reading?`]);
+  else if(w < 8) out.push(["no", "It's very short. Have you named who, what and where?"]);
+  if(!/\?\s*$/.test(t)) out.push(["info", "End it with a question mark."]);
+  return out;
+}
+function buildQuestions(v){
+  v.innerHTML = viewHead(V("questions"));
+  mount(v, slideViewer("questions"));
+  S.rq = S.rq || {fw:"pico"};
+  const R = S.rq;
+
+  const lv = card(`<div class="act-h"><div><h2>From area to topic to question</h2><p>Most people start with an area they care about. Narrow it in two steps.</p></div></div>
+    <ol class="funnel body">${RQ_LEVELS.map(([n, d, ex], i) => `<li style="--w:${100 - i * 12}%"><span class="pill t-lilac">${esc(n)}</span><b>${esc(ex)}</b><small>${esc(d)}</small></li>`).join("")}</ol>`);
+  const lvq = card(actHead("sort", "Area, topic or question?", "A topic is one part of an area, in a setting. A question is one focused question you can answer with evidence. Sort each one.", "lilac", scoreBadge("levels", RQ_LEVEL_Q.length)) + `<div class="body" data-s></div>`);
+  slot(lvq, "[data-s]", choiceSet("levels", RQ_LEVEL_Q.map(([q, a, why]) => ({q, opts:["Area", "Topic", "Question"], right:["area", "topic", "question"].indexOf(a), why, hint:"Is it a broad field, one part of it in a setting, or a question you could answer?"}))));
+
+  const ql = card(`<div class="act-h"><div><h2>What makes a strong research question</h2><p>Ask yourself these as you draft.</p></div></div>
+    <div class="grid4 body">${RQ_QUALITIES.map(([t, d]) => `<div class="mini" style="background:var(--paper)"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>`);
+
+  const fc = card(actHead("quiz", "Broad or focused?", "Pick the stronger research question in each pair, then see what changed.", "lilac", scoreBadge("focus", RQ_FOCUS.length)) + `<div class="body" data-s></div>`);
+  slot(fc, "[data-s]", choiceSet("focus", RQ_FOCUS.map(([broad, focused, changed], i) => {
+    const opts = i % 2 ? [focused, broad] : [broad, focused];
+    return {q:"Which is the stronger research question?", sub:`Pair ${i + 1}`, opts, right:opts.indexOf(focused), why:`The focused one: ${changed}.`, hint:"Look for the one that names who, what and where, and leaves the answer open."};
+  }), {long:true}));
+
+  const fw = card(actHead("tool", "Frameworks to shape your question", "Frameworks break a question into parts so you don't miss anything. The parts also become your search terms. <b>Use PICO if you want to measure or compare an effect. Use SPIDER if you want to understand experiences, views or meanings.</b>", "lilac") +
+    `<div class="tabs body" role="tablist" aria-label="Frameworks">${[PICO, SPIDER].map((f, i) => `<button role="tab" data-fwtab="${i}" aria-selected="${i === 0}">${f.name}<small>${esc(f.use)}</small></button>`).join("")}</div><div data-fwpanel></div>`);
+  const drawFw = i => {
+    const f = [PICO, SPIDER][i];
+    $("[data-fwpanel]", fw).innerHTML = `<p class="note" style="margin:12px 0">${esc(f.intro)} (${esc(f.cite)})</p>
+      <div class="fw-grid">${f.parts.map(([l, n, ask, ex]) => `<div class="fw-row"><span class="fw-l">${esc(l)}</span><div><b>${esc(n)}</b><small>${esc(ask)}</small></div><div class="fw-ex">${esc(ex)}</div></div>`).join("")}</div>
+      <div class="mini t-lilac" style="margin-top:14px"><b>Put it together</b><p style="font-size:15px">${esc(f.together)}</p></div>`;
+    $$("[data-fwtab]", fw).forEach(b => b.setAttribute("aria-selected", String(+b.dataset.fwtab === i)));
+  };
+  drawFw(0);
+  fw.addEventListener("click", e => { const b = e.target.closest("[data-fwtab]"); if(b) drawFw(+b.dataset.fwtab); });
+
+  const fq = card(actHead("sort", "PICO or SPIDER?", "Which framework fits each piece of research?", "lilac", scoreBadge("framework", FRAMEWORK_Q.length)) + `<div class="body" data-s></div>`);
+  slot(fq, "[data-s]", choiceSet("framework", FRAMEWORK_Q.map(([q, a, why]) => ({q, opts:["PICO", "SPIDER"], right:a === "pico" ? 0 : 1, why, hint:"Are you measuring or comparing an effect, or understanding experiences and views?"}))));
+
+  const ds = card(actHead("sort", "Your question decides your study design", "Not the other way around. The wording often signals which design fits. Match each question to a design.", "lilac", scoreBadge("design", DESIGN_Q.length)) +
+    `<div class="grid3 body">${DESIGNS.map(([n, u, w, ex, tone]) => `<div class="mini t-${tone}"><b>${esc(n)}</b><p>${esc(u)}</p><p style="margin-top:8px"><i>${esc(w)}</i></p></div>`).join("")}</div><div class="body" data-s></div>`);
+  slot(ds, "[data-s]", choiceSet("design", DESIGN_Q.map(([q, a, why]) => ({q, opts:DESIGNS.map(d => d[0]), right:DESIGNS.findIndex(d => d[0] === a), why, hint:"Does it describe or relate things, test a change, or explore experiences?"}))));
+
+  const pf = card(actHead("quiz", "Spot the pitfall", "What's the problem with each of these questions?", "lilac", scoreBadge("pitfalls", RQ_PITFALL_Q.length)) + `<div class="body" data-s></div>`);
+  slot(pf, "[data-s]", choiceSet("pitfalls", RQ_PITFALL_Q.map(([q, a, fix]) => ({q, opts:RQ_PITFALLS, right:a, why:`Fix: ${fix}`})), {long:true}));
+
+  const nr = card(`<div class="act-h"><div><h2>Narrowing a broad topic</h2></div></div>
+    <div class="grid4 body">${RQ_NARROW.map(([t, d]) => `<div class="mini t-sky"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+    <h3 style="margin-top:22px;font-size:17px">Whose question is it?</h3>
+    <p style="margin-top:6px;color:var(--ink-2);max-width:72ch">If your research involves Māori or other communities, think about whose question it is. Questions shaped with the people affected are more likely to be relevant and ethical. The CARE principles for Indigenous data governance are a useful guide.</p>
+    <div class="grid4" style="margin-top:12px">${CARE.map(([t, d]) => `<div class="mini" style="background:var(--paper)"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>`);
+
+  /* The worksheet, interactive */
+  const fwOf = () => R.fw === "spider" ? SPIDER : PICO;
+  const key = l => "f_" + l.toLowerCase();
+  const wb = card(actHead("write", "Build your research question", "The Research question worksheet, step by step. Your answers are saved in this browser, so you can come back and refine them. Expect to go round more than once.", "lilac") +
+    `<div class="rq-steps body">
+      <div class="rq-step"><span class="num t-lilac">1</span><div><h3>Narrow it down</h3><div class="grid2" style="margin-top:10px">
+        <label class="fld">My research area <small class="note">The broad field</small><input type="text" data-rq="area" placeholder="e.g. AI in public services"></label>
+        <label class="fld">My research topic <small class="note">One part of it, in a setting</small><input type="text" data-rq="topic" placeholder="e.g. AI chatbots in local government customer service"></label></div></div></div>
+      <div class="rq-step"><span class="num t-lilac">2</span><div><h3>Break it into parts</h3><p class="note">PICO to measure or compare an effect; SPIDER to understand experiences or views.</p>
+        <div class="seg" role="group" aria-label="Framework"><button data-fw="pico">PICO</button><button data-fw="spider">SPIDER</button></div><div class="grid2" data-parts style="margin-top:10px"></div></div></div>
+      <div class="rq-step"><span class="num t-lilac">3</span><div><h3>Draft your question</h3><p class="note">Combine the parts into one question that starts with how, what or to what extent.</p>
+        <div class="btns" style="margin-top:8px"><button class="ghost-btn" data-assemble>${ico("spark")}Draft it from my parts</button></div>
+        <textarea data-rq="draft" rows="3" style="margin-top:10px" aria-label="My draft question" placeholder="How do…"></textarea><div data-hints aria-live="polite"></div></div></div>
+      <div class="rq-step"><span class="num t-lilac">4</span><div><h3>Check it</h3><p class="note">Tick each one you can honestly say yes to. FINER: feasible, interesting, novel, ethical and relevant (Hulley et al., 2007).</p><div data-checks style="margin-top:10px"></div>
+        <details class="finer"><summary>FINER, with an example</summary><div class="fw-grid" style="margin-top:10px">${FINER.map(([l, n, ask, ex]) => `<div class="fw-row"><span class="fw-l">${l}</span><div><b>${esc(n)}</b><small>${esc(ask)}</small></div><div class="fw-ex">${esc(ex)}</div></div>`).join("")}</div></details></div></div>
+      <div class="rq-step"><span class="num t-lilac">5</span><div><h3>The "so what?" test</h3><p class="note">Adapted from The Craft of Research (Booth et al., 2016). If you can't finish the last part, your question may not matter enough yet.</p>
+        <div class="sowhat"><label class="fld">I am studying…<input type="text" data-rq="studying" placeholder="${esc(SO_WHAT_EXAMPLE[0])}"></label>
+        <label class="fld">because I want to find out…<input type="text" data-rq="findout" placeholder="${esc(SO_WHAT_EXAMPLE[1])}"></label>
+        <label class="fld">in order to help…<input type="text" data-rq="help" placeholder="${esc(SO_WHAT_EXAMPLE[2])}"></label></div><div data-sowhat></div></div></div>
+      <div class="rq-step"><span class="num t-lilac">6</span><div><h3>My refined question</h3><p class="note">Rewrite your question using what you found in steps 4 and 5.</p>
+        <div class="btns" style="margin-top:8px"><button class="ghost-btn" data-copydraft>Start from my draft</button></div>
+        <textarea data-rq="refined" rows="3" style="margin-top:10px" aria-label="My refined question" placeholder="How do…"></textarea><div data-hints2 aria-live="polite"></div></div></div>
+    </div>
+    <div class="btns"><button class="solid-btn" data-tosearch>${ico("search")}Use my parts as search terms</button><button class="ghost-btn" data-copyws>${ico("copy")}Copy my worksheet</button><button class="ghost-btn" data-clearws>${ico("reset")}Clear</button></div>
+    <p class="note" style="margin-top:10px">Prefer paper? Download the <a href="files/09_Research_question_worksheet.pdf" target="_blank" rel="noopener" download>Research question worksheet</a>.</p>`);
+  const drawParts = () => {
+    $$("[data-fw]", wb).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fw === (R.fw || "pico"))));
+    $("[data-parts]", wb).innerHTML = fwOf().parts.map(([l, n, ask, ex]) => `<label class="fld"><span><span class="fw-l sm">${esc(l)}</span> ${esc(n)}</span><small class="note">${esc(ask)}</small><input type="text" data-rq="${key(l)}" value="${esc(R[key(l)] || "")}" placeholder="e.g. ${esc(ex)}"></label>`).join("");
+  };
+  const fill = () => $$("[data-rq]", wb).forEach(el => { if(el.dataset.rq in R) el.value = R[el.dataset.rq] || ""; });
+  const hintsHTML = q => rqHints(q).map(([k, t]) => fb(k, esc(t))).join("");
+  const drawHints = () => {
+    $("[data-hints]", wb).innerHTML = hintsHTML(R.draft || "");
+    $("[data-hints2]", wb).innerHTML = hintsHTML(R.refined || "");
+    const sw = [R.studying, R.findout, R.help].map(x => (x || "").trim());
+    $("[data-sowhat]", wb).innerHTML = sw.some(Boolean) ? `<div class="mini t-lilac" style="margin-top:12px"><p style="font-size:15px">I am studying <b style="display:inline;font-family:inherit;font-size:inherit">${esc(sw[0] || "…")}</b>, because I want to find out <b style="display:inline;font-family:inherit;font-size:inherit">${esc(sw[1] || "…")}</b>, in order to help <b style="display:inline;font-family:inherit;font-size:inherit">${esc(sw[2] || "…")}</b>.</p></div>${sw[0] && sw[1] && !sw[2] ? fb("no", "Can you finish the last part? If not, your question may not matter enough yet.") : ""}` : "";
+    if(words(R.draft || "") >= 8 && sw.every(Boolean)) markDone("rqbuilder");
+  };
+  drawParts(); fill(); drawHints();
+  $("[data-checks]", wb).appendChild(checklist("rqchecks", RQ_CHECKS));
+  wb.addEventListener("input", e => { const k = e.target.dataset.rq; if(!k) return; R[k] = e.target.value; save(); drawHints(); });
+  const val = l => (R[key(l)] || "").trim();
+  const partsText = () => fwOf().parts.map(([l, n]) => `${n}: ${val(l) || "-"}`).join("\n");
+  wb.addEventListener("click", e => {
+    const f = e.target.closest("[data-fw]"); if(f){ R.fw = f.dataset.fw; save(); drawParts(); return; }
+    if(e.target.closest("[data-assemble]")){
+      let q;
+      if(R.fw === "spider") q = `How do ${val("S") || "[sample]"} experience ${val("PI") || "[phenomenon of interest]"}?`;
+      else q = `Among ${val("P") || "[population]"}, what effect does ${val("I") || "[intervention]"} have on ${val("O") || "[outcome]"}${val("C") ? `, compared with ${val("C")}` : ""}?`;
+      if(R.draft && R.draft.trim() && !confirmReplace(wb)) return;
+      R.draft = q; save(); fill(); drawHints(); $('[data-rq="draft"]', wb).focus();
+      toast("Drafted. Now edit it into your own words.");
+      return;
+    }
+    if(e.target.closest("[data-copydraft]")){ R.refined = R.draft || ""; save(); fill(); drawHints(); $('[data-rq="refined"]', wb).focus(); return; }
+    if(e.target.closest("[data-copyws]")){
+      copyText(`RESEARCH QUESTION WORKSHEET\n\n1. Narrow it down\nResearch area: ${R.area || "-"}\nResearch topic: ${R.topic || "-"}\n\n2. Break it into parts (${fwOf().name})\n${partsText()}\n\n3. Draft question\n${R.draft || "-"}\n\n4. Check it\n${RQ_CHECKS.map((c, i) => `[${(S.checks.rqchecks || [])[i] ? "x" : " "}] ${c}`).join("\n")}\n\n5. So what?\nI am studying ${R.studying || "…"}, because I want to find out ${R.findout || "…"}, in order to help ${R.help || "…"}.\n\n6. Refined question\n${R.refined || "-"}\n`);
+      return;
+    }
+    if(e.target.closest("[data-clearws]")){
+      if(!window.confirm || window.confirm("Clear your worksheet? This can't be undone.")){ S.rq = {fw:R.fw}; S.checks.rqchecks = []; save(); const old = $("#view-questions"); old.remove(); go("questions"); }
+      return;
+    }
+    if(e.target.closest("[data-tosearch]")){
+      const terms = fwOf().parts.filter(([l]) => ["P","I","C","O","S","PI","E"].includes(l)).map(([l]) => val(l)).filter(Boolean).slice(0, 4);
+      if(!terms.length){ toast("Fill in some parts in step 2 first."); $("[data-parts] input", wb).focus(); return; }
+      S.concepts = blankConcepts().map((c, i) => terms[i] ? {...c, kw:terms[i]} : {...c, on:false});
+      save(); const old = $("#view-search"); if(old) old.remove(); go("search");
+      toast("Your question's parts are in the search builder. Add related terms next.");
+    }
+  });
+
+  mount(v, lv, lvq, ql, fc, fw, fq, ds, pf, nr, wb, nextCard("search", "Next: Search smarter", "Turn the parts of your question into search terms."));
+}
+function confirmReplace(){ try{ return window.confirm("Replace your draft with a new one from your parts?"); }catch(e){ return true; } }
+
+/* ============================================================
+   FINDING SOURCES
+   ============================================================ */
+function buildSources(v){
+  v.innerHTML = viewHead(V("sources"));
+  mount(v, slideViewer("sources"));
+  const plan = card(actHead("order", "A five-step search plan", "Put the five steps in order.", "sky") + `<div class="body" data-s></div>`);
+  slot(plan, "[data-s]", orderSet("plan", SEARCH_PLAN));
+  plan.addEventListener("click", e => { if(e.target.closest("[data-check]") && S.done.plan){ $("[data-fb]", plan).innerHTML += `<p class="note" style="margin-top:10px">For step 1, try <a href="${LINKS.teara}" target="_blank" rel="noopener">Te Ara</a> for New Zealand topics. Use overviews to learn the key terms, not as sources to cite.</p>`; } });
+
+  /* Directory, with a search box that runs in several tools at once */
+  let filt = "all";
+  const dir = card(actHead("tool", "Where to look", "All of these are free to search. Filter by what you need, or type a search once and run it in several tools.", "sky") +
+    `<div class="body"><div class="srch-all"><label class="fld" style="flex:1">Search for<input type="text" id="allQ" placeholder='e.g. "Indigenous data sovereignty" "artificial intelligence"' value="${esc(S.text.allQ || "")}"></label><button class="ghost-btn" data-mine>Use my search from Search smarter</button></div>
+     <div class="chips" style="margin-top:14px" role="group" aria-label="Filter">${WHERE_FILTERS.map(([k, l]) => `<button class="chip" data-filt="${k}" aria-pressed="${k === "all"}">${esc(l)}</button>`).join("")}</div>
+     <div class="where" data-where></div>
+     <p class="note" style="margin-top:12px">Every search you run from here is added to <a href="#search" data-go="search">My searches</a> in Search smarter. Paywalled articles often have a free version too: see Getting the full text for free, below.</p></div>`);
+  const drawDir = () => {
+    const q = $("#allQ", dir).value.trim();
+    const list = WHERE.filter(w => filt === "all" || w.group === filt || w.tags.includes(filt));
+    $("[data-where]", dir).innerHTML = list.map(w => `<div class="wcard"><div class="wtop"><b>${esc(w.name)}</b><span class="pill ${w.group === "nz" ? "t-mint" : w.group === "ai" ? "t-butter" : "t-sky"}">${w.group === "nz" ? "Aotearoa NZ" : w.group === "ai" ? "AI assistant" : "Academic"}</span></div>
+      <p>${esc(w.best)}</p><small>${esc(w.tip)}</small>
+      <div class="btns" style="margin-top:10px">${w.search ? `<a class="solid-btn sm" data-runw="${esc(w.name)}" href="${q ? w.search.replace("{q}", encodeURIComponent(q)) : esc(w.url)}" target="_blank" rel="noopener">${ico("search")}${q ? "Search" : "Open"}</a>` : w.url ? `<a class="link-btn" href="${esc(w.url)}" target="_blank" rel="noopener">${ico("ext")}Open</a>` : ""}</div></div>`).join("");
+  };
+  drawDir();
+  dir.addEventListener("input", e => { if(e.target.id === "allQ"){ S.text.allQ = e.target.value; save(); drawDir(); } });
+  dir.addEventListener("click", e => {
+    const f = e.target.closest("[data-filt]");
+    if(f){ filt = f.dataset.filt; $$("[data-filt]", dir).forEach(b => b.setAttribute("aria-pressed", String(b === f))); drawDir(); return; }
+    if(e.target.closest("[data-mine]")){
+      const r = buildQuery(S.concepts || exampleConcepts(), "");
+      if(!r.plain){ toast("Build a search in Search smarter first."); return; }
+      $("#allQ", dir).value = r.plain; S.text.allQ = r.plain; save(); drawDir(); return;
+    }
+    const run = e.target.closest("[data-runw]");
+    if(run){ const q = $("#allQ", dir).value.trim(); if(q){ S.log.unshift({q, tool:run.dataset.runw, useful:"", t:Date.now()}); S.log = S.log.slice(0, 40); save(); } }
+  });
+
+  const which = card(actHead("quiz", "Which tool would you use?", "", "sky", scoreBadge("whichtool", WHICH_TOOL_Q.length)) + `<div class="body" data-s></div>`);
+  slot(which, "[data-s]", choiceSet("whichtool", WHICH_TOOL_Q.map(([q, opts, right, why]) => ({q, opts, right, why}))));
+
+  /* Google search tricks */
+  const tr = card(actHead("tool", "Search tricks for reports and local sources", "These Google tricks are especially useful for grey literature: reports from government and other organisations. Try them out, then check you know which does what.", "sky", scoreBadge("tricks", TRICKS_Q.length)) +
+    `<div class="grid2 body" style="align-items:start"><div class="tricks">${TRICKS.map(([t, ex]) => `<div class="trick"><b>${esc(t)}</b><code>${esc(ex)}</code></div>`).join("")}</div>
+     <div class="mini" style="background:var(--paper)"><b>Try it</b>
+       <label class="fld" style="margin-top:8px">Search terms<input type="text" id="trQ" value="${esc(S.text.trQ || "\"generative AI\"")}"></label>
+       <div class="checks-inline"><label><input type="checkbox" data-tr="site:govt.nz"> Government sites only</label><label><input type="checkbox" data-tr="filetype:pdf"> Reports (PDF)</label><label><input type="checkbox" data-tr='"literature review"'> Review articles</label></div>
+       <label class="fld" style="margin-top:8px">One site only (optional)<input type="text" id="trSite" placeholder="e.g. journal.mai.ac.nz"></label>
+       <div class="query" data-trq style="margin-top:12px"></div>
+       <div class="btns"><a class="solid-btn" data-trgo target="_blank" rel="noopener">${ico("search")}Search Google</a><button class="ghost-btn" data-trcopy>${ico("copy")}Copy</button></div></div></div>
+     <div class="body" data-s></div>`);
+  const trQ = () => [$("#trQ", tr).value.trim(), ...$$("[data-tr]", tr).filter(c => c.checked).map(c => c.dataset.tr), $("#trSite", tr).value.trim() ? "site:" + $("#trSite", tr).value.trim().replace(/^https?:\/\//, "").replace(/\/$/, "") : ""].filter(Boolean).join(" ");
+  const drawTr = () => { const q = trQ(); $("[data-trq]", tr).textContent = q || "Add some search terms."; $("[data-trgo]", tr).href = "https://www.google.com/search?q=" + encodeURIComponent(q); };
+  drawTr();
+  tr.addEventListener("input", e => { if(e.target.id === "trQ"){ S.text.trQ = e.target.value; save(); } drawTr(); });
+  tr.addEventListener("change", drawTr);
+  tr.addEventListener("click", e => {
+    if(e.target.closest("[data-trcopy]")){ copyText(trQ()); return; }
+    if(e.target.closest("[data-trgo]")){ const q = trQ(); if(q){ S.log.unshift({q, tool:"Google", useful:"", t:Date.now()}); S.log = S.log.slice(0, 40); save(); } }
+  });
+  slot(tr, "[data-s]", choiceSet("tricks", TRICKS_Q.map(([q, opts, right, why]) => ({q, opts, right, why})), {long:true}));
+
+  /* Citation chaining */
+  const ch = card(actHead("sort", "Follow the trail: citation chaining", "Once you find one strong source, use it to find more.", "sky", scoreBadge("chain", CHAIN_Q.length)) +
+    `<div class="chain body"><div class="mini t-sky"><b>${ico("prev", 2.4)} Look back</b><p>Read the source's reference list. It points to the earlier work the author relied on, often the key studies in the field.</p></div>
+      <div class="chain-mid"><b>One strong source</b></div>
+      <div class="mini t-sky"><b>Look forward ${ico("next", 2.4)}</b><p>Click "Cited by" in Google Scholar or Semantic Scholar. It shows newer work that builds on, or challenges, the source.</p></div></div>
+     ${fb("info", "If several sources keep citing the same study, it's probably one you need to read.")}<div class="body" data-s></div>`);
+  slot(ch, "[data-s]", choiceSet("chain", CHAIN_Q.map(([q, a, why]) => ({q, opts:["Look back (reference list)", "Look forward (\"Cited by\")"], right:a === "back" ? 0 : 1, why}))));
+
+  /* Worked example */
+  const wk = card(`<div class="act-h"><div><h2>Worked example: the practice task</h2><p>How a search for the practice task might go, starting from one search and following the trail.</p></div></div>
+    <ol class="worked body">${WORKED.map(([t, d, q, where]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p>${q ? `<div class="btns" style="margin-top:8px"><code class="qchip">${esc(q)}</code><a class="link-btn" href="${where === "scholar" ? "https://scholar.google.com/scholar?q=" : "https://www.google.com/search?q="}${encodeURIComponent(q)}" target="_blank" rel="noopener">${ico("ext")}Try it</a></div>` : ""}</li>`).join("")}</ol>
+    <p class="note" style="margin-top:12px">One search has become a whole set of sources.</p>`);
+
+  /* AI research assistants */
+  const ai = card(actHead("sort", "AI research assistants: useful, with care", "Tools such as Elicit and Consensus find papers from a plain-language question and summarise them. Both have free and paid plans. Most draw their papers from Semantic Scholar, so they miss some sources. Is each of these OK?", "sky", scoreBadge("aitools", AI_TOOLS_Q.length)) +
+    `<ol class="rules body">${AI_TOOL_RULES.map(r => `<li>${esc(r)}</li>`).join("")}</ol><div class="body" data-s></div>`);
+  slot(ai, "[data-s]", choiceSet("aitools", AI_TOOLS_Q.map(([q, ok, why]) => ({q, opts:["OK", "Not OK"], right:ok ? 0 : 1, why}))));
+
+  /* Full text */
+  const ft = card(actHead("order", "Getting the full text for free", "Hit a paywall? Put these in the order you'd try them, quickest first.", "sky") + `<div class="body" data-s></div>
+    ${fb("info", "If you can only read the abstract, don't cite the findings in detail. Cite what you have actually read.")}
+    <div class="btns"><a class="link-btn" href="${LINKS.unpaywall}" target="_blank" rel="noopener">${ico("ext")}Get Unpaywall</a><a class="link-btn" href="https://core.ac.uk/" target="_blank" rel="noopener">${ico("ext")}Open CORE</a></div>`);
+  slot(ft, "[data-s]", orderSet("fulltext", FULLTEXT));
+
+  /* Red flags */
+  const rf = card(actHead("sort", "Red flags", "Which red flag is each of these? Your answer shows what to do about it.", "sky", scoreBadge("redflags", RED_FLAG_Q.length)) +
+    `<div class="grid3 body">${RED_FLAGS.map(([t, w]) => `<div class="mini t-peach"><b>${esc(t)}</b><p>${esc(w)}</p></div>`).join("")}</div><div class="body" data-s></div>
+     <div class="btns"><a class="link-btn" href="https://doaj.org/" target="_blank" rel="noopener">${ico("ext")}DOAJ</a><a class="link-btn" href="${LINKS.thinkcheck}" target="_blank" rel="noopener">${ico("ext")}Think. Check. Submit.</a><a class="link-btn" href="${LINKS.retraction}" target="_blank" rel="noopener">${ico("ext")}Retraction Watch Database</a></div>`);
+  slot(rf, "[data-s]", choiceSet("redflags", RED_FLAG_Q.map(([q, a]) => ({q, opts:RED_FLAGS.map(r => r[0]), right:a, why:`What to do: ${RED_FLAGS[a][2]}`})), {long:true}));
+
+  /* Zotero */
+  const zo = card(actHead("check", "Organise as you go with Zotero", "Start using a reference manager from your very first source. Zotero is free, works on Windows, Mac and Linux, and builds your APA 7 citations and reference list for you. Tick each step as you set it up.", "sky") +
+    `<div class="body" data-z></div>
+     <div class="grid2" style="margin-top:14px"><div class="mini t-butter"><b>Keep Zotero open</b><p>Keep the Zotero app open while you cite in Word or Google Docs.</p></div><div class="mini t-butter"><b>Check each saved reference</b><p>Details such as capital letters, authors or dates are sometimes picked up wrongly from web pages.</p></div></div>
+     <div class="btns"><a class="solid-btn" href="${LINKS.zotero}" target="_blank" rel="noopener">${ico("dl")}Download Zotero</a><button class="ghost-btn" data-go="search">Record your searches in Search smarter</button></div>`);
+  $("[data-z]", zo).appendChild(checklist("zotero", ZOTERO.map(([t, d]) => `${t}: ${d}`)));
+
+  mount(v, plan, dir, which, tr, ch, wk, ai, ft, rf, zo, nextCard("anatomy", "Next: Anatomy of academic writing", "Plan your structure and see how each paragraph works."));
 }
 
 /* ============================================================
@@ -1674,10 +2278,10 @@ function copyText(t){
 }
 
 /* ---------- Navigation ---------- */
-const BUILD = {start:buildStart, back:buildBack, decode:buildDecode, search:buildSearch, anatomy:buildAnatomy, starters:buildStarters, glossary:buildGlossary, task:buildTask};
+const BUILD = {start:buildStart, back:buildBack, decode:buildDecode, questions:buildQuestions, search:buildSearch, sources:buildSources, anatomy:buildAnatomy, starters:buildStarters, glossary:buildGlossary, task:buildTask};
 function nav(){
   const step = id => (VIEWS.find(v => v.id === id) || {}).step;
-  $("#nav").innerHTML = VIEWS.map((v, i) => `${i === 7 ? `<div class="nav-label">Keep handy</div>` : i === 1 ? `<div class="nav-label">The five steps</div>` : ""}<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span>${ACTS[v.id] ? `<i class="tick" aria-hidden="true">${ico("check", 3)}</i>` : ""}</button>`).join("");
+  $("#nav").innerHTML = VIEWS.map((v, i) => `${v.id === "glossary" ? `<div class="nav-label">Keep handy</div>` : i === 1 ? `<div class="nav-label">The five steps</div>` : ""}<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span>${ACTS[v.id] ? `<i class="tick" aria-hidden="true">${ico("check", 3)}</i>` : ""}</button>`).join("");
 }
 function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){} }
 function go(id, opts = {}){

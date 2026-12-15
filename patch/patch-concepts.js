@@ -230,7 +230,8 @@ window.PATCH_CONCEPTS = [
 
   {term: "Research question", aka: ["research questions", "inquiry question", "writing a research question"],
    a: "A research question is the focused question your research sets out to answer. A good one is clear, specific enough to answer with the time and resources you have, and open (not a yes or no question).",
-   try: "Write your question three ways: very broad, very narrow and somewhere in between. The middle one is usually best."},
+   try: "Write your question three ways: very broad, very narrow and somewhere in between. The middle one is usually best.",
+   links: [{page: "academic", view: "questions", label: "Research questions"}]},
 
   {term: "Ethics in research", aka: ["research ethics", "ethics approval", "informed consent", "consent"],
    a: "Research ethics is about protecting the people involved in your research: getting informed consent, keeping their information safe and private, and avoiding harm. Projects with participants usually need ethics approval before they start.",

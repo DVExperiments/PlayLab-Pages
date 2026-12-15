@@ -156,6 +156,22 @@ window.PATCH_ANSWERS = [
    a: "No. You don't need to code. You need curiosity and the ambition to experiment. The Futures PlayLab pairs tools with facilitation, support and a community to learn with.",
    links: [{page: "about", view: "overview", label: "Futures PlayLab"}, {page: "play", view: "playground", label: "Playground"}]},
 
+  {q: ["How do I write a research question?", "research question help", "narrow my topic", "my question is too broad", "PICO or SPIDER"],
+   a: "Narrow your area to a topic in a setting, then to one focused question. Use PICO to measure or compare an effect, or SPIDER to understand experiences. Check it's specific, open, neutral and feasible. The Research questions section has a step-by-step builder.",
+   links: [{page: "academic", view: "questions", label: "Research questions"}]},
+
+  {q: ["Where can I find New Zealand research?", "New Zealand theses", "NZ research", "local sources", "Aotearoa sources", "government reports"],
+   a: "Try NZ Research on DigitalNZ for New Zealand theses and papers, MAI Journal for Indigenous scholarship, Stats NZ for data, and site:govt.nz in Google for government reports.",
+   links: [{page: "academic", view: "sources", label: "Finding sources"}, {url: "https://digitalnz.org/nzresearch", label: "NZ Research on DigitalNZ"}]},
+
+  {q: ["How do I get a paywalled article for free?", "paywall", "full text", "can't access an article", "article behind a paywall"],
+   a: "Look for a [PDF] link or \"All versions\" in Google Scholar, install the free Unpaywall extension, search the title in CORE, email the author, or check your public library. If you've only read the abstract, don't cite the findings in detail.",
+   links: [{page: "academic", view: "sources", label: "Finding sources"}, {url: "https://unpaywall.org/products/extension", label: "Unpaywall"}]},
+
+  {q: ["How do I use Zotero?", "zotero", "reference manager", "manage my references", "build my reference list"],
+   a: "Zotero is free. Install the desktop app and the Zotero Connector for your browser, save sources with one click, keep a collection for each project, then cite in APA 7 from Word or Google Docs. Check each saved reference for errors.",
+   links: [{page: "academic", view: "sources", label: "Finding sources"}, {url: "https://www.zotero.org/download/", label: "Download Zotero"}]},
+
   {q: ["How do I submit my assignment?", "where do I submit", "submit my assessment", "hand in my assignment", "upload my assignment"],
    a: "Submit your assessments in the LMS, under each course. The brief, due date and submission link are all there. If you need more time, ask for an extension before the due date.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
@@ -206,7 +222,7 @@ window.PATCH_ANSWERS = [
 
   {q: ["How do I find peer-reviewed articles?", "find academic sources", "google scholar", "search for research"],
    a: "Turn the task's keywords into a search, add related terms with OR, and search Google Scholar, CORE or DOAJ. Search smarter builds the search for you.",
-   links: [{page: "academic", view: "search", label: "Search smarter"}]},
+   links: [{page: "academic", view: "search", label: "Search smarter"}, {page: "academic", view: "sources", label: "Finding sources"}]},
 
   {q: ["How do I write a good introduction?", "structure an essay", "body paragraph", "write a conclusion", "academic writing help"],
    a: "An introduction usually has five parts: overall topic, key terms, relevance, main aim and outline. Anatomy of writing takes an example apart sentence by sentence, and the Sentence starters help you begin.",
