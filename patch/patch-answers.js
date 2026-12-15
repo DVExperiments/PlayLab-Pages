@@ -168,6 +168,10 @@ window.PATCH_ANSWERS = [
    a: "Look for a [PDF] link or \"All versions\" in Google Scholar, install the free Unpaywall extension, search the title in CORE, email the author, or check your public library. If you've only read the abstract, don't cite the findings in detail.",
    links: [{page: "academic", view: "sources", label: "Finding sources"}, {url: "https://unpaywall.org/products/extension", label: "Unpaywall"}]},
 
+  {q: ["How do I write a literature review?", "lit review help", "synthesise sources", "synthesis matrix", "summary or synthesis", "organise my sources by theme"],
+   a: "Synthesise, don't summarise: organise your review around themes, not one source after another. A synthesis matrix (sources down the side, themes across the top) shows where sources agree, disagree and leave gaps. Move from broad issues to the research closest to your topic, and end with the gaps.",
+   links: [{page: "academic", view: "litreview", label: "Literature reviews"}]},
+
   {q: ["How do I use Zotero?", "zotero", "reference manager", "manage my references", "build my reference list"],
    a: "Zotero is free. Install the desktop app and the Zotero Connector for your browser, save sources with one click, keep a collection for each project, then cite in APA 7 from Word or Google Docs. Check each saved reference for errors.",
    links: [{page: "academic", view: "sources", label: "Finding sources"}, {url: "https://www.zotero.org/download/", label: "Download Zotero"}]},

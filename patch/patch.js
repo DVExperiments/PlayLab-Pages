@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v5", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v6", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)

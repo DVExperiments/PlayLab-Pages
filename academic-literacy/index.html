@@ -476,12 +476,12 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weigh
 .funnel b{font-family:var(--display);font-size:16.5px;line-height:1.3}
 .funnel small{color:var(--ink-3);font-size:13px}
 .funnel li:last-child small{color:inherit;opacity:.85}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-family:var(--display);font-weight:800;font-size:18px;display:flex;flex-direction:column}
-.tabs button small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--ink-3)}
-.tabs button[aria-selected="true"]{background:var(--lilac);border-color:var(--lilac);color:var(--lilac-ink)}
-.tabs button[aria-selected="true"] small{color:inherit}
-.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fwtabs{display:flex;gap:8px;flex-wrap:wrap}
+.fwtabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-family:var(--display);font-weight:800;font-size:18px;display:flex;flex-direction:column}
+.fwtabs button small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.fwtabs button[aria-selected="true"]{background:var(--lilac);border-color:var(--lilac);color:var(--lilac-ink)}
+.fwtabs button[aria-selected="true"] small{color:inherit}
+.fwtabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .fw-grid{display:flex;flex-direction:column;gap:8px}
 .fw-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
 .fw-row small{display:block;color:var(--ink-3);font-size:13px}
@@ -538,6 +538,35 @@ details.finer summary{cursor:pointer;font-weight:600;color:var(--blue-deep)}
   .rq-step{grid-template-columns:1fr}
   .funnel li{width:100%!important}
 }
+
+/* ---------- Literature reviews ---------- */
+.mx-wrap{overflow-x:auto;margin-top:14px;border:1.5px solid var(--line);border-radius:16px}
+table.mx{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.mx thead th{background:var(--paper);font-weight:700;font-size:13.5px}
+.mx thead th small{display:block;font-weight:500;color:var(--ink-3)}
+.mx tr:last-child th,.mx tr:last-child td{border-bottom:0}
+.mx th:last-child,.mx td:last-child{border-right:0}
+.mx tbody th{font-weight:700;width:150px}
+.mx textarea{width:100%;box-sizing:border-box;min-height:56px;font:inherit;font-size:14px;border:1.5px solid transparent;border-radius:10px;padding:6px 8px;background:#fff;resize:vertical}
+.mx textarea:hover{border-color:var(--line)}
+.mx textarea:focus{border-color:var(--blue);outline:none}
+.mx input{width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.mx-th{display:flex;gap:4px;align-items:center}
+.mx-x{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3);font-size:18px;flex:none}
+.mx-x:hover{background:var(--peach);color:var(--peach-ink)}
+.mx-x:focus-visible{outline:3px solid var(--blue)}
+.mx .mx-act{width:34px;text-align:center;padding:8px 2px}
+.mx-ex td.gap{background:var(--peach);color:var(--peach-ink)}
+.mx-read{margin-top:16px;background:var(--paper);border-radius:16px;padding:14px}
+.mx-read-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mx-col{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mx-col li{background:#fff;border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:200px 1fr;gap:12px;font-size:14px}
+.mx-col li.gap{background:var(--peach);color:var(--peach-ink)}
+.reflist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.reflist li{padding-left:28px;text-indent:-28px;word-break:break-word}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){ .mx-col li{grid-template-columns:1fr;gap:2px} }
 </style>
 </head>
 <body>
@@ -589,6 +618,9 @@ const FILES = [
   {title:"Writing research questions (slides)", type:"PPTX", file:"09_Writing_research_questions.pptx", step:"questions", image:"images/slides/09_Writing_research_questions/s-01.jpg"},
   {title:"Writing research questions guide", type:"PDF", file:"09_Writing_research_questions_guide.pdf", step:"questions", image:"images/handouts/09_Writing_research_questions_guide.jpg"},
   {title:"Research question worksheet", type:"PDF", file:"09_Research_question_worksheet.pdf", step:"questions", image:"images/handouts/09_Research_question_worksheet.jpg"},
+  {title:"Writing a literature review (slides)", type:"PPTX", file:"10_Writing_a_literature_review.pptx", step:"litreview", image:"images/slides/10_Writing_a_literature_review/s-01.jpg"},
+  {title:"Writing a literature review guide", type:"PDF", file:"10_Writing_a_literature_review_guide.pdf", step:"litreview", image:"images/handouts/10_Writing_a_literature_review_guide.jpg"},
+  {title:"Synthesis matrix worksheet", type:"PDF", file:"10_Synthesis_matrix_worksheet.pdf", step:"litreview", image:"images/handouts/10_Synthesis_matrix_worksheet.jpg"},
   {title:"Anatomy of academic writing (slides)", type:"PPTX", file:"05_Anatomy_of_academic_writing.pptx", step:"anatomy", image:"images/slides/05_Anatomy_of_academic_writing/s-01.jpg"},
   {title:"Annotated example", type:"PDF", file:"05_Anatomy_of_academic_writing_-_annotated_example.pdf", step:"anatomy", image:"images/handouts/05_Anatomy_of_academic_writing_-_annotated_example.jpg"},
   {title:"Sentence starter bank", type:"PDF", file:"06_Sentence_starter_bank.pdf", step:"starters", image:"images/handouts/06_Sentence_starter_bank.jpg"}
@@ -678,8 +710,24 @@ const DECKS = {
     "One more consideration. If your research involves Māori or other communities, think about whose question it is. Questions shaped with the people affected are more likely to be relevant, and more likely to be ethical. The CARE principles for Indigenous data governance, collective benefit, authority to control, responsibility and ethics, are a useful guide.",
     "Now it's your turn. Work through the research question worksheet to build your own question. Test it with FINER and the so what test. Then turn the parts of your question into search terms, and use the Finding sources guide to start your reading. Expect to refine your question as you read: that's a normal part of research. Ka kite anō."
   ]},
+  litreview:{title:"Writing a literature review", folder:"10_Writing_a_literature_review", file:"10_Writing_a_literature_review.pptx", notes:[
+    "Kia ora. A literature review brings together what research already says about your topic. Writing one is like putting together a jigsaw puzzle: you work out how each piece of research fits with the others, and where the missing pieces are. In this resource we'll look at how to synthesise sources, how to structure a review, and how to write each part.",
+    "The most important idea in this resource: synthesise, don't summarise. A list of summaries, one source after another, isn't a literature review. A review is organised around ideas, and shows how sources agree, differ or build on each other. Compare these two. The summary describes each study separately. The synthesis makes one point and uses both studies as evidence for it.",
+    "A common way to structure a literature review is to start broad and become more specific, like an upside-down triangle. Start with a general outline of the broad issues around your topic, to show you're aware of them. Then narrow to research that overlaps with your topic. Finally, focus on the research most directly related to your topic. That last part should be the largest part of your review.",
+    "Organise your review by theme, not by author. A synthesis matrix helps: list your sources down the side and your themes across the top, then note what each source says about each theme. When you read down each column, you can see where sources agree, where they disagree, and which themes have few sources. In this example, none of the productivity studies cover data governance. That's a gap your review can point out. Use the Synthesis matrix worksheet to build your own.",
+    "A good introduction tells the reader what the review will cover, its scope, and how it ties in with your own research. It usually has four parts: the broad context, the scope of the review, the themes you've identified, and the specific focus that links the review to your research.",
+    "Here's an example. The blue sentence gives the broad context. The pink sentence sets the scope: three themes that recur across the literature. The green sentence names those themes. And the orange sentence narrows the focus to community health and social services in Aotearoa, which links the review to the writer's own research.",
+    "The body is where you put the pieces of the jigsaw together. Each paragraph covers one theme and draws on several sources. A strong paragraph has a topic sentence with the main claim, supporting evidence from the research, contrasting evidence that complicates it, and a link to the next paragraph. Linking these arguments together is what makes a good literature review.",
+    "Here's an example body paragraph. The blue topic sentence makes the claim. The green sentences bring in two studies that support it, joined with the word similarly. The orange sentence, starting with however, brings in a study that complicates the picture. And the pink sentence explains how the findings fit together and links to the next section.",
+    "As well as presenting what the literature says, you need to interpret it. Analysis is not just your opinion. It's your reasoning about the evidence: what it means, why it matters, and what it misses. And it still needs to be supported by the literature. An analytical paragraph has a topic sentence, evidence from two or more sources, your analysis, and a concluding sentence.",
+    "Here's an analytical paragraph. The green section brings in two sources: a review of 84 AI ethics guidelines, and the CARE principles. The lime section is the writer's own analysis. It compares the two, argues that general principles may overlook collective rights, and suggests a response. Notice the careful language: it can be argued, may overlook, could help. And notice the analysis still cites a source. The pink sentence draws the point together.",
+    "A literature review conclusion pulls the themes together and shows what's missing. It has four common parts: the key message of the review, the key findings for each theme, the gaps in the research, and future directions. The gaps are especially important, because they are often where your own research begins.",
+    "Here's an example conclusion. The orange sentence gives the key message. The pink sentences summarise the findings for each theme. The lime sentence identifies the gaps: few studies in community settings, and none of the productivity studies consider Indigenous data governance. And the blue sentence sets a direction for future research, which could be the writer's own project.",
+    "Before you finish, check your review. Is it organised by theme, not by source? Do most paragraphs draw on two or more sources? Does it move from broad issues to the research most directly related to your topic? Have you included your own analysis, supported by the literature? Does your conclusion identify gaps? And is every source cited and in your reference list?",
+    "Now it's your turn. Read the full example in the Writing a literature review guide. Build a synthesis matrix for the sources you've found, and read down each column to find your themes and gaps. And use the Sentence starter bank for language that helps you synthesise. Ka kite anō."
+  ]},
 };
-const SLIDES_IN = {back:["back", 1, 12], decode:["decode", 1, 9], search:["decode", 10, 15], anatomy:["anatomy", 1, 14], questions:["questions", 1, 13], sources:["sources", 1, 12]};
+const SLIDES_IN = {back:["back", 1, 12], decode:["decode", 1, 9], search:["decode", 10, 15], anatomy:["anatomy", 1, 14], questions:["questions", 1, 13], sources:["sources", 1, 12], litreview:["litreview", 1, 14]};
 
 /* ---------- 1. Back to study ---------- */
 const BRING = [
@@ -1045,6 +1093,110 @@ const LINKS = {
   teara:"https://teara.govt.nz/"
 };
 
+
+/* ---------- Literature reviews (from 10 Writing a literature review) ---------- */
+const LR_SUMMARY = "Noy and Zhang (2023) studied ChatGPT and writing tasks. They found people worked faster. Brynjolfsson et al. (2023) studied customer support agents. They found productivity went up.";
+const LR_SYNTHESIS = "Studies consistently report productivity gains from generative AI, both in controlled experiments (Noy & Zhang, 2023) and in real workplaces (Brynjolfsson et al., 2023), with the largest gains for less experienced workers.";
+// Summary or synthesis? [passage, "summary" | "synthesis", why]
+const SYNTH_Q = [
+  [LR_SUMMARY, "summary", "It describes each study separately, one after another. The reader has to work out how they connect."],
+  [LR_SYNTHESIS, "synthesis", "It leads with the idea (productivity gains) and uses both studies as evidence for it, in one sentence."],
+  ["Jobin et al. (2019) reviewed 84 AI ethics guidelines. They found five common principles. Carroll et al. (2020) wrote the CARE principles for Indigenous data governance.", "summary", "Source by source, with no link between them. How do the guidelines and CARE relate?"],
+  ["While general AI ethics guidelines converge on principles such as privacy (Jobin et al., 2019), Indigenous data frameworks emphasise collective rights and authority over data (Carroll et al., 2020).", "synthesis", "It shows how the two sources differ, in one sentence about one idea."],
+  ["Gains appear to depend on the task: productivity rises on well-defined tasks (Noy & Zhang, 2023) but falls on tasks outside AI's capabilities (Dell'Acqua et al., 2026).", "synthesis", "It makes a claim and shows how two studies build on each other to support it."],
+  ["Dell'Acqua et al. (2026) studied consultants using AI. Some of them did worse on one task.", "summary", "It reports one study on its own, without connecting it to the others."]
+];
+// Shape it like a funnel, broad to specific: [level, what to include]
+const LR_FUNNEL = [
+  ["Broad issues", "A general outline of the main issues around your topic, to show you're aware of them"],
+  ["Research that overlaps with your topic", "Narrow to studies in related areas or settings"],
+  ["Research directly related to your topic", "The closest studies. This should be the largest part of your review."]
+];
+// The example synthesis matrix
+const MATRIX_EXAMPLE = {
+  topic:"Generative AI in knowledge work",
+  themes:["Productivity", "Limits", "Data governance"],
+  rows:[
+    {src:"Noy & Zhang (2023)", cells:["Writing tasks 40% faster; quality up 18%", "Short, well-defined tasks only", "Not covered"], notes:"Experiment, not a real workplace"},
+    {src:"Brynjolfsson et al. (2023)", cells:["14% average gain; 34% for novices", "One company and job type", "Not covered"], notes:"Real workplace; agrees with Noy & Zhang"},
+    {src:"Dell'Acqua et al. (2026)", cells:["Gains on tasks AI handles well", "Worse results outside AI's capabilities", "Not covered"], notes:"Refines the other two"},
+    {src:"Jobin et al. (2019)", cells:["Not covered", "Principles vary in interpretation", "84 guidelines; five common principles"], notes:"Mostly individual focus?"},
+    {src:"Carroll et al. (2020)", cells:["Not covered", "Not covered", "CARE: collective benefit, authority to control"], notes:"Contrasts with Jobin et al."}
+  ],
+  agree:"The productivity studies agree on gains, especially for less experienced workers.",
+  disagree:"Dell'Acqua et al. find poorer results outside AI's capabilities. Jobin et al. and Carroll et al. frame data governance differently.",
+  gaps:"None of the productivity studies cover data governance."
+};
+// Reading down the columns: [question, options, right, why]
+const MATRIX_Q = [
+  ["Where do Noy & Zhang (2023) and Brynjolfsson et al. (2023) agree?", ["Both report productivity gains", "Both cover data governance", "Both studied a real workplace"], 0, "Both report gains: 40% faster writing, and a 14% average gain. Only Brynjolfsson et al. studied a real workplace."],
+  ["Which source refines the productivity findings?", ["Jobin et al. (2019)", "Dell'Acqua et al. (2026)", "Carroll et al. (2020)"], 1, "Dell'Acqua et al. found gains on tasks AI handles well, but worse results outside its capabilities."],
+  ["Which two sources contrast on data governance?", ["Noy & Zhang (2023) and Brynjolfsson et al. (2023)", "Brynjolfsson et al. (2023) and Carroll et al. (2020)", "Jobin et al. (2019) and Carroll et al. (2020)"], 2, "General AI ethics principles (Jobin et al.) and the CARE principles (Carroll et al.) frame data governance differently."],
+  ["Read down the Data governance column. What does it show?", ["A gap: none of the productivity studies cover it", "Every source agrees about it", "It isn't relevant to the topic"], 0, "Three \"Not covered\" cells in a row is a gap the review can point out."]
+];
+// Analysis or just opinion? [statement, analysis?, why]
+const OPINION_Q = [
+  ["I think AI is bad for privacy.", false, "A personal view with no reasoning or evidence."],
+  ["It can be argued that general principles treat data protection largely as a matter of individual privacy (Jobin et al., 2019), which may overlook the collective rights Māori hold in Māori data (Te Mana Raraunga, 2018).", true, "Reasoning about the evidence, in careful language, supported by sources."],
+  ["Obviously every organisation should be using AI by now.", false, "A strong claim with no evidence. \"Obviously\" is a warning sign."],
+  ["Taken together, these studies suggest that gains depend on the type of task, which matters for organisations deciding where to use AI.", true, "It draws a conclusion from several studies and says why it matters."],
+  ["The productivity studies are all wrong.", false, "A sweeping judgement. Analysis explains limits with reasons, for example a study's setting or method."]
+];
+// Example paragraphs, for labelling. Colours: blue, green, lime, orange, pink.
+const LR_PARAS = {
+  lrintro:{label:"Introduction", share:"tells the reader what the review covers, its scope, and how it links to your research",
+    parts:[["ctx","Broad context","The wider issue","blue"],["scope","Scope","What the review will focus on","pink"],["themes","Themes","The themes identified","green"],["focus","Specific focus","How it links to your research","orange"]],
+    s:[["Generative AI has moved rapidly from research laboratories into everyday knowledge work, raising questions about what it changes, for whom, and on whose terms.","ctx"],
+       ["Although the literature on generative AI is large and growing, this review focuses on three themes that recur across studies of its use at work.","scope"],
+       ["These are the effects of generative AI on productivity, the limits of those effects, and the governance of the data it relies on.","themes"],
+       ["Although these themes appear across many sectors, this review considers them in relation to community health and social service organisations in Aotearoa New Zealand, where data governance carries particular weight for Māori.","focus"]],
+    how:"Sentence 1 gives the broad context. Sentence 2 sets the scope: three themes that recur across the literature. Sentence 3 names those themes, and sentence 4 narrows the focus to the writer's own research setting."},
+  lrbody:{label:"Body paragraph", share:"covers one theme and draws on several sources, including ones that disagree",
+    parts:[["topic","Topic sentence","The main claim of the paragraph","blue"],["support","Supporting evidence","What the research shows","green"],["contrast","Contrasting evidence","Research that complicates it","orange"],["link","Link","To the next paragraph","pink"]],
+    s:[["Early studies of generative AI at work have concentrated on its effects on productivity.","topic"],
+       ["Noy and Zhang (2023) found that professionals given access to ChatGPT completed writing tasks 40% faster, with an 18% rise in quality.","support"],
+       ["Similarly, in a field study of more than 5,000 customer support agents, Brynjolfsson et al. (2023) reported a 14% average increase in productivity, rising to 34% for novice and less-skilled workers.","support"],
+       ["However, Dell'Acqua et al. (2026) found that consultants using AI performed worse on a task that fell outside the technology's capabilities, suggesting that gains depend on the type of task.","contrast"],
+       ["This finding refines rather than contradicts the earlier studies, and raises the question of who decides which tasks AI should be used for, which the next section addresses.","link"]],
+    how:"Sentence 1 makes the claim. Sentences 2 and 3 bring in two studies that support it, joined by \"similarly\". Sentence 4, starting with \"however\", brings in a study that complicates the picture. Sentence 5 explains how the findings fit together and links to the next section."},
+  lranalysis:{label:"Analysis paragraph", share:"presents the literature, then interprets it",
+    parts:[["topic","Topic sentence","The main claim of the paragraph","blue"],["evid","Evidence from the literature","Two or more sources","green"],["anal","Your analysis","What it means, and why it matters","lime"],["concl","Concluding sentence","The point of the paragraph","orange"]],
+    s:[["How AI is governed depends on whose values the governing principles reflect.","topic"],
+       ["In a review of 84 AI ethics guidelines, Jobin et al. (2019) found global convergence around five principles: transparency, justice and fairness, non-maleficence, responsibility and privacy.","evid"],
+       ["The CARE principles for Indigenous data governance, by contrast, centre collective benefit and the authority of Indigenous peoples to control data about them (Carroll et al., 2020).","evid"],
+       ["It can be argued that general principles, while valuable, treat data protection largely as a matter of individual privacy.","anal"],
+       ["For organisations whose clients include Māori whānau, this framing may overlook the collective rights and interests that Māori hold in Māori data (Te Mana Raraunga, 2018).","anal"],
+       ["Applying CARE alongside general AI ethics principles could help close this gap.","anal"],
+       ["Governance, then, is not only a technical question, but a question of whose authority over data is recognised.","concl"]],
+    how:"Sentence 1 is the claim. Sentences 2 and 3 bring in two sources. Sentences 4 to 6 are the writer's own analysis: careful language (it can be argued, may overlook, could help), still supported by a source. Sentence 7 states the point of the paragraph."},
+  lrconcl:{label:"Conclusion", share:"pulls the themes together and shows what's missing",
+    parts:[["msg","Key message","What the review shows overall","orange"],["find","Key findings","One line per theme","pink"],["gaps","Gaps","What's missing from the research","lime"],["future","Future directions","What should happen next","blue"]],
+    s:[["This review has shown that generative AI offers measurable productivity gains, but that how and where those gains are realised depends on decisions about tasks and data.","msg"],
+       ["Experimental and field studies report faster work and higher quality on well-defined tasks, especially for less experienced workers, but poorer performance outside the technology's capabilities.","find"],
+       ["Governance literature shows broad agreement on general ethical principles, while Indigenous data frameworks highlight collective rights that general principles largely leave out.","find"],
+       ["Few studies examine generative AI in community or social service settings, and none of the productivity studies reviewed here consider Indigenous data governance.","gaps"],
+       ["Future research should explore how organisations in Aotearoa can adopt generative AI in partnership with Māori, so that efficiency gains do not come at the cost of data sovereignty.","future"]],
+    how:"Sentence 1 gives the key message. Sentences 2 and 3 summarise the findings for each theme. Sentence 4 identifies the gaps, which are often where your own research begins. Sentence 5 sets out future directions."}
+};
+const SYNTH_LANGUAGE = ["Similarly…", "In contrast…", "Both X and Y argue…", "Building on this…", "However…", "Taken together, these studies suggest…", "Few studies have examined…"];
+const LR_CHECKS = [
+  "My introduction states the broad context, my scope, my themes and how the review links to my research.",
+  "I've organised the body by theme, not by source.",
+  "Most paragraphs draw on two or more sources, including ones that disagree.",
+  "I've moved from broad issues to the research most directly related to my topic.",
+  "I've added my own analysis, supported by the literature.",
+  "My conclusion summarises the key findings and identifies gaps in the research.",
+  "Every source is cited in the text and listed in my reference list."
+];
+const LR_REFERENCES = [
+  "Brynjolfsson, E., Li, D., & Raymond, L. R. (2023). <i>Generative AI at work</i> (NBER Working Paper No. 31161). National Bureau of Economic Research. https://doi.org/10.3386/w31161",
+  "Carroll, S. R., Garba, I., Figueroa-Rodríguez, O. L., Holbrook, J., Lovett, R., Materechera, S., Parsons, M., Raseroka, K., Rodriguez-Lonebear, D., Rowe, R., Sara, R., Walker, J. D., Anderson, J., & Hudson, M. (2020). The CARE principles for Indigenous data governance. <i>Data Science Journal, 19</i>(1), Article 43. https://doi.org/10.5334/dsj-2020-043",
+  "Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. <i>Organization Science, 37</i>(2), 403–423. https://doi.org/10.1287/orsc.2025.21838",
+  "Jobin, A., Ienca, M., & Vayena, E. (2019). The global landscape of AI ethics guidelines. <i>Nature Machine Intelligence, 1</i>(9), 389–399. https://doi.org/10.1038/s42256-019-0088-2",
+  "Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <i>Science, 381</i>(6654), 187–192. https://doi.org/10.1126/science.adh2586",
+  "Te Mana Raraunga. (2018). <i>Principles of Māori data sovereignty</i> (Brief No. 1). https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty"
+];
+
 /* ---------- 4. Anatomy of academic writing ---------- */
 const MAP = [
   {b:"Opportunity", t:"Less admin workload", s:"Noy & Zhang (2023); Brynjolfsson et al. (2023)", ts:"The clearest opportunity generative AI offers community health and social service organisations is a reduction in administrative workload.", tone:"mint"},
@@ -1133,7 +1285,9 @@ const STARTERS = [
   ["Combining sources", "pink", [
     ["Agreeing","Both Author A (Year) and Author B (Year) argue that…"],["Agreeing","Similarly, Author B (Year) found…"],
     ["Disagreeing","In contrast to Author A (Year), Author B (Year) suggests…"],["Disagreeing","Not all researchers agree. For example, …"],
-    ["Drawing together","Taken together, these studies indicate that…"],["Drawing together","Across these sources, a common theme is…"]]],
+    ["Building on","Building on this, Author C (Year)…"],["Building on","Author B (Year) extends this by…"],
+    ["Drawing together","Taken together, these studies indicate that…"],["Drawing together","Across these sources, a common theme is…"],
+    ["Showing gaps","Few studies have examined…"],["Showing gaps","None of the studies reviewed here consider…"]]],
   ["Reflective writing", "lime", [
     ["What? Describe it","In my role as [role], I…"],["What? Describe it","When our team [did something], I noticed that…"],
     ["So what? Make sense of it","This experience made me realise that…"],["So what? Make sense of it","This connects to Author (Year), who argues that…"],["So what? Make sense of it","Looking back, I can see that…"],
@@ -1188,6 +1342,7 @@ const GLOSSARY = [
   ["Reference list","The full list of every source you cited, at the end of your writing, in alphabetical order by author in APA 7."],
   ["Reference manager","Software that stores your sources and formats citations and reference lists. Zotero is free."],
   ["Reflective writing","Writing that explores your own experience and what you learned from it, linked to theory or research."],
+  ["Research gap","Something the existing research hasn't covered yet. Literature reviews point out gaps, and they are often where your own research begins."],
   ["Research question","The one focused question your research sets out to answer with evidence. It should be specific, open, neutral and feasible."],
   ["Retraction","When a published paper is withdrawn because of serious errors or misconduct. Don't use a retracted paper as evidence."],
   ["Scholarly source","A source written by experts for an academic audience, usually with references. Also called an academic source."],
@@ -1195,6 +1350,7 @@ const GLOSSARY = [
   ["Study design","The overall plan for how research answers its question: for example observational, experimental or qualitative."],
   ["Summarise","Give the main points of a source briefly, in your own words."],
   ["Synthesis","Combining ideas from several sources to show where they agree, differ or build on each other."],
+  ["Synthesis matrix","A table with your sources down the side and themes across the top, noting what each source says about each theme. Reading down the columns shows agreement, disagreement and gaps."],
   ["Theory / theoretical framework","A set of ideas that explains how something works. A framework is a theory or model you use to organise your analysis."],
   ["Thesis statement","One or two sentences, usually in the introduction, that state your main argument."],
   ["Topic sentence","The first sentence of a paragraph. It tells the reader the paragraph's main idea."],
@@ -1263,7 +1419,8 @@ const ICONS = {
   prev:'<path d="m15 6-6 6 6 6"/>',
   next:'<path d="m9 6 6 6-6 6"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
-  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  puzzle:'<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/>'
 };
 const ico = (n, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
@@ -1282,6 +1439,8 @@ const VIEWS = [
    desc:"Where to look, how to follow a trail of research, how to get full text for free, and what to avoid."},
   {id:"anatomy", label:"Anatomy of writing", ico:"layers", tone:"peach", step:4, stepName:"Plan and write",
    desc:"How introductions, body paragraphs and conclusions work, taken apart sentence by sentence."},
+  {id:"litreview", label:"Literature reviews", ico:"puzzle", tone:"peach", step:4, stepName:"Plan and write",
+   desc:"Bring together what research says about your topic: synthesise rather than summarise, organise by theme with a synthesis matrix, and find the gaps."},
   {id:"starters", label:"Sentence starters", ico:"pen", tone:"butter", step:4, stepName:"Plan and write",
    desc:"Stuck on how to begin a sentence? Pick a starter, then finish it with your own ideas and evidence."},
   {id:"task", label:"Practice task", ico:"clip", tone:"ink", step:5, stepName:"Check",
@@ -1297,6 +1456,7 @@ const ACTS = {
   search:["operators","builder","srcuse"],
   sources:["plan","whichtool","tricks","chain","aitools","fulltext","redflags"],
   anatomy:["lab-intro","lab-body","lab-concl","rebuild","critical","refparts","cite"],
+  litreview:["synth","funnel","readcols","matrix","opinion","lab-lrintro","lab-lrbody","lab-lranalysis","lab-lrconcl"],
   starters:["hedge","link"],
   glossary:["glossquiz"],
   task:["draftchecks"]
@@ -1305,7 +1465,7 @@ const STEPS = [
   {n:1, name:"Get ready", sub:"Back to study and the glossary", views:["back","glossary"], tone:"mint"},
   {n:2, name:"Decode and focus", sub:"Decode a task and shape a research question", views:["decode","questions"], tone:"lilac"},
   {n:3, name:"Find sources", sub:"Build searches, then find and check sources", views:["search","sources"], tone:"sky"},
-  {n:4, name:"Plan and write", sub:"Anatomy of writing and sentence starters", views:["anatomy","starters"], tone:"peach"},
+  {n:4, name:"Plan and write", sub:"Anatomy of writing, literature reviews and sentence starters", views:["anatomy","litreview","starters"], tone:"peach"},
   {n:5, name:"Check", sub:"The practice task and its checklist", views:["task"], tone:"butter"}
 ];
 
@@ -1516,7 +1676,7 @@ function slideViewer(viewId){
 function buildStart(v){
   v.innerHTML = `<section class="hero">
     <div><nav class="crumbs" aria-label="Breadcrumb"><a data-resources>Resources</a><span aria-hidden="true">/</span><span>Guides and tutorials</span><span aria-hidden="true">/</span><span>Academic literacy</span></nav><h1>Academic literacy</h1>
-      <p class="hero-intro">If it's been a while since you last studied, start here. Short, hands-on activities on what master's-level writing expects, how to decode a task, shape a research question, find good sources and build each paragraph. Learn by doing, then try it out on a practice task.</p>
+      <p class="hero-intro">If it's been a while since you last studied, start here. Short, hands-on activities on what master's-level writing expects, how to decode a task, shape a research question, find good sources, write a literature review and build each paragraph. Learn by doing, then try it out on a practice task.</p>
       <p class="hero-intro" style="font-size:14.5px">You already bring a lot to your study: your experience is real evidence. This series helps you connect it with theory, research and critical thinking.</p>
       <div class="btns"><button class="btn-white" data-go="back">Start with step 1</button><button class="btn-line" data-go="task">See the practice task</button></div></div>
     <ol class="path">${STEPS.map(s => `<li><button data-go="${s.views[0]}"><span class="num" style="background:var(--${s.tone})">${s.n}</span><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><span class="st" data-step-status="${s.n}">Start</span></button></li>`).join("")}</ol>
@@ -1839,7 +1999,7 @@ function buildQuestions(v){
   }), {long:true}));
 
   const fw = card(actHead("tool", "Frameworks to shape your question", "Frameworks break a question into parts so you don't miss anything. The parts also become your search terms. <b>Use PICO if you want to measure or compare an effect. Use SPIDER if you want to understand experiences, views or meanings.</b>", "lilac") +
-    `<div class="tabs body" role="tablist" aria-label="Frameworks">${[PICO, SPIDER].map((f, i) => `<button role="tab" data-fwtab="${i}" aria-selected="${i === 0}">${f.name}<small>${esc(f.use)}</small></button>`).join("")}</div><div data-fwpanel></div>`);
+    `<div class="fwtabs body" role="tablist" aria-label="Frameworks">${[PICO, SPIDER].map((f, i) => `<button role="tab" data-fwtab="${i}" aria-selected="${i === 0}">${f.name}<small>${esc(f.use)}</small></button>`).join("")}</div><div data-fwpanel></div>`);
   const drawFw = i => {
     const f = [PICO, SPIDER][i];
     $("[data-fwpanel]", fw).innerHTML = `<p class="note" style="margin:12px 0">${esc(f.intro)} (${esc(f.cite)})</p>
@@ -2047,8 +2207,8 @@ function buildSources(v){
 /* ============================================================
    4. ANATOMY OF ACADEMIC WRITING
    ============================================================ */
-function labeller(key){
-  const P = PARAS[key], id = "lab-" + key, box = document.createElement("div");
+function labeller(key, SET = PARAS){
+  const P = SET[key], id = "lab-" + key, box = document.createElement("div");
   let pen = P.parts[0][0]; const lab = P.s.map(() => "");
   const col = k => (P.parts.find(p => p[0] === k) || [])[3];
   box.innerHTML = `<p class="lead" style="margin-top:12px">${esc(P.label)}: ${esc(P.share)}. Pick a part, then click each sentence it belongs to.</p>
@@ -2120,7 +2280,7 @@ function buildAnatomy(v){
   const slips = card(actHead("check", "Check your draft for these common slips", "Use it when you have a draft. Your ticks are saved in this browser.", "peach") + `<div data-s></div>`);
   slot(slips, "[data-s]", checklist("slips", SLIPS.map(([a, b]) => `${a}: ${b}`)));
 
-  mount(v, prop, map, lab, rb, crit, ref, slips, nextCard("starters", "Next: Sentence starters", "Draft your own introduction with help getting each sentence going."));
+  mount(v, prop, map, lab, rb, crit, ref, slips, nextCard("litreview", "Next: Literature reviews", "Writing a literature review? Learn to synthesise sources and find the gaps. Or skip ahead to Sentence starters."));
 }
 function refLabeller(){
   const box = document.createElement("div");
@@ -2144,6 +2304,156 @@ function refLabeller(){
     }
   });
   return box;
+}
+
+/* ============================================================
+   LITERATURE REVIEWS
+   ============================================================ */
+function matrixTool(){
+  const M0 = () => ({topic:"", themes:["", "", ""], rows:[0, 1, 2].map(() => ({src:"", cells:["", "", ""], notes:""})), agree:"", disagree:"", gaps:""});
+  S.matrix = S.matrix || M0();
+  const box = document.createElement("div");
+  let col = 0;
+  const M = () => S.matrix;
+  const empty = c => !c.trim() || /^(not covered|n\/?a|none|-+)$/i.test(c.trim());
+  const draw = () => {
+    const m = M();
+    box.innerHTML = `<label class="fld">My topic<input type="text" data-mx="topic" value="${esc(m.topic)}" placeholder="e.g. Generative AI in knowledge work"></label>
+      <div class="mx-wrap"><table class="mx"><thead><tr><th scope="col">Source <small>(author, year)</small></th>
+        ${m.themes.map((t, j) => `<th scope="col"><div class="mx-th"><input type="text" data-th="${j}" value="${esc(t)}" placeholder="Theme ${j + 1}" aria-label="Theme ${j + 1}">${m.themes.length > 1 ? `<button class="mx-x" data-delth="${j}" aria-label="Remove theme ${j + 1}">×</button>` : ""}</div></th>`).join("")}
+        <th scope="col">My notes <small>(agrees, disagrees, method)</small></th><th class="mx-act"><span class="sr">Remove</span></th></tr></thead>
+        <tbody>${m.rows.map((r, i) => `<tr><th scope="row"><textarea rows="2" data-src="${i}" placeholder="Author (Year)" aria-label="Source ${i + 1}">${esc(r.src)}</textarea></th>
+          ${m.themes.map((t, j) => `<td><textarea rows="3" data-cell="${i}-${j}" aria-label="${esc((r.src || "Source " + (i + 1)) + ": " + (t || "Theme " + (j + 1)))}">${esc(r.cells[j] || "")}</textarea></td>`).join("")}
+          <td><textarea rows="3" data-notes="${i}" aria-label="My notes on source ${i + 1}">${esc(r.notes)}</textarea></td>
+          <td class="mx-act">${m.rows.length > 1 ? `<button class="mx-x" data-delrow="${i}" aria-label="Remove source ${i + 1}">×</button>` : ""}</td></tr>`).join("")}</tbody></table></div>
+      <div class="btns"><button class="ghost-btn" data-addrow>+ Add a source</button>${m.themes.length < 6 ? `<button class="ghost-btn" data-addth>+ Add a theme</button>` : ""}<button class="ghost-btn" data-example>Load the example</button></div>
+      <div class="mx-read"><div class="mx-read-h"><b>Read down a column</b><div class="chips" role="group" aria-label="Theme">${m.themes.map((t, j) => `<button class="chip" data-col="${j}" aria-pressed="${j === col}">${esc(t || "Theme " + (j + 1))}</button>`).join("")}</div></div><div data-colview></div></div>
+      <h3 style="margin-top:20px;font-size:16px">What I notice</h3>
+      <div class="grid3" style="margin-top:10px">
+        <label class="fld">Where sources agree<textarea rows="3" data-mx="agree">${esc(m.agree)}</textarea></label>
+        <label class="fld">Where sources disagree<textarea rows="3" data-mx="disagree">${esc(m.disagree)}</textarea></label>
+        <label class="fld">Gaps: what's missing<textarea rows="3" data-mx="gaps">${esc(m.gaps)}</textarea></label></div>
+      <div class="btns"><button class="solid-btn" data-csv>${ico("dl")}Download as a spreadsheet (CSV)</button><button class="ghost-btn" data-copymx>${ico("copy")}Copy as text</button><button class="ghost-btn" data-clearmx>${ico("reset")}Clear</button></div>
+      <p class="note" style="margin-top:10px">Saved in this browser as you type. You can also build this matrix in a spreadsheet, or as a note in Zotero for each source. Prefer paper? Download the <a href="files/10_Synthesis_matrix_worksheet.pdf" target="_blank" rel="noopener" download>Synthesis matrix worksheet</a>.</p>`;
+    drawCol(); check();
+  };
+  const drawCol = () => {
+    const m = M(); if(col >= m.themes.length) col = 0;
+    const rows = m.rows.filter(r => r.src.trim() || r.cells.some(c => c.trim()));
+    const el = $("[data-colview]", box); if(!el) return;
+    if(!rows.length){ el.innerHTML = `<p class="note" style="margin-top:8px">Add some sources to read down the columns.</p>`; return; }
+    const covered = rows.filter(r => !empty(r.cells[col] || ""));
+    el.innerHTML = `<ul class="mx-col">${rows.map(r => `<li class="${empty(r.cells[col] || "") ? "gap" : ""}"><b>${esc(r.src || "Untitled source")}</b><span>${esc((r.cells[col] || "").trim() || "Not covered")}</span></li>`).join("")}</ul>` +
+      (covered.length === 0 ? fb("info", "No source covers this theme yet. Is it a gap in the research, or do you need to search for it?") :
+       covered.length < rows.length / 2 ? fb("info", `Only ${covered.length} of ${rows.length} sources cover this theme. That could be a gap your review can point out.`) :
+       fb("ok", `${covered.length} of ${rows.length} sources cover this theme. Where do they agree, and where do they differ?`));
+  };
+  const check = () => {
+    const m = M(), filled = m.rows.reduce((n, r) => n + r.cells.filter(c => c.trim()).length, 0);
+    if(m.rows.filter(r => r.src.trim()).length >= 2 && m.themes.filter(t => t.trim()).length >= 2 && filled >= 4 && m !== MATRIX_EXAMPLE && !M()._example) markDone("matrix");
+  };
+  box.addEventListener("input", e => {
+    const t = e.target, m = M(), d = t.dataset;
+    if(d.mx) m[d.mx] = t.value;
+    else if(d.th !== undefined){ m.themes[+d.th] = t.value; const c = $(`[data-col="${d.th}"]`, box); if(c) c.textContent = t.value || "Theme " + (+d.th + 1); }
+    else if(d.src !== undefined) m.rows[+d.src].src = t.value;
+    else if(d.cell){ const [i, j] = d.cell.split("-").map(Number); m.rows[i].cells[j] = t.value; }
+    else if(d.notes !== undefined) m.rows[+d.notes].notes = t.value;
+    else return;
+    m._example = false; save(); drawCol(); check();
+  });
+  const csvCell = x => `"${String(x || "").replace(/"/g, '""')}"`;
+  box.addEventListener("click", e => {
+    const m = M(), b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.col !== undefined){ col = +b.dataset.col; $$("[data-col]", box).forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawCol(); return; }
+    if(b.hasAttribute("data-addrow")){ m.rows.push({src:"", cells:m.themes.map(() => ""), notes:""}); save(); draw(); $$("[data-src]", box).pop().focus(); return; }
+    if(b.hasAttribute("data-addth")){ m.themes.push(""); m.rows.forEach(r => r.cells.push("")); save(); draw(); $(`[data-th="${m.themes.length - 1}"]`, box).focus(); return; }
+    if(b.dataset.delrow !== undefined){ m.rows.splice(+b.dataset.delrow, 1); save(); draw(); return; }
+    if(b.dataset.delth !== undefined){ const j = +b.dataset.delth; m.themes.splice(j, 1); m.rows.forEach(r => r.cells.splice(j, 1)); save(); draw(); return; }
+    if(b.hasAttribute("data-example")){
+      const has = m.rows.some(r => r.src.trim() || r.cells.some(c => c.trim()));
+      if(has && !window.confirm("Replace your matrix with the example?")) return;
+      S.matrix = JSON.parse(JSON.stringify(MATRIX_EXAMPLE)); S.matrix._example = true; col = 2; save(); draw(); return;
+    }
+    if(b.hasAttribute("data-clearmx")){ if(window.confirm("Clear your matrix? This can't be undone.")){ S.matrix = M0(); col = 0; save(); draw(); } return; }
+    if(b.hasAttribute("data-csv")){
+      const lines = [["Source", ...m.themes.map((t, j) => t || `Theme ${j + 1}`), "My notes"], ...m.rows.map(r => [r.src, ...m.themes.map((t, j) => r.cells[j] || ""), r.notes]), [], ["Where sources agree", m.agree], ["Where sources disagree", m.disagree], ["Gaps", m.gaps]];
+      const blob = new Blob(["﻿" + (m.topic ? csvCell("Topic: " + m.topic) + "\n" : "") + lines.map(l => l.map(csvCell).join(",")).join("\n")], {type:"text/csv"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "synthesis-matrix.csv"; document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
+    if(b.hasAttribute("data-copymx")){
+      copyText(`SYNTHESIS MATRIX${m.topic ? ": " + m.topic : ""}\n\n` + m.rows.filter(r => r.src.trim() || r.cells.some(c => c.trim())).map(r => `${r.src || "Untitled source"}\n${m.themes.map((t, j) => `  ${t || "Theme " + (j + 1)}: ${r.cells[j] || "-"}`).join("\n")}\n  My notes: ${r.notes || "-"}`).join("\n\n") + `\n\nWhere sources agree: ${m.agree || "-"}\nWhere sources disagree: ${m.disagree || "-"}\nGaps: ${m.gaps || "-"}\n`);
+    }
+  });
+  draw();
+  return box;
+}
+function buildLitReview(v){
+  v.innerHTML = viewHead(V("litreview"));
+  mount(v, slideViewer("litreview"));
+
+  const sy = card(actHead("sort", "Synthesise, don't summarise", "The most important idea in this section. A literature review isn't a list of summaries, one source after another. It's organised around ideas, and shows how sources agree, differ or build on each other.", "peach", scoreBadge("synth", SYNTH_Q.length)) +
+    `<div class="grid2 body"><div class="mini" style="background:var(--paper)"><b>Summary: source by source</b><p style="font-size:15px">${esc(LR_SUMMARY)}</p></div><div class="mini t-mint"><b>Synthesis: idea by idea</b><p style="font-size:15px">${esc(LR_SYNTHESIS)}</p></div></div>
+     <h3 style="margin-top:20px;font-size:16px">Summary or synthesis?</h3><div data-s></div>`);
+  slot(sy, "[data-s]", choiceSet("synth", SYNTH_Q.map(([q, a, why]) => ({q, opts:["Summary", "Synthesis"], right:a === "summary" ? 0 : 1, why, hint:"Is it organised around sources, or around an idea?"}))));
+
+  const tryIt = card(actHead("write", "Try it: turn a summary into synthesis", "Rewrite this summary as one sentence that leads with an idea and uses both sources as evidence. Then compare yours with the example.", "peach") +
+    `<div class="mini" style="background:var(--paper);margin-top:14px"><p style="font-size:15px">Jobin et al. (2019) reviewed 84 AI ethics guidelines. They found five common principles, including privacy. Carroll et al. (2020) wrote the CARE principles, which centre collective benefit and Indigenous authority over data.</p></div>
+     <textarea rows="3" style="margin-top:12px" data-lrtry aria-label="My synthesis sentence" placeholder="Start with the idea, for example: Approaches to AI governance differ…">${esc(S.text.lrtry || "")}</textarea>
+     <div data-trycheck aria-live="polite"></div>
+     <div class="chips" style="margin-top:10px" aria-label="Useful language for synthesis">${SYNTH_LANGUAGE.map(x => `<button class="chip" data-ins="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+     <div class="btns"><button class="ghost-btn" data-reveal>Show an example</button></div><div data-ex></div>`);
+  const trycheck = () => {
+    const t = S.text.lrtry || "", lo = norm(t), cites = (t.match(/\((?=[^)]*[A-Za-z])[^)]*\d{4}[^)]*\)|[A-Z][\w'-]+(?: et al\.)?(?: and [A-Z][\w'-]+)? \(\d{4}\)/g) || []).length;
+    if(words(t) < 8){ $("[data-trycheck]", tryIt).innerHTML = ""; return; }
+    const out = [];
+    out.push(cites >= 2 ? fb("ok", "Cites both sources.") : fb("no", "Cite both sources in your sentence."));
+    out.push(/^(jobin|carroll)/.test(lo) ? fb("no", "It starts with an author. Try starting with the idea instead.") : fb("ok", "Leads with an idea, not an author."));
+    out.push(/\b(while|whereas|in contrast|by contrast|however|differ|but|both|similarly|unlike)\b/.test(lo) ? fb("ok", "Shows how the sources relate.") : fb("no", "Show how they relate: while, in contrast, both, similarly…"));
+    $("[data-trycheck]", tryIt).innerHTML = out.join("");
+  };
+  trycheck();
+  tryIt.addEventListener("input", e => { if(e.target.hasAttribute("data-lrtry")){ S.text.lrtry = e.target.value; save(); trycheck(); } });
+  tryIt.addEventListener("click", e => {
+    const c = e.target.closest("[data-ins]");
+    if(c){ const ta = $("[data-lrtry]", tryIt), w = c.dataset.ins.replace(/…$/, " "); ta.setRangeText(w, ta.selectionStart, ta.selectionEnd, "end"); ta.focus(); S.text.lrtry = ta.value; save(); trycheck(); return; }
+    if(e.target.closest("[data-reveal]")) $("[data-ex]", tryIt).innerHTML = `<div class="mini t-mint" style="margin-top:12px"><b>One way to write it</b><p style="font-size:15px">While general AI ethics guidelines converge on principles such as privacy (Jobin et al., 2019), Indigenous data frameworks emphasise collective benefit and authority over data (Carroll et al., 2020).</p></div>`;
+  });
+
+  const fn = card(actHead("order", "Shape it like a funnel", "A common approach is to start broad and become more specific, like an upside-down triangle. Put the three layers in order, broadest first.", "peach") + `<div class="body" data-s></div>`);
+  slot(fn, "[data-s]", orderSet("funnel", LR_FUNNEL));
+
+  const ex = MATRIX_EXAMPLE;
+  const mxe = card(actHead("quiz", "Organise by theme with a synthesis matrix", "Group your sources by the themes that recur across them, not by author. A synthesis matrix lists your sources down the side and your themes across the top. Read down each column to see where sources agree, disagree and leave gaps.", "peach", scoreBadge("readcols", MATRIX_Q.length)) +
+    `<div class="mx-wrap body"><table class="mx mx-ex"><thead><tr><th scope="col">Source</th>${ex.themes.map(t => `<th scope="col">${esc(t)}</th>`).join("")}<th scope="col">My notes</th></tr></thead>
+      <tbody>${ex.rows.map(r => `<tr><th scope="row">${esc(r.src)}</th>${r.cells.map(c => `<td class="${/^Not covered/.test(c) ? "gap" : ""}">${esc(c)}</td>`).join("")}<td>${esc(r.notes)}</td></tr>`).join("")}</tbody></table></div>
+     <p class="note" style="margin-top:8px">Other ways to organise a review include by time period (chronological) or by research method (methodological), but themes suit most reviews.</p>
+     <div class="body" data-s></div>`);
+  slot(mxe, "[data-s]", choiceSet("readcols", MATRIX_Q.map(([q, opts, right, why]) => ({q, opts, right, why})), {long:true}));
+
+  const mx = card(actHead("tool", "Build your synthesis matrix", "Fill it in as you read. Add your themes across the top (add more as they emerge), and each source down the side. Note what each source says about each theme, in your own words.", "peach") + `<div class="body" data-mx-tool></div>`);
+  $("[data-mx-tool]", mx).appendChild(matrixTool());
+
+  const op = card(actHead("sort", "Analysis or just opinion?", "As well as presenting what the literature says, you need to interpret it. Analysis isn't just your opinion: it's your reasoning about the evidence, and it needs to be supported by the literature.", "peach", scoreBadge("opinion", OPINION_Q.length)) + `<div class="body" data-s></div>`);
+  slot(op, "[data-s]", choiceSet("opinion", OPINION_Q.map(([q, a, why]) => ({q, opts:["Analysis", "Just opinion"], right:a ? 0 : 1, why})), {long:true}));
+
+  const lab = card(actHead("label", "Label the parts of a literature review", "These examples come from a short literature review on generative AI in knowledge work, linked to the practice task. Label every sentence in each one.", "peach") +
+    `<div class="tabs" role="tablist">${Object.entries(LR_PARAS).map(([k, p], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${esc(p.label)}</button>`).join("")}</div><div data-panels></div>`);
+  Object.keys(LR_PARAS).forEach((k, i) => { const pnl = document.createElement("div"); pnl.dataset.panel = k; pnl.setAttribute("role", "tabpanel"); pnl.hidden = i > 0; pnl.appendChild(labeller(k, LR_PARAS)); $("[data-panels]", lab).appendChild(pnl); });
+  lab.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(!t) return; $$("[data-tab]", lab).forEach(b => b.setAttribute("aria-selected", b === t)); $$("[data-panel]", lab).forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab); });
+
+  const lang = card(`<div class="act-h"><div><h2>Useful language for synthesis</h2><p>Words that show how sources relate. There are more in the Sentence starter bank, under Combining sources.</p></div></div>
+    <div class="chips body">${SYNTH_LANGUAGE.map(x => `<span class="chip" style="cursor:default">${esc(x)}</span>`).join("")}</div>
+    <div class="btns"><button class="ghost-btn" data-go="starters">Open the Sentence starter bank</button></div>`);
+
+  const ck = card(actHead("check", "Check your literature review", "Use it when you have a draft. Your ticks are saved in this browser.", "peach") + `<div data-s></div>`);
+  slot(ck, "[data-s]", checklist("lrchecks", LR_CHECKS));
+
+  const refs = card(`<div class="act-h"><div><h2>References for the examples</h2><p>The sources used in the examples on this page, in APA 7.</p></div></div>
+    <ol class="reflist body">${LR_REFERENCES.map(r => `<li>${r.replace(/(https:\/\/\S+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</li>`).join("")}</ol>`);
+
+  mount(v, sy, tryIt, fn, mxe, mx, op, lab, lang, ck, refs, nextCard("starters", "Next: Sentence starters", "Starters for every part of your writing, including combining sources."));
 }
 
 /* ============================================================
@@ -2278,7 +2588,7 @@ function copyText(t){
 }
 
 /* ---------- Navigation ---------- */
-const BUILD = {start:buildStart, back:buildBack, decode:buildDecode, questions:buildQuestions, search:buildSearch, sources:buildSources, anatomy:buildAnatomy, starters:buildStarters, glossary:buildGlossary, task:buildTask};
+const BUILD = {start:buildStart, back:buildBack, decode:buildDecode, questions:buildQuestions, search:buildSearch, sources:buildSources, anatomy:buildAnatomy, litreview:buildLitReview, starters:buildStarters, glossary:buildGlossary, task:buildTask};
 function nav(){
   const step = id => (VIEWS.find(v => v.id === id) || {}).step;
   $("#nav").innerHTML = VIEWS.map((v, i) => `${v.id === "glossary" ? `<div class="nav-label">Keep handy</div>` : i === 1 ? `<div class="nav-label">The five steps</div>` : ""}<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span>${ACTS[v.id] ? `<i class="tick" aria-hidden="true">${ico("check", 3)}</i>` : ""}</button>`).join("");

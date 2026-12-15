@@ -244,7 +244,8 @@ window.PATCH_CONCEPTS = [
 
   {term: "Literature review", aka: ["lit review", "literature reviews", "reviewing the literature"],
    a: "A literature review brings together what research already says about a topic, evaluates it, and shows where the gaps are, so your own work builds on it.",
-   links: [{page: "academic", view: "search", label: "Search smarter"}, {page: "academic", view: "glossary", label: "Glossary"}]},
+   try: "Build a synthesis matrix: sources down the side, themes across the top. Read down each column to find where sources agree, disagree and leave gaps.",
+   links: [{page: "academic", view: "litreview", label: "Literature reviews"}, {page: "academic", view: "sources", label: "Finding sources"}]},
 
   {term: "Critical thinking", aka: ["thinking critically", "being critical", "critical analysis"],
    a: "Critical thinking means questioning ideas and evidence rather than accepting them: who says so, what's the evidence, what's missing, does it apply here, and so what? It doesn't mean being negative.",
