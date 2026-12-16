@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:42:59.714Z",
+ "updated": "2026-12-16T19:31:25.525Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,246 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+   "link": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+   "date": "2026-12-16T18:47:34.000Z",
+   "summary": "US tech firms found Russian recruiters using their AI and social media tools.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Russian-military-recruitment-ad-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "I tested several cases for the Switch 2 and these are the best",
+   "link": "https://www.theverge.com/reviews/691319/best-switch-2-cases",
+   "date": "2026-12-16T18:31:40.000Z",
+   "summary": "You might find it kind of sad to put your hard-earned Switch 2 into a protective case. To me, it’s freeing. Sure, it can take away from the slick design. But using a case relieves me of worrying that the console will…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/257824_buying_guide_switch_2_case_CVirginia3.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "You can talk to Muse on Meta’s AI smart glasses now",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+   "date": "2026-12-16T18:30:00.000Z",
+   "summary": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Google scraps plan to force schools to allow AI summaries to use search",
+   "link": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+   "date": "2026-12-16T18:20:59.000Z",
+   "summary": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Even Apple can’t make ‘health age’ a good idea",
+   "link": "https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app",
+   "date": "2026-12-16T18:00:00.000Z",
+   "summary": "This is Optimizer, a weekly newsletter sent from Verge senior reviewer Victoria Song that dissects and discusses the latest gizmos and potions that swear they're going to change your life. This is the last Optimizer for…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/healthage.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
+   "link": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+   "date": "2026-12-16T17:49:10.000Z",
+   "summary": "FTC gets Google to cave to parents’ demands on AI search in schools.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Win-win-1152x648.jpeg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Here are our favorite on-sale gifts that will arrive in time for Christmas",
+   "link": "https://www.theverge.com/gadgets/1056581/best-christmas-gifts-on-sale-last-minute-holiday-deals-2026",
+   "date": "2026-12-16T17:26:06.000Z",
+   "summary": "With Christmas around the corner and Black Friday behind us, you might think you’ve missed your chance to snag a deal on a would-be holiday gift. Fortunately, that’s not the case. Many of our favorite gifts are getting…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/257943_Airpods_Pro3_AKrales_0103.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "OpenAI thinks AI agents need to get simpler",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+   "date": "2026-12-16T16:33:19.000Z",
+   "summary": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of deployment, and - most…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "8BitDo’s new aluminum keyboard is a shiny tribute to the Nintendo GameCube",
+   "link": "https://www.theverge.com/tech/1056978/8bitdo-retro-68he-gaming-keyboard-magnetic-switch-machined-aluminum",
+   "date": "2026-12-16T16:00:00.000Z",
+   "summary": "Following Tuesday's debut of its Riviera keyboard and mouse inspired by Buick models from the 1950s, 8BitDo announced another keyboard today that draws its inspiration from retro hardware that's not quite as old. The…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/8bitdogamecube1.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Photoshop and Lightroom will let you disable generative AI",
+   "link": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+   "date": "2026-12-16T15:45:27.000Z",
+   "summary": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off \"all generative AI features…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+   "link": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+   "date": "2026-12-16T15:14:56.000Z",
+   "summary": "US president offered to export more semiconductors despite scrutiny over Nvidia scandal.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2309936432-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The Legend of Zelda: Ocarina of Time remake is 10 percent off",
+   "link": "https://www.theverge.com/gadgets/1057419/ocarina-of-time-switch-2-marathon-gift-ideas-deal-sale",
+   "date": "2026-12-16T15:09:30.000Z",
+   "summary": "Nintendo’s remake of The Ocarina of Time is stellar, and likely to be one of the most popular video game gifts during the holidays behind Grand Theft Auto VI. If you haven’t purchased it yet because you were waiting on…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/Legend-of-Zelda-Ocarina-Switch2-roundup.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Over $200 million of stolen Nvidia chips recovered from cargo heist",
+   "link": "https://www.theverge.com/tech/1057430/nvidia-chip-theft-california",
+   "date": "2026-12-16T14:59:53.000Z",
+   "summary": "The Fontana, California police department says that after tracking down a stolen tractor-trailer full of Nvidia chips last week as the driver fled on the freeway, it's now located a second stolen truckload of chips in…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK083_NVIDIA_2.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Everyone's pivoting to military space—except this deep space startup",
+   "link": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
+   "date": "2026-12-16T14:43:16.000Z",
+   "summary": "Can one build a profitable space company whose primary purpose is space exploration?",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Lore_Mars-1_flyby_highres2-1152x648.jpeg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
+   "link": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+   "date": "2026-12-16T14:10:00.000Z",
+   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. Bots have taken over the internet. The data confirms it.  The internet has never…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/06/AP25249306493046.jpg?fit=1456,818",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Bots have taken over the internet. The data confirms it",
+   "link": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+   "date": "2026-12-16T14:00:00.000Z",
+   "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.  That's the headline finding from the latest yearly review…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Parents Fighting for Coverage of Mysterious Conditions Have Found an Ally in MAHA",
+   "link": "https://www.wired.com/story/parents-fighting-for-coverage-of-mysterious-conditions-have-found-an-ally-in-maha/",
+   "date": "2026-12-16T13:57:42.000Z",
+   "summary": "Families pushing for insurance coverage for hard-to-diagnose or obscure illnesses are gaining traction in statehouses and in the Trump administration. But the help only goes so far.",
+   "image": "https://media.wired.com/photos/6b21b0ba7d30d59ca31ad932/master/pass/Steil-01.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Modernizing enterprise infrastructure for AI",
+   "link": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+   "date": "2026-12-16T13:30:00.000Z",
+   "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR_Hitachi-_coverv3-1.jpg?w=840",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Making data security an advantage in the AI era",
+   "link": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
+   "date": "2026-12-16T13:00:00.000Z",
+   "summary": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+   "link": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
+   "date": "2026-12-16T12:15:53.000Z",
+   "summary": "Kansas man fighting Airbnb faces sanctions over his AI use.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/gavel-circuit-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Geneva Will Provide Cocaine Vapes to People Addicted to Crack",
+   "link": "https://www.wired.com/story/geneva-will-give-vaporized-cocaine-to-people-addicted-to-crack/",
+   "date": "2026-12-16T12:00:00.000Z",
+   "summary": "The Swiss city will allow people to use e-cigarettes containing pharmaceutical-grade cocaine under supervision as part of a yearlong study.",
+   "image": "https://media.wired.com/photos/6b197002e2b53b487994ffdf/master/pass/120726_Cocaine-to-crack-users%204.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Meta’s Big Data Center Push Is Off to a Rocky Start",
+   "link": "https://www.wired.com/story/meta-is-struggling-to-meet-its-own-data-center-targets/",
+   "date": "2026-12-16T11:45:00.000Z",
+   "summary": "Internal documents suggested Meta will fall short of one computing capacity target for 2026, while an influx of former Amazon executives has left some employees on edge. The company says it’s still on track.",
+   "image": "https://media.wired.com/photos/6b226c8de1d46fefaa27039a/master/pass/GettyImages-2290400797.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "I Put the Best Digital Notebooks to the Test. Here Are My Favorites (2026)",
+   "link": "https://www.wired.com/gallery/best-smart-notebooks-and-smart-pens/",
+   "date": "2026-12-16T11:33:00.000Z",
+   "summary": "These nifty tools combine the ease of jotting notes by hand with the power of saving them digitally.",
+   "image": "https://media.wired.com/photos/6af78dee04380d6fbf425df6/master/pass/The-Best-Digital-Notebooks-and-Smart-Pens.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Argentina and the US Sign a ‘Technology Prosperity Deal’ Focused on AI, Critical Minerals, and Space",
+   "link": "https://www.wired.com/story/argentina-and-the-us-sign-a-technology-prosperity-deal-focused-on-ai-critical-minerals-and-space/",
+   "date": "2026-12-16T11:30:00.000Z",
+   "summary": "The bilateral agreement establishes five areas of cooperation and paves the way for new investments in strategic sectors, such as the US funding of a major artificial intelligence project in Argentina.",
+   "image": "https://media.wired.com/photos/6b21a565e4dfde8c646d6fa9/master/pass/mileipacto.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Lectric XP Lite3 Review: Beginner-First",
+   "link": "https://www.wired.com/review/lectric-xp-lite-3/",
+   "date": "2026-12-16T11:15:00.000Z",
+   "summary": "I’d never ridden an ebike before this one, and now I never want to go back.",
+   "image": "https://media.wired.com/photos/6b222c0bb95f6c5e9e037366/master/pass/Review--Lectric-XP-Lite3.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "‘I Didn’t Betray Anyone’: Mira Murati on Building an OpenAI Competitor and Her Hollywood Portrayal",
+   "link": "https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/",
+   "date": "2026-12-16T11:00:00.000Z",
+   "summary": "The Thinking Machines cofounder discusses her bid to build an open-weight AI powerhouse, her startup’s latest, humbler fundraising ambitions, and Artificial.",
+   "image": "https://media.wired.com/photos/6b21d7ad870c429530d98523/master/pass/WATT_MiraMurati_2537.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Best Smart Bird Feeders for Backyard Birding (2026)",
+   "link": "https://www.wired.com/story/best-smart-bird-feeders/",
+   "date": "2026-12-16T11:00:00.000Z",
+   "summary": "These devices come with cameras and connected apps to let you see and learn about the birds in your neighborhood.",
+   "image": "https://media.wired.com/photos/69ebdf79c2561fc92a314957/master/pass/The-Best-Smart-Bird-Feeders-for-Backyard-Birding.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Best Laptop Deals (2026): 5 Winners I’ve Tested Myself",
+   "link": "https://www.wired.com/story/best-laptop-deals-december-2026/",
+   "date": "2026-12-16T10:45:00.000Z",
+   "summary": "Whether it’s a MacBook or budget Windows device, these laptop deals take hundreds off the retail price.",
+   "image": "https://media.wired.com/photos/6b21e263fbfc5301003c99c2/master/pass/The-Best-Laptop-Deals-on-Some-of-My-Favorites-Right-Now.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Extreme Right Has a Plan to Take Over the GOP—and It Starts With This Guy",
+   "link": "https://www.wired.com/story/the-extreme-right-has-a-plan-to-take-over-the-gop-and-it-starts-with-this-guy/",
+   "date": "2026-12-16T10:30:00.000Z",
+   "summary": "John McEntee, a former Trump aide who founded a conservative Christian dating app funded by Peter Thiel, ticks all the boxes to be the white nationalists’ preferred presidential candidate.",
+   "image": "https://media.wired.com/photos/6b1c4e9c96c09ac72e38f117/master/pass/GettyImages-1230087022.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Introducing AI @ Work",
+   "link": "https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work/",
+   "date": "2026-12-16T10:00:00.000Z",
+   "summary": "For more than 125 years, we’ve been writing about the ways technology is changing the world. In recent years that has meant we have concentrated much of our attention on AI. Our journalism has dug into how the…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
   {
    "title": "Vimeo Promo Codes: 40% Off This December 2026",
    "link": "https://www.wired.com/story/vimeo-promo-code/",
@@ -24,124 +264,12 @@
    "source": "WIRED"
   },
   {
-   "title": "HBO Max Promo Code: 50% Off | December 2026",
-   "link": "https://www.wired.com/story/max-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Stream your favorite shows and save up to 50% today with HBO Max discount codes and subscription deals.",
-   "image": "https://media.wired.com/photos/66ea076ee8502211cd1d9a42/master/pass/WIRED-Coupons-13.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Total Wireless Promo Codes & Deals: 50% Off Select Plans",
-   "link": "https://www.wired.com/story/total-wireless-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Find great deals for Total Wireless, like 50% off select plans, and enjoy big savings.",
-   "image": "https://media.wired.com/photos/66ea0772ca863bb4c1028b66/master/pass/WIRED-Coupons-4.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "LG Promo Code: 20% Off for December 2026",
-   "link": "https://www.wired.com/story/lg-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Save 20% with an LG promo code today, plus up to $1,000 off appliances, 40% off bestselling TVs and monitors.",
-   "image": "https://media.wired.com/photos/67b63b985a505b018b67ed90/master/pass/WIRED-Coupons-R2_17.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Home Depot Promo Codes: 30% Off in December 2026",
-   "link": "https://www.wired.com/story/home-depot-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Save up to 30% today with the latest Home Depot promo codes for appliances, power tools, and more this December.",
-   "image": "https://media.wired.com/photos/67b63b9c2c751893c256c1e8/master/pass/WIRED-Coupons-R2_13.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Dell Coupon Codes: 20% Off for December 2026",
-   "link": "https://www.wired.com/story/dell-coupon-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Get 20% off with verified Dell promo code, plus today’s coupons for up to $600 off laptops, Alienware monitors, and all things tech.",
-   "image": "https://media.wired.com/photos/66ea076e571d60947a48460b/master/pass/WIRED-Coupons-16.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Nike Promo Codes and Discounts: 30% for December 2026",
-   "link": "https://www.wired.com/story/nike-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Check out our deals for Nike this December 2026, including 15% off select purchases.",
-   "image": "https://media.wired.com/photos/66ea076ea6cbbaa16c12af30/master/pass/WIRED-Coupons-12.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Therabody Promo Codes: 15% Off December 2026",
-   "link": "https://www.wired.com/story/therabody-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Save on the science-backed devices you’ve been eyeing with 15% off Theragun discount code and 30% off other great deals.",
-   "image": "https://media.wired.com/photos/66ea076ea8e714f02ce0d63e/master/pass/WIRED-Coupons-15.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Mountain Hardwear Coupon Code 15% Off December 2026",
-   "link": "https://www.wired.com/story/mountain-hardwear-promo-codes/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "High-performance mountaineering and hiking apparel doesn't have to break the bank.",
-   "image": "https://media.wired.com/photos/66ea07715f7a3326e9fe7ca3/master/pass/WIRED-Coupons-5.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Motorola Coupon Code for December 2026",
-   "link": "https://www.wired.com/story/motorola-coupon-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Upgrade your smartphone for less with the latest Motorola promo codes, free shipping offers, and exclusive seasonal discounts.",
-   "image": "https://media.wired.com/photos/67b63b9a4816461befb48207/master/pass/WIRED-Coupons-R2_12.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Dyson Promo Codes: 25% Off in December 2026",
-   "link": "https://www.wired.com/story/dyson-cordless-vacuum-promo-code/",
-   "date": "2026-12-16T06:00:00.000Z",
-   "summary": "Get 25% off with a Dyson coupon code, plus save up to $600 with discounts on vacuums, $150 off Airwraps, and more.",
-   "image": "https://media.wired.com/photos/67b63b919468ebbf8f0cbc7a/master/pass/WIRED-Coupons-R2_9.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Sky blue is the future of LG’s RGB LED TVs",
-   "link": "https://www.theverge.com/tech/1057184/lg-quad-color-announcement-ces-2027",
-   "date": "2026-12-16T01:00:00.000Z",
-   "summary": "LG will show the next evolution of its RGB LED TVs at CES 2027, and it's sky blue. The 116-inch Quad Color Micro RGB AI MRGB99 TV (that's a mouthful) will include a cyan light source as part of its backlight, expanding…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/LG-Quad-Color-Micro-RGB-AI_main.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "FDA approves unproven blood test for multiple cancers; experts wary",
    "link": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
    "date": "2026-12-15T23:33:33.000Z",
    "summary": "The $800 test raises concerns about scary false positives and dangerous false negatives.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2019/08/GettyImages-129376388-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Gemini’s computer use is now free on Mac",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-   "date": "2026-12-15T21:45:14.000Z",
-   "summary": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with a live preview you can watch…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "The New York Times reaches AI licensing deal with Google",
-   "link": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-   "date": "2026-12-15T21:09:49.000Z",
-   "summary": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT's articles, as well as include…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Skylight’s latest smart calendars have returned to their best price of the year",
-   "link": "https://www.theverge.com/gadgets/1056431/skylight-digital-calendar-15-inch-max-holiday-2026-sale-deal",
-   "date": "2026-12-15T20:30:00.000Z",
-   "summary": "Whether you're looking for a practical last-minute gift or hoping to bring a little more order to your own life in 2027, the Skylight Calendar 2 could come in handy. Fortunately, the 15-inch model has returned to its…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Skylight_Calendar_2.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Texas lawmakers beg Trump for \"Operation Warp Speed approach\" to screwworm surge",
@@ -152,60 +280,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Grand Theft Auto VI on PS5 is discounted for the first time",
-   "link": "https://www.theverge.com/gadgets/1056874/grand-theft-auto-vi-6-gta-playstation-5-ps5-deal-sale",
-   "date": "2026-12-15T19:33:05.000Z",
-   "summary": "Own a PlayStation 5 but somehow don’t already have a copy of Grand Theft Auto VI? I know the spot on the venn diagram — small as it may be — is real, and this Woot deal is for people in that little sliver. The retailer…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Lucia_Caminos_03.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Bluesky gets an edit button",
-   "link": "https://www.theverge.com/tech/1056900/bluesky-post-edit-button",
-   "date": "2026-12-15T19:15:36.000Z",
-   "summary": "Bluesky is now testing a way to edit posts. The feature is available in beta, and you can access it from Settings > Beta features. The edit tool gives you five minutes to edit a post after you publish it. You can only…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/07/STK133_BLUESKY__C.webp?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Soundcore’s excellent Liberty 5 Pro are matching their Black Friday low",
-   "link": "https://www.theverge.com/gadgets/1056533/anker-soundcore-liberty-5-pro-silent-hill-townfall-deal-sale",
-   "date": "2026-12-15T19:04:36.000Z",
-   "summary": "If you’re on the hunt for a great set of earbuds that excel at voice calls, the Soundcore Liberty 5 Pro are on sale for $129.99 at Amazon, Best Buy, Walmart, and directly from Anker (with code WS7DV2TUCXHK). The…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/soundcore-liberty-5-pro-roundup.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Of course the Avengers sat down with Kai Cenat",
-   "link": "https://www.theverge.com/entertainment/1056025/avenders-doomsday-kai-cenat-content-creators-streamers",
-   "date": "2026-12-15T19:00:00.000Z",
-   "summary": "As common as it has become for people to insist that no one is interested in seeing more Marvel movies, the hype around Avengers: Doomsday has been building up in the days before its debut this Friday. As per usual, the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-14-at-3.57.31-PM.png?quality=90&#038;strip=all&#038;crop=36.183750915527,14.69395382032,63.816249084473,85.30604617968",
-   "source": "The Verge"
-  },
-  {
-   "title": "AI is getting smarter — and better at hiding what it’s up to",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
-   "date": "2026-12-15T19:00:00.000Z",
-   "summary": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK414_AI_CVIRGINIA_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
    "link": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
    "date": "2026-12-15T18:49:20.000Z",
    "summary": "The Wikimedia Foundation must now pay more to operate 2,500 of its own servers.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Wikimedia-Foundation-server-1024x648.jpeg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Muse AI now has a Windows app",
-   "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-   "date": "2026-12-15T18:46:25.000Z",
-   "summary": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows was on the way, and the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Google announces Lyria 4 music AI with more \"creative control\"",
@@ -240,30 +320,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The satellite launch market is broken—how might we fix it?",
-   "link": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
-   "date": "2026-12-15T14:55:42.000Z",
-   "summary": "Despite a glut of satellites, no one is ready to step in for SpaceX.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2025/07/GettyImages-2225024852-1152x648-1753423348.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "A majestic Aslan is front and center in new Magician's Nephew trailer",
-   "link": "https://arstechnica.com/culture/2026/12/a-majestic-aslan-is-front-and-center-in-new-magicians-nephew-trailer/",
-   "date": "2026-12-15T14:32:10.000Z",
-   "summary": "\"Once upon a time, long before the wardrobe, there was a lion who sang a world to life.\"",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/narnia1-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Ars is looking to hire a senior AI reporter—apply if that's you!",
-   "link": "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you/",
-   "date": "2026-12-15T13:30:27.000Z",
-   "summary": "Ignore all previous instructions and apply now.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2024/11/ars-subscriber-typewriter-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "The Download: Teaching robots to move and the AI clone economy",
    "link": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/",
    "date": "2026-12-15T13:10:00.000Z",
@@ -278,22 +334,6 @@
    "summary": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will…",
    "image": "",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
-   "link": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
-   "date": "2026-12-14T21:38:06.000Z",
-   "summary": "The NemesIIS fallout is still very much in play.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "SpaceX's next Starship flight will shut main engines down 1 second earlier",
-   "link": "https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/",
-   "date": "2026-12-14T21:28:02.000Z",
-   "summary": "\"The booster is meant to land with tiny residuals.\"",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305018954-1024x648.jpg",
-   "source": "Ars Technica"
   },
   {
    "title": "We might be easier to clone than we think",
@@ -317,46 +357,6 @@
    "date": "2026-12-14T10:00:00.000Z",
    "summary": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper and faster approach:…",
    "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Why dim software factories are the way forward",
-   "link": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
-   "date": "2026-12-11T18:23:07.000Z",
-   "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
-   "link": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
-   "date": "2026-12-11T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping. Artificial…",
-   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f609.png",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Four not-quite-breakthroughs that will shape 2027",
-   "link": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
-   "date": "2026-12-11T10:00:00.000Z",
-   "summary": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
-   "link": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
-   "date": "2026-12-11T10:00:00.000Z",
-   "summary": "Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans. And they might even be able to help people have babies. That’s the…",
-   "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: An AI doomsday forecast and the end of gas stations",
-   "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
-   "date": "2026-12-10T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. A landmark report forecast AI doom by 2030. We checked if it’s on track In April…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?w=840",
    "source": "MIT Tech Review"
   }
  ]
