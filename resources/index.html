@@ -496,6 +496,13 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
   html.menu-lock,html.menu-lock body{overflow:hidden}
   html{scroll-padding-top:84px}   /* in-page links land below the top bar */
 }
+/* Cultural focus label and filter */
+.pill.culture{background:#FDE3CF;color:#7A3A12}
+.chip.chip-culture{border-color:#E9B48C}
+.chip.chip-culture[aria-pressed="true"]{background:#7A3A12;border-color:#7A3A12;color:#fff}
+.lms-card{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;background:var(--blue-soft,#EDF3FD)}
+.lms-card h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.lms-card p{font-size:14.5px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -535,6 +542,12 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
 
       <h2 class="section-title" style="margin-top:22px"><span>Featured and new</span></h2>
       <div class="featured" id="featured"></div>
+      <section id="cultureSec" hidden>
+        <h2 class="section-title" style="margin-top:22px"><span>Cultural focus</span></h2>
+        <p class="note" style="margin:-4px 0 12px">Resources on te ao Māori, Te Tiriti, Indigenous and Pacific perspectives, and diversity. Look for the Cultural focus label, or choose Cultural focus in any list's filters.</p>
+        <div class="featured" id="culture"></div>
+      </section>
+      <div class="card lms-card"><div><h2>Your course materials are in the LMS</h2><p>Course content, readings, session recordings, assessment briefs and due dates all live in the LMS, under each course. The resources here sit alongside them.</p></div><a class="solid-btn" id="lmsBtn" target="_blank" rel="noopener" hidden>Open the LMS</a></div>
 
       <div class="aim" style="margin-top:22px">
         <div class="card"><h2>A growing collection</h2><p>This collection will grow as new tools emerge and as we learn more about what Master of Technological Futures learners find useful.</p></div>
@@ -662,7 +675,8 @@ const SETTINGS = {
      area:     which area it belongs to: "start", "academic", "research",
                "methods", "making" or "portfolio" (see GUIDE_AREAS below)
      topic:    a short topic name within the area, e.g. "Referencing".
-               New topics appear as filters automatically
+               Use one of the topics in GUIDE_AREAS below. culture: true
+               marks a resource with a cultural focus
      type:     "video", "collection" (a Drive folder) or "guide" (a document,
                slides or web page)
      url:      Google Drive file or folder, YouTube or any web link
@@ -672,31 +686,45 @@ const SETTINGS = {
      image:    optional picture for the card (16:9 works best). Videos from
                YouTube and Google Drive get one automatically
    ============================================================ */
-/* GUIDE AREAS: the sections of Guides and tutorials, in order.
-   planned: topics you intend to add. While an area has no guides, they
-   show as "coming soon" so students can see what's on the way. You can
-   leave them in once guides arrive; topics with guides are hidden from
-   the coming-soon list automatically. */
+/* CATEGORIES (GUIDE AREAS): the sections of Guides and tutorials, in order.
+   The same categories and topics are used across the whole page.
+   topics: the topics in this category. Give every resource one of them.
+   An area with no guides doesn't show. Nothing is shown as "coming soon". */
 const GUIDE_AREAS = [
   {id:"start", title:"Getting started", tone:"mint", ico:"home",
-   desc:"Find your feet in the MTF: the tools, platforms and routines you'll use, starting with the LMS.",
-   planned:["Using the LMS", "Slack basics", "Your academyEX Google account", "Studying online"]},
+   desc:"Find your feet in the MTF: the LMS, Slack and the values the programme is built on.",
+   topics:["Getting started", "Values"]},
   {id:"academic", title:"Academic skills", tone:"butter", ico:"doc",
    desc:"Reading, writing and thinking at postgraduate level.",
-   planned:["Academic literacy", "Academic writing", "Critical reading and note-taking", "Referencing and citation (APA)", "Using AI responsibly in your work"]},
+   topics:["Academic literacy", "Referencing"]},
   {id:"research", title:"Research and inquiry", tone:"sky", ico:"search",
    desc:"Plan, carry out and write up research, from your first question to your final project.",
-   planned:["Writing research questions", "Finding and evaluating sources", "Literature reviews", "Research methods", "Research ethics", "Analysing data"]},
+   topics:["Research questions", "Finding sources", "Literature reviews", "Research methods", "Research ethics"]},
   {id:"methods", title:"Futures and design methods", tone:"lilac", ico:"spark",
    desc:"Ways of thinking and working that run through the programme.",
-   planned:["Design thinking", "Futures thinking", "Systems thinking", "Prototyping", "Co-design"]},
+   topics:["Futures thinking", "Systems thinking", "Design thinking", "Prototyping", "Co-design"]},
   {id:"making", title:"Making with technology", tone:"peach", ico:"tools",
    desc:"Hands-on guides to creating with AI, video, 3D, code and more.",
-   planned:["AI", "Video", "3D and XR", "Coding"]},
+   topics:["AI", "Video", "3D and XR", "Coding"]},
   {id:"portfolio", title:"Portfolios and presenting", tone:"blue", ico:"folder",
    desc:"Show your work and your thinking: portfolios, pitches, presentations and reflection.",
-   planned:["Portfolios", "Presenting and pitching", "Reflective practice"]}
+   topics:["Portfolios", "Pitching and presenting", "Reflective practice"]}
 ];
+// Every resource (guides, external resources, Made by students) uses one of
+// the topics above, so the filters match across the page.
+// culture: true marks a resource with a cultural focus (te ao Māori, Te
+// Tiriti, Indigenous and Pacific perspectives, diversity). It gets a
+// "Cultural focus" label and appears under Cultural focus on the home page.
+
+// Links into the LMS. Paste the addresses here and the matching buttons and
+// guides appear. Leave "" until you have them.
+const LMS_LINKS = {
+  home: "",          // the LMS home page
+  orientation: "",   // the LMS's own "getting started" or help page
+  library: ""        // academyEX library or databases, if there is one
+};
+const COMMUNITY_PAGE = "https://dvexperiments.github.io/PlayLab-Pages/community/";
+const ABOUT_PAGE = "https://sites.google.com/academyex.com/futures-playlab/about";
 
 // The interactive Academic literacy page (academic-literacy/ in this repo).
 // If you embed it in its own Google Sites page, you can paste that page's address here instead.
@@ -707,23 +735,25 @@ const FUTURES_METHODS = "https://dvexperiments.github.io/PlayLab-Pages/futures-m
 const PORTFOLIOS_PRESENTING = "https://dvexperiments.github.io/PlayLab-Pages/portfolios-presenting/";
 
 const GUIDES = [
+  {title:"Using the LMS", summary:"How to find your courses, weekly content, assessment briefs and submission in the LMS: the official home of your course materials.", area:"start", topic:"Getting started", type:"guide", url:LMS_LINKS.orientation, length:"", added:"2026-12-17"},
+  {title:"Getting set up in Slack", summary:"Install Slack, set up your profile, find your course channels and choose your notifications, step by step. On the Community page.", area:"start", topic:"Getting started", type:"guide", url:COMMUNITY_PAGE + "#commons", length:"", added:"2026-12-17"},
+  {title:"Te Ara Kōtihi: our values", summary:"The academyEX values framework the MTF is grounded in: the tohu, and the four values of Rangatiratanga, Manaaki, Ako and Pono. On the About page.", area:"start", topic:"Values", culture:true, type:"guide", url:ABOUT_PAGE, length:"", added:"2026-12-17"},
   {title:"Academic literacy: start here", summary:"Interactive activities on what master's-level writing expects, decoding a task, writing research questions, finding sources, literature reviews and building each paragraph, with a practice task.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#start", image:"../academic-literacy/images/covers/start.jpg", length:"", added:"2026-12-10", featured:true},
   {title:"Back to study", summary:"How academic writing differs from writing at work, what critical thinking means and how to use GenAI in your study. Sort, rank and quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#back", image:"../academic-literacy/images/covers/back.jpg", length:"", added:"2026-12-10"},
   {title:"Decode a task", summary:"Highlight what a task asks you to do, learn the instruction words and sum it up in your own words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#decode", image:"../academic-literacy/images/covers/decode.jpg", length:"", added:"2026-12-10"},
-  {title:"Writing research questions", summary:"Narrow a broad interest into a clear, answerable question with PICO or SPIDER, test it with FINER and the \"so what?\" test, and build your own step by step.", area:"research", topic:"Writing research questions", type:"guide", url:ACADEMIC_LITERACY + "#questions", image:"../academic-literacy/images/covers/questions.jpg", length:"", added:"2026-12-16"},
-  {title:"Search smarter", summary:"Build Google Scholar searches from your task, keep a search log and check your sources are good.", area:"research", topic:"Finding and evaluating sources", type:"guide", url:ACADEMIC_LITERACY + "#search", image:"../academic-literacy/images/covers/search.jpg", length:"", added:"2026-12-10"},
-  {title:"Finding sources", summary:"Where to look (including Aotearoa sources), how to follow a trail of citations, get full text for free, spot red flags and organise sources with Zotero.", area:"research", topic:"Finding and evaluating sources", type:"guide", url:ACADEMIC_LITERACY + "#sources", image:"../academic-literacy/images/covers/sources.jpg", length:"", added:"2026-12-16"},
+  {title:"Writing research questions", summary:"Narrow a broad interest into a clear, answerable question with PICO or SPIDER, test it with FINER and the \"so what?\" test, and build your own step by step.", area:"research", topic:"Research questions", type:"guide", url:ACADEMIC_LITERACY + "#questions", image:"../academic-literacy/images/covers/questions.jpg", length:"", added:"2026-12-16"},
+  {title:"Search smarter", summary:"Build Google Scholar searches from your task, keep a search log and check your sources are good.", area:"research", topic:"Finding sources", type:"guide", url:ACADEMIC_LITERACY + "#search", image:"../academic-literacy/images/covers/search.jpg", length:"", added:"2026-12-10"},
+  {title:"Finding sources", summary:"Where to look (including Aotearoa sources), how to follow a trail of citations, get full text for free, spot red flags and organise sources with Zotero.", area:"research", topic:"Finding sources", culture:true, type:"guide", url:ACADEMIC_LITERACY + "#sources", image:"../academic-literacy/images/covers/sources.jpg", length:"", added:"2026-12-16"},
   {title:"Anatomy of academic writing", summary:"Label the parts of an introduction, body paragraph and conclusion, practise the critical move and cite in APA 7.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#anatomy", image:"../academic-literacy/images/covers/anatomy.jpg", length:"", added:"2026-12-10"},
   {title:"Writing a literature review", summary:"Synthesise rather than summarise, shape your review like a funnel, organise by theme with an interactive synthesis matrix, and label example paragraphs.", area:"research", topic:"Literature reviews", type:"guide", url:ACADEMIC_LITERACY + "#litreview", image:"../academic-literacy/images/covers/litreview.jpg", length:"", added:"2026-12-16"},
   {title:"Sentence starter bank", summary:"Starters for every part of your writing, with a scratchpad to draft in, plus hedging and linking words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#starters", image:"../academic-literacy/images/covers/starters.jpg", length:"", added:"2026-12-10"},
   {title:"Glossary of academic terms", summary:"Plain-language meanings for words you'll meet in readings and feedback, with a test-yourself quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#glossary", image:"../academic-literacy/images/covers/glossary.jpg", length:"", added:"2026-12-10"},
   {title:"Practice task", summary:"A practice essay on generative AI in your sector, with a draft checklist and a Draft X-ray that checks your structure.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#task", image:"../academic-literacy/images/covers/task.jpg", length:"", added:"2026-12-10"},
-  {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes.", area:"making", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", image:"images/making-with-ai.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", area:"methods", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", image:"images/design-thinking.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"Google Sites", summary:"Build a portfolio with Google Sites, step by step.", area:"portfolio", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", image:"images/google-sites.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"Prototyping", summary:"Learn how to turn an idea into something you can test.", area:"methods", topic:"Prototyping", type:"video", url:"", image:"images/prototyping.jpg", length:"", added:"", featured:false},
+  {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes. Sign in with your academyEX Google account to watch.", area:"making", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", image:"images/making-with-ai.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects. Sign in with your academyEX Google account to watch.", area:"methods", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", image:"images/design-thinking.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"Building a portfolio in Google Sites", summary:"Video walkthroughs for building your Digital Portfolio with Google Sites, step by step. Sign in with your academyEX Google account to watch.", area:"portfolio", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", image:"images/google-sites.jpg", length:"", added:"2026-11-25", featured:true},
   {title:"Portfolios and presenting: start here", summary:"Interactive guides to pitching your project idea, reflective practice and curating your portfolio, with slides, guides and worksheets for each.", area:"portfolio", topic:"Portfolios", type:"guide", url:PORTFOLIOS_PRESENTING + "#start", image:"../portfolios-presenting/images/covers/start.jpg", length:"", added:"2026-12-17", featured:true},
-  {title:"Pitching your project idea", summary:"A simple pitch structure, what makes an idea stick, slides that help rather than compete, a pitch planner with timing, and how to get feedback you can use.", area:"portfolio", topic:"Presenting and pitching", type:"guide", url:PORTFOLIOS_PRESENTING + "#pitching", image:"../portfolios-presenting/images/covers/pitching.jpg", length:"", added:"2026-12-17"},
+  {title:"Pitching your project idea", summary:"A simple pitch structure, what makes an idea stick, slides that help rather than compete, a pitch planner with timing, and how to get feedback you can use.", area:"portfolio", topic:"Pitching and presenting", type:"guide", url:PORTFOLIOS_PRESENTING + "#pitching", image:"../portfolios-presenting/images/covers/pitching.jpg", length:"", added:"2026-12-17"},
   {title:"Reflective practice", summary:"What? So what? Now what?, Gibbs' reflective cycle and the levels of reflection, with a space to write your own reflection.", area:"portfolio", topic:"Reflective practice", type:"guide", url:PORTFOLIOS_PRESENTING + "#reflection", image:"../portfolios-presenting/images/covers/reflection.jpg", length:"", added:"2026-12-17"},
   {title:"Curating your portfolio", summary:"Show your process, choose what to keep, caption each piece, and make your portfolio accessible, with permission and credit checks.", area:"portfolio", topic:"Portfolios", type:"guide", url:PORTFOLIOS_PRESENTING + "#portfolio", image:"../portfolios-presenting/images/covers/portfolio.jpg", length:"", added:"2026-12-17"},
   {title:"Futures and design methods: start here", summary:"Interactive guides to futures thinking, horizon scanning, systems thinking, scenarios, Three Horizons, backcasting and co-design, with tools to use on your own topic.", area:"methods", topic:"Futures thinking", type:"guide", url:FUTURES_METHODS + "#start", image:"../futures-methods/images/covers/start.jpg", length:"", added:"2026-12-16", featured:true},
@@ -986,15 +1016,16 @@ const PROMPT_DECK = {title:"AI prompting glossary", folder:"images/prompting/sli
    new tab. Same fields as guides, plus source (e.g. "TED").
    ============================================================ */
 const EXTERNAL = [
-  {title:"How AI is reshaping human skills and thinking", source:"American Psychological Association", summary:"Heavy reliance on generative AI may erode critical thinking and job skills, but deliberate, structured use can preserve them.", topic:"AI", url:"https://www.apa.org/monitor/2026/07-08/ai-job-skills-thinking", image:"images/ext-ai-skills.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"How AI unleashed (not replaced) my creativity", source:"TED", summary:"Visual artist Kelly A. Boesch on using AI to make dreamlike images and music, and whether the work counts as art.", topic:"AI", url:"https://www.ted.com/talks/kelly_a_boesch_how_ai_unleashed_not_replaced_my_creativity", image:"images/ext-ai-creativity.jpg", length:"7 min", added:"2026-11-25"},
-  {title:"Design thinking: a creative's approach to life, work and race", source:"TED", summary:"Graphic designer Cathy Solarana applies design thinking to race and diversity, showing how it can drive social innovation beyond the workplace.", topic:"Design thinking", url:"https://www.ted.com/talks/cathy_solarana_design_thinking_a_creatives_approach_to_life_work_and_race", image:"images/ext-design-life.jpg", length:"10 min", added:"2026-11-25"},
-  {title:"The power of design thinking", source:"LinkedUp Podcast, episode 77", summary:"A podcast conversation about design thinking and why it matters.", topic:"Design thinking", url:"https://www.youtube.com/watch?v=2W1H4oO90kg", length:"", added:"2026-11-25"},
-  {title:"Design thinking: a new phenomenon in creating innovation", source:"ResearchGate", summary:"A research paper on design thinking as an approach to innovation, in Persian and English.", topic:"Design thinking", url:"https://www.researchgate.net/publication/333670705_Design_Thinking_A_New_Phenomenon_in_Creating_Innovation_Persian_English", image:"images/ext-design-paper.jpg", length:"", added:"2026-11-25"},
-  {title:"Why prototyping is a life skill", source:"TEDxFredrikstad", summary:"Adriana Magni on why prototyping is a skill for everyone, not just designers.", topic:"Prototyping", url:"https://www.youtube.com/watch?v=ZiRba1ZTmj0", length:"", added:"2026-11-25"},
-  {title:"Rapid prototyping Google Glass", source:"TED-Ed", summary:"Tom Chi explains how rapid prototyping sped up the creation of Google Glass.", topic:"Prototyping", url:"https://ed.ted.com/lessons/rapid-prototyping-google-glass-tom-chi", image:"images/ext-glass.jpg", length:"", added:"2026-11-25"},
-  {title:"Real world: from idea to physical prototype", source:"NASA eClips", summary:"How NASA engineers and technicians use physical models to test ideas before building full-scale versions.", topic:"Prototyping", url:"https://science.nasa.gov/eclips/videos/from-idea-to-physical-prototype/", image:"images/ext-nasa.jpg", length:"", added:"2026-11-25"},
-  {title:"Latest journal articles", source:"Taylor & Francis", summary:"The most recent articles from a peer-reviewed journal on Taylor & Francis Online.", topic:"Research", url:"https://www.tandfonline.com/action/showAxaArticles?journalCode=ciej20", image:"images/ext-journal.jpg", length:"", added:"2026-11-25"}
+  {title:"How AI is reshaping human skills and thinking", source:"American Psychological Association", summary:"Heavy reliance on generative AI may erode critical thinking and job skills, but deliberate, structured use can preserve them. An article from the APA's Monitor on Psychology.", area:"making", topic:"AI", url:"https://www.apa.org/monitor/2026/07-08/ai-job-skills-thinking", image:"images/ext-ai-skills.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"How AI unleashed (not replaced) my creativity", source:"TED", summary:"Visual artist Kelly A. Boesch on using AI to make dreamlike images and music, and whether the work counts as art.", area:"making", topic:"AI", url:"https://www.ted.com/talks/kelly_a_boesch_how_ai_unleashed_not_replaced_my_creativity", image:"images/ext-ai-creativity.jpg", length:"7 min", added:"2026-11-25"},
+  {title:"Principles of Māori Data Sovereignty", source:"Te Mana Raraunga", summary:"The Māori Data Sovereignty Network's principles for how data about Māori should be collected, governed and used. Useful whenever your project involves data, AI or research with Māori.", area:"research", topic:"Research ethics", culture:true, url:"https://www.temanararaunga.maori.nz/principles-of-maori-data-sovereignty", length:"", added:"2026-12-17", featured:true},
+  {title:"MAI Journal", source:"Ngā Pae o te Māramatanga", summary:"An open-access, peer-reviewed journal of Indigenous scholarship from Aotearoa New Zealand. Free to read.", area:"research", topic:"Finding sources", culture:true, url:"https://www.journal.mai.ac.nz/", length:"", added:"2026-12-17"},
+  {title:"Te Ara: the Encyclopedia of New Zealand", source:"Manatū Taonga", summary:"The government's online encyclopedia of Aotearoa: history, culture, people, places and te ao Māori. Good for getting your bearings on a New Zealand topic before you look for academic sources.", area:"research", topic:"Finding sources", culture:true, url:"https://teara.govt.nz/", length:"", added:"2026-12-17"},
+  {title:"Design thinking: a creative's approach to life, work and race", source:"TEDxOmaha", summary:"Graphic designer Cathy Solarana applies design thinking to race and diversity, showing how it can drive social innovation beyond the workplace.", area:"methods", topic:"Design thinking", culture:true, url:"https://www.ted.com/talks/cathy_solarana_design_thinking_a_creatives_approach_to_life_work_and_race", image:"images/ext-design-life.jpg", length:"10 min", added:"2026-11-25"},
+  {title:"The power of design thinking", source:"LinkedUp Podcast, episode 77", summary:"A podcast conversation about what design thinking is and why it matters, on YouTube.", area:"methods", topic:"Design thinking", url:"https://www.youtube.com/watch?v=2W1H4oO90kg", length:"", added:"2026-11-25"},
+  {title:"Why prototyping is a life skill", source:"TEDxFredrikstad", summary:"Adriana Magni on why prototyping is a skill for everyone, not just designers.", area:"methods", topic:"Prototyping", url:"https://www.youtube.com/watch?v=ZiRba1ZTmj0", length:"", added:"2026-11-25"},
+  {title:"Rapid prototyping Google Glass", source:"TED-Ed", summary:"Tom Chi explains how rapid prototyping sped up the creation of Google Glass, with a short lesson and quiz.", area:"methods", topic:"Prototyping", url:"https://ed.ted.com/lessons/rapid-prototyping-google-glass-tom-chi", image:"images/ext-glass.jpg", length:"", added:"2026-11-25"},
+  {title:"Real world: from idea to physical prototype", source:"NASA eClips", summary:"How NASA engineers and technicians use physical models to test ideas before building full-scale versions.", area:"methods", topic:"Prototyping", url:"https://science.nasa.gov/eclips/videos/from-idea-to-physical-prototype/", image:"images/ext-nasa.jpg", length:"", added:"2026-11-25"}
 ];
 
 /* ============================================================
@@ -1015,7 +1046,7 @@ const EXTERNAL = [
    ============================================================ */
 const STUDENT = [
   {title:"A beginner's guide to prompting image generators", by:"Sample student", gen:"Gen30", summary:"A one-page cheat sheet with prompt patterns that worked, and the ones that didn't.", topic:"AI", url:"", added:"", sample:true},
-  {title:"Stakeholder map template", by:"Sample student", gen:"Gen29", summary:"A Miro template for mapping who is affected by a technology, who decides and who is missing.", topic:"Systems", url:"", added:"", sample:true},
+  {title:"Stakeholder map template", by:"Sample student", gen:"Gen29", summary:"A Miro template for mapping who is affected by a technology, who decides and who is missing.", topic:"Systems thinking", url:"", added:"", sample:true},
   {title:"Recording a project walkthrough on your phone", by:"Sample student", gen:"Gen31", summary:"A short video on lighting, sound and framing for portfolio walkthroughs, with free apps only.", topic:"Portfolios", url:"", length:"5 min", added:"", sample:true}
 ];
 
@@ -1052,17 +1083,16 @@ const POLICIES = [
 const LAWS = [
   {id:"copyright", group:"Copyright", intro:"What you can and can't use, and how your own work is protected.", links:[
     ["Copyright", "Intellectual Property Office of NZ", "What copyright protects in New Zealand and how it works.", "https://www.iponz.govt.nz/get-ip/copyright/"],
-    ["Copyright Act 1994", "NZ Legislation", "The law that sets out copyright in New Zealand.", "https://www.legislation.govt.nz/act/public/1994/143/en/latest/#DLM345634"],
-    ["AI and copyright in New Zealand: what businesses need to know", "MOMAC", "How copyright applies to AI-generated content and AI training in New Zealand.", "https://www.momac.co.nz/ai-and-copyright-in-new-zealand-what-businesses-need-to-know"],
+    ["Copyright Act 1994", "NZ Legislation", "The law that sets out copyright in New Zealand.", "https://www.legislation.govt.nz/act/public/1994/143/en/latest/"],
     ["Standards and guidance", "Digital.govt.nz", "Government standards and guidance for digital work, including accessibility and design.", "https://www.digital.govt.nz/standards-and-guidance"],
     ["Digital policy", "Ministry of Business, Innovation and Employment", "The government's digital policy work, including AI and emerging technology.", "https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy"]
   ]},
   {id:"other", group:"Other relevant laws and regulations", intro:"Privacy, online behaviour, education and sharing your code.", links:[
-    ["Privacy Act 2020", "NZ Legislation", "How personal information must be collected, used, stored and shared in New Zealand.", "https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23223.html"],
-    ["Privacy: frequently asked questions", "Office of the Privacy Commissioner", "Answers to common questions about privacy rights and responsibilities.", "https://www.privacy.org.nz/your-privacy/frequently-asked-questions/"],
-    ["Education and Training Act 2020", "NZ Legislation", "The main law governing education and training in New Zealand.", "https://www.legislation.govt.nz/act/public/2020/0038/latest/LMS170676.html"],
-    ["Harmful Digital Communications Act 2015", "NZ Legislation", "Protects people from serious harm caused by digital communications, such as online harassment.", "https://www.legislation.govt.nz/act/public/2015/0063/latest/whole.html"],
-    ["PTE Enrolment and Academic Records Rules", "NZQA", "How private training establishments like academyEX must handle enrolments and academic records.", "https://www2.nzqa.govt.nz/about-us/rules-fees-policies/nzqa-rules/pte-enrolment-and-academic-records-rules/"],
+    ["Privacy Act 2020", "NZ Legislation", "How personal information must be collected, used, stored and shared in New Zealand.", "https://www.legislation.govt.nz/act/public/2020/31/en/latest/"],
+    ["Privacy Act 2020 and the privacy principles", "Office of the Privacy Commissioner", "The 13 privacy principles that govern how personal information can be collected, stored, used and shared, in plain language.", "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/"],
+    ["Education and Training Act 2020", "NZ Legislation", "The main law governing education and training in New Zealand.", "https://www.legislation.govt.nz/act/public/2020/38/en/latest/"],
+    ["Harmful Digital Communications Act 2015", "NZ Legislation", "Protects people from serious harm caused by digital communications, such as online harassment.", "https://www.legislation.govt.nz/act/public/2015/63/en/latest/"],
+    ["NZQA rules and legislation", "NZQA", "The legislation and rules NZQA works under, including how private training establishments like academyEX handle enrolments and academic records.", "https://www2.nzqa.govt.nz/about-us/rules-fees-policies/nzqa-rules/pte-enrolment-and-academic-records-rules/"],
     ["Licensing a repository", "GitHub Docs", "How to add a licence to a GitHub repository, so others know how they can use your code.", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"]
   ]}
 ];
@@ -1191,6 +1221,8 @@ document.addEventListener("click", e => {
 /* ---------- Guides and external ---------- */
 // Student resources, with the samples hidden once SETTINGS.showSamples is false
 const studentList = () => STUDENT.filter(r => SETTINGS.showSamples || !r.sample).map(r => ({...r, source: [r.by, r.gen].filter(Boolean).join(", ")}));
+// Guides with no link yet (for example "Using the LMS" before LMS_LINKS is filled in) stay hidden
+for(let i = GUIDES.length - 1; i >= 0; i--) if(!GUIDES[i].url || GUIDES[i].url === "#") GUIDES.splice(i, 1);
 const LISTS = {guide:() => GUIDES, ext:() => EXTERNAL, stu:studentList};
 function mediaCard(r, i, list){
   const m = media(r.url), tone = toneFor(r.topic || r.title);
@@ -1200,11 +1232,15 @@ function mediaCard(r, i, list){
   return `<button class="media" data-open="${list}:${i}" aria-label="${esc(r.title)}${playable ? ", plays here" : m.open ? ", opens in a new tab" : ""}">
     ${thumbHTML(r.image || m.thumb, r.title, tone, extra, `<span class="ph-in">${ico(m.kind === "none" && r.type === "video" ? "play" : KIND_ICON[m.kind] || "doc", 1.6)}<small>${esc(r.source || (isFolder ? r.title + " videos" : r.topic) || "")}</small></span>`)}
     <div class="m-body"><h3>${esc(r.title)}</h3>${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
-      <div class="m-meta">${r.topic ? `<span class="pill t-${tone}">${esc(r.topic)}</span>` : ""}${isFolder ? `<span class="pill t-blue">Video collection</span>` : ""}${r.source ? `<span class="pill t-blue">${esc(r.source)}</span>` : ""}${r.sample ? `<span class="pill t-butter">Sample</span>` : !m.open ? `<span class="pill" style="background:var(--paper);color:var(--ink-3)">Coming soon</span>` : ""}</div></div></button>`;
+      <div class="m-meta">${r.culture ? `<span class="pill culture">Cultural focus</span>` : ""}${r.topic ? `<span class="pill t-${tone}">${esc(r.topic)}</span>` : ""}${isFolder ? `<span class="pill t-blue">Video collection</span>` : ""}${r.source ? `<span class="pill t-blue">${esc(r.source)}</span>` : ""}${r.sample ? `<span class="pill t-butter">Sample</span>` : !m.open ? `<span class="pill" style="background:var(--paper);color:var(--ink-3)">Coming soon</span>` : ""}</div></div></button>`;
 }
+// "Cultural focus" works like a topic in the filters, but matches resources with culture: true
+const CULTURE = "__culture";
+const topicMatch = (r, k) => k === CULTURE ? !!r.culture : r.topic === k;
 function topicChips(el, list, current){
   const topics = [...new Set(list.map(r => r.topic).filter(Boolean))].sort();
-  el.innerHTML = [["all","All"], ...topics.map(t => [t, t])].map(([k, l]) => `<button class="chip" data-topic="${esc(k)}" aria-pressed="${current === k}">${esc(l)}${k === "all" ? "" : `<small>${list.filter(r => r.topic === k).length}</small>`}</button>`).join("");
+  const extra = list.some(r => r.culture) ? [[CULTURE, "Cultural focus"]] : [];
+  el.innerHTML = [["all","All"], ...topics.map(t => [t, t]), ...extra].map(([k, l]) => `<button class="chip${k === CULTURE ? " chip-culture" : ""}" data-topic="${esc(k)}" aria-pressed="${current === k}">${esc(l)}${k === "all" ? "" : `<small>${list.filter(r => topicMatch(r, k)).length}</small>`}</button>`).join("");
 }
 const MEDIA_UI = {
   external:{key:"ext",   topics:"#extTopics",   q:"#extQ",   grid:"#external", st:"extTopic"},
@@ -1214,7 +1250,7 @@ function renderMediaList(kind){
   const ui = MEDIA_UI[kind], list = LISTS[ui.key](), cur = state[ui.st];
   topicChips($(ui.topics), list, cur);
   const q = norm($(ui.q).value);
-  const shown = list.map((r, i) => [r, i]).filter(([r]) => (cur === "all" || r.topic === cur) && (!q || norm([r.title, r.summary, r.topic, r.source].join(" ")).includes(q)));
+  const shown = list.map((r, i) => [r, i]).filter(([r]) => (cur === "all" || topicMatch(r, cur)) && (!q || norm([r.title, r.summary, r.topic, r.source, r.culture ? "cultural focus culture māori maori indigenous" : ""].join(" ")).includes(q)));
   $(ui.grid).innerHTML = shown.length ? shown.map(([r, i]) => mediaCard(r, i, ui.key)).join("")
     : kind === "student" && !list.length
       ? `<div class="empty" style="grid-column:1/-1"><b>Be the first to share something</b>Made a guide, template or example that helped you? Share it and help the next Gen.<br><a class="solid-btn" data-share>${ico("upload")}Share something you made</a></div>`
@@ -1222,21 +1258,16 @@ function renderMediaList(kind){
   wireReq();
 }
 /* ---------- Guides, grouped into areas ---------- */
-// A guide's area: its area field, else the area whose planned topics include its topic, else "more"
+// A guide's area: its area field, else the area whose topics include its topic, else "more"
 function areaOf(g){
   if(GUIDE_AREAS.some(a => a.id === g.area)) return g.area;
-  const hit = GUIDE_AREAS.find(a => (a.planned || []).some(t => norm(t) === norm(g.topic)));
+  const hit = GUIDE_AREAS.find(a => (a.topics || []).some(t => norm(t) === norm(g.topic)));
   return hit ? hit.id : "more";
 }
 function guideAreas(){
   const areas = GUIDE_AREAS.slice();
-  if(GUIDES.some(g => areaOf(g) === "more")) areas.push({id:"more", title:"More guides", tone:"blue", ico:"play", desc:"Guides that don't fit an area yet.", planned:[]});
-  return areas;
-}
-function soonBox(a, have){
-  const left = (a.planned || []).filter(t => !have.some(h => norm(h) === norm(t)));
-  if(!left.length) return "";
-  return `<div class="soon-box"><b>${have.length ? "Also on the way" : "Coming soon"}</b><div class="soon-topics">${left.map(t => `<span>${esc(t)}</span>`).join("")}</div>Need something here sooner? <a href="#" data-req>Ask the Futures PlayLab team</a>.</div>`;
+  if(GUIDES.some(g => areaOf(g) === "more")) areas.push({id:"more", title:"More guides", tone:"blue", ico:"play", desc:"Guides that don't fit an area yet."});
+  return areas.filter(a => GUIDES.some(g => areaOf(g) === a.id));   // only areas that have guides
 }
 function renderGuides(){
   const areas = guideAreas(), q = norm($("#guideQ").value);
@@ -1260,7 +1291,7 @@ function renderGuides(){
       if(!items.length) return "";
       return `<section class="area-sec"><div class="area-sec-h"><div><h2><span class="dot" style="background:var(--${a.tone})"></span>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div><button class="link-btn" data-area="${a.id}">View area</button></div>${grid(items)}</section>`;
     }).join("");
-    const empty = q ? [] : areas.filter(a => !all.some(x => x[2] === a.id) && (a.planned || []).length);
+    const empty = [];
     const soon = empty.length ? `<section class="area-sec"><div class="area-sec-h"><div><h2>On the way</h2><p>Areas the Futures PlayLab team is building guides for.</p></div></div>
       <div class="soon-grid">${empty.map(a => `<button class="soon-card" data-area="${a.id}"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><b>${esc(a.title)}</b><span class="soon-topics">${a.planned.map(t => `<span>${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
       <p class="note" style="margin-top:12px">Need something here sooner? <a data-req>Ask the Futures PlayLab team</a>.</p></section>` : "";
@@ -1269,13 +1300,14 @@ function renderGuides(){
     const a = areas.find(x => x.id === state.guideArea);
     const inArea = all.filter(x => x[2] === a.id);
     const topics = [...new Set(inArea.map(x => x[0].topic).filter(Boolean))].sort();
-    if(state.guideTopic !== "all" && !topics.includes(state.guideTopic)) state.guideTopic = "all";
+    const hasCulture = inArea.some(x => x[0].culture);
+    if(state.guideTopic !== "all" && state.guideTopic !== CULTURE && !topics.includes(state.guideTopic)) state.guideTopic = "all";
     head.hidden = false;
     head.innerHTML = `<span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><div><h2>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div>`;
-    chips.hidden = topics.length < 2;
-    chips.innerHTML = [["all","All"], ...topics.map(t => [t, t])].map(([k, l]) => `<button class="chip" data-topic="${esc(k)}" aria-pressed="${state.guideTopic === k}">${esc(l)}${k === "all" ? "" : `<small>${inArea.filter(x => x[0].topic === k).length}</small>`}</button>`).join("");
-    const items = inArea.filter(x => state.guideTopic === "all" || x[0].topic === state.guideTopic);
-    box.innerHTML = (items.length ? grid(items) : "") + `<div style="margin-top:${items.length ? 18 : 0}px">${soonBox(a, topics)}</div>`;
+    chips.hidden = topics.length < 2 && !hasCulture;
+    chips.innerHTML = [["all","All"], ...topics.map(t => [t, t]), ...(hasCulture ? [[CULTURE, "Cultural focus"]] : [])].map(([k, l]) => `<button class="chip${k === CULTURE ? " chip-culture" : ""}" data-topic="${esc(k)}" aria-pressed="${state.guideTopic === k}">${esc(l)}${k === "all" ? "" : `<small>${inArea.filter(x => topicMatch(x[0], k)).length}</small>`}</button>`).join("");
+    const items = inArea.filter(x => state.guideTopic === "all" || topicMatch(x[0], state.guideTopic));
+    box.innerHTML = items.length ? grid(items) : `<div class="empty"><b>Nothing here yet</b>Try another area, or ask for a guide.<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
   }
   wireReq();
   if(typeof guidesMenu !== "undefined") guidesMenu.render();
@@ -1361,7 +1393,7 @@ function openTool(id){
 function renderPolicies(){
   $("#policies").innerHTML = POLICIES.map(p => `<article class="card policy"><span class="p-ico t-${p.tone}">${ico(p.ico)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>
     ${p.points.length ? `<ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    <div class="p-link">${/^https?:\/\//.test(p.link || "") ? `<a class="link-btn" href="${esc(p.link)}" target="_blank" rel="noopener">Read the full policy</a>` : p.more ? `<button class="link-btn" data-law="${esc(p.more)}">${esc(p.moreLabel || "See related laws")}</button>` : `<span class="note">Full policy link coming soon</span>`}</div></article>`).join("");
+    <div class="p-link">${/^https?:\/\//.test(p.link || "") ? `<a class="link-btn" href="${esc(p.link)}" target="_blank" rel="noopener">Read the full policy</a>` : p.more ? `<button class="link-btn" data-law="${esc(p.more)}">${esc(p.moreLabel || "See related laws")}</button>` : `<span class="note">For the full policy, email FuturesPlayLab@academyEX.com</span>`}</div></article>`).join("");
   $("#laws").innerHTML = `<h2 class="section-title" style="margin-top:26px">Laws and regulations in Aotearoa</h2>
     <p class="note" style="margin:-6px 4px 14px;color:var(--ink-2)">Official sources for the rules behind these guidelines. Links open the publisher's website.</p>` +
     LAWS.map(g => `<div class="card law-group" id="law-${esc(g.id)}"><h2>${esc(g.group)}</h2><p class="note" style="color:var(--ink-2);margin:2px 0 10px">${esc(g.intro)}</p>
@@ -1415,6 +1447,10 @@ function renderOverview(){
   $("#cats").innerHTML = VIEWS.slice(1).map(v => `<button class="cat t-${v.tone}" data-go="${v.id}"><span class="c-ico">${ico(v.ico)}</span><b>${esc(v.label)}</b><span>${esc(v.desc)}</span><span class="c-n">${counts[v.id]}${counts[v.id] === "New" ? "" : " " + unit[v.id]}</span></button>`).join("");
   const feat = [...GUIDES.map((r, i) => [r, i, "guide"]), ...EXTERNAL.map((r, i) => [r, i, "ext"]), ...studentList().map((r, i) => [r, i, "stu"])].filter(([r]) => !r.sample && (r.featured || isNew(r.added))).slice(0, 6);
   $("#featured").innerHTML = feat.length ? feat.map(([r, i, l]) => mediaCard(r, i, l)).join("") : `<p class="note">Featured guides and resources will appear here.</p>`;
+  const cult = [...GUIDES.map((r, i) => [r, i, "guide"]), ...EXTERNAL.map((r, i) => [r, i, "ext"]), ...studentList().map((r, i) => [r, i, "stu"])].filter(([r]) => !r.sample && r.culture);
+  $("#cultureSec").hidden = !cult.length;
+  $("#culture").innerHTML = cult.map(([r, i, l]) => mediaCard(r, i, l)).join("");
+  const lms = $("#lmsBtn"); if(LMS_LINKS.home){ lms.href = LMS_LINKS.home; lms.hidden = false; } else lms.hidden = true;
 }
 function wireReq(){
   document.querySelectorAll("[data-req]").forEach(a => setLink(a, SETTINGS.requestForm));

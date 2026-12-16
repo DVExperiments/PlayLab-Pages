@@ -98,7 +98,7 @@ Each Gen's weekly pattern (which weeks have full days) and its assessment milest
 
 ## Resources
 
-Guides, external resources, policies and FAQs are lists in `resources/index.html`. Tools are read live from the Futures PlayLab Tool Finder repo, which you keep updating with its Excel workbook. Step-by-step instructions: [`resources/HOW-TO-UPDATE.md`](resources/HOW-TO-UPDATE.md).
+Guides, external resources, policies and FAQs are lists in `resources/index.html`. Every resource uses the same categories and topics (`GUIDE_AREAS`), and `culture:true` marks resources with a cultural focus. LMS addresses go in `LMS_LINKS` (Resources) and `LMS_COURSES` (My Journey), so students are sent to the right course page rather than the LMS home page. Tools are read live from the Futures PlayLab Tool Finder repo, which you keep updating with its Excel workbook. Step-by-step instructions: [`resources/HOW-TO-UPDATE.md`](resources/HOW-TO-UPDATE.md).
 
 
 ## Academic literacy

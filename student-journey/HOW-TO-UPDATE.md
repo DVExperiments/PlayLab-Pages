@@ -116,9 +116,14 @@ Copy a whole Gen, from its `{id:` to the `]},` that closes it, and paste it at t
 
 Each Gen can have a link to its own student handbook. It shows under **Where can I find…** for students who have chosen that Gen. To add or change it, find the Gen and edit its `handbook:` line. Make sure the handbook is shared so students can open it.
 
-## The LMS link
+## LMS links
 
-Every "check the LMS" pointer uses `lms` in `CONFIG.links`. Replace `"#"` with the LMS address so the **Open the LMS** buttons appear.
+Point students to the right place in the LMS, not just its home page:
+
+- **Course pages:** find `const LMS_COURSES` and paste each course's LMS page next to its code (for example `MTFC8001: "https://…"`). Each week's "Where to find it" then links straight to the course pages for that part, and **Where can I find…** lists every course page.
+- **LMS home:** `lms` in `CONFIG.links`. It's only used where no course page is set.
+
+Leave any you don't have as `""`: the links show as plain labels until they're filled in.
 
 ## Remove a finished Gen
 

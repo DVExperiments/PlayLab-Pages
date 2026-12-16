@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v10", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v11", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -171,7 +171,7 @@
   const viewsOf = (d, page, boost = 1.05) => (d.VIEWS || []).filter(v => v.label).map(v => ({title:`${PAGES[page] ? PAGES[page].name : page}: ${v.label}`, q:[v.label], text:v.desc || "", src:"Section", boost, links:[{page, view:v.id, label:v.label}]}));
 
   const SOURCES = [
-    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","FUTURES_METHODS","PORTFOLIOS_PRESENTING","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
+    {page:"resources", file:"resources/index.html", consts:["LMS_LINKS","COMMUNITY_PAGE","ABOUT_PAGE","ACADEMIC_LITERACY","FUTURES_METHODS","PORTFOLIOS_PRESENTING","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
       const out = viewsOf(d, "resources");
       (d.LAWS || []).forEach(g => {
         out.push({title:`${g.group}: the rules`, q:[g.group], text:g.intro, words:"law laws rules legal " + g.group, src:"Laws", boost:.95, links:[{page:"resources", view:"policies", label:"Policies and laws"}]});
@@ -179,7 +179,7 @@
       });
       (d.STUDENT || []).filter(x => !x.sample).forEach(x => out.push({title:x.title, text:`${x.summary} Shared by ${x.by}${x.gen ? ", " + x.gen : ""}.`, words:"student made resource " + (x.topic || ""), src:"Student resource", boost:.85, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:"Open " + x.title} : null, {page:"resources", view:"student", label:"Student resources"}].filter(Boolean)}));
       (d.FAQS || []).forEach(g => (g.items || []).forEach(([q, a]) => out.push({title:q, q:[q], text:stripMd(a), words:g.group, src:"FAQ", boost:1.12, links:[...mdLinks(a, "resources"), {page:"resources", view:"faqs", label:"FAQs"}]})));
-      (d.GUIDES || []).forEach(g => {
+      (d.GUIDES || []).filter(g => g.url && g.url !== "#").forEach(g => {
         let l = /^https?:/.test(g.url || "") ? {url:g.url, label:"Open " + g.title} : null;
         if(l && d.ACADEMIC_LITERACY && g.url.startsWith(d.ACADEMIC_LITERACY)) l = {page:"academic", view:(g.url.split("#")[1] || "start"), label:g.title};
         if(l && d.FUTURES_METHODS && g.url.startsWith(d.FUTURES_METHODS)) l = {page:"methods", view:(g.url.split("#")[1] || "start"), label:g.title};
@@ -194,7 +194,7 @@
       });
       return out;
     }},
-    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","SERIES","RESOURCES","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","JOURNEY","BLOCKS","VIEWS"], build(d){
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","LMS_COURSES","COURSE_NAMES","PART_COURSES","SERIES","RESOURCES","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","JOURNEY","BLOCKS","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
       if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
       // My learning journey: each week's focus and suggestions (Parts 1 and 2), and the Part 3 stages

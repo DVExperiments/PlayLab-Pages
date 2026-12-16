@@ -66,10 +66,11 @@ Guides are grouped into six **areas**, shown down the left of the Guides page:
 | Making with technology (`"making"`) | Creating with AI, video, 3D, code | AI, Video, 3D and XR, Coding |
 | Portfolios and presenting (`"portfolio"`) | Showing your work and thinking | Portfolios, Presenting and pitching, Reflective practice |
 
-- An area with no guides yet appears under **On the way**, listing its planned topics, so students can see what's coming.
-- Inside an area, guides can be filtered by **topic**. Planned topics without a guide yet are listed as "coming soon" under the area's guides.
-- To rename an area, change its description, or add or remove planned topics, search for `const GUIDE_AREAS = [` in `resources/index.html`. To add a whole new area, copy one of the lines in that list and give it a new `id`. Keep each area's `id` the same once guides use it.
-- If a guide has no `area`, the page puts it in the area whose planned topics include its topic, or in a **More guides** area.
+- An area with no guides doesn't show. Nothing is shown to students as "coming soon".
+- Inside an area, guides can be filtered by **topic**, and by **Cultural focus** if any guide there has one.
+- The areas are the categories for the whole page, and each has a fixed list of `topics`. Guides, external resources and Made by students all use these topics, so the filters match. To rename an area, change its description or add a topic, search for `const GUIDE_AREAS = [` in `resources/index.html`. To add a whole new area, copy one of the lines in that list and give it a new `id`. Keep each area's `id` the same once guides use it.
+- If a guide has no `area`, the page puts it in the area whose topics include its topic, or in a **More guides** area.
+- A guide with no link (`url:""`) is hidden until you add one.
 
 ### 1. Share the file so students can see it
 
@@ -84,7 +85,7 @@ If you choose **academyEX**, students need to be signed in to their academyEX Go
 In `resources/index.html`, search for `const GUIDES = [` and add a line at the top of the list (newest first):
 
 ```js
-  {title:"Writing a good research question", summary:"Turn a broad interest into a focused, answerable question.", area:"research", topic:"Writing research questions", type:"video", url:"PASTE THE DRIVE LINK HERE", length:"6 min", added:"2026-11-25", featured:false},
+  {title:"Writing a good research question", summary:"Turn a broad interest into a focused, answerable question.", area:"research", topic:"Research questions", type:"video", url:"PASTE THE DRIVE LINK HERE", length:"6 min", added:"2026-11-25", featured:false},
 ```
 
 | Part | What to put |
@@ -92,7 +93,8 @@ In `resources/index.html`, search for `const GUIDES = [` and add a line at the t
 | `title` | The guide's name |
 | `summary` | One or two sentences about what it covers |
 | `area` | Which area it belongs to: `"start"`, `"academic"`, `"research"`, `"methods"`, `"making"` or `"portfolio"` (see the table above) |
-| `topic` | A topic within the area. Use a planned topic's exact wording, e.g. `"Writing research questions"`, so it's removed from the "coming soon" list. A new topic becomes a filter button automatically |
+| `topic` | One of the area's `topics` in `GUIDE_AREAS`, exactly as written there, e.g. `"Research questions"`. If none fits, add the topic to the area first |
+| `culture` | Optional. `culture:true` if the resource has a cultural focus (te ao Māori, Te Tiriti, Indigenous and Pacific perspectives, diversity). It gets a Cultural focus label and appears under Cultural focus on the Resources home page |
 | `type` | `"video"`, `"collection"` (a Drive folder) or `"guide"` (a document, slides or web page) |
 | `url` | The Drive file or folder link. YouTube links and other web links work too |
 | `length` | Optional, e.g. `"6 min"`. Use `""` to leave it out |
@@ -101,9 +103,29 @@ In `resources/index.html`, search for `const GUIDES = [` and add a line at the t
 
 Drive videos, Drive folders, Google Docs, Slides and YouTube links open inside the page. For a folder, students see its videos as a grid and each video opens in a new tab. Other links open in a new tab.
 
-The **Prototyping** guide has no link yet and shows "Coming soon". Paste its Drive link (file or folder) into `url:""` to switch it on, or delete its line.
+The **Using the LMS** guide stays hidden until you add the LMS's own help page to `LMS_LINKS` (see **LMS links** below).
 
 ---
+
+## LMS links
+
+Your course materials live in the LMS, so the page points students there. Find `const LMS_LINKS` in `resources/index.html` and paste:
+
+- `home`: the LMS home page. An **Open the LMS** button appears on the Resources home page.
+- `orientation`: the LMS's own getting-started or help page. The **Using the LMS** guide appears under Getting started.
+- `library`: the academyEX library or databases page, if there is one.
+
+Leave any you don't have as `""`: nothing broken shows.
+
+Course pages for My Journey are set separately, in `LMS_COURSES` in `student-journey/index.html`.
+
+## Checking links
+
+Check every link once a term, and after adding one:
+
+- Open it in a private (incognito) window **and** while signed in to your academyEX Google account. Google Drive folders and Docs must open for anyone at academyEX: in Drive, use **Share → General access → academyEX** (or "Anyone with the link").
+- Prefer the original source (the publisher, the government site, the journal) over copies on other sites, and check the page still says what the description says.
+- Remove a resource if its page has gone, moved behind a paywall or login, or is no longer the best source.
 
 ## Add an external resource
 
@@ -112,7 +134,7 @@ External resources are talks, videos, articles and courses from other websites.
 In `resources/index.html`, search for `const EXTERNAL = [` and add a line:
 
 ```js
-  {title:"Designers: think big!", source:"TED", summary:"Tim Brown on design thinking.", topic:"Design thinking", url:"https://www.ted.com/talks/tim_brown_designers_think_big", length:"16 min", added:"2026-11-25"},
+  {title:"Designers: think big!", source:"TED", summary:"Tim Brown on design thinking.", area:"methods", topic:"Design thinking", url:"https://www.ted.com/talks/tim_brown_designers_think_big", length:"16 min", added:"2026-11-25"},
 ```
 
 - `source` is who made it, e.g. `"TED"`, `"YouTube"`, `"IDEO"`, `"Harvard Business Review"`.
@@ -134,7 +156,7 @@ Students share their guides, templates, tools and examples through the **Share s
 4. In `resources/index.html`, search for `const STUDENT = [` and add a line at the top of the list:
 
 ```js
-  {title:"Stakeholder map template", by:"Aroha Smith", gen:"Gen30", summary:"A Miro template for mapping who is affected by a technology, who decides and who is missing.", topic:"Systems", url:"https://miro.com/...", added:"2026-11-25"},
+  {title:"Stakeholder map template", by:"Aroha Smith", gen:"Gen30", summary:"A Miro template for mapping who is affected by a technology, who decides and who is missing.", topic:"Systems thinking", url:"https://miro.com/...", added:"2026-11-25"},
 ```
 
 - `by` is the name the student wants shown. `gen` is optional.
@@ -166,7 +188,7 @@ If the Tool Finder ever moves to a new address, change `toolFinder` in `SETTINGS
 In `resources/index.html`, search for `const POLICIES = [`.
 
 - Change the `summary` or the `points` (each point is in quotes, separated by commas).
-- Paste the full policy's address between the quotes after `link:`. Until then, the card says "Full policy link coming soon".
+- Paste the full policy's address between the quotes after `link:`. Until then, the card tells students to email the Futures PlayLab team for it.
 - Copy a whole entry (from `{title:` to `},`) to add another policy. `ico` can be `spark`, `copy`, `access` or `shield`. `tone` can be `lilac`, `peach`, `mint`, `sky` or `butter`.
 
 The AI guidelines, Tikanga (code of conduct) and privacy policy cards link to the full documents. The Copyright card's button jumps to the copyright laws further down the page. Accessibility doesn't have a link yet.

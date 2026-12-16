@@ -680,8 +680,8 @@ const CONFIG = {
   // Links. Replace "#" with your Google Sites page URLs or external links.
   // Google Sites links open in the top window (not inside the embed).
   links: {
-    lms: "#",          // the LMS address: every "check the LMS" pointer uses it
-    slack: "#",
+    lms: "#",          // the LMS home page. Used only when a more specific LMS link (below) isn't set
+    slack: "https://slack.com/signin",
     faq: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
     calendar: "https://sites.google.com/academyex.com/futures-playlab/whats-on_1",
     events: "https://sites.google.com/academyex.com/futures-playlab/whats-on_1",
@@ -953,6 +953,22 @@ const BLOCKS = [
 
 const L = CONFIG.links;
 
+/* LMS course pages. Paste each course's LMS page here. "Where to find it"
+   links then go straight to the course pages for the student's part, and
+   "Where can I find…" lists them, instead of sending everyone to the LMS
+   home page. Leave "" until you have them. */
+const LMS_COURSES = {
+  MTFC8001: "",   // Emerging and Disruptive Technologies (Part 1)
+  MTFC8002: "",   // Disrupted Systems, Industries, Practices and Communities (Part 1)
+  MTFC8003: "",   // Technology and Ethics (Part 1)
+  MTFC8004: "",   // Technology and Practice Context (Part 1)
+  MTFC8205: "",   // Applied Research Methods, Stakeholder Engagement and Ethics (Part 2)
+  MTFC8206: "",   // Practice-Based Research Proposal (Part 2)
+  MTFC9890: ""    // Technological Futures Project (Part 3)
+};
+const COURSE_NAMES = {MTFC8001:"Emerging and Disruptive Technologies", MTFC8002:"Disrupted Systems, Industries, Practices and Communities", MTFC8003:"Technology and Ethics", MTFC8004:"Technology and Practice Context", MTFC8205:"Applied Research Methods, Stakeholder Engagement and Ethics", MTFC8206:"Practice-Based Research Proposal", MTFC9890:"Technological Futures Project"};
+const PART_COURSES = {1:["MTFC8001","MTFC8002","MTFC8003","MTFC8004"], 2:["MTFC8205","MTFC8206"], 3:["MTFC9890"]};
+
 /* Where to find help, used by "find" in JOURNEY. [label, link] */
 const SERIES = {
   methods:"https://dvexperiments.github.io/PlayLab-Pages/futures-methods/",
@@ -987,6 +1003,7 @@ const RESOURCES = {
   "p:portfolio":["Curating your portfolio", SERIES.portfolio + "#portfolio"]
 };
 const FIND = [
+  {cat:"Your courses in the LMS", ico:"book", tone:"sky", items:Object.keys(LMS_COURSES).map(c => [`${c} ${COURSE_NAMES[c]}`, `LMS: course page, Part ${Object.keys(PART_COURSES).find(n => PART_COURSES[n].includes(c))}`, LMS_COURSES[c] || L.lms])},
   {cat:"Programme and assessment", ico:"doc", tone:"butter", items:[
     ["Your student handbook","Your Gen's MTF student handbook","handbook"],
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
@@ -1192,8 +1209,15 @@ function suggestions(list, key){
   return `<ul class="sugg">${(list || []).map((t, i) => { const id = `${key}-${i}`;
     return `<li><label class="check"><input type="checkbox" data-check="${esc(id)}" ${state.checks.has(id) ? "checked" : ""}><span>${esc(t)}</span></label></li>`; }).join("")}</ul>`;
 }
-function findLinks(keys){
-  const items = (keys || []).map(k => RESOURCES[k]).filter(Boolean);
+function findLinks(keys, n){
+  // "lms" and "brief" go to the part's course pages when they're set, not the LMS home page
+  const items = (keys || []).flatMap(k => {
+    if((k === "lms" || k === "brief") && n){
+      const cs = (PART_COURSES[n] || []).filter(c => /^https?:/.test(LMS_COURSES[c] || ""));
+      if(cs.length) return cs.map(c => [`LMS: ${c} ${COURSE_NAMES[c]}${k === "brief" ? " (briefs and due dates)" : ""}`, LMS_COURSES[c]]);
+    }
+    return RESOURCES[k] ? [RESOURCES[k]] : [];
+  });
   if(!items.length) return "";
   return `<div class="find-row"><h4>Where to find it</h4><div class="find-links">${items.map(([label, url]) => {
     const a = linkAttrs(url);
@@ -1204,7 +1228,7 @@ function ongoingCard(n, opts = {}){
   const j = JOURNEY[n]; if(!j || !j.ongoing) return "";
   return `<div class="card ongoing${opts.flat ? " flat" : ""}"><div class="card-head"><h2>Throughout Part ${n}</h2><span class="pill tbc">Ongoing</span></div>
     <p class="note" style="margin:-6px 0 10px;color:var(--ink-2)">Things worth doing every week of this part, whatever week you're in.</p>
-    ${suggestions(j.ongoing.do, `p${n}-on`)}${findLinks(j.ongoing.find)}</div>`;
+    ${suggestions(j.ongoing.do, `p${n}-on`)}${findLinks(j.ongoing.find, n)}</div>`;
 }
 
 // What's coming up from a week (or from the start of the part if no week is chosen)
@@ -1400,7 +1424,7 @@ function renderWeekDetail(){
     ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
     <h4 class="it-head">You might</h4>
     ${suggestions(guide.do, `p${n}w${w}`)}
-    ${findLinks(guide.find)}
+    ${findLinks(guide.find, n)}
     <div class="wk-nav">
       <button class="ghost-btn" data-step="-1" ${w === 1 ? "disabled" : ""}>Previous week</button>
       <button class="ghost-btn" data-step="1" ${w === weeks ? "disabled" : ""}>Next week</button>
@@ -1502,7 +1526,7 @@ function renderTimeline(){
     const marks = assessOf(g, 3);
     body = `<h2 class="jr-h">Stages of Part 3</h2><div class="jr-list">${(j.stages || []).map((st, i) => `
       <details class="jr" id="p3-s${i + 1}" ${i === 0 ? "open" : ""}><summary><span class="jr-n">${i + 1}</span><span class="jr-t"><b>${esc(st.t)}</b><small>${esc(st.d)}</small></span><span class="chev">${ico("chev",2.2)}</span></summary>
-        <div class="jr-body"><h4 class="it-head">You might</h4>${suggestions(st.do, `p3s${i + 1}`)}${findLinks(st.find)}</div></details>`).join("")}</div>
+        <div class="jr-body"><h4 class="it-head">You might</h4>${suggestions(st.do, `p3s${i + 1}`)}${findLinks(st.find, 3)}</div></details>`).join("")}</div>
       ${marks.length ? `<div class="card" style="margin-top:16px"><h2 style="margin-bottom:10px">Assessment milestones</h2><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">The LMS has the briefs, due dates and submission links.</p></div>` : ""}`;
   } else {
     const mineW = state.set && state.part === n ? state.week : null;
@@ -1516,7 +1540,7 @@ function renderTimeline(){
           <div class="jr-body"><p class="jr-d">${esc(wi.d)}</p>
             ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
             <h4 class="it-head">You might</h4>${suggestions(guide.do, `p${n}w${w}`)}
-            ${findLinks(guide.find)}
+            ${findLinks(guide.find, n)}
             <div class="wk-nav">${me ? "" : `<button class="ghost-btn" data-mine="${n}-${w}">Set as my week</button>`}<button class="ghost-btn" data-open-week="${w}" data-open-part="${n}">Show on dashboard</button></div>
           </div></details>`);
       }
