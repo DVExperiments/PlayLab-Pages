@@ -11,7 +11,7 @@
 window.PATCH_SETTINGS = {
   name: "Patch",
   tagline: "Quick help for the Futures PlayLab",
-  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, your Gen's key dates, or where to find things. For course content, assessment requirements and due dates, I'll point you to the LMS.",
+  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, what's coming up in your week, or where to find things. For dates, course content and assessment requirements, I'll point you to the LMS.",
   // Where links go:
   //  "site":  the page on the Google Site (stays inside the site, but opens
   //           the top of the page; Patch says which section to choose)
@@ -63,7 +63,7 @@ window.PATCH_SUGGESTIONS = [
 
 /* Topics for the Ask Patch page: each opens a few popular questions. */
 window.PATCH_TOPICS = [
-  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next full day?", "Which assessments are coming up?", "When is my next study break?", "How do I ask for an extension?", "What should I be working on by week 10?"]},
+  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next full day?", "Which assessments are coming up?", "Where do I find dates and times?", "How do I ask for an extension?", "What should I be working on by week 10?"]},
   {title: "Getting help", tone: "mint", questions: ["Who do I ask about my course?", "I need support or wellbeing help", "I can't log in", "Where is the Futures PlayLab?"]},
   {title: "Academic writing", tone: "lilac", questions: ["How do I reference in APA?", "How do I decode an assignment task?", "How do I find peer-reviewed articles?", "How do I write a good introduction?"]},
   {title: "AI", tone: "peach", questions: ["Can I use AI in my study?", "How do I write a better AI prompt?", "What is a SWOT analysis?", "How do I disclose AI use?"]},
@@ -143,8 +143,8 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
-   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the official source. My Journey only shows roughly which week each assessment falls in, not due dates.",
-   links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}]},
+   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the source of truth. My Journey only shows roughly which week each assessment falls in, not dates.",
+   links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Programme at a glance"}]},
 
   {q: ["What is Te Ara Kōtihi?", "te ara kotihi", "the tohu", "what is the koru", "niho taniwha", "kotihi", "academyex values framework"],
    a: "Te Ara Kōtihi is academyEX's values-based teaching and learning framework. Its tohu has three parts: the Koru (students at the centre), Niho taniwha (the people, structures and processes that support you) and Kōtihi (the summit shape that holds it all together as a pathway to success).",
@@ -180,23 +180,23 @@ window.PATCH_ANSWERS = [
 
   {q: ["How do I submit my assignment?", "where do I submit", "submit my assessment", "hand in my assignment", "upload my assignment"],
    a: "Submit your assessments in the LMS, under each course. The brief, due date and submission link are all there. If you need more time, ask for an extension before the due date.",
-   links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
+   links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Can you help with my assessment?", "can the playlab help with my assignment", "check my assignment", "what are the marking criteria", "will my assignment pass", "explain my assessment brief", "what does my brief mean"],
    a: "The Futures PlayLab can help you build the skills and try the tools and methods you'll use, but it doesn't set, interpret or mark assessments. Briefs and marking criteria are in the LMS, and questions about an assessment go to your course team.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}, {page: "journey", view: "find", label: "Where can I find…"}]},
 
   {q: ["Can I study part time?", "full time or part time", "study mode", "how long is part 3"],
-   a: "Parts 1 and 2 are the same for everyone. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). Choose your study mode in My Journey to see your Part 3 dates.",
-   links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
+   a: "Parts 1 and 2 are the same for everyone. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). The LMS has your Part 3 dates.",
+   links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["What happens in Part 3?", "part 3", "work-based research project", "what is part 3"],
    a: "Part 3 is your work-based research project. There are no weekly sessions: you work on your project with your supervisor and come together for workshops. It can be full time or part time.",
-   links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Key dates"}]},
+   links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Programme at a glance"}]},
 
-  {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen"],
-   a: "My Journey shows the full days, weekly sessions and breaks for your Gen, taken from your handbook to help you plan, plus roughly which week each assessment falls in. Assessment due dates are in the LMS. You can also ask me, for example \"When is Gen31's next full day?\"",
-   links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
+  {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen", "Where do I find dates and times?", "session times", "timetable", "when is my next class"],
+   a: "Dates and times are in the LMS: sessions, full days, workshops, breaks and assessment due dates. They can change, so the LMS is always the place to check. My Journey gives you an overview of each week, with no dates: what the week covers, whether it has a full day, and roughly where assessments fall.",
+   links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
 
   {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist"],
    a: "The checklist in My Journey suggests what learners usually work on at each stage of Part 1. It's a guide to pacing. If you're unsure where you're at with an assessment, check the LMS or talk to your course team.",

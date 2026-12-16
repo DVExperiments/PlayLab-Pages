@@ -26,7 +26,7 @@ Read this before adding or changing content. Every page should stay within it.
 - Help choosing and using creative and digital tools
 - Futures PlayLab workshops, drop-ins, meetings and tech news (What's On)
 - Community: profiles, the Gallery, shout-outs and the Portal (Community)
-- A planning view of each Gen's key dates, and signposting to where things live (My Journey)
+- A week-by-week overview of the programme, with no dates, and signposting to where things live (My Journey)
 
 **What it isn't responsible for** (these belong to the LMS, the Gen's student handbook or the course team)
 - Course content, weekly materials, session recordings, course outlines and learning outcomes
@@ -39,7 +39,7 @@ Read this before adding or changing content. Every page should stay within it.
 - Never show an assessment due date or time anywhere on the site, including Patch. My Journey shows only roughly which handbook week (or, in Part 3, which stage) each assessment falls in, and always points to the LMS for due dates.
 - Don't say whether days or sessions are onsite or online. The handbook covers that.
 - Don't write as if students have already submitted or completed an assessment.
-- Other dates (full days, sessions, breaks) are a planning guide copied from the handbook.
+- Don't show any programme dates or times (sessions, full days, breaks, part start and end dates). They change, and the LMS is the source of truth: students shouldn't have to check two places. Describe things by week instead, and point to the LMS for dates.
 - Guides can help students build the skills and try the methods they'll use in assessments, but shouldn't tell them what an assessment requires.
 - Send assessment questions to the course team, and extensions to the process in the handbook.
 - If the site ever differs from the LMS or handbook, the LMS and handbook are right.
@@ -49,7 +49,7 @@ Read this before adding or changing content. Every page should stay within it.
 
 ## Updating a page
 
-All the content you're likely to change (Gens and their dates, key dates, links, contacts, checklist items, how-tos) is in the **DATA** or **SETTINGS** section near the bottom of each `index.html`. Each part has a comment explaining it.
+All the content you're likely to change (Gens and their weekly patterns, links, contacts, checklist items, how-tos) is in the **DATA** or **SETTINGS** section near the bottom of each `index.html`. Each part has a comment explaining it.
 
 1. Open the file on GitHub, for example `student-journey/index.html`.
 2. Click the pencil icon (Edit this file).
@@ -59,9 +59,9 @@ All the content you're likely to change (Gens and their dates, key dates, links,
 
 Be careful to keep the quote marks, commas and brackets around anything you edit. If the page goes blank after an edit, a missing comma or quote mark is the usual cause. Open the file's **History** on GitHub to see or undo the last change.
 
-### My Journey (Student Journey): Gens and key dates
+### My Journey (Student Journey): Gens and weeks
 
-Each Gen's dates (full days, weekly sessions and breaks, for all three parts) and its assessment milestones (by handbook week, with no due dates) are in `const GENS` in `student-journey/index.html`. Step-by-step instructions for adding a Gen or changing a date: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
+Each Gen's weekly pattern (which weeks have full days) and its assessment milestones (by handbook week) are in `const GENS` in `student-journey/index.html`. There are no dates: students choose their week, and the LMS has every date and time. Step-by-step instructions, including the review to do after a handbook update: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
 
 
 ## Resources

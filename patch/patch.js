@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v8", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v9", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -194,7 +194,7 @@
       });
       return out;
     }},
-    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","GENS","PARTS_INFO","WEEKS","BLOCKS","CHECKLIST","VIEWS"], build(d){
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","BLOCKS","CHECKLIST","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
       if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
       (d.WEEKS || []).forEach(w => out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, w.t], text:`${w.d}`, words:"week topic part 1", src:"Weeks", boost:1, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
@@ -356,29 +356,17 @@
     const rel = diff === 0 ? "today" : diff === 1 ? "tomorrow" : diff > 1 && diff < 14 ? `in ${diff} days` : diff >= 14 && diff < 60 ? `in ${Math.round(diff / 7)} weeks` : "";
     return {label, rel};
   }
-  function genItems(g){
-    const out = [];
-    (g.parts || []).forEach(p => {
-      const pname = (SIDE.partsInfo[p.n] || {}).name || "";
-      out.push({t:`Part ${p.n} starts${pname ? ": " + pname : ""}`, type:"start", part:p.n, d:p.start});
-      if(p.end) out.push({t:`Part ${p.n} ends`, type:"end", part:p.n, d:p.end});
-      if(p.endFT) out.push({t:`Part ${p.n} ends (full time)`, type:"end", part:p.n, d:p.endFT, mode:"ft"});
-      if(p.endPT) out.push({t:`Part ${p.n} ends (part time)`, type:"end", part:p.n, d:p.endPT, mode:"pt"});
-      (p.days || []).forEach(x => out.push({t:x.t, time:x.time, type:"day", kind:x.kind || "day", part:p.n, d:x.d, wk:x.wk, mode:x.mode}));
-      (p.sessions || []).forEach(s => (s.dates || []).forEach(d => out.push({t:"Weekly session", time:s.time, when:s.when, type:"session", part:p.n, d})));
-    });
-    (g.breaks || []).forEach(([t, a, b]) => out.push({t, type:"break", d:a, end:b}));
-    return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
-  }
+  // My Journey has no dates (the LMS is the source of truth for dates), so
+  // Patch answers by week: what kind of week it is, and roughly when things fall.
   function savedJourney(k){ try{ const v = localStorage.getItem("mtf-sj-" + k); return v === null ? null : JSON.parse(v); }catch(e){ return null; } }
   const genById = id => SIDE.gens.find(g => g.id === id);
   function genFrom(q){
     const m = flat(q).match(/\b(?:gen|generation|cohort)\s*-?\s*(\d{1,3})\b/);
     return m ? {id:"gen" + m[1], name:"Gen" + m[1]} : null;
   }
-  const DATE_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|onsite|on-site|on site|in person|campus|session|sessions|class|classes|zoom|break|breaks|holiday|holidays|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|workshop|workshops|assessment|assessments|assignment|assignments|submit|submission|handbook|schedule|timetable|calendar|upcoming|coming up|whats next|what's next|key dates|this week|next week)\b/;
-  const TIME_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|upcoming|coming up|whats next|what's next|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|schedule|timetable|key dates|this week|next week|handbook|break|breaks|holiday|holidays|how long|how many weeks)\b/;
-  const COURSE_WORDS = /\b(onsite|on-site|on site|in person|session|sessions|class|classes|due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|break|breaks|holiday|holidays|part [123]|handbook|key dates|my gen|my cohort|finish|graduate|graduation|programme start|programme end)\b/;
+  const DATE_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|onsite|on-site|on site|in person|campus|session|sessions|class|classes|zoom|break|breaks|holiday|holidays|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|workshop|workshops|full day|full days|assessment|assessments|assignment|assignments|submit|submission|handbook|schedule|timetable|calendar|upcoming|coming up|whats next|what's next|key dates|this week|next week)\b/;
+  const TIME_WORDS = /\b(when|date|dates|due|deadline|deadlines|next|upcoming|coming up|whats next|what's next|start|starts|starting|begin|begins|finish|finishes|end|ends|graduate|graduation|schedule|timetable|key dates|this week|next week|handbook|break|breaks|holiday|holidays|how long|how many weeks|which week|what week)\b/;
+  const COURSE_WORDS = /\b(onsite|on-site|on site|in person|session|sessions|class|classes|full day|full days|due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|break|breaks|holiday|holidays|part [123]|handbook|key dates|my gen|my cohort|finish|graduate|graduation|programme start|programme end)\b/;
   function dateTopic(f){
     if(/\bhandbook\b/.test(f)) return "handbook";
     if(/\bpart\s*([123])\b/.test(f) && /\b(start|starts|begin|begins|end|ends|finish|finishes)\b/.test(f)) return "part";
@@ -386,82 +374,66 @@
     if(/\b(break|breaks|holiday|holidays)\b/.test(f)) return "break";
     if(/\b(due|deadline|deadlines|assessment|assessments|assignment|assignments|submit|submission)\b/.test(f)) return "due";
     if(/\bworkshops?\b/.test(f)) return "workshop";
-    if(/\b(onsite|on-site|on site|in person|campus)\b/.test(f)) return "onsite";
+    if(/\b(onsite|on-site|on site|in person|campus|full days?)\b/.test(f)) return "onsite";
     if(/\b(session|sessions|class|classes|zoom|weekly)\b/.test(f)) return "session";
     if(/\b(start|starts|starting|begin|begins|intake)\b/.test(f)) return "start";
     return "next";
   }
+  const LMS_DATES = "The LMS has the dates and times, and they can change, so check it there.";
+  const wkL = a => a.when || ("Around week " + [].concat(a.wk).join(" or "));
   // Returns {text, extra, links} or null
   function genAnswer(g, f){
-    const mode = savedJourney("mode");
-    const today = dayNZ();
-    const items = genItems(g).filter(i => !i.mode || !mode || i.mode === mode);
-    const upcoming = items.filter(i => (i.end || i.d) >= today);
-    const modeTag = i => i.mode && !mode ? (i.mode === "ft" ? " (full time)" : " (part time)") : "";
-    const line = i => { const x = fmtD(i.d); const e = i.end && i.end !== i.d ? " to " + fmtD(i.end).label : ""; return `<li><b>${esc(i.t + modeTag(i))}</b><span>${esc(x.label + e + (i.time ? ", " + i.time : "") + (x.rel ? " · " + x.rel : ""))}</span></li>`; };
-    const list = arr => arr.length ? `<ul class="px-events">${arr.map(line).join("")}</ul>` : "";
-    const links = [{page:"journey", view:"dates", label:"Key dates"}];
+    const parts = g.parts || [];
+    const myPart = [1,2,3].includes(savedJourney("part")) && savedJourney("cohort") === g.id ? savedJourney("part") : null;
+    const myWeek = myPart ? +savedJourney("week") || 1 : null;
+    const part = n => parts.find(p => p.n === n);
+    const pn = n => (SIDE.partsInfo[n] || {}).name || "";
+    const links = [{page:"journey", view:"dates", label:"Programme at a glance"}, {page:"journey", view:"find", label:"Where can I find…"}];
+    const ul = rows => rows.length ? `<ul class="px-events">${rows.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>` : "";
     const topic = dateTopic(f);
-    const say1 = (i, what) => { const x = fmtD(i.d); return `${g.name}'s ${what} is ${x.rel === "today" ? "today" : x.label}${i.time ? ", " + i.time : ""}${x.rel && x.rel !== "today" ? " (" + x.rel + ")" : ""}.`; };
+    const showPart = myPart || 1;
+    const where = myPart ? `Part ${myPart}` : "Part 1";
     if(topic === "handbook"){
-      return {text:`Here's the ${g.name} handbook. It has the programme rules and key dates. For assessment briefs and official due dates, check the LMS.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
-    }
-    if(topic === "onsite" || topic === "workshop"){
-      const want = topic === "workshop" ? (i => i.type === "day" && i.kind === "workshop") : (i => i.type === "day");
-      const next = upcoming.filter(want);
-      if(!next.length) return {text:`${g.name} has no more ${topic === "workshop" ? "Part 3 workshops" : "full days"} in My Journey.`, links};
-      return {text:say1(next[0], topic === "workshop" ? "next Part 3 workshop" : "next full day") + (topic === "workshop" ? "" : " Your handbook says where and how each one runs.") + (next[1] ? " After that:" : ""), extra:list(next.slice(1, 3)), links};
-    }
-    if(topic === "session"){
-      const next = upcoming.filter(i => i.type === "session");
-      if(!next.length) return {text:`${g.name} has no more weekly sessions in My Journey. In Part 3 there are no weekly sessions: you work with your supervisor and come together for workshops.`, links};
-      return {text:`${g.name}'s weekly sessions are ${next[0].when ? next[0].when : "listed in My Journey"}. ` + say1(next[0], "next session").replace(g.name + "'s next session", "The next one"), extra:list(next.slice(1, 3)), links};
+      return {text:`Here's the ${g.name} handbook. It has the programme rules. For dates, times, assessment briefs and due dates, check the LMS.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
     }
     if(topic === "due"){
-      // No due dates: say roughly when each assessment in the current part falls, and send students to the LMS
-      const parts = g.parts || [];
-      const endOf = p => p.end || (mode === "ft" ? p.endFT : p.endPT || p.endFT) || "9999-12-31";
-      const cur = parts.find(p => p.start <= today && today <= endOf(p)) || parts.find(p => p.start > today);
+      const marks = (part(showPart) || {}).assessments || [];
       const lms = "I don't give assessment due dates: the LMS has the official due dates and times, the briefs and the submission links.";
-      const marks = cur ? (cur.assessments || []) : [];
-      if(!marks.length) return {text:`${lms} Your course team can help with any questions about an assessment.`, links:[{page:"journey", view:"find", label:"Where can I find…"}]};
-      const wl = a => a.when || ("Around week " + [].concat(a.wk).join(" or "));
-      const lis = `<ul class="px-events">${marks.map(a => `<li><b>${esc(a.t)}</b><span>${esc(wl(a))}</span></li>`).join("")}</ul>`;
-      return {text:`Here's roughly when the assessments in ${g.name}'s Part ${cur.n} fall, from the handbook. ${lms}`, extra:lis, links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
+      if(!marks.length) return {text:`${lms} Your course team can help with any questions about an assessment.`, links};
+      return {text:`Here's roughly when the assessments in ${g.name}'s ${where} fall. ${lms}`, extra:ul(marks.map(a => [a.t, wkL(a)])), links};
     }
-    if(topic === "break"){
-      const now = items.find(i => i.type === "break" && i.d <= today && i.end >= today);
-      if(now) return {text:`${g.name} is on a study break now, until ${fmtD(now.end).label}. Enjoy it!`, links};
-      const next = upcoming.filter(i => i.type === "break");
-      if(!next.length) return {text:`${g.name} has no more study breaks in My Journey.`, links};
-      return {text:`${g.name}'s next study break is ${fmtD(next[0].d).label} to ${fmtD(next[0].end).label}${fmtD(next[0].d).rel ? " (starts " + fmtD(next[0].d).rel + ")" : ""}.`, links};
+    if(topic === "onsite" || topic === "workshop"){
+      const p = part(showPart);
+      if(showPart === 3 || topic === "workshop") return {text:`Part 3 has workshops instead of weekly sessions. ${LMS_DATES}`, links};
+      const days = (p && p.fullDays) || [];
+      const label = ((p && p.dayLabel) || "Full day").toLowerCase();
+      if(!days.length) return {text:LMS_DATES, links};
+      const ahead = myWeek ? days.filter(w => w >= myWeek) : days;
+      const text = myWeek
+        ? (ahead.length ? `In ${g.name}'s Part ${showPart}, your next ${label} is in week ${ahead[0]}${ahead[0] === myWeek ? " (this week)" : ""}.` : `There are no more ${label}s in ${g.name}'s Part ${showPart}.`)
+        : `In ${g.name}'s Part ${showPart}, the ${label}s are in weeks ${days.join(", ").replace(/, (\d+)$/, " and $1")}.`;
+      return {text:`${text} ${LMS_DATES}`, links};
     }
-    if(topic === "part"){
-      const n = +f.match(/\bpart\s*([123])\b/)[1];
-      const ends = /\b(end|ends|finish|finishes)\b/.test(f);
-      const hits = items.filter(i => i.part === n && i.type === (ends ? "end" : "start"));
-      if(!hits.length) return {text:`I couldn't find when Part ${n} ${ends ? "ends" : "starts"} for ${g.name}.`, links};
-      const past = hits[0].d < today;
-      const pname = (SIDE.partsInfo[n] || {}).name;
-      const when = h => `${fmtD(h.d).label}${fmtD(h.d).rel ? " (" + fmtD(h.d).rel + ")" : ""}`;
-      const text = ends && hits.length > 1
-        ? `For ${g.name}, Part ${n}${pname ? " (" + pname + ")" : ""} ends ${hits.map(h => `${when(h)} ${h.mode === "pt" ? "if you study part time" : "if you study full time"}`).join(", or ")}.`
-        : `For ${g.name}, Part ${n}${pname ? " (" + pname + ")" : ""} ${ends ? "ends" : past ? "started" : "starts"} ${when(hits[0])}.`;
-      return {text, links};
+    if(topic === "session"){
+      const p = part(showPart);
+      if(showPart === 3) return {text:`There are no weekly sessions in Part 3: you work with your supervisor and come together for workshops. ${LMS_DATES}`, links};
+      return {text:`${(p && p.sessions) || "Weekly sessions"} run through Part ${showPart}. ${LMS_DATES}`, links};
     }
-    if(topic === "finish"){
-      const ends = items.filter(i => i.type === "end" && i.part === Math.max(...(g.parts || []).map(p => p.n)));
-      if(!ends.length) return {text:`I couldn't find ${g.name}'s end date.`, links};
-      return {text:`${g.name}'s programme ends ${ends.map(e => `${fmtD(e.d).label}${e.mode ? (e.mode === "ft" ? " if you study full time" : " if you study part time") : ""}`).join(", or ")}.`, links};
+    if(topic === "break") return {text:`There's a study break between each part, and holiday weeks aren't counted as teaching weeks. ${LMS_DATES}`, links};
+    if(topic === "part" || topic === "finish" || topic === "start"){
+      return {text:`Part 1 runs for 20 weeks, Part 2 for 12, and Part 3 for about 20 weeks full time or 40 part time. For start and end dates, check the LMS: dates can change, and the LMS is always up to date.`, links};
     }
-    if(topic === "start"){
-      const first = items.find(i => i.type === "start");
-      return {text:`${g.name}${g.intake ? ` is the ${g.intake} intake. It` : ""} started on ${fmtD(first.d).label}.` + (first.d > today ? "" : " Ask me what's next for the dates coming up."), links};
-    }
-    // What's next: the next few key dates
-    const key = upcoming.filter(i => ["day","break","start","end"].includes(i.type)).slice(0, 4);
-    if(!key.length) return {text:`${g.name} has no more key dates in My Journey.`, links};
-    return {text:`Here's what's coming up for ${g.name}:`, extra:list(key), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
+    // What's next: from the student's week, if they've chosen it in My Journey
+    if(!myPart) return {text:`Choose your part and week in My Journey and I can tell you what's coming up, week by week. ${LMS_DATES}`, links:[{page:"journey", view:"home", label:"My Journey"}, ...links]};
+    const p = part(myPart), rows = [];
+    if(myPart !== 3 && p){
+      for(let w = myWeek; w <= (myPart === 1 ? 20 : 12) && rows.length < 4; w++){
+        if((p.fullDays || []).includes(w)) rows.push([((p.dayNotes || {})[w]) || p.dayLabel || "Full day", `Week ${w}`]);
+        (p.assessments || []).filter(a => [].concat(a.wk).includes(w)).forEach(a => rows.push([a.t, `Around week ${w}`]));
+      }
+      if(rows.length < 4 && part(myPart + 1)) rows.push([`Study break, then Part ${myPart + 1}: ${pn(myPart + 1)}`, `After Part ${myPart}`]);
+    } else ((p && p.assessments) || []).forEach(a => rows.push([a.t, wkL(a)]));
+    return {text:`Here's what's coming up for ${g.name} from ${myPart === 3 ? "Part 3" : `Part ${myPart}, week ${myWeek}`}. ${LMS_DATES}`, extra:ul(rows.slice(0, 4)), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
   }
 
 
@@ -649,14 +621,14 @@
       await whenReady();
       if(!SIDE.gens.length) return false;
       if(named && !genById(named.id)){
-        await say(`I don't have dates for ${named.name}. I know ${SIDE.gens.map(g => g.name).join(", ")}. Which one are you in?`, {mood:"head-tilt", after:genChips()});
+        await say(`I don't have information for ${named.name}. I know ${SIDE.gens.map(g => g.name).join(", ")}. Which one are you in?`, {mood:"head-tilt", after:genChips()});
         pendingQ = q; return true;
       }
       if(named){
         userGen = named.id;
         const rest = tokens(q.replace(/\b(?:gen|generation|cohort)\s*-?\s*\d{1,3}\b/ig, " ")).filter(t => !/^(in|im|i|my|is|am|part|of)$/.test(t));
         if(!dateish && rest.length <= 2){
-          await say(`Got it: ${named.name}. Ask me about your full days, sessions, breaks or what's next. For assessments, I'll tell you roughly when, and the LMS has the due dates.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "When is my next break?"])});
+          await say(`Got it: ${named.name}. Ask me what's coming up, which weeks have full days, or roughly when assessments fall. Dates and times are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
           return true;
         }
       }
@@ -798,7 +770,7 @@
         bubble("me", `<p>${esc(g ? g.name : userGen)}</p>`);
         const q0 = pendingQ; pendingQ = "";
         if(q0 && !genFrom(q0)){ const r = genAnswer(g, flat(q0)); if(r){ await say(r.text, {extra:r.extra || "", links:r.links || [], mood:"smile"}); return; } }
-        await say(`Got it: ${g.name}. Ask me about your full days, sessions, breaks or what's next. For assessments, I'll tell you roughly when, and the LMS has the due dates.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "When is my next break?"])});
+        await say(`Got it: ${g.name}. Ask me what's coming up, which weeks have full days, or roughly when assessments fall. Dates and times are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
         return;
       }
       const c = ev.target.closest("[data-ask]");
