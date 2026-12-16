@@ -580,6 +580,15 @@ table.mx{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
 .pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
 .cone svg,.th svg{width:100%;height:auto;font-family:var(--body)}
+.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dl-col{display:flex;flex-direction:column;gap:8px}
+.dl-col > b{font-family:var(--display);font-size:16px}
+.dl-item{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px;color:inherit;text-decoration:none;font-size:13.5px;font-weight:600}
+.dl-item:hover{border-color:var(--blue)}
+.dl-item img{width:64px;height:40px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);flex:none}
+.dl-item small{display:block;font-weight:500;color:var(--ink-3);font-size:12px}
+@media (max-width:1100px){ .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .dl-grid{grid-template-columns:1fr} }
 .scanform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .grid5 .mini p{font-size:13px}
@@ -971,7 +980,101 @@ const GLOSSARY = [
   ["Trend","A change that's already under way and that you can see over time."]
 ];
 
-const FILES = [];
+/* ---------- Downloads ----------
+   The slides, guides and worksheets for each method, in futures-methods/files/.
+   Slide pictures are in images/slides/<folder>/s-01.jpg …; previews of the PDFs in images/handouts/. */
+const FILES = [
+  {title:"Futures thinking (slides)", type:"PPTX", file:"01_Futures_thinking.pptx", step:"futures", image:"images/slides/01_Futures_thinking/s-01.jpg"},
+  {title:"Futures thinking guide", type:"PDF", file:"01_Futures_thinking_guide.pdf", step:"futures", image:"images/handouts/01_Futures_thinking_guide.jpg"},
+  {title:"Futures wheel worksheet", type:"PDF", file:"01_Futures_wheel_worksheet.pdf", step:"futures", image:"images/handouts/01_Futures_wheel_worksheet.jpg"},
+  {title:"Horizon scanning (slides)", type:"PPTX", file:"02_Horizon_scanning.pptx", step:"scanning", image:"images/slides/02_Horizon_scanning/s-01.jpg"},
+  {title:"Horizon scanning guide", type:"PDF", file:"02_Horizon_scanning_guide.pdf", step:"scanning", image:"images/handouts/02_Horizon_scanning_guide.jpg"},
+  {title:"Scanning log worksheet", type:"PDF", file:"02_Scanning_log_worksheet.pdf", step:"scanning", image:"images/handouts/02_Scanning_log_worksheet.jpg"},
+  {title:"Systems thinking (slides)", type:"PPTX", file:"03_Systems_thinking.pptx", step:"systems", image:"images/slides/03_Systems_thinking/s-01.jpg"},
+  {title:"Systems thinking guide", type:"PDF", file:"03_Systems_thinking_guide.pdf", step:"systems", image:"images/handouts/03_Systems_thinking_guide.jpg"},
+  {title:"Systems thinking worksheet", type:"PDF", file:"03_Systems_thinking_worksheet.pdf", step:"systems", image:"images/handouts/03_Systems_thinking_worksheet.jpg"},
+  {title:"Scenarios (slides)", type:"PPTX", file:"04_Scenarios.pptx", step:"scenarios", image:"images/slides/04_Scenarios/s-01.jpg"},
+  {title:"Scenarios guide", type:"PDF", file:"04_Scenarios_guide.pdf", step:"scenarios", image:"images/handouts/04_Scenarios_guide.jpg"},
+  {title:"Scenario matrix worksheet", type:"PDF", file:"04_Scenario_matrix_worksheet.pdf", step:"scenarios", image:"images/handouts/04_Scenario_matrix_worksheet.jpg"},
+  {title:"Three Horizons and backcasting (slides)", type:"PPTX", file:"05_Three_Horizons_and_backcasting.pptx", step:"horizons", image:"images/slides/05_Three_Horizons_and_backcasting/s-01.jpg"},
+  {title:"Three Horizons and backcasting guide", type:"PDF", file:"05_Three_Horizons_and_backcasting_guide.pdf", step:"horizons", image:"images/handouts/05_Three_Horizons_and_backcasting_guide.jpg"},
+  {title:"Backcasting planner worksheet", type:"PDF", file:"05_Backcasting_planner_worksheet.pdf", step:"horizons", image:"images/handouts/05_Backcasting_planner_worksheet.jpg"},
+  {title:"Co-design and stakeholders (slides)", type:"PPTX", file:"06_Co-design_and_stakeholders.pptx", step:"codesign", image:"images/slides/06_Co-design_and_stakeholders/s-01.jpg"},
+  {title:"Co-design and stakeholders guide", type:"PDF", file:"06_Co-design_and_stakeholders_guide.pdf", step:"codesign", image:"images/handouts/06_Co-design_and_stakeholders_guide.jpg"},
+  {title:"Stakeholder map worksheet", type:"PDF", file:"06_Stakeholder_map_worksheet.pdf", step:"codesign", image:"images/handouts/06_Stakeholder_map_worksheet.jpg"}
+];
+// Slide decks, with the presenter's notes for the slide viewer
+const DECKS = {
+  futures:{title:"Futures thinking", folder:"01_Futures_thinking", file:"01_Futures_thinking.pptx", notes:[
+    "This session introduces futures thinking: the idea that the future isn't fixed, and that we can think about it systematically. We'll look at the futures cone, the difference between signals, trends and drivers, and a simple tool called the futures wheel. Everything here is also on the Futures and design methods page of the PlayLab, with activities and a futures wheel you can fill in online.",
+    "Futures thinking isn't about predicting what will happen. Nobody can do that reliably. It's about widening our view of what could happen, so we're less surprised, make better decisions now, and can work towards futures we actually want. Voros (2003) sets out foresight as a process that feeds into strategy and action.",
+    "The futures cone sorts futures into types. Projected is the straight line: today's trends simply continued. Around it, the cone widens from probable, to plausible, to possible, to preposterous. Preferable futures overlap all of these: they're the ones we want. Voros adapted the cone from earlier work by Hancock and Bezold in 1994. Point out that the categories are judgements, and they shift over time.",
+    "Each type of future asks a different question. Run through them with an example from your own context: for instance, how your organisation uses AI. A good exercise is to ask the group for one example of each type. Note that preposterous futures are worth a second look: plenty of today's normal once seemed absurd.",
+    "Three words you'll hear a lot in futures work. A signal is an early, small sign of possible change: easy to miss, and it may come to nothing. Hiltunen (2008) writes about these as future signs. A trend is change already under way that you can see over time. A driver is a deep force behind change that shapes many trends at once, such as population ageing or climate change. The Futures Toolkit (Government Office for Science, 2024) uses drivers as a starting point for many of its tools.",
+    "Ask the group to call out an answer for each. Answers: 1 is a signal: small and early. 2 is a trend: a change you can see in data over time. 3 is a driver: a deep force that shapes many trends. 4 is a signal: a single early example. Some examples could be argued either way, and that discussion is useful.",
+    "The futures wheel is a structured brainstorm for the knock-on effects of a change. Jerome Glenn created it, and it's described in the Futures Research Methodology from the Millennium Project (Glenn, 2009). Put a change in the middle. Around it, write first-order consequences: what could happen as a direct result. Then for each of those, second-order consequences. The value is in the second ring: that's where surprises, and people you hadn't thought of, show up.",
+    "Here's a worked example. The change: AI assistants handle most first-contact customer enquiries. Talk through each branch. The second-order consequences are the interesting part: fewer entry-level roles means fewer ways for new staff to learn the business, and complex cases all day could raise burnout risk. These are the kinds of consequences that are easy to miss without the wheel.",
+    "Connect this to the programme. Week 8 is where these ideas come up most directly, while students are developing the Disruption Report. Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session. If students use these methods in their own work, they should cite the original sources.",
+    "Leave students with something to do. The futures wheel worksheet works well as a 15-minute activity in pairs. The PlayLab page has the same activities, with instant feedback."
+  ]},
+  scanning:{title:"Horizon scanning", folder:"02_Horizon_scanning", file:"02_Horizon_scanning.pptx", notes:[
+    "This session is about horizon scanning: building a habit of looking for early signs of change that could matter for your field. We'll use STEEP to scan widely, talk about where to look, and introduce a scanning log you can keep. The log is also on the PlayLab's Futures and design methods page, where it downloads as a spreadsheet.",
+    "Horizon scanning is a systematic search for early signs of change. The UK Government Office for Science Futures Toolkit (2024) treats it as a foundation for other futures tools. It's less about predicting and more about noticing: looking beyond what's already on your radar. The second half matters just as much: making sense of what you find.",
+    "STEEP is one common checklist for organising a scan. You might also see PESTLE, which adds legal and splits things slightly differently. Some changes fit more than one area: that's fine, pick the best fit. The point is to check you've looked everywhere.",
+    "Ask the group which STEEP area each change fits. Answers: 1 Social: it's about attitudes and values, though it may lead to political change later. 2 Technological: a new technology, still early, so it's a signal. 3 Environmental. 4 Political: law and regulation. 5 Social: expectations and culture at work.",
+    "Point out that change often starts at the edges: start-ups, hobbyists, artists, activists and other countries. And people are a source too. For finding research and reports, the Finding sources section in the Academic literacy series has a directory of free tools.",
+    "A scanning log is a simple table. For each thing you notice: what it is, where you saw it, its STEEP area, whether it's a signal, trend or driver, when it might matter, and why it could matter for your context. The worksheet has a blank log. The PlayLab version saves as you go and downloads as a spreadsheet.",
+    "Scanning creates a lot of material. These questions help turn it into insight. The STEEP check is useful: if everything is technological, you have a blind spot. Clusters of signals are often the start of a trend.",
+    "Scanning is useful early in Part 1. Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session.",
+    "Encourage students to start small: three entries this week, across at least two STEEP areas."
+  ]},
+  systems:{title:"Systems thinking", folder:"03_Systems_thinking", file:"03_Systems_thinking.pptx", notes:[
+    "This session introduces systems thinking. We'll look at the iceberg model, feedback loops, and where to intervene in a system. The aim is to move from reacting to events towards understanding what keeps producing them.",
+    "Events are what we notice. Below the surface are patterns over time, the structures that produce those patterns, and the mental models that hold the structures in place. Stroh (2015) uses the iceberg to show this. The deeper you go, the more lasting the change you can make. Reacting to events alone means the same problems keep coming back.",
+    "Ask the group to place each statement on the iceberg. Answers: 1 Event. 2 Pattern: it keeps happening. 3 Structure: a rule about resources that produces the pattern. 4 Mental model: a belief that keeps the structure in place. Notice how they connect: the same problem seen at four depths.",
+    "Systems behave the way they do largely because of feedback loops (Meadows, 2008). Reinforcing loops amplify change. They can be virtuous or vicious circles. Balancing loops push back against change and keep a system near a goal. Meadows uses a thermostat as her example of a balancing loop.",
+    "To build a loop, name a few things that affect each other in a circle. For each link, ask: when this goes up, does the next one go up (same direction) or down (opposite)? A quick check: an even number of opposite links means reinforcing, an odd number means balancing. This example has none, so it's reinforcing: a vicious circle. The PlayLab has a loop builder that does the check for you.",
+    "Meadows (1999) listed twelve places to intervene in a system, from least to most effective. Here are six of them. The numbers, like budgets and targets, are easiest to change but rarely change much. Goals and mindsets are hardest to shift and have the most effect. Ask the group where most interventions in their organisation happen.",
+    "Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session.",
+    "A good homework task: pick a problem that keeps coming back at work, and take it down the iceberg."
+  ]},
+  scenarios:{title:"Scenarios", folder:"04_Scenarios", file:"04_Scenarios.pptx", notes:[
+    "This session introduces scenario planning. Scenarios are stories about different plausible futures. We'll go through the process and build a 2×2 scenario matrix.",
+    "Peter Schwartz (1991) popularised scenario planning in The Art of the Long View. Scenarios stretch your thinking and let you test decisions against more than one future. Organisations often plan for one Official Future, the one they assume or hope for. Scenarios challenge it.",
+    "One common approach, drawing on Schwartz (1991) and the Futures Toolkit (Government Office for Science, 2024). It starts with a focal question and a time horizon, then works from driving forces to two critical uncertainties, and from those to four worlds.",
+    "Rank your driving forces. The ones that are both important and uncertain become your axes. Important forces that are fairly certain, which Schwartz calls predetermined elements, belong in every scenario, for example an ageing population. Forces with low impact on your focal question can be set aside.",
+    "Here's an example. Focal question: how should a community health service use AI by 2035? Axis 1 is public trust in AI, from low to high. Axis 2 is regulation, from light to strict. Each quadrant is a different world. Ask the group which actions would work well in all four. In this example, investing in transparency and staff training does.",
+    "The point of scenarios is what you do with them. For each world, ask what you'd do. Then look for robust actions that work in all of them, and for early warning signs that would tell you which world is emerging. Those signs feed back into your scanning.",
+    "Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session.",
+    "A good group activity: each group picks a focal question, agrees two axes, and writes one paragraph per world."
+  ]},
+  horizons:{title:"Three Horizons and backcasting", folder:"05_Three_Horizons_and_backcasting", file:"05_Three_Horizons_and_backcasting.pptx", notes:[
+    "This session covers two related methods. Three Horizons helps us see change as overlapping patterns over time. Backcasting starts from a future we want and works backwards to what we can do now.",
+    "Three Horizons sees change as three overlapping patterns (Curry & Hodgson, 2008; Sharpe et al., 2016). Horizon 1 is the current way of doing things. It dominates today but becomes less fit for purpose. Horizon 3 is an emerging future pattern, already visible in pockets today. Horizon 2 is the transition: innovations responding to H1's problems. Some just prop up the old system; others open the way to H3. It helps people with different mindsets talk about change together.",
+    "Ask the group to place each example. The topic is health appointments. Answers: 1 Horizon 1: the current, dominant way. 2 Horizon 2: an innovation that improves H1 without changing it much. 3 Horizon 2: a transitional innovation that could open the way to something new. 4 Horizon 3: a different pattern altogether, already visible in pockets.",
+    "Forecasting starts from today and asks what's likely. Backcasting starts from a future you want and asks how to get there. Robinson (1990) set out backcasting as a way of exploring how desirable futures could be reached. It's especially useful when current trends won't get you where you need to go.",
+    "Walk through the steps with the example: by 2040, every person who uses our service can see, question and control how AI is used with their information. What has to be true? Clear consent options, confident staff, independent checks. Then milestones working back: 2035, 2030, 2027. Then the first step this year: list the AI tools we already use.",
+    "Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session.",
+    "Encourage students to make the first step small and concrete. That's what makes backcasting useful."
+  ]},
+  codesign:{title:"Co-design and stakeholders", folder:"06_Co-design_and_stakeholders", file:"06_Co-design_and_stakeholders.pptx", notes:[
+    "This session is about involving people. We'll look at how much say people really have, using Arnstein's ladder, the difference between user-centred design and co-design, and how to map stakeholders.",
+    "Sherry Arnstein's ladder of citizen participation, from 1969, ranks involvement by how much power people actually have. At the bottom, non-participation: manipulation and therapy. In the middle, tokenism: informing, consultation and placation. People are heard, but have no power to make sure their views are acted on. At the top, citizen power: partnership, delegated power and citizen control. Ask: where does most consultation in your organisation sit?",
+    "Sanders and Stappers (2008) describe a shift in design. In user-centred design, people are mostly subjects or informants: researchers observe and interview them, and designers create the solution. In co-design, they become partners, treated as experts of their own experience, and creativity is shared across the whole design process, including deciding what problem to work on.",
+    "The power–interest grid sorts stakeholders by their power to influence your project and their interest in it. The labels come from Eden and Ackermann (1998), discussed in Ackermann and Eden (2011). Players need close involvement. Subjects are most affected and often least listened to, so make sure their voices are heard. Context setters can shape the environment you work in. The crowd should be kept informed in proportion.",
+    "A practical checklist. Two to stress: think about who is affected, not just who's easy to reach; and check early whether you need ethics approval or consent. If students' work involves Māori communities, they should talk with their supervisor early about culturally appropriate ways to engage.",
+    "Check the current weeks in My Journey, as the programme can change.",
+    "The sources used in this session.",
+    "A useful final question: who is missing from your map?"
+  ]}
+};
+// Which slides each section shows: [deck, first slide, last slide]
+const SLIDES_IN = {futures:["futures", 1, 11], scanning:["scanning", 1, 10], systems:["systems", 1, 9], scenarios:["scenarios", 1, 9], horizons:["horizons", 1, 8], codesign:["codesign", 1, 8]};
 </script>
 <script>
 /* ============================================================
@@ -1292,7 +1395,13 @@ function buildStart(v){
        <div class="mini t-lilac"><b>Use it on your own topic</b><p>Every method has a tool: a futures wheel, scanning log, loop builder, scenario matrix, backcasting planner and stakeholder map. You can copy or download what you make.</p></div>
        <div class="mini t-mint"><b>Your work stays with you</b><p>Everything is saved in this browser only. Nothing is sent anywhere. Some browsers don't keep it inside an embedded page, so open the full page for longer sessions.</p></div>
      </div>`,
+    downloadsCard(),
     `<div class="act-h"><div><h2>These methods work together</h2><p>A typical flow: scan for signals and drivers, map the system they act on, build scenarios from the most uncertain drivers, choose a preferred future, plan back from it, and involve the people affected at every step. You don't need all of them every time.</p></div></div>`);
+}
+
+function downloadsCard(){
+  return card(`<div class="act-h"><div><h2>Slides, guides and worksheets</h2><p>Each method has a slide deck with presenter's notes, a printable guide and a worksheet. Download them here, or from each method's page.</p></div></div>
+    <div class="dl-grid body">${VIEWS.filter(v => v.step).map(v => `<div class="dl-col"><b>${esc(v.label)}</b>${FILES.filter(f => f.step === v.id).map(f => `<a class="dl-item" href="files/${encodeURI(f.file)}" target="_blank" rel="noopener" download><img src="${f.image}" alt="" loading="lazy"><span>${esc(f.title)}<small>${f.type}</small></span></a>`).join("")}</div>`).join("")}</div>`);
 }
 
 /* ============================================================
@@ -1300,6 +1409,7 @@ function buildStart(v){
    ============================================================ */
 function buildFutures(v){
   v.innerHTML = viewHead(V("futures"));
+  mount(v, slideViewer("futures"));
   const cone = card(actHead("tool", "The futures cone", "There isn't one future, but many. The futures cone sorts them into types. It was adapted by Voros (2003, 2017) from earlier work by Hancock and Bezold (1994), as cited in Voros (2017). Tap a type to explore it.", "sky") +
     `<div class="cone body"><svg viewBox="0 0 520 300" role="img" aria-label="The futures cone: from the present, futures widen into projected, probable, plausible, possible and preposterous, with preferable futures overlapping them">
       <polygon points="40,150 500,10 500,290" fill="#F3F3F3"/>
@@ -1373,6 +1483,7 @@ function buildFutures(v){
    ============================================================ */
 function buildScanning(v){
   v.innerHTML = viewHead(V("scanning"));
+  mount(v, slideViewer("scanning"));
   const intro = card(`<div class="act-h"><div><h2>What horizon scanning is</h2><p>Horizon scanning is a systematic search for early signs of change that could matter for your organisation, sector or community. It's less about predicting and more about noticing: building a habit of looking beyond what's already on your radar (Government Office for Science, 2024).</p></div></div>
     <div class="grid2 body"><div class="mini t-butter"><b>Scan widely</b><p>Look across all areas of change, not just technology. A checklist such as STEEP helps you avoid blind spots.</p></div><div class="mini t-butter"><b>Then make sense of it</b><p>Group what you find, look for connections, and ask what it could mean for your context. That's where scanning feeds into scenarios and other methods.</p></div></div>`);
 
@@ -1426,6 +1537,7 @@ function buildScanning(v){
    ============================================================ */
 function buildSystems(v){
   v.innerHTML = viewHead(V("systems"));
+  mount(v, slideViewer("systems"));
   const ib = card(actHead("sort", "Look below the surface: the iceberg", "Events are what we notice, but they're produced by patterns, structures and mental models below the surface. The deeper you go, the more lasting the change you can make (see Stroh, 2015). Sort each statement.", "mint", scoreBadge("iceberg", ICEBERG_Q.length)) +
     `<div class="iceberg body">${ICEBERG.map(([t, d, q], i) => `<div class="ice ice-${i}"><b>${esc(t)}</b><p>${esc(d)}</p><small>Ask: ${esc(q)}</small></div>`).join("")}</div><div class="body" data-s></div>`);
   slot(ib, "[data-s]", choiceSet("iceberg", ICEBERG_Q.map(([q, a, why]) => ({q, opts:ICEBERG.map(x => x[0]), right:a, why}))));
@@ -1474,6 +1586,7 @@ function buildSystems(v){
    ============================================================ */
 function buildScenarios(v){
   v.innerHTML = viewHead(V("scenarios"));
+  mount(v, slideViewer("scenarios"));
   const intro = card(`<div class="act-h"><div><h2>Scenarios aren't predictions</h2><p>Scenarios are stories about different plausible futures. Their job is to stretch your thinking and test your decisions against more than one future, not to guess which one will happen (Schwartz, 1991). Organisations often plan for a single "Official Future": the one they assume or hope for. Scenarios challenge it.</p></div></div>`);
   const ss = card(actHead("order", "The scenario process", "One common approach, drawing on Schwartz (1991) and the Futures Toolkit (Government Office for Science, 2024). Put the six steps in order.", "lilac") + `<div class="body" data-s></div>`);
   slot(ss, "[data-s]", orderSet("scensteps", SCEN_STEPS));
@@ -1530,6 +1643,7 @@ function buildScenarios(v){
    ============================================================ */
 function buildHorizons(v){
   v.innerHTML = viewHead(V("horizons"));
+  mount(v, slideViewer("horizons"));
   const th = card(actHead("sort", "Three Horizons", "A way of seeing change as three overlapping patterns over time (Curry & Hodgson, 2008; Sharpe et al., 2016). It helps people with different views talk about the present, the future and the transition between them. These examples are about health appointments: which horizon is each?", "peach", scoreBadge("threeh", H_Q.length)) +
     `<div class="th body"><svg viewBox="0 0 520 220" role="img" aria-label="Three curves over time: Horizon 1 starts high and declines, Horizon 2 rises and falls in the middle, Horizon 3 starts low and rises">
       <line x1="40" y1="190" x2="500" y2="190" stroke="#999"/><line x1="40" y1="190" x2="40" y2="20" stroke="#999"/>
@@ -1581,6 +1695,7 @@ function buildHorizons(v){
    ============================================================ */
 function buildCodesign(v){
   v.innerHTML = viewHead(V("codesign"));
+  mount(v, slideViewer("codesign"));
   const ld = card(actHead("order", "How much say do people really have?", "Arnstein's (1969) ladder of citizen participation ranks involvement by how much power people actually have over decisions. Put the eight rungs in order, from the bottom (least power) to the top.", "lilac") + `<div class="body" data-s></div>`);
   slot(ld, "[data-s]", orderSet("ladder", LADDER));
   ld.insertAdjacentHTML("beforeend", `<div class="grid3" style="margin-top:14px"><div class="mini" style="background:var(--paper)"><b>Non-participation</b><p>Manipulation and therapy: the aim is to change people, not to share power.</p></div><div class="mini t-butter"><b>Tokenism</b><p>Informing, consultation and placation: people can be heard, but have no power to make sure their views are acted on.</p></div><div class="mini t-mint"><b>Citizen power</b><p>Partnership, delegated power and citizen control: people share in, or hold, decision-making power.</p></div></div>`);

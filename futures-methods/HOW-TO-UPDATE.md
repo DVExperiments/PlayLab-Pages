@@ -22,6 +22,18 @@ and keep the commas and brackets. It shares its layout and building blocks
 "Where this fits in the MTF" text for each method is in `MTF_FIT`. Check it against
 the current weeks in My Journey when the programme changes.
 
+## Slides, guides and worksheets
+
+Each method has three files in `futures-methods/files/`: a slide deck with presenter's
+notes (`.pptx`, on the academyEX template), a guide (`_guide.pdf`) and a worksheet
+(`_worksheet.pdf`). They are listed in `FILES` and shown on each method's page and on
+Start here.
+
+The slide viewer uses pictures of each slide in `images/slides/<deck name>/s-01.jpg` …,
+and the notes in `DECKS`. If you change a deck, export the slides as pictures again
+(1120 × 630 pixels) and update its notes in `DECKS`. `images/handouts/` holds a preview
+of the first page of each PDF.
+
 ## References
 
 Every source is in `REFS` (APA 7, with `<i>…</i>` for italics). Each section's
