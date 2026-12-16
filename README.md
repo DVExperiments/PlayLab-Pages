@@ -14,6 +14,35 @@ Interactive pages for the Futures PlayLab Google Site (Master of Technological F
 | Ask Patch | `ask-patch/` | `https://YOUR-USERNAME.github.io/playlab-pages/ask-patch/` |
 | Academic literacy | `academic-literacy/` | `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/` |
 
+## Purpose and scope
+
+Read this before adding or changing content. Every page should stay within it.
+
+**What the Futures PlayLab is.** The Futures PlayLab is a learning and support resource for the Master of Technological Futures (MTF), and only the MTF. It sits alongside the programme's own resources and doesn't replace them. Don't add content for other academyEX programmes.
+
+**What it's responsible for**
+- Hands-on experimentation with tools and technologies (Play)
+- Practical guides on methods, academic skills, portfolios, presenting and AI (Resources and the learning series)
+- Help choosing and using creative and digital tools
+- Futures PlayLab workshops, drop-ins, meetings and tech news (What's On)
+- Community: profiles, the Gallery, shout-outs and the Portal (Community)
+- A planning view of each Gen's key dates, and signposting to where things live (My Journey)
+
+**What it isn't responsible for** (these belong to the LMS, the Gen's student handbook or the course team)
+- Course content, weekly materials, session recordings, course outlines and learning outcomes
+- Assessment briefs, marking criteria, official due dates and times, submission, grades and feedback
+- Extensions and other assessment arrangements
+- Enrolment, fees and programme administration
+
+**Assessment information: the rules for every page**
+- Name assessments and give a high-level overview only. Don't restate or interpret briefs or marking criteria.
+- Dates shown on the site are a planning guide copied from the handbook. Always point to the LMS as the official source.
+- Guides can help students build the skills and try the methods they'll use in assessments, but shouldn't tell them what an assessment requires.
+- Send assessment questions to the course team, and extensions to the process in the handbook.
+- If the site ever differs from the LMS or handbook, the LMS and handbook are right.
+
+**Duplication with the LMS.** Link to the LMS rather than copying from it. Content that only repeats what's in the LMS or handbook should be cut back to a pointer.
+
 ## Updating a page
 
 All the content you're likely to change (Gens and their dates, key dates, links, contacts, checklist items, how-tos) is in the **DATA** or **SETTINGS** section near the bottom of each `index.html`. Each part has a comment explaining it.
@@ -56,7 +85,7 @@ The Studio Card and the playground tools are lists in `play/index.html`. Each to
 
 ## About
 
-Facts that change (fees, start dates, contact details, team bios and photos, links) are in `SETTINGS` near the bottom of `about/index.html`. Programme content (pillars, the three parts, courses and assessments) follows the MTF Programme Refresh Plan and is in the `PILLARS` and `PARTS` lists just below it. Team photos: upload `claudio.jpg` or `dylan.jpg` (or .png/.webp) to the `about/people` folder and they appear automatically. See `about/people/README.md`.
+Facts that change (contact details, team bios and photos, links) are in `SETTINGS` near the bottom of `about/index.html`. Programme content (pillars, the three parts, courses and assessments) follows the MTF Programme Refresh Plan and is in the `PILLARS` and `PARTS` lists just below it. Team photos: upload `claudio.jpg` or `dylan.jpg` (or .png/.webp) to the `about/people` folder and they appear automatically. See `about/people/README.md`.
 
 ## What's On
 

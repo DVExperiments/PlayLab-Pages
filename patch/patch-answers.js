@@ -11,7 +11,7 @@
 window.PATCH_SETTINGS = {
   name: "Patch",
   tagline: "Quick help for the Futures PlayLab",
-  greeting: "Hi, I'm Patch! Ask me anything about the Futures PlayLab, your programme, or where to find things on this site.",
+  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, your Gen's key dates, or where to find things. For course content and assessments, I'll point you to the LMS.",
   // Where links go:
   //  "site":  the page on the Google Site (stays inside the site, but opens
   //           the top of the page; Patch says which section to choose)
@@ -105,7 +105,7 @@ window.PATCH_SYNONYMS = [
      words: optional extra words to match on */
 window.PATCH_ANSWERS = [
   {q: ["What is the Futures PlayLab?", "what is playlab", "what is this site"],
-   a: "The Futures PlayLab is the academyEX space for hands-on experimentation, creative practice and critical engagement with emerging technologies. It was developed alongside the Master of Technological Futures, and you don't need to be a technical expert to use it.",
+   a: "The Futures PlayLab is the Master of Technological Futures space for hands-on experimentation, creative practice and critical engagement with emerging technologies. It sits alongside your courses: your course content and assessments stay in the LMS, and the Futures PlayLab adds tools, skills, support and community. You don't need to be a technical expert to use it.",
    links: [{page: "about", view: "overview", label: "About the Futures PlayLab"}, {page: "home", label: "Start exploring"}]},
 
   {q: ["Where is the Futures PlayLab?", "where are you", "address", "how do I get there", "visit the playlab", "location"],
@@ -127,7 +127,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "whatson", view: "news", label: "Tech news"}]},
 
   {q: ["How do I ask for an extension?", "I need more time for my assignment", "can I get an extension"],
-   a: "Extension requests go to Richard Roa. Ask as early as you can, before the due date.",
+   a: "Extensions are handled by the programme, not the Futures PlayLab. Your Gen's handbook explains the process, and requests go to Richard Roa. Ask as early as you can, before the due date.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Who do I ask about my course?", "academic question", "question about course content", "who is the programme lead"],
@@ -143,7 +143,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
-   a: "Assessment briefs, due dates and submission are in the LMS, under each course. Your Gen's key dates are also in My Journey.",
+   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the official source. My Journey shows your Gen's key dates too, as a planning guide.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
   {q: ["What is Te Ara Kōtihi?", "te ara kotihi", "the tohu", "what is the koru", "niho taniwha", "kotihi", "academyex values framework"],
@@ -182,6 +182,10 @@ window.PATCH_ANSWERS = [
    a: "Submit your assessments in the LMS, under each course. The brief, due date and submission link are all there. If you need more time, ask for an extension before the due date.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
+  {q: ["Can you help with my assessment?", "can the playlab help with my assignment", "check my assignment", "what are the marking criteria", "will my assignment pass", "explain my assessment brief", "what does my brief mean"],
+   a: "The Futures PlayLab can help you build the skills and try the tools and methods you'll use, but it doesn't set, interpret or mark assessments. Briefs and marking criteria are in the LMS, and questions about an assessment go to your course team.",
+   links: [{page: "journey", view: "who", label: "Who do I ask…"}, {page: "journey", view: "find", label: "Where can I find…"}]},
+
   {q: ["Can I study part time?", "full time or part time", "study mode", "how long is part 3"],
    a: "Parts 1 and 2 are the same for everyone. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). Choose your study mode in My Journey to see your Part 3 dates.",
    links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
@@ -191,7 +195,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
   {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen"],
-   a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen. You can also ask me, for example \"When is Gen31's next onsite day?\"",
+   a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen, taken from your handbook to help you plan. The LMS has the official assessment due dates. You can also ask me, for example \"When is Gen31's next onsite day?\"",
    links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
 
   {q: ["Am I on track?", "what should I have done by now", "milestone checklist"],

@@ -423,7 +423,7 @@
       const next = upcoming.filter(i => i.type === "due");
       if(!next.length) return {text:`${g.name} has no more assessments due in My Journey.`, links};
       const x = fmtD(next[0].d);
-      return {text:`${g.name}'s next assessment is ${next[0].t}${modeTag(next[0])}, due ${x.label}${x.rel ? " (" + x.rel + ")" : ""}. Check the LMS for the brief and the exact time.`, extra:list(next.slice(1, 3)), links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
+      return {text:`${g.name}'s next assessment is ${next[0].t}${modeTag(next[0])}, due ${x.label}${x.rel ? " (" + x.rel + ")" : ""}. That's from your handbook: the LMS has the official due date and time, and the brief.`, extra:list(next.slice(1, 3)), links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
     }
     if(topic === "break"){
       const now = items.find(i => i.type === "break" && i.d <= today && i.end >= today);

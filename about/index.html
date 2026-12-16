@@ -187,6 +187,12 @@ p{margin:0}
 .blocks span{font-size:13px;color:var(--ink-2)}
 .bullets{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
 .bullets li{margin:3px 0}
+/* What the Futures PlayLab is for, and where else to go */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.scope>div{border-radius:var(--r-md,14px);padding:16px 18px}
+.scope h3{margin-bottom:8px}
+.scope .bullets{color:var(--ink)}
+@media (max-width:900px){.scope{grid-template-columns:1fr}}
 
 /* ---------- Values ---------- */
 .values{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -332,13 +338,38 @@ p{margin:0}
         </div>
 
         <div class="card s7">
-          <h2 style="margin-bottom:10px">A growing academyEX initiative</h2>
-          <p class="body-text">The Futures PlayLab is designed to create the conditions for experimentation, creative practice and critical engagement with emerging technologies. It's built around developing futures, creative, digital and adaptive capability, and helps learners connect technological possibilities with real professional, organisational, cultural and community contexts.</p>
-          <p class="body-text">It was first developed alongside the refreshed Master of Technological Futures (MTF), as one of the practical environments where the programme's ideas are explored and put into action.</p>
+          <h2 style="margin-bottom:10px">Part of the MTF</h2>
+          <p class="body-text">The Futures PlayLab is the Master of Technological Futures (MTF) space for experimentation, creative practice and critical engagement with emerging technologies. It's built around developing futures, creative, digital and adaptive capability, and helps you connect technological possibilities with real professional, organisational, cultural and community contexts.</p>
+          <p class="body-text">It's one of the practical environments where the programme's ideas are explored and put into action. It complements your courses: it doesn't replace the LMS, your handbook or your course team.</p>
         </div>
         <div class="card s5" style="background:var(--sky)">
           <h2 style="margin-bottom:10px">You don't need to be technical</h2>
           <p class="body-text" style="color:var(--ink)">You don't need to code. You need curiosity and the ambition to experiment. Software access alone isn't enough, so the Futures PlayLab pairs tools with facilitation, support and a community to learn with.</p>
+        </div>
+
+        <div class="card s12" id="scope">
+          <h2 style="margin-bottom:6px">What the Futures PlayLab is for</h2>
+          <p class="body-text">The Futures PlayLab is a learning and support resource that sits alongside your courses. Use it to build skills and try ideas. For anything official about your courses, go to the LMS, your Gen's handbook or your course team.</p>
+          <div class="scope">
+            <div style="background:var(--mint)"><h3>Come to the Futures PlayLab for</h3>
+              <ul class="bullets">
+                <li>Trying tools and technologies hands-on</li>
+                <li>Guides on methods, academic skills, portfolios and presenting</li>
+                <li>Help choosing and using creative and digital tools</li>
+                <li>Workshops, drop-ins and time with the Futures PlayLab team</li>
+                <li>Connecting with your cohort, alumni and staff</li>
+                <li>A planning view of your Gen's key dates</li>
+              </ul></div>
+            <div style="background:var(--butter)"><h3>Go to the LMS, your handbook or course team for</h3>
+              <ul class="bullets">
+                <li>Course content, weekly materials and session recordings</li>
+                <li>Assessment briefs, marking criteria and official due dates</li>
+                <li>Submitting assessments, and your grades and feedback</li>
+                <li>Extensions and other assessment arrangements</li>
+                <li>Enrolment, fees and programme administration</li>
+              </ul></div>
+          </div>
+          <p class="note" style="margin-top:12px;color:var(--ink-2)">The Futures PlayLab can help you build the skills and explore the ideas you'll use in your assessments. It doesn't set, interpret or mark assessments. If anything on this site differs from the LMS or your handbook, the LMS and handbook are correct.</p>
         </div>
 
         <div class="s12"><div class="jump" id="jump"></div></div>
@@ -347,7 +378,7 @@ p{margin:0}
 
     <!-- ===== Programme ===== -->
     <section class="view" id="view-programme" aria-labelledby="h-prog">
-      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cap"></span><div><h1 id="h-prog">Master of Technological Futures</h1><p>What the programme sets out to develop and how it fits together: a reference to come back to while you study, and after.</p></div></div></div>
+      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cap"></span><div><h1 id="h-prog">Master of Technological Futures</h1><p>What the programme sets out to develop and how it fits together: an overview to come back to while you study. Course details and assessment information are in the LMS.</p></div></div></div>
       <div class="grid">
         <div class="prop s12">
           <p class="quote">The MTF develops adaptive leaders who can critically understand, creatively shape and responsibly lead technological change within complex human, cultural, organisational and ecological systems.</p>
@@ -367,7 +398,7 @@ p{margin:0}
         <div class="card s5">
           <h2 style="margin-bottom:14px">Use this in your study</h2>
           <div class="master">
-            <button type="button" data-go="pillars"><b>Five pillars</b><span>The questions each course is anchored to. Useful when framing an assessment.</span></button>
+            <button type="button" data-go="pillars"><b>Five pillars</b><span>The questions each course is anchored to. Useful for connecting your work to the programme.</span></button>
             <button type="button" data-go="journey"><b>Learner journey</b><span>What each part asks of you, from exploring to your own project.</span></button>
             <a id="studyJourney" target="_blank" rel="noopener"><b>My Journey</b><span>Your week, key dates and the Part 1 checklist, for your Gen.</span></a>
           </div>
@@ -460,7 +491,7 @@ p{margin:0}
         </div>
         <div class="card s7" style="padding:8px"><iframe class="map" id="map" title="Map showing the Futures PlayLab, 99 Khyber Pass Road, Grafton, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <div class="card aex s12">
-          <div><h2>About academyEX</h2><p class="body-text" style="margin-top:6px">The Futures PlayLab is an academyEX initiative. Learn more about academyEX, its programmes and wider community.</p></div>
+          <div><h2>About academyEX</h2><p class="body-text" style="margin-top:6px">The Futures PlayLab is part of the Master of Technological Futures at academyEX. Learn more about academyEX.</p></div>
           <a class="solid-btn" id="aexLink" target="_blank" rel="noopener"><span data-ico="ext"></span>academyex.com</a>
         </div>
       </div>
@@ -666,7 +697,7 @@ function renderJourney(){
     </div>
     <div class="part-side">
       <div class="card"><h3 style="margin-bottom:10px">Courses</h3>${p.courses.map(c => `<div class="course-chip"><code>${c}</code>${esc(COURSES[c])}</div>`).join("")}</div>
-      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul></div>
+      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px;color:var(--ink-2)">An overview only. Briefs, criteria, due dates and submission are in the LMS.</p></div>
     </div>`;
 }
 

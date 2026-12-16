@@ -495,9 +495,9 @@ div.wcard:hover{border-color:transparent}
         <div class="s12" id="cohortPrompt" hidden></div>
         <div class="hero s12">
           <div class="hero-top">
-            <h1 id="h-home">Find your way through the MTF.</h1>
+            <h1 id="h-home">Plan your way through the MTF.</h1>
             <div class="hero-intro">
-              <p>Not sure where you are, what comes next or where to find something? Start here for a quick answer about your progress, upcoming milestones, resources or who can help.</p>
+              <p>A planning companion for your study: see where you are in your Gen's timeline, what's coming up, where things live and who can help. Your course content, assessment briefs and official due dates are in the LMS.</p>
             </div>
           </div>
           <div class="strip" id="strip">
@@ -532,7 +532,7 @@ div.wcard:hover{border-color:transparent}
         <div class="card s8">
           <div class="card-head"><h2>Assessment tracker</h2><span class="pill tbc" id="ganttWeek"></span></div>
           <div class="g-wrap"><div class="gantt" id="gantt"></div></div>
-          <p class="note">For formal assessment deadlines, always check the assessment information in the LMS.</p>
+          <p class="note">A planning guide only. The LMS has the official due dates and times, the briefs and the submission links.</p>
         </div>
 
         <div class="card s4">
@@ -582,12 +582,12 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-dt">When is the next important date?</h1>
-          <p>Every onsite day, weekly session, assessment and break for your Gen, from the official programme dates.</p>
+          <p>Onsite days, weekly sessions, assessments and breaks for your Gen, taken from your student handbook to help you plan.</p>
         </div>
       </div>
       <div class="callout warm">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-        <div><p>These dates come from your MTF student handbook. If anything here is different from the handbook or the LMS, go with the handbook and the LMS, and let the Futures PlayLab team know.</p>
+        <div><p>These dates are a planning guide, copied from your MTF student handbook. The LMS and your handbook are the official sources. If anything here is different, go with them, and let the Futures PlayLab team know so we can fix it.</p>
         <a class="hb-btn" id="hbDates" target="_blank" rel="noopener" hidden></a></div>
       </div>
       <div class="date-tools"><div class="filters" id="dateFilters" role="group" aria-label="Filter dates"></div><div class="filters" id="modeFilters" role="group" aria-label="Part 3 study mode" hidden></div></div>
@@ -599,7 +599,7 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-fd">Where can I find…</h1>
-          <p>Everything you might go looking for, and where it lives.</p>
+          <p>Where things live. Most course and assessment information is in the LMS or your handbook; the Futures PlayLab has tools, guides and community.</p>
         </div>
       </div>
       <div class="find-search">
@@ -625,7 +625,7 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-wh">Who do I ask about…</h1>
-          <p>Find the right person for academic questions, Futures PlayLab support, technical issues, programme administration and learner support.</p>
+          <p>Find the right person for academic questions, Futures PlayLab support, technical issues, programme administration and learner support. Assessment questions go to your course team, not the Futures PlayLab.</p>
         </div>
       </div>
       <div class="router" role="group" aria-label="Choose what your question is about" id="router"></div>
@@ -981,9 +981,9 @@ const FIND = [
     ["Your student handbook","Your Gen's MTF student handbook","handbook"],
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
     ["Assessment submission","LMS",L.lms],
-    ["Week-by-week schedule for Part 1","Student Journey: Where am I now?","#timeline"],
-    ["Milestone checklist","Student Journey: What should I have done by now?","#checklist"],
-    ["Upcoming key dates","Student Journey: When is the next important date?","#dates"],
+    ["Week-by-week schedule for Part 1","My Journey: Where am I now?","#timeline"],
+    ["Milestone checklist","My Journey: What should I have done by now?","#checklist"],
+    ["Upcoming key dates","My Journey: When is the next important date?","#dates"],
     ["Session recordings and weekly content","LMS",L.lms],
     ["Course outlines and learning outcomes","LMS",L.lms],
     ["About the MTF programme and its five pillars","About: MTF Programme",L.aboutMTF]]},
@@ -1007,7 +1007,7 @@ const FIND = [
     ["Examples of portfolio entries","Community Space: Gallery",L.gallery]]},
   {cat:"People and community", ico:"people", tone:"lilac", items:[
     ["Futures PlayLab and MTF contacts","About: Contacts",L.contacts],
-    ["The right person for your question","Student Journey: Who do I ask about…?","#who"],
+    ["The right person for your question","My Journey: Who do I ask about…?","#who"],
     ["Learner and staff profiles","Community Space: Community Profiles",L.profiles],
     ["The Futures PlayLab Slack channel","Community Space: Connect",L.connect]]},
   {cat:"Events and news", ico:"cal", tone:"peach", items:[
@@ -1084,7 +1084,7 @@ const PEOPLE = [
 // "What's your question about?" router.
 const ROUTES = [
   {label:"Course content or ideas", to:"claudio", why:"For academic questions about the programme and your learning, start with the Programme Lead."},
-  {label:"I need an extension", to:"richard", why:"Extension requests go to Richard. Ask as early as you can."},
+  {label:"I need an extension", to:"richard", why:"Extensions are handled by the programme, not the Futures PlayLab. Your Gen's handbook explains the process, and requests go to Richard. Ask as early as you can, before the due date."},
   {label:"Support or wellbeing", to:"dylan", why:"Dylan can help with support while you study and point you to wellbeing services."},
   {label:"Admin or enrolment", to:"dylan", why:"Start with Student Support for programme administration questions."},
   {label:"Futures PlayLab tools and resources", to:"slack", why:"Ask in the Futures PlayLab Slack channel. The Futures PlayLab team and your cohort can help."},
