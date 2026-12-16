@@ -127,7 +127,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "whatson", view: "news", label: "Tech news"}]},
 
   {q: ["How do I ask for an extension?", "I need more time for my assignment", "can I get an extension"],
-   a: "Extensions are handled by the programme, not the Futures PlayLab. Your Gen's handbook explains the process, and requests go to Richard Roa. Ask as early as you can, before the due date.",
+   a: "Extensions are part of your course's assessment process, so the LMS has the details. If you need one, contact Richard Roa as early as you can.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Who do I ask about my course?", "academic question", "question about course content", "who is the programme lead"],
@@ -143,7 +143,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
-   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the source of truth. My Journey only shows roughly which week each assessment falls in, not dates.",
+   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the only place for assessment details. The Futures PlayLab only gives an overview of which assessments are in each part.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Programme at a glance"}]},
 
   {q: ["What is Te Ara Kōtihi?", "te ara kotihi", "the tohu", "what is the koru", "niho taniwha", "kotihi", "academyex values framework"],
@@ -195,7 +195,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Programme at a glance"}]},
 
   {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen", "Where do I find dates and times?", "session times", "timetable", "when is my next class"],
-   a: "Dates and times are in the LMS: sessions, full days, workshops, breaks and assessment due dates. They can change, so the LMS is always the place to check. My Journey gives you an overview of each week, with no dates: what the week covers, whether it has a full day, and roughly where assessments fall.",
+   a: "Dates and times are in the LMS: sessions, full days, workshops, breaks and assessment due dates. They can change, so the LMS is always the place to check. My Journey gives you an overview of each week, with no dates: what the week covers and whether it has a full day.",
    links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "timeline", label: "My learning journey"}]},
 
   {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist", "am I behind", "what should I do next"],

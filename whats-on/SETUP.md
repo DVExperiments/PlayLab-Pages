@@ -12,7 +12,7 @@ It takes about 10 minutes. Everything is done on github.com.
 
 ## Before you start: is the calendar OK to share?
 
-The job saves the calendar's upcoming events (titles, times, locations and descriptions) into a file in the repo. **Files in a public repo can be read by anyone who finds them**, even though the Google Site itself needs an academyEX login.
+The job saves the calendar's upcoming events (titles, times, locations and descriptions) into a file in the repo. **Files in a public repo can be read by anyone who finds them**, even if the Google Site itself is restricted.
 
 That's fine if the Futures PlayLab calendar only has the kind of events you'd happily list on a public page. If it ever holds private details (people's names for one-to-one meetings, home addresses, private links), keep those in a different calendar.
 

@@ -40,7 +40,7 @@ Keep the question wording close to what's shown here. The entry helper (`communi
 | 13 | Show me on the Map Wall? | Multiple choice | Yes | Yes · No |
 | 14 | I'm happy for this profile to appear on the Futures PlayLab Community page | Checkboxes | Yes | One option: "Yes, I agree" |
 
-**About the photo question:** Google Forms makes people sign in to Google to upload a file, and uploads go into a private folder in the form owner's Drive. That's fine for academyEX accounts. If you'd rather not, leave the photo question out and people show as coloured initials.
+**About the photo question:** Google Forms makes people sign in to Google to upload a file, and uploads go into a private folder in the form owner's Drive. Students use their own Google accounts for this (they don't have academyEX accounts), and anyone without a Google account can't upload. If you'd rather not, leave the photo question out and people show as coloured initials.
 
 ---
 

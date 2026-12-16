@@ -697,7 +697,7 @@ function renderJourney(){
     </div>
     <div class="part-side">
       <div class="card"><h3 style="margin-bottom:10px">Courses</h3>${p.courses.map(c => `<div class="course-chip"><code>${c}</code>${esc(COURSES[c])}</div>`).join("")}</div>
-      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px;color:var(--ink-2)">An overview only, with names as they appear in your handbook. Briefs, criteria, due dates and submission are in the LMS. My Journey shows roughly which week each one falls in, with no dates.</p></div>
+      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px;color:var(--ink-2)">An overview only. Everything else about your assessments, including briefs, marking criteria, due dates and submission, is in the LMS.</p></div>
     </div>`;
 }
 

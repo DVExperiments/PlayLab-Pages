@@ -59,7 +59,7 @@ Guides are grouped into six **areas**, shown down the left of the Guides page:
 
 | Area (`area:`) | For guides on… | Planned topics |
 |---|---|---|
-| Getting started (`"start"`) | Platforms and routines for new students | Using the LMS, Slack basics, Your academyEX Google account, Studying online |
+| Getting started (`"start"`) | Platforms and routines for new students | Using the LMS, Getting set up in Slack, Te Ara Kōtihi, Studying online |
 | Academic skills (`"academic"`) | Postgraduate reading, writing and thinking | Academic literacy, Academic writing, Critical reading and note-taking, Referencing and citation (APA), Using AI responsibly in your work |
 | Research and inquiry (`"research"`) | Planning and doing research | Writing research questions, Finding and evaluating sources, Literature reviews, Research methods, Research ethics, Analysing data |
 | Futures and design methods (`"methods"`) | Ways of thinking used across the programme | Design thinking, Futures thinking, Systems thinking, Prototyping |
@@ -75,10 +75,10 @@ Guides are grouped into six **areas**, shown down the left of the Guides page:
 ### 1. Share the file so students can see it
 
 1. In Google Drive, right-click the video, doc or folder and choose **Share → Share**.
-2. Under **General access**, choose **academyEX** (anyone signed in with an academyEX account), or **Anyone with the link**.
+2. Under **General access**, choose **Anyone with the link**. Students use their own email addresses, not academyEX accounts, so files shared only with academyEX won't open for them.
 3. Click **Copy link**, then **Done**.
 
-If you choose **academyEX**, students need to be signed in to their academyEX Google account to watch (they usually are, inside the Google Site). The preview picture on the card only shows for files shared with **Anyone with the link**. Otherwise the card shows a coloured placeholder, which is fine.
+Sharing with **Anyone with the link** also makes the preview picture show on the card.
 
 ### 2. Add it to the page
 
@@ -123,7 +123,7 @@ Course pages for My Journey are set separately, in `LMS_COURSES` in `student-jou
 
 Check every link once a term, and after adding one:
 
-- Open it in a private (incognito) window **and** while signed in to your academyEX Google account. Google Drive folders and Docs must open for anyone at academyEX: in Drive, use **Share → General access → academyEX** (or "Anyone with the link").
+- Open it in a private (incognito) window, signed out of every Google account. That's how students see it: they use their own email addresses, not academyEX accounts. Google Drive files, folders and Docs need **Share → General access → Anyone with the link**.
 - Prefer the original source (the publisher, the government site, the journal) over copies on other sites, and check the page still says what the description says.
 - Remove a resource if its page has gone, moved behind a paywall or login, or is no longer the best source.
 

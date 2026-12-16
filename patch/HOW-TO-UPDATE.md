@@ -13,7 +13,7 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
 2. **Concepts**, in `patch/patch-concepts.js` (`PATCH_CONCEPTS`): short explanations of ideas and methods taught in the MTF, such as prototyping, wireframes, brainstorming, mind mapping, design thinking, systems thinking, futures methods, emerging technologies and research approaches. Each has a "Try it" tip and links to the right tool or guide.
 3. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
    - Resources: FAQs, guides, external resources, student resources, policies, laws and the AI prompting glossary
-   - My Journey: every Gen's weekly pattern and assessment milestones, each week's focus and suggestions in My learning journey, Where can I find…, How do I…, Who do I ask… and the people
+   - My Journey: every Gen's weekly pattern, the overview of assessments in each part, each week's focus and suggestions in My learning journey, Where can I find…, How do I…, Who do I ask… and the people
    - About: the team, the contact email and address, the courses, the three parts and the five pillars
    - Play: the Playground tools
    - Academic literacy: the glossary of academic terms
@@ -28,10 +28,10 @@ Patch doesn't give dates or times: the LMS is the source of truth for those, and
 | Ask | Patch gives |
 |---|---|
 | "When is Gen31's next full day?" | Which week the next full day is in (or all full-day weeks), and a pointer to the LMS for the date |
-| "When is my next assessment due?" | Roughly which week each assessment in the current part falls in, and a pointer to the LMS. Patch never gives assessment due dates. |
+| "When is my next assessment due?" | The names of the assessments in the student's part, and a pointer to the LMS for briefs, criteria, due dates and submission. Patch never gives assessment details. |
 | "When is the next session?" / "When is my next break?" / "When does Part 2 start?" | How the part works, and a pointer to the LMS for dates and times |
 | "Gen31 handbook" | The Gen's handbook |
-| "What's next?" | The next few full days and assessment milestones from the student's chosen week, by week number |
+| "What's next?" | The next few full days from the student's chosen week, by week number, and the next part |
 
 Patch knows a student's Gen if they name it ("Gen31", "gen 31") or have chosen it in My Journey. Otherwise it asks, with a button for each Gen, and remembers the answer for the rest of the visit.
 

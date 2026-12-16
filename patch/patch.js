@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v11", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v12", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -194,9 +194,9 @@
       });
       return out;
     }},
-    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","LMS_COURSES","COURSE_NAMES","PART_COURSES","SERIES","RESOURCES","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","JOURNEY","BLOCKS","VIEWS"], build(d){
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","LMS_COURSES","COURSE_NAMES","PART_COURSES","SERIES","RESOURCES","FIND","HOW","PEOPLE","ROUTES","PART_ASSESSMENTS","GENS","PARTS_INFO","WEEKS","JOURNEY","BLOCKS","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
-      if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
+      if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}, assess:d.PART_ASSESSMENTS || {}};
       // My learning journey: each week's focus and suggestions (Parts 1 and 2), and the Part 3 stages
       const JL = {page:"journey", view:"timeline", label:"My learning journey"};
       const J = d.JOURNEY || {};
@@ -364,7 +364,7 @@
     return {label, rel};
   }
   // My Journey has no dates (the LMS is the source of truth for dates), so
-  // Patch answers by week: what kind of week it is, and roughly when things fall.
+  // Patch answers by week (what kind of week it is). Assessments: an overview only, with the LMS for everything else.
   function savedJourney(k){ try{ const v = localStorage.getItem("mtf-sj-" + k); return v === null ? null : JSON.parse(v); }catch(e){ return null; } }
   const genById = id => SIDE.gens.find(g => g.id === id);
   function genFrom(q){
@@ -387,7 +387,6 @@
     return "next";
   }
   const LMS_DATES = "The LMS has the dates and times, and they can change, so check it there.";
-  const wkL = a => a.when || ("Around week " + [].concat(a.wk).join(" or "));
   // Returns {text, extra, links} or null
   function genAnswer(g, f){
     const parts = g.parts || [];
@@ -404,10 +403,10 @@
       return {text:`Here's the ${g.name} handbook. It has the programme rules. For dates, times, assessment briefs and due dates, check the LMS.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
     }
     if(topic === "due"){
-      const marks = (part(showPart) || {}).assessments || [];
-      const lms = "I don't give assessment due dates: the LMS has the official due dates and times, the briefs and the submission links.";
-      if(!marks.length) return {text:`${lms} Your course team can help with any questions about an assessment.`, links};
-      return {text:`Here's roughly when the assessments in ${g.name}'s ${where} fall. ${lms}`, extra:ul(marks.map(a => [a.t, wkL(a)])), links};
+      const marks = (SIDE.assess || {})[showPart] || [];
+      const lms = "Everything about your assessments is in the LMS, under each course: the briefs, marking criteria, due dates and submission.";
+      if(!marks.length) return {text:`${lms} Your teaching team can help with any questions about an assessment.`, links};
+      return {text:`Here are the assessments in ${where}, as an overview. ${lms}`, extra:ul(marks.map(a => [a.t, a.kind === "summative" ? "Summative" : "Formative"])), links};
     }
     if(topic === "onsite" || topic === "workshop"){
       const p = part(showPart);
@@ -436,10 +435,9 @@
     if(myPart !== 3 && p){
       for(let w = myWeek; w <= (myPart === 1 ? 20 : 12) && rows.length < 4; w++){
         if((p.fullDays || []).includes(w)) rows.push([((p.dayNotes || {})[w]) || p.dayLabel || "Full day", `Week ${w}`]);
-        (p.assessments || []).filter(a => [].concat(a.wk).includes(w)).forEach(a => rows.push([a.t, `Around week ${w}`]));
       }
       if(rows.length < 4 && part(myPart + 1)) rows.push([`Study break, then Part ${myPart + 1}: ${pn(myPart + 1)}`, `After Part ${myPart}`]);
-    } else ((p && p.assessments) || []).forEach(a => rows.push([a.t, wkL(a)]));
+    } else rows.push(["Part 3 workshops", "The LMS has the dates"]);
     return {text:`Here's what's coming up for ${g.name} from ${myPart === 3 ? "Part 3" : savedJourney("week") ? `Part ${myPart}, week ${myWeek}` : `the start of Part ${myPart}`}. ${LMS_DATES}`, extra:ul(rows.slice(0, 4)), links:[...links, {page:"journey", view:"timeline", label:"My learning journey"}]};
   }
 
@@ -635,7 +633,7 @@
         userGen = named.id;
         const rest = tokens(q.replace(/\b(?:gen|generation|cohort)\s*-?\s*\d{1,3}\b/ig, " ")).filter(t => !/^(in|im|i|my|is|am|part|of)$/.test(t));
         if(!dateish && rest.length <= 2){
-          await say(`Got it: ${named.name}. Ask me what's coming up, which weeks have full days, or roughly when assessments fall. Dates and times are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
+          await say(`Got it: ${named.name}. Ask me what's coming up or which weeks have full days. Dates, times and assessment details are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
           return true;
         }
       }
@@ -777,7 +775,7 @@
         bubble("me", `<p>${esc(g ? g.name : userGen)}</p>`);
         const q0 = pendingQ; pendingQ = "";
         if(q0 && !genFrom(q0)){ const r = genAnswer(g, flat(q0)); if(r){ await say(r.text, {extra:r.extra || "", links:r.links || [], mood:"smile"}); return; } }
-        await say(`Got it: ${g.name}. Ask me what's coming up, which weeks have full days, or roughly when assessments fall. Dates and times are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
+        await say(`Got it: ${g.name}. Ask me what's coming up or which weeks have full days. Dates, times and assessment details are in the LMS.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "What should I be working on?"])});
         return;
       }
       const c = ev.target.closest("[data-ask]");

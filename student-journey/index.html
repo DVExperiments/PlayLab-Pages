@@ -208,7 +208,7 @@ p{margin:0}
 .dates li div:last-child{min-width:0}
 .dates li b.t{display:block;font-size:14px;font-weight:600;line-height:1.3}
 .dates li span{font-size:12.5px;color:var(--ink-3)}
-/* Assessment milestones: a week chip instead of a date */
+/* Assessments overview list */
 .as-list .date-chip{background:var(--butter);}
 .as-list .date-chip b{font-size:18px;color:var(--butter-ink)}
 .as-list .date-chip small{color:var(--butter-ink)}
@@ -582,9 +582,9 @@ div.wcard:hover{border-color:transparent}
         <button class="tile mint s3" data-go="who" id="tileWho"></button>
 
         <div class="card s8">
-          <div class="card-head"><h2>Assessment milestones</h2><span class="pill tbc" id="assessPart"></span></div>
+          <div class="card-head"><h2>Assessments in this part</h2><span class="pill tbc" id="assessPart"></span></div>
           <ul class="dates as-list" id="assessList"></ul>
-          <p class="note" style="margin-top:12px">Roughly which week each assessment falls in. The LMS has the briefs, the due dates and times, and the submission links.</p>
+          <p class="note" style="margin-top:12px">An overview only. Briefs, marking criteria, due dates and submission are all in the LMS, under each course.</p>
         </div>
 
         <div class="card s4">
@@ -617,7 +617,7 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-dt">Programme at a glance</h1>
-          <p>Every week of the programme for your Gen: what it covers, which weeks have a full day, and roughly where each assessment falls.</p>
+          <p>Every week of the programme for your Gen: what it covers, which weeks have a full day, and and the assessments in each part.</p>
         </div>
       </div>
       <div class="callout warm">
@@ -731,88 +731,53 @@ const CONFIG = {
        dayLabel:    what to call them if not "Full day", e.g. "Workshop"
        dayNotes:    extra words for a week's full day, e.g. {1:"Two full days"}
        sessions:    how to describe the regular sessions, if not "Weekly sessions"
-       assessments: assessment milestones, with no dates:
-                      wk    the handbook week the assessment falls in, e.g. 4
-                            (or [4,6] if the handbook gives two dates)
-                      t     the name exactly as the handbook gives it
-                      kind  "formative", "summative" or "presentation"
-                      note  shown under it (optional)
-                    Part 3 has no week numbers: use P3_MILESTONES.
        note:        a message shown with this part (optional)
-   Don't add dates, times, or whether something is onsite or online.
+   Don't add dates, times, assessment details, or whether something is
+   onsite or online. Assessments are listed once, in PART_ASSESSMENTS.
    Put the newest Gen first. Remove a Gen once it has finished. */
-const P3_MILESTONES = [
-  {when:"About halfway through Part 3", t:"Formative Assessment 4: Project Update", kind:"formative"},
-  {when:"Near the end of Part 3", t:"Summative Assessment 4: Work-based Research Project", kind:"summative"},
-  {when:"At the end of Part 3", t:"Project presentations", kind:"presentation"}
-];
+// Assessments in each part: an overview only, with names as the handbook gives
+// them. Everything else about assessments (briefs, marking criteria, due dates,
+// submission, extensions) is in the LMS, so don't add timing or details here.
+const PART_ASSESSMENTS = {
+  1:[{t:"EDT ‘Explainer’", kind:"formative"},
+     {t:"Sector or System ‘Disruption Report’", kind:"summative"},
+     {t:"Applied Ethics group case study", kind:"formative", note:"Includes group presentations."},
+     {t:"Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}],
+  2:[{t:"Draft Project Proposal", kind:"formative"},
+     {t:"Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative", note:"Includes a presentation of your proposal."}],
+  3:[{t:"Project Update", kind:"formative"},
+     {t:"Work-based Research Project", kind:"summative", note:"Includes a presentation of your project."}]
+};
 const GENS = [
   {id:"gen31", name:"Gen31", intake:"September 2026",
    handbook:"https://docs.google.com/presentation/d/1413yUGcIRcca1LOj-EEyLkGlV-ey29PozKcG6Va7Q40/edit",
    parts:[
-    {n:1, fullDays:[1,7,15,20], dayNotes:{1:"Two full days"},
-     assessments:[
-      {wk:4, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
-      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
-    {n:2, fullDays:[1,5,12],
-     assessments:[
-      {wk:4, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
-      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
-    {n:3, assessments:P3_MILESTONES}
+    {n:1, fullDays:[1,7,15,20], dayNotes:{1:"Two full days"}},
+    {n:2, fullDays:[1,5,12]},
+    {n:3}
    ]},
 
   {id:"gen30", name:"Gen30", intake:"June 2026",
    parts:[
     {n:1, fullDays:[1], dayNotes:{1:"Two full days"}, sessions:"Two content sessions a week",
-     note:"Content sessions are compulsory, and attendance is recorded for visa purposes. Your handbook has the details.",
-     assessments:[
-      {wk:4, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {wk:14, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
-      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
+     note:"Content sessions are compulsory, and attendance is recorded for visa purposes. Your handbook has the details."},
     {n:2, fullDays:[1,6,12], dayLabel:"Workshop",
-     note:"Part 2 has a different pattern from Part 1: weekly sessions and three workshops. All of them are compulsory, and attendance is recorded for visa purposes. Your handbook has the details.",
-     assessments:[
-      {wk:6, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
-      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
-    {n:3, assessments:P3_MILESTONES}
+     note:"Part 2 has a different pattern from Part 1: weekly sessions and three workshops. All of them are compulsory, and attendance is recorded for visa purposes. Your handbook has the details."},
+    {n:3}
    ]},
 
   {id:"gen29", name:"Gen29", intake:"March 2026",
    parts:[
-    {n:1, fullDays:[1,6,15], dayNotes:{1:"Two full days"},
-     assessments:[
-      {wk:3, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
-      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
-    {n:2, fullDays:[1,5,12],
-     assessments:[
-      {wk:[4,6], t:"Formative Assessment 3: Draft Project Proposal", kind:"formative", note:"Your handbook lists two dates for this. Check the LMS for the one that applies to you."},
-      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
-      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
-    {n:3, assessments:P3_MILESTONES}
+    {n:1, fullDays:[1,6,15], dayNotes:{1:"Two full days"}},
+    {n:2, fullDays:[1,5,12]},
+    {n:3}
    ]},
 
   {id:"gen28", name:"Gen28", intake:"October 2025",
    parts:[
-    {n:1, fullDays:[1,7,15,20], dayNotes:{1:"Two full days"},
-     assessments:[
-      {wk:5, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
-      {wk:19, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"},
-      {wk:20, t:"Emerging Project Idea pitch", kind:"presentation"}]},
-    {n:2, fullDays:[1,7,12],
-     assessments:[
-      {wk:7, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {wk:10, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
-      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
-    {n:3, assessments:P3_MILESTONES}
+    {n:1, fullDays:[1,7,15,20], dayNotes:{1:"Two full days"}},
+    {n:2, fullDays:[1,7,12]},
+    {n:3}
    ]}
 ];
 
@@ -1009,7 +974,7 @@ const FIND = [
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
     ["Assessment submission","LMS",L.lms],
     ["Week-by-week guide and suggestions","My Journey: My learning journey","#timeline"],
-    ["Programme overview and assessment milestones","My Journey: At a glance","#dates"],
+    ["Programme overview","My Journey: At a glance","#dates"],
     ["Dates and times for sessions, full days and breaks","LMS",L.lms],
     ["Session recordings and weekly content","LMS",L.lms],
     ["Course outlines and learning outcomes","LMS",L.lms],
@@ -1111,7 +1076,7 @@ const PEOPLE = [
 // "What's your question about?" router.
 const ROUTES = [
   {label:"Course content or ideas", to:"claudio", why:"For academic questions about the programme and your learning, start with your teaching team. For questions about the programme as a whole, ask the Programme Lead. You can message them in Slack."},
-  {label:"I need an extension", to:"richard", why:"Extensions are handled by the programme, not the Futures PlayLab. Your Gen's handbook explains the process, and requests go to Richard. Ask as early as you can, before the due date."},
+  {label:"I need an extension", to:"richard", why:"Extensions are part of your course's assessment process, so the LMS has the details. If you need one, contact Richard as early as you can."},
   {label:"Support or wellbeing", to:"dylan", why:"Dylan can help with support while you study and point you to wellbeing services. Email FuturesPlayLab@academyEX.com. If you're in immediate danger, call 111. For free support any time, call or text 1737."},
   {label:"Admin or enrolment", to:"dylan", why:"Email FuturesPlayLab@academyEX.com and Dylan will point you to the right person for enrolment and programme administration."},
   {label:"Futures PlayLab tools and resources", to:"slack", why:"Ask in the Futures PlayLab Slack channel, where the team and your Gen can help, or book a one-to-one with Dylan on the What's On page."},
@@ -1189,18 +1154,15 @@ function weekInfo(n, w){
 }
 const weekGuide = (n, w) => (JOURNEY[n] && JOURNEY[n].weeks && JOURNEY[n].weeks[w - 1]) || {do:[], find:[]};
 
-/* ---------- Assessment milestones (no dates) ---------- */
-const wkList = a => a.wk == null ? [] : [].concat(a.wk);
-const wkLabel = a => a.when || (wkList(a).length ? `Around week ${wkList(a).join(" or ")}` : "");
-const KIND_LABEL = {formative:"Formative", summative:"Summative", presentation:"Presentations"};
-const assessOf = (g, n) => { const p = partOf(g, n); return p ? (p.assessments || []) : []; };
-const assessInWeek = (g, n, wk) => assessOf(g, n).filter(a => wkList(a).includes(wk));
+/* ---------- Assessments: an overview only ----------
+   Names and formative or summative. Briefs, marking criteria, due dates and
+   submission are in the LMS. */
+const KIND_LABEL = {formative:"Formative", summative:"Summative"};
+const assessOf = (g, n) => PART_ASSESSMENTS[n] || [];
 function assessItem(a, n){
-  const w = wkList(a);
-  const chip = w.length ? `<small>Week</small><b>${esc(w.join("/"))}</b>` : `<small>Part</small><b>${n}</b>`;
-  const meta = [KIND_LABEL[a.kind], `Part ${n}`, wkLabel(a)].filter(Boolean).join(" · ");
-  return `<li class="k-${esc(a.kind)}"><div class="date-chip">${chip}</div><div><b class="t">${esc(a.t)}</b><span>${esc(meta)}</span>${a.note ? `<span class="d-note">${esc(a.note)}</span>` : ""}</div></li>`;
+  return `<li class="k-${esc(a.kind)}"><div class="date-chip"><small>Part</small><b>${n}</b></div><div><b class="t">${esc(a.t)}</b><span>${esc(KIND_LABEL[a.kind] || "")}</span>${a.note ? `<span class="d-note">${esc(a.note)}</span>` : ""}</div></li>`;
 }
+const ASSESS_NOTE = "An overview only. Briefs, marking criteria, due dates and submission are in the LMS.";
 
 /* ---------- Suggestions and where to find things ---------- */
 // A suggestion with a tick box. Ticks are only for the student's own use:
@@ -1238,18 +1200,10 @@ function upcomingFrom(g, n, w){
   if(weeks){
     for(let k = w || 1; k <= weeks; k++){
       if(isFullWeek(p, k)) out.push({wk:k, part:n, t:dayText(p, k), type:"day"});
-      assessInWeek(g, n, k).forEach(a => out.push({wk:k, part:n, t:a.t, type:"assess", kind:a.kind}));
     }
     if(partOf(g, n + 1)){ out.push({part:n, t:"Study break", type:"break", sub:`After Part ${n}`}); out.push({part:n + 1, t:`Part ${n + 1} starts: ${PARTS_INFO[n + 1].name}`, type:"start", sub:`Part ${n + 1}, week 1`}); }
-  } else assessOf(g, n).forEach(a => out.push({part:n, t:a.t, type:"assess", kind:a.kind, sub:a.when}));
+  }
   return out;
-}
-function nextAssess(){
-  const g = gen(); if(!g || !state.set || state.part === 3) return null;
-  const real = n => assessOf(g, n).filter(a => a.kind !== "presentation");
-  const here = real(state.part).find(a => Math.max(...wkList(a), 0) >= (state.week || 1));
-  if(here) return {a:here, n:state.part};
-  return real(state.part + 1)[0] ? {a:real(state.part + 1)[0], n:state.part + 1} : null;
 }
 
 const urlCohort = (new URLSearchParams(location.search).get("gen") || "").toLowerCase().replace(/\s+/g,"");
@@ -1405,7 +1359,7 @@ function renderWeekDetail(){
   }
   const w = Math.min(state.focus, weeks), wi = weekInfo(n, w), guide = weekGuide(n, w);
   const mine = state.set && state.part === n && state.week === w;
-  const full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
+  const full = isFullWeek(p, w);
   box.innerHTML = `
     <div class="card-head"><h2>${mine ? "Your week" : `Week ${w}`}</h2>
       <span style="display:flex;gap:6px;flex-wrap:wrap">${mine ? "" : `<button class="link-btn" id="makeMine">Set as my week</button>`}${state.week && !mine ? `<button class="link-btn" id="backNow">Back to my week</button>` : ""}${!state.week ? `<button class="link-btn" id="toOverview">Part overview</button>` : ""}</span></div>
@@ -1421,7 +1375,6 @@ function renderWeekDetail(){
         <p>${esc(wi.d)}</p>
       </div>
     </div>
-    ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
     <h4 class="it-head">You might</h4>
     ${suggestions(guide.do, `p${n}w${w}`)}
     ${findLinks(guide.find, n)}
@@ -1438,8 +1391,7 @@ function renderNext(){
   if(!g || !state.set){ box.innerHTML = `<li><span>Choose your ${g ? "part" : "Gen"} to see some useful next steps.</span></li>`; return; }
   const n = state.part, items = [];
   if(state.week){ weekGuide(n, state.week).do.slice(0, 2).forEach(t => items.push([t, `Week ${state.week}`])); }
-  const na = nextAssess();
-  if(na) items.push([`Look ahead to ${shortName(na.a.t)}: the brief is in the LMS.`, `${wkLabel(na.a)}${na.n !== n ? " of Part " + na.n : ""}`]);
+  items.push(["Check your course pages in the LMS for this week's content and your assessment briefs.", "Every week"]);
   ((JOURNEY[n] || {}).ongoing || {do:[]}).do.slice(0, state.week ? 1 : 3).forEach(t => items.push([t, `Throughout Part ${n}`]));
   box.innerHTML = items.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join("");
 }
@@ -1456,15 +1408,14 @@ function renderTiles(){
       ? tileHTML("pin", `Next ${esc(label)}`, next ? `Week ${next}` : `None left in Part ${state.part}`, next ? `${inWeeks(next - state.week)}. The LMS has the date.` : "")
       : tileHTML("pin", `${esc(dayLabel(p))}s in Part ${state.part}`, days.length ? `Week${days.length > 1 ? "s" : ""} ${esc(listWeeks(days))}` : "None listed", "The LMS has the dates");
   } else $("#tileOnsite").innerHTML = tileHTML("pin", "Full days", g ? "Choose your part" : "Choose your Gen", "");
-  const na = ready && nextAssess();
-  $("#tileAssess").innerHTML = tileHTML("flag", state.week ? "Next assessment" : "First assessment", na ? esc(wkLabel(na.a)) + (na.n !== state.part ? ` of Part ${na.n}` : "") : ready && state.part === 3 ? "Part 3 milestones" : ready ? "See the overview" : g ? "Choose your part" : "Choose your Gen", na ? esc(shortName(na.a.t)) + "<br>Due date: check the LMS" : ready ? "Due dates: check the LMS" : "");
+  $("#tileAssess").innerHTML = tileHTML("flag", "Assessments", "In the LMS", "Briefs, marking criteria, due dates and submission");
   $("#tileDate").innerHTML = tileHTML("cal", "Dates and times", "In the LMS", "Sessions, full days, breaks and due dates");
   $("#tileWho").innerHTML = tileHTML("people", "Need help?", "Find the right person to ask");
 }
 
 function renderAssess(){
   const g = gen(), box = $("#assessList");
-  if(!g){ box.innerHTML = `<li><div><b class="t">Choose your Gen</b><span>Your assessment milestones will appear here.</span></div></li>`; $("#assessPart").textContent = ""; return; }
+  if(!g){ box.innerHTML = `<li><div><b class="t">Choose your Gen</b><span>The assessments in your part will appear here.</span></div></li>`; $("#assessPart").textContent = ""; return; }
   const n = state.viewPart, list = assessOf(g, n);
   $("#assessPart").textContent = `Part ${n}`;
   box.innerHTML = list.length ? list.map(a => assessItem(a, n)).join("") : `<li><div><b class="t">No assessments listed for Part ${n}</b><span>Check the LMS.</span></div></li>`;
@@ -1496,14 +1447,14 @@ function renderDates(){
     let body;
     if(weeks){
       body = `<ol class="glance">${Array.from({length:weeks}, (_, i) => {
-        const w = i + 1, full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
-        const tags = [full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : "", ...marks.map(a => `<span class="pill as-pill k-${a.kind}">${esc(shortName(a.t))}</span>`)].join("");
+        const w = i + 1, full = isFullWeek(p, w);
+        const tags = full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : "";
         const me = cur && state.week === w;
         return `<li class="${me ? "me" : ""}"><span class="g-wk">${w}</span><div class="g-main"><b>${esc(weekInfo(n, w).t)}</b>${tags ? `<div class="g-tags">${tags}</div>` : ""}</div>${me ? `<span class="now-tag">Your week</span>` : ""}</li>`;
       }).join("")}</ol>`;
     } else body = `<p class="body-text" style="color:var(--ink-2);margin-bottom:10px">${esc(info.about)}</p>`;
     const marks = assessOf(g, n);
-    const ms = marks.length ? `<h3 class="sub-h">Assessment milestones</h3><ul class="dates as-list">${marks.map(a => assessItem(a, n)).join("")}</ul>` : "";
+    const ms = marks.length ? `<h3 class="sub-h">Assessments in Part ${n}</h3><ul class="dates as-list">${marks.map(a => assessItem(a, n)).join("")}</ul><p class="note" style="margin-top:8px">${ASSESS_NOTE}</p>` : "";
     const brk = partOf(g, n + 1) ? `<div class="g-break"><b>Study break</b><span>Between Part ${n} and Part ${n + 1}. The LMS has the dates.</span></div>` : "";
     return `<section class="card part-dates">${head}${note}${body}${ms}</section>${brk}`;
   }).join("");
@@ -1512,7 +1463,7 @@ function renderDates(){
 /* ---------- My learning journey ----------
    One place for "where am I?" and "what might I do?": the part's ongoing
    activities at the top, then each week (or Part 3 stage) with its focus,
-   suggestions, assessment milestones and where to find help. */
+   suggestions and where to find help. */
 function renderTimeline(){
   const g = gen(), box = $("#timeline");
   if(!g){ $("#partTabs").innerHTML = ""; box.innerHTML = `<div class="card"><p style="color:var(--ink-2)">Choose your Gen at the top of the page to see your learning journey.</p></div>`; return; }
@@ -1527,18 +1478,17 @@ function renderTimeline(){
     body = `<h2 class="jr-h">Stages of Part 3</h2><div class="jr-list">${(j.stages || []).map((st, i) => `
       <details class="jr" id="p3-s${i + 1}" ${i === 0 ? "open" : ""}><summary><span class="jr-n">${i + 1}</span><span class="jr-t"><b>${esc(st.t)}</b><small>${esc(st.d)}</small></span><span class="chev">${ico("chev",2.2)}</span></summary>
         <div class="jr-body"><h4 class="it-head">You might</h4>${suggestions(st.do, `p3s${i + 1}`)}${findLinks(st.find, 3)}</div></details>`).join("")}</div>
-      ${marks.length ? `<div class="card" style="margin-top:16px"><h2 style="margin-bottom:10px">Assessment milestones</h2><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">The LMS has the briefs, due dates and submission links.</p></div>` : ""}`;
+      ${marks.length ? `<div class="card" style="margin-top:16px"><h2 style="margin-bottom:10px">Assessments in Part 3</h2><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">${ASSESS_NOTE}</p></div>` : ""}`;
   } else {
     const mineW = state.set && state.part === n ? state.week : null;
     const groups = n === 1 ? BLOCKS : [{name:`Part ${n}: ${info.name}`, weeks:[1, weeks], q:info.q}];
     body = groups.map(gr => {
       const rows = [];
       for(let w = gr.weeks[0]; w <= gr.weeks[1]; w++){
-        const wi = weekInfo(n, w), guide = weekGuide(n, w), full = isFullWeek(p, w), marks = assessInWeek(g, n, w), me = mineW === w;
+        const wi = weekInfo(n, w), guide = weekGuide(n, w), full = isFullWeek(p, w), me = mineW === w;
         rows.push(`<details class="jr ${me ? "me" : ""}" id="wk-${n}-${w}" ${me ? "open" : ""}>
-          <summary><span class="jr-n">${w}</span><span class="jr-t"><b>${esc(wi.t)}</b><span class="g-tags">${me ? `<span class="now-tag">Your week</span>` : ""}${full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : ""}${marks.map(a => `<span class="pill as-pill k-${a.kind}">${esc(shortName(a.t))}</span>`).join("")}</span></span><span class="chev">${ico("chev",2.2)}</span></summary>
+          <summary><span class="jr-n">${w}</span><span class="jr-t"><b>${esc(wi.t)}</b><span class="g-tags">${me ? `<span class="now-tag">Your week</span>` : ""}${full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : ""}</span></span><span class="chev">${ico("chev",2.2)}</span></summary>
           <div class="jr-body"><p class="jr-d">${esc(wi.d)}</p>
-            ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
             <h4 class="it-head">You might</h4>${suggestions(guide.do, `p${n}w${w}`)}
             ${findLinks(guide.find, n)}
             <div class="wk-nav">${me ? "" : `<button class="ghost-btn" data-mine="${n}-${w}">Set as my week</button>`}<button class="ghost-btn" data-open-week="${w}" data-open-part="${n}">Show on dashboard</button></div>

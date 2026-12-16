@@ -35,16 +35,18 @@ Read this before adding or changing content. Every page should stay within it.
 - Enrolment, fees and programme administration
 
 **Assessment information: the rules for every page**
-- Name assessments (exactly as the handbook does) and give a high-level overview only. Don't restate or interpret briefs or marking criteria.
-- Never show an assessment due date or time anywhere on the site, including Patch. My Journey shows only roughly which handbook week (or, in Part 3, which stage) each assessment falls in, and always points to the LMS for due dates.
+- All assessment information lives in the LMS, and students know to look there. The site gives an overview only: which assessments are in each part (their names, as the handbook gives them) and whether each is formative or summative.
+- Never add assessment briefs, marking criteria, due dates, times, weeks or submission details anywhere on the site, including Patch. Point to the LMS instead.
 - Don't say whether days or sessions are onsite or online. The handbook covers that.
 - Don't write as if students have already submitted or completed an assessment.
 - Don't judge students' progress ("on track", "behind", "should have", percentages). Offer suggestions they might find useful, and point to where they can get help.
 - Don't show any programme dates or times (sessions, full days, breaks, part start and end dates). They change, and the LMS is the source of truth: students shouldn't have to check two places. Describe things by week instead, and point to the LMS for dates.
 - Guides can help students build the skills and try the methods they'll use in assessments, but shouldn't tell them what an assessment requires.
-- Send assessment questions to the course team, and extensions to the process in the handbook.
+- Send assessment questions to the teaching team. Extensions are part of each course's assessment process, so point to the LMS (requests go to Richard Roa).
 - If the site ever differs from the LMS or handbook, the LMS and handbook are right.
 - **After every handbook update**, follow "Reviewing after a handbook update" in [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md). It covers My Journey, the About page's assessment list, the journey suggestions and Patch.
+
+**Student accounts.** Students use their own email addresses, not academyEX accounts. Anything shared from Google Drive must be set to **Anyone with the link**, or students can't open it.
 
 **Duplication with the LMS.** Link to the LMS rather than copying from it. Content that only repeats what's in the LMS or handbook should be cut back to a pointer.
 
@@ -93,7 +95,7 @@ Be careful to keep the quote marks, commas and brackets around anything you edit
 
 ### My Journey (Student Journey): Gens and weeks
 
-Each Gen's weekly pattern (which weeks have full days) and its assessment milestones (by handbook week) are in `const GENS` in `student-journey/index.html`. There are no dates: students choose their week, and the LMS has every date and time. Step-by-step instructions, including the review to do after a handbook update: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
+Each Gen's weekly pattern (which weeks have full days) is in `const GENS` in `student-journey/index.html`, and the overview of assessments in each part is in `const PART_ASSESSMENTS`. There are no dates: students choose their week, and the LMS has every date and time. Step-by-step instructions, including the review to do after a handbook update: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
 
 
 ## Resources
@@ -150,7 +152,7 @@ Until each section has real entries, the page shows made-up sample people, galle
 
 ### Before you start: privacy
 
-- **A published sheet can be read by anyone who has its link**, even though the Google Site itself needs an academyEX login. Only the Approved tab is published, but treat everything in it as public: don't collect email addresses, phone numbers or anything else private.
+- **A published sheet can be read by anyone who has its link**, even if the Google Site itself is restricted. Only the Approved tab is published, but treat everything in it as public: don't collect email addresses, phone numbers or anything else private.
 - Some Google Workspace accounts aren't allowed to "Publish to web" outside the organisation. If the CSV link only works when you're signed in, the page can't read it. Use a Futures PlayLab Google account that is allowed to publish, or ask IT.
 - Add a required consent question to every form, for example "I'm happy for this to appear on the Futures PlayLab Community page". Only approve entries where it's ticked.
 
