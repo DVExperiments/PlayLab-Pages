@@ -47,6 +47,7 @@ window.PATCH_PAGES = {
   about:     {name: "About",             site: "https://sites.google.com/academyex.com/futures-playlab/about",      path: "about/"},
   academic:  {name: "Academic literacy", site: "",                                                                  path: "academic-literacy/"},
   methods:   {name: "Futures and design methods", site: "",                                                          path: "futures-methods/"},
+  portfolio: {name: "Portfolios and presenting", site: "",                                                           path: "portfolios-presenting/"},
   ask:       {name: "Ask Patch",         site: "",                                                                  path: "ask-patch/"}
 };
 
@@ -249,9 +250,13 @@ window.PATCH_ANSWERS = [
    a: "Resources has video guides and a Tool Finder with free and paid video software.",
    links: [{page: "resources", view: "guides", label: "Guides and tutorials"}, {page: "resources", view: "tools", label: "Tools and software"}]},
 
-  {q: ["How do I build a portfolio?", "digital portfolio", "google sites portfolio"],
-   a: "There's a video collection on building a portfolio with Google Sites in Guides and tutorials.",
-   links: [{page: "resources", view: "guides", label: "Guides and tutorials"}]},
+  {q: ["How do I build a portfolio?", "digital portfolio", "google sites portfolio", "what should go in my portfolio", "what to include in my portfolio", "what goes in my portfolio", "curate my portfolio"],
+   a: "Curating your portfolio covers what to include, how to caption each piece, structure and accessibility. There's also a video collection on building a portfolio with Google Sites in Guides and tutorials.",
+   links: [{page: "portfolio", view: "portfolio", label: "Curating your portfolio"}, {page: "resources", view: "guides", label: "Guides and tutorials"}]},
+
+  {q: ["How do I pitch my project idea?", "pitch", "pitching", "presentation tips", "emerging project ideas forum", "how do I present"],
+   a: "Pitching your project idea has a simple five-part structure, tips for slides, a pitch planner with timing, and how to get feedback you can use.",
+   links: [{page: "portfolio", view: "pitching", label: "Pitching your project idea"}]},
 
   {q: ["Where can I meet other students?", "community", "connect with my cohort", "shout-outs"],
    a: "The Community page is the shared space for current students, alumni and staff: meet people, see what's being made and join the conversation.",

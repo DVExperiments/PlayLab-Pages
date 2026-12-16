@@ -209,3 +209,11 @@ An interactive page of futures and design methods: futures thinking, horizon sca
 systems thinking, scenarios, Three Horizons and backcasting, and co-design and
 stakeholders. Each method has activities, a tool students can use on their own topic,
 and an APA 7 reference list. See `futures-methods/HOW-TO-UPDATE.md`.
+
+
+## Portfolios and presenting (`portfolios-presenting/`)
+
+An interactive page on pitching your project idea, reflective practice and curating
+your portfolio. Each topic has activities, a tool students can use on their own work
+(a pitch planner, a reflection writer and a caption builder), slides, a guide, a
+worksheet and an APA 7 reference list. See `portfolios-presenting/HOW-TO-UPDATE.md`.

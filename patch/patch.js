@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v7", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v8", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -171,7 +171,7 @@
   const viewsOf = (d, page, boost = 1.05) => (d.VIEWS || []).filter(v => v.label).map(v => ({title:`${PAGES[page] ? PAGES[page].name : page}: ${v.label}`, q:[v.label], text:v.desc || "", src:"Section", boost, links:[{page, view:v.id, label:v.label}]}));
 
   const SOURCES = [
-    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","FUTURES_METHODS","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
+    {page:"resources", file:"resources/index.html", consts:["ACADEMIC_LITERACY","FUTURES_METHODS","PORTFOLIOS_PRESENTING","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
       const out = viewsOf(d, "resources");
       (d.LAWS || []).forEach(g => {
         out.push({title:`${g.group}: the rules`, q:[g.group], text:g.intro, words:"law laws rules legal " + g.group, src:"Laws", boost:.95, links:[{page:"resources", view:"policies", label:"Policies and laws"}]});
@@ -183,6 +183,7 @@
         let l = /^https?:/.test(g.url || "") ? {url:g.url, label:"Open " + g.title} : null;
         if(l && d.ACADEMIC_LITERACY && g.url.startsWith(d.ACADEMIC_LITERACY)) l = {page:"academic", view:(g.url.split("#")[1] || "start"), label:g.title};
         if(l && d.FUTURES_METHODS && g.url.startsWith(d.FUTURES_METHODS)) l = {page:"methods", view:(g.url.split("#")[1] || "start"), label:g.title};
+        if(l && d.PORTFOLIOS_PRESENTING && g.url.startsWith(d.PORTFOLIOS_PRESENTING)) l = {page:"portfolio", view:(g.url.split("#")[1] || "start"), label:g.title};
         out.push({title:g.title, text:g.summary, words:[g.topic, g.area, "guide tutorial"].join(" "), src:"Guide", boost:.95, links:[l, {page:"resources", view:"guides", label:"Guides and tutorials"}].filter(Boolean)});
       });
       (d.EXTERNAL || []).forEach(x => out.push({title:x.title, text:x.summary, words:[x.topic, x.source].join(" "), src:"External resource", boost:.8, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:`Open on ${x.source || "the web"}`} : null, {page:"resources", view:"external", label:"External resources"}].filter(Boolean)}));
@@ -258,6 +259,12 @@
       const out = viewsOf(d, "methods", 1.1);
       (d.PICKER || []).forEach(([q, id, why]) => { const v = (d.VIEWS || []).find(x => x.id === id); if(v) out.push({title:`I want to ${q.charAt(0).toLowerCase() + q.slice(1)}`, q:[q, "how do I " + q.toLowerCase()], text:`Try ${v.label}. ${why}`, words:"method tool futures design", src:"Futures and design methods", boost:1, links:[{page:"methods", view:id, label:v.label}]}); });
       (d.GLOSSARY || []).forEach(([t, m]) => out.push({title:t, q:["what is " + t, "what does " + t + " mean"], text:m, words:"futures design method term glossary", src:"Methods glossary", boost:.85, links:[{page:"methods", view:"glossary", label:"Futures and design methods glossary"}]}));
+      return out;
+    }},
+    {page:"portfolio", file:"portfolios-presenting/index.html", consts:["GLOSSARY","PICKER","VIEWS"], build(d){
+      const out = viewsOf(d, "portfolio", 1.1);
+      (d.PICKER || []).forEach(([q, id, why]) => { const v = (d.VIEWS || []).find(x => x.id === id); if(v) out.push({title:`I want to ${q.charAt(0).toLowerCase() + q.slice(1)}`, q:[q, "how do I " + q.toLowerCase()], text:`Try ${v.label}. ${why}`, words:"portfolio presenting pitch reflection", src:"Portfolios and presenting", boost:1, links:[{page:"portfolio", view:id, label:v.label}]}); });
+      (d.GLOSSARY || []).forEach(([t, m]) => out.push({title:t, q:["what is " + t, "what does " + t + " mean"], text:m, words:"portfolio presenting pitch reflection term glossary", src:"Portfolios glossary", boost:.85, links:[{page:"portfolio", view:"glossary", label:"Portfolios and presenting glossary"}]}));
       return out;
     }},
     {page:"home", file:"home/index.html", consts:["SITEMAP"], build(d){

@@ -250,7 +250,7 @@ window.PATCH_CONCEPTS = [
   {term: "Reflective practice", aka: ["reflection", "reflect", "reflecting", "critical reflection", "what so what now what", "gibbs"],
    a: "Reflective practice is thinking about your experience to learn from it and act differently next time. A simple model is What? (what happened), So what? (what it means, linked to theory) and Now what? (what you'll do next).",
    try: "After trying a tool, fill in a Studio Card: what you did, what you noticed and what you'd do next.",
-   links: [{page: "play", view: "studio", label: "Studio Card"}, {page: "academic", view: "starters", label: "Reflective sentence starters"}]},
+   links: [{page: "portfolio", view: "reflection", label: "Reflective practice"}, {page: "play", view: "studio", label: "Studio Card"}, {page: "academic", view: "starters", label: "Reflective sentence starters"}]},
 
   {term: "Literature review", aka: ["lit review", "literature reviews", "reviewing the literature"],
    a: "A literature review brings together what research already says about a topic, evaluates it, and shows where the gaps are, so your own work builds on it.",
