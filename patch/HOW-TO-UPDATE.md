@@ -27,8 +27,8 @@ Patch answers date questions for each Gen from the dates in My Journey (`const G
 
 | Ask | Patch gives |
 |---|---|
-| "When is Gen31's next onsite day?" | The next onsite day and the two after it |
-| "When is my next assessment due?" | The next assessment, with the two after it |
+| "When is Gen31's next full day?" | The next full day and the two after it |
+| "When is my next assessment due?" | Roughly which week each assessment in the current part falls in, and a pointer to the LMS. Patch never gives assessment due dates. |
 | "When is the next session?" | The weekly session time and the next dates |
 | "When is my next break?" | The next study break, or the one you're in now |
 | "When does Part 2 start?" / "When does Part 3 end?" | Part start and end dates (full time and part time for Part 3) |

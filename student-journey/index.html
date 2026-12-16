@@ -208,6 +208,14 @@ p{margin:0}
 .dates li div:last-child{min-width:0}
 .dates li b.t{display:block;font-size:14px;font-weight:600;line-height:1.3}
 .dates li span{font-size:12.5px;color:var(--ink-3)}
+/* Assessment milestones: a week chip instead of a date */
+.as-list .date-chip{background:var(--butter);}
+.as-list .date-chip b{font-size:18px;color:var(--butter-ink)}
+.as-list .date-chip small{color:var(--butter-ink)}
+.as-list .k-presentation .date-chip{background:var(--lilac)}
+.as-list .k-presentation .date-chip b,.as-list .k-presentation .date-chip small{color:var(--lilac-ink)}
+.as-list .d-note{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.sub-h{font-size:15px;font-weight:700;margin:16px 0 10px}
 .note{font-size:13px;color:var(--ink-3);margin-top:14px}
 
 /* ---------- Timeline view ---------- */
@@ -380,6 +388,7 @@ details.part-dates summary:focus-visible{outline:3px solid var(--blue);outline-o
 .dates li.dk-day .date-chip b{color:var(--peach-ink)}
 .dates li.dk-break{background:transparent;border:1px dashed var(--line)}
 .next-pill{background:var(--blue-deep);color:#fff;font-size:11.5px;padding:2px 8px;vertical-align:1px;margin-left:4px}
+.dates li .next-pill{color:#fff}
 .sessions{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;background:var(--paper);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px}
 .sessions b{display:block;font-size:14px}
 .sessions span{font-size:12.5px;color:var(--ink-3)}
@@ -504,8 +513,8 @@ div.wcard:hover{border-color:transparent}
             <div class="strip-blocks" id="stripBlocks"></div>
             <div class="track" id="track" role="group" aria-label="Your weeks. Select a week to see its details."></div>
             <div class="strip-legend" id="stripLegend">
-              <span><i style="background:var(--peach)"></i>Onsite</span>
-              <span><i style="background:rgba(255,255,255,.35)"></i>Online</span>
+              <span><i style="background:var(--peach)"></i>Full day</span>
+              <span><i style="background:rgba(255,255,255,.35)"></i>Weekly session</span>
               <span><i style="background:#fff;box-shadow:0 0 0 2px var(--blue)"></i>Your week</span>
             </div>
           </div>
@@ -525,14 +534,14 @@ div.wcard:hover{border-color:transparent}
         </div>
 
         <button class="tile peach s3" data-go="timeline" id="tileOnsite"></button>
-        <button class="tile butter s3" data-go="timeline" id="tileAssess"></button>
+        <button class="tile butter s3" data-go="dates" id="tileAssess"></button>
         <button class="tile lilac s3" data-go="dates" id="tileDate"></button>
         <button class="tile mint s3" data-go="who" id="tileWho"></button>
 
         <div class="card s8">
-          <div class="card-head"><h2>Assessment tracker</h2><span class="pill tbc" id="ganttWeek"></span></div>
-          <div class="g-wrap"><div class="gantt" id="gantt"></div></div>
-          <p class="note">A planning guide only. The LMS has the official due dates and times, the briefs and the submission links.</p>
+          <div class="card-head"><h2>Assessment milestones</h2><span class="pill tbc" id="assessPart"></span></div>
+          <ul class="dates as-list" id="assessList"></ul>
+          <p class="note" style="margin-top:12px">Roughly which week each assessment falls in, from your handbook. This isn't a due date: the LMS has the briefs, the official due dates and times, and the submission links.</p>
         </div>
 
         <div class="card s4">
@@ -548,24 +557,19 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-tl">Where am I now?</h1>
-          <p id="tlIntro">Your weeks, with the real dates for your Gen.</p>
+          <p id="tlIntro">Your weeks, with your Gen's dates from the handbook.</p>
           <div class="filters part-tabs" id="partTabs" role="group" aria-label="Choose a part"></div>
-        </div>
-        <div class="filters" id="filterBox" role="group" aria-label="Filter weeks">
-          <button class="chip" data-filter="all" aria-pressed="true">All weeks</button>
-          <button class="chip" data-filter="onsite" aria-pressed="false">Onsite</button>
-          <button class="chip" data-filter="online" aria-pressed="false">Online</button>
         </div>
       </div>
       <div id="timeline"></div>
     </section>
 
-    <!-- What should I have done by now? -->
+    <!-- What should I be working on? -->
     <section class="view" id="view-checklist" aria-labelledby="h-ck">
       <div class="view-head">
         <div>
-          <h1 id="h-ck">What should I have done by now?</h1>
-          <p>What learners usually have completed or started by each stage of Part 1. Tick things off as you go. Your ticks are saved in this browser only.</p>
+          <h1 id="h-ck">What should I be working on?</h1>
+          <p>What learners usually work on at each stage of Part 1. It's a guide to pacing, not a record of your assessments. Tick things off as you go. Your ticks are saved in this browser only.</p>
         </div>
         <button class="ghost-btn" id="resetChecks">Clear my ticks</button>
       </div>
@@ -582,12 +586,12 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-dt">When is the next important date?</h1>
-          <p>Onsite days, weekly sessions, assessments and breaks for your Gen, taken from your student handbook to help you plan.</p>
+          <p>Full days, weekly sessions and breaks for your Gen, taken from your student handbook to help you plan, plus roughly which week each assessment falls in.</p>
         </div>
       </div>
       <div class="callout warm">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-        <div><p>These dates are a planning guide, copied from your MTF student handbook. The LMS and your handbook are the official sources. If anything here is different, go with them, and let the Futures PlayLab team know so we can fix it.</p>
+        <div><p>These dates are a planning guide, copied from your MTF student handbook. Assessments are shown by week only: the LMS has the official due dates, briefs and submission links. Your handbook has where and how each session runs. If anything here is different from the LMS or your handbook, go with them, and let the Futures PlayLab team know so we can fix it.</p>
         <a class="hb-btn" id="hbDates" target="_blank" rel="noopener" hidden></a></div>
       </div>
       <div class="date-tools"><div class="filters" id="dateFilters" role="group" aria-label="Filter dates"></div><div class="filters" id="modeFilters" role="group" aria-label="Part 3 study mode" hidden></div></div>
@@ -695,54 +699,61 @@ const CONFIG = {
      parts:     Part 1, 2 and 3, each with:
        start, end:  first and last day ("YYYY-MM-DD"). Part 3 has endFT
                     (20 weeks, full time) and endPT (40 weeks, part time).
-       sessions:    regular sessions: when (shown to students), time, kind
-                    ("online" or "onsite"), and the list of dates
-       days:        onsite days, full online days and Part 3 workshops:
+       sessions:    regular weekly sessions: when (shown to students), time,
+                    and the list of dates
+       days:        full days and Part 3 workshops:
                       d     the date
-                      t     what it is
+                      t     what it is, e.g. "Full day" (don't say whether
+                            it's onsite or online: the handbook covers that)
                       time  e.g. "9am–4pm"
                       wk    the week the handbook gives it (helps the page
                             count weeks across holidays; optional)
-                      kind  "onsite" (default), "online" or "workshop"
+                      kind  "workshop" for Part 3 workshops (leave out otherwise)
                       note  shown under it (optional)
                       mode  Part 3 only: "ft" or "pt" if it's only for one
-       due:         assessments: d, t, time, kind ("formative" or
-                    "summative"), note, mode (Part 3)
-       events:      presentations and pitches: d, t, end (last day of a
-                    range), note, mode (Part 3)
+       assessments: assessment milestones, WITHOUT dates. The LMS is the
+                    official source for due dates, so the site only says
+                    roughly which week each one falls in:
+                      wk    Parts 1 and 2: the handbook week the due date
+                            falls in, e.g. 4 (or [4,6] if the handbook gives
+                            two dates)
+                      when  Part 3 (no week numbers): a phrase such as
+                            "About halfway through Part 3"
+                      t     the name exactly as the handbook gives it
+                      kind  "formative", "summative" or "presentation"
+                      note  shown under it (optional)
        note:        a message shown with this part (optional)
-   Put the newest Gen first. Remove a Gen once it has finished. */
+   Put the newest Gen first. Remove a Gen once it has finished.
+   When a handbook changes, follow "Reviewing after a handbook update" in
+   HOW-TO-UPDATE.md. */
 const GENS = [
   {id:"gen31", name:"Gen31", intake:"September 2026",
    handbook:"https://docs.google.com/presentation/d/1413yUGcIRcca1LOj-EEyLkGlV-ey29PozKcG6Va7Q40/edit",
    breaks:[["Study break","2027-03-04","2027-03-17"],["Study break","2027-06-10","2027-06-23"]],
    parts:[
     {n:1, start:"2026-09-24", end:"2027-03-04",
-     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2026-10-01","2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-12","2026-11-19","2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-28","2027-02-04","2027-02-11","2027-02-18"]}],
+     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2026-10-01","2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-12","2026-11-19","2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-28","2027-02-04","2027-02-11","2027-02-18"]}],
      days:[
-      {d:"2026-09-24", t:"Onsite day 1", time:"9am–5pm", wk:1},
-      {d:"2026-09-25", t:"Onsite day 2", time:"9am–5pm", wk:1},
-      {d:"2026-11-06", t:"Onsite day", time:"9am–4pm", wk:7},
-      {d:"2027-01-22", t:"Onsite day", time:"9am–4pm", wk:15},
-      {d:"2027-02-26", t:"Onsite day", time:"9am–4pm", wk:20}],
-     due:[
-      {d:"2026-10-19", t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {d:"2026-11-30", t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {d:"2027-01-25", t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative"},
-      {d:"2027-03-01", t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"}],
-     events:[
-      {d:"2027-01-22", t:"Applied Ethics group case study presentations"},
-      {d:"2027-02-26", t:"Emerging Project Idea pitch"}]},
+      {d:"2026-09-24", t:"Full day 1", time:"9am–5pm", wk:1},
+      {d:"2026-09-25", t:"Full day 2", time:"9am–5pm", wk:1},
+      {d:"2026-11-06", t:"Full day", time:"9am–4pm", wk:7},
+      {d:"2027-01-22", t:"Full day", time:"9am–4pm", wk:15},
+      {d:"2027-02-26", t:"Full day", time:"9am–4pm", wk:20}],
+     assessments:[
+      {wk:4, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
+      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
+      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
+      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
     {n:2, start:"2027-03-18", end:"2027-06-09",
-     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2027-03-23","2027-03-30","2027-04-06","2027-04-20","2027-04-27","2027-05-04","2027-05-11","2027-05-18","2027-05-25"]}],
+     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2027-03-23","2027-03-30","2027-04-06","2027-04-20","2027-04-27","2027-05-04","2027-05-11","2027-05-18","2027-05-25"]}],
      days:[
-      {d:"2027-03-19", t:"Onsite day", time:"9am–4pm", wk:1},
-      {d:"2027-04-16", t:"Onsite day", time:"9am–4pm", wk:7},
-      {d:"2027-06-04", t:"Full day online", time:"9am–4pm", wk:12, kind:"online"}],
-     due:[
-      {d:"2027-04-12", t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {d:"2027-05-31", t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"}],
-     events:[{d:"2027-06-04", t:"Research proposal presentations (online)"}]},
+      {d:"2027-03-19", t:"Full day", time:"9am–4pm", wk:1},
+      {d:"2027-04-16", t:"Full day", time:"9am–4pm", wk:7},
+      {d:"2027-06-04", t:"Full day", time:"9am–4pm", wk:12}],
+     assessments:[
+      {wk:4, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
+      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
+      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
     {n:3, start:"2027-06-24", endFT:"2027-11-10", endPT:"2028-04-19",
      days:[
       {d:"2027-07-02", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop"},
@@ -751,44 +762,37 @@ const GENS = [
       {d:"2027-11-19", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop", mode:"pt"},
       {d:"2028-01-21", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop", mode:"pt"},
       {d:"2028-03-03", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop", mode:"pt"}],
-     due:[
-      {d:"2027-08-30", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"ft"},
-      {d:"2027-10-26", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"ft"},
-      {d:"2027-11-08", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"pt"},
-      {d:"2028-04-03", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"pt"}],
-     events:[
-      {d:"2027-11-03", end:"2027-11-08", t:"Project presentations", mode:"ft"},
-      {d:"2028-04-10", end:"2028-04-13", t:"Project presentations", mode:"pt"}]}
+     assessments:[
+      {when:"About halfway through Part 3", t:"Formative Assessment 4: Project Update", kind:"formative"},
+      {when:"Near the end of Part 3", t:"Summative Assessment 4: Work-based Research Project", kind:"summative"},
+      {when:"At the end of Part 3", t:"Project presentations", kind:"presentation"}]}
    ]},
 
   {id:"gen30", name:"Gen30", intake:"June 2026",
    breaks:[["Study break","2026-11-17","2026-11-30"],["Study break","2027-03-16","2027-03-29"]],
    parts:[
     {n:1, start:"2026-06-30", end:"2026-11-16",
-     note:"Onsite content sessions are compulsory, and attendance is recorded for visa purposes.",
-     sessions:[{when:"Tuesdays and Wednesdays, 8:30–11am (content 9–11am)", time:"8:30–11am", kind:"onsite", label:"Onsite content session", dates:["2026-07-07","2026-07-08","2026-07-14","2026-07-15","2026-07-21","2026-07-22","2026-07-28","2026-07-29","2026-08-04","2026-08-05","2026-08-11","2026-08-12","2026-08-18","2026-08-19","2026-08-25","2026-08-26","2026-09-01","2026-09-02","2026-09-08","2026-09-09","2026-09-15","2026-09-16","2026-09-22","2026-09-23","2026-09-29","2026-09-30","2026-10-06","2026-10-07","2026-10-13","2026-10-14","2026-10-20","2026-10-21","2026-10-27","2026-10-28","2026-11-03","2026-11-04","2026-11-10","2026-11-11"]}],
+     note:"Content sessions are compulsory, and attendance is recorded for visa purposes. Your handbook has the details.",
+     sessions:[{when:"Tuesdays and Wednesdays, 8:30–11am (content 9–11am)", time:"8:30–11am", dates:["2026-07-07","2026-07-08","2026-07-14","2026-07-15","2026-07-21","2026-07-22","2026-07-28","2026-07-29","2026-08-04","2026-08-05","2026-08-11","2026-08-12","2026-08-18","2026-08-19","2026-08-25","2026-08-26","2026-09-01","2026-09-02","2026-09-08","2026-09-09","2026-09-15","2026-09-16","2026-09-22","2026-09-23","2026-09-29","2026-09-30","2026-10-06","2026-10-07","2026-10-13","2026-10-14","2026-10-20","2026-10-21","2026-10-27","2026-10-28","2026-11-03","2026-11-04","2026-11-10","2026-11-11"]}],
      days:[
-      {d:"2026-06-30", t:"Onsite day 1", time:"9am–5pm", wk:1},
-      {d:"2026-07-01", t:"Onsite day 2", time:"9am–5pm", wk:1}],
-     due:[
-      {d:"2026-07-27", t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {d:"2026-09-07", t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {d:"2026-10-05", t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative"},
-      {d:"2026-11-16", t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"}],
-     events:[
-      {d:"2026-09-30", t:"Applied Ethics group case study presentations"},
-      {d:"2026-11-11", t:"Emerging Project Idea pitch"}]},
+      {d:"2026-06-30", t:"Full day 1", time:"9am–5pm", wk:1},
+      {d:"2026-07-01", t:"Full day 2", time:"9am–5pm", wk:1}],
+     assessments:[
+      {wk:4, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
+      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
+      {wk:14, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
+      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
     {n:2, start:"2026-12-01", end:"2027-03-15",
-     note:"Part 2 has no Tuesday and Wednesday morning onsite sessions. Instead there are Tuesday online sessions and three onsite workshops. All of them are compulsory, and attendance is recorded for visa purposes.",
-     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-02-02","2027-02-09","2027-02-16","2027-02-23","2027-03-02"]}],
+     note:"Part 2 has a different pattern from Part 1: weekly Tuesday sessions and three workshops. All of them are compulsory, and attendance is recorded for visa purposes. Your handbook has the details.",
+     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-02-02","2027-02-09","2027-02-16","2027-02-23","2027-03-02"]}],
      days:[
-      {d:"2026-12-01", t:"Onsite workshop", time:"9am–4pm", wk:1},
-      {d:"2027-01-26", t:"Onsite workshop", time:"9am–4pm", wk:6},
-      {d:"2027-03-09", t:"Onsite workshop", time:"9am–4pm", wk:12}],
-     due:[
-      {d:"2027-02-01", t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {d:"2027-03-03", t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"}],
-     events:[{d:"2027-03-09", end:"2027-03-10", t:"Research proposal presentations"}]},
+      {d:"2026-12-01", t:"Workshop", time:"9am–4pm", wk:1},
+      {d:"2027-01-26", t:"Workshop", time:"9am–4pm", wk:6},
+      {d:"2027-03-09", t:"Workshop", time:"9am–4pm", wk:12}],
+     assessments:[
+      {wk:6, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
+      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
+      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
     {n:3, start:"2027-03-30", endFT:"2027-08-16", endPT:"2028-01-24",
      days:[
       {d:"2027-04-09", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop"},
@@ -797,45 +801,37 @@ const GENS = [
       {d:"2027-08-27", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop", mode:"pt"},
       {d:"2027-10-08", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop", mode:"pt"},
       {d:"2027-11-19", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop", mode:"pt"}],
-     due:[
-      {d:"2027-06-08", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"ft"},
-      {d:"2027-08-09", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"ft"},
-      {d:"2027-08-16", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"pt"},
-      {d:"2028-01-11", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"pt"}],
-     events:[
-      {d:"2027-08-13", t:"Project presentations", note:"13 and 16 August", mode:"ft"},
-      {d:"2028-01-18", t:"Project presentations", note:"18 and 21 January", mode:"pt"}]}
+     assessments:[
+      {when:"About halfway through Part 3", t:"Formative Assessment 4: Project Update", kind:"formative"},
+      {when:"Near the end of Part 3", t:"Summative Assessment 4: Work-based Research Project", kind:"summative"},
+      {when:"At the end of Part 3", t:"Project presentations", kind:"presentation"}]}
    ]},
 
   {id:"gen29", name:"Gen29", intake:"March 2026",
    breaks:[["Study break","2026-07-30","2026-08-12"],["Study break","2026-11-05","2026-11-18"]],
    parts:[
     {n:1, start:"2026-03-12", end:"2026-07-29",
-     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2026-03-19","2026-03-26","2026-04-02","2026-04-09","2026-04-23","2026-04-30","2026-05-07","2026-05-14","2026-05-21","2026-05-28","2026-06-04","2026-06-11","2026-06-25","2026-07-02","2026-07-09","2026-07-16"]}],
+     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2026-03-19","2026-03-26","2026-04-02","2026-04-09","2026-04-23","2026-04-30","2026-05-07","2026-05-14","2026-05-21","2026-05-28","2026-06-04","2026-06-11","2026-06-25","2026-07-02","2026-07-09","2026-07-16"]}],
      days:[
-      {d:"2026-03-12", t:"Onsite day 1", time:"9am–4:30pm", wk:1},
-      {d:"2026-03-13", t:"Onsite day 2", time:"9am–4:30pm", wk:1},
-      {d:"2026-04-17", t:"Onsite day", time:"9am–4:30pm", wk:6},
-      {d:"2026-06-19", t:"Onsite day", time:"9am–4:30pm", wk:15}],
-     due:[
-      {d:"2026-03-30", time:"12pm", t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {d:"2026-05-18", time:"12pm", t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {d:"2026-06-22", time:"12pm", t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative"},
-      {d:"2026-07-27", time:"12pm", t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"}],
-     events:[
-      {d:"2026-06-19", t:"Applied Ethics group case study presentations"},
-      {d:"2026-07-24", t:"Emerging Project Idea pitch"}]},
+      {d:"2026-03-12", t:"Full day 1", time:"9am–4:30pm", wk:1},
+      {d:"2026-03-13", t:"Full day 2", time:"9am–4:30pm", wk:1},
+      {d:"2026-04-17", t:"Full day", time:"9am–4:30pm", wk:6},
+      {d:"2026-06-19", t:"Full day", time:"9am–4:30pm", wk:15}],
+     assessments:[
+      {wk:3, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
+      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
+      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
+      {wk:20, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative", note:"Includes a pitch of your idea."}]},
     {n:2, start:"2026-08-13", end:"2026-11-04",
-     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2026-08-18","2026-08-25","2026-09-01","2026-09-15","2026-09-22","2026-09-29","2026-10-06","2026-10-13","2026-10-20"]}],
+     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2026-08-18","2026-08-25","2026-09-01","2026-09-15","2026-09-22","2026-09-29","2026-10-06","2026-10-13","2026-10-20"]}],
      days:[
-      {d:"2026-08-14", t:"Onsite day", time:"9am–4:30pm", wk:1},
-      {d:"2026-09-11", t:"Onsite day", time:"9am–4:30pm", wk:6},
-      {d:"2026-10-30", t:"Onsite day", time:"9am–4:30pm", wk:12}],
-     due:[
-      {d:"2026-09-07", time:"12pm", t:"Formative Assessment 3: Draft Project Proposal", kind:"formative", note:"The handbook gives two dates for this, 7 and 21 September. Check the LMS for the one that applies to you."},
-      {d:"2026-09-21", time:"12pm", t:"Formative Assessment 3: Draft Project Proposal", kind:"formative", note:"The handbook gives two dates for this, 7 and 21 September. Check the LMS for the one that applies to you."},
-      {d:"2026-10-23", time:"12pm", t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"}],
-     events:[{d:"2026-10-30", t:"Research proposal presentations"}]},
+      {d:"2026-08-14", t:"Full day", time:"9am–4:30pm", wk:1},
+      {d:"2026-09-11", t:"Full day", time:"9am–4:30pm", wk:6},
+      {d:"2026-10-30", t:"Full day", time:"9am–4:30pm", wk:12}],
+     assessments:[
+      {wk:[4,6], t:"Formative Assessment 3: Draft Project Proposal", kind:"formative", note:"Your handbook lists two dates for this. Check the LMS for the one that applies to you."},
+      {wk:11, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
+      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
     {n:3, start:"2026-11-19",
      days:[
       {d:"2026-11-26", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop"},
@@ -844,45 +840,39 @@ const GENS = [
       {d:"2027-04-08", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop"},
       {d:"2027-06-10", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop", mode:"pt"},
       {d:"2027-07-22", t:"Part 3 workshop", time:"9am–4:30pm", kind:"workshop", mode:"pt"}],
-     due:[
-      {d:"2027-02-15", time:"12pm", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"ft"},
-      {d:"2027-04-20", time:"12pm", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"ft"},
-      {d:"2027-04-27", time:"12pm", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"pt"},
-      {d:"2027-09-01", time:"12pm", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"pt"}],
-     events:[
-      {d:"2027-04-27", end:"2027-04-28", t:"Project presentations", mode:"ft"},
-      {d:"2027-09-09", end:"2027-09-15", t:"Project presentations", mode:"pt"}]}
+     assessments:[
+      {when:"About halfway through Part 3", t:"Formative Assessment 4: Project Update", kind:"formative"},
+      {when:"Near the end of Part 3", t:"Summative Assessment 4: Work-based Research Project", kind:"summative"},
+      {when:"At the end of Part 3", t:"Project presentations", kind:"presentation"}]}
    ]},
 
   {id:"gen28", name:"Gen28", intake:"October 2025",
    breaks:[["Christmas break","2025-12-18","2026-01-07"],["Study break","2026-04-09","2026-04-22"],["Study break","2026-07-16","2026-07-29"],["Christmas break","2026-12-24","2027-01-13"]],
    parts:[
     {n:1, start:"2025-10-30", end:"2026-04-08",
-     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2025-11-06","2025-11-13","2025-11-20","2025-11-27","2025-12-04","2025-12-18","2026-01-15","2026-01-22","2026-01-29","2026-02-05","2026-02-12","2026-02-19","2026-03-05","2026-03-12","2026-03-19","2026-03-26"]}],
+     sessions:[{when:"Thursdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2025-11-06","2025-11-13","2025-11-20","2025-11-27","2025-12-04","2025-12-18","2026-01-15","2026-01-22","2026-01-29","2026-02-05","2026-02-12","2026-02-19","2026-03-05","2026-03-12","2026-03-19","2026-03-26"]}],
      days:[
-      {d:"2025-10-30", t:"Onsite day 1", time:"9am–5pm", wk:1},
-      {d:"2025-10-31", t:"Onsite day 2", time:"9am–5pm", wk:1},
-      {d:"2025-12-12", t:"Onsite day", time:"9am–4pm", wk:7},
-      {d:"2026-02-27", t:"Onsite day", time:"9am–4pm", wk:15},
-      {d:"2026-04-02", t:"Onsite day", time:"9am–4pm", wk:20, note:"On a Thursday because Friday is a public holiday."}],
-     due:[
-      {d:"2025-12-01", t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
-      {d:"2026-01-27", t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
-      {d:"2026-03-02", t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative"},
-      {d:"2026-03-30", t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"}],
-     events:[
-      {d:"2026-02-27", t:"Applied Ethics group case study presentations"},
-      {d:"2026-04-02", t:"Emerging Project Idea pitch"}]},
+      {d:"2025-10-30", t:"Full day 1", time:"9am–5pm", wk:1},
+      {d:"2025-10-31", t:"Full day 2", time:"9am–5pm", wk:1},
+      {d:"2025-12-12", t:"Full day", time:"9am–4pm", wk:7},
+      {d:"2026-02-27", t:"Full day", time:"9am–4pm", wk:15},
+      {d:"2026-04-02", t:"Full day", time:"9am–4pm", wk:20, note:"On a Thursday because Friday is a public holiday."}],
+     assessments:[
+      {wk:5, t:"Formative Assessment 1: EDT ‘Explainer’", kind:"formative"},
+      {wk:10, t:"Summative Assessment 1: Sector or System ‘Disruption Report’", kind:"summative"},
+      {wk:15, t:"Formative Assessment 2: Applied Ethics – group case study", kind:"formative", note:"Includes group presentations."},
+      {wk:19, t:"Summative Assessment 2: Emerging Project Idea", kind:"summative"},
+      {wk:20, t:"Emerging Project Idea pitch", kind:"presentation"}]},
     {n:2, start:"2026-04-23", end:"2026-07-15",
-     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", kind:"online", dates:["2026-04-28","2026-05-05","2026-05-12","2026-05-19","2026-05-26","2026-06-09","2026-06-16","2026-06-23","2026-06-30"]}],
+     sessions:[{when:"Tuesdays, 3:30–5:30pm", time:"3:30–5:30pm", dates:["2026-04-28","2026-05-05","2026-05-12","2026-05-19","2026-05-26","2026-06-09","2026-06-16","2026-06-23","2026-06-30"]}],
      days:[
-      {d:"2026-04-24", t:"Onsite day", time:"9am–4pm", wk:1},
-      {d:"2026-06-05", t:"Onsite day", time:"9am–4pm", wk:7},
-      {d:"2026-07-09", t:"Full day online", time:"9am–4pm", wk:12, kind:"online", note:"On a Thursday because Friday is a public holiday."}],
-     due:[
-      {d:"2026-06-08", t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
-      {d:"2026-07-01", t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"}],
-     events:[{d:"2026-07-09", t:"Research proposal presentations (online)"}]},
+      {d:"2026-04-24", t:"Full day", time:"9am–4pm", wk:1},
+      {d:"2026-06-05", t:"Full day", time:"9am–4pm", wk:7},
+      {d:"2026-07-09", t:"Full day", time:"9am–4pm", wk:12, note:"On a Thursday because Friday is a public holiday."}],
+     assessments:[
+      {wk:7, t:"Formative Assessment 3: Draft Project Proposal", kind:"formative"},
+      {wk:10, t:"Summative Assessment 3: Practice-Based Research Proposal, Ethics & Learning Agreement", kind:"summative"},
+      {wk:12, t:"Research proposal presentations", kind:"presentation"}]},
     {n:3, start:"2026-07-30", endFT:"2026-12-16", endPT:"2027-05-26",
      days:[
       {d:"2026-08-28", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop"},
@@ -890,14 +880,10 @@ const GENS = [
       {d:"2026-12-11", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop"},
       {d:"2027-02-12", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop", mode:"pt"},
       {d:"2027-04-09", t:"Part 3 workshop", time:"9am–4pm", kind:"workshop", mode:"pt"}],
-     due:[
-      {d:"2026-10-19", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"ft"},
-      {d:"2026-12-02", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"ft"},
-      {d:"2026-12-14", t:"Formative Assessment 4: Project Update", kind:"formative", mode:"pt"},
-      {d:"2027-05-17", t:"Summative Assessment 4: Work-based Research Project", kind:"summative", mode:"pt"}],
-     events:[
-      {d:"2026-12-11", t:"Project presentations", mode:"ft"},
-      {d:"2027-05-24", end:"2027-05-28", t:"Project presentations", mode:"pt"}]}
+     assessments:[
+      {when:"About halfway through Part 3", t:"Formative Assessment 4: Project Update", kind:"formative"},
+      {when:"Near the end of Part 3", t:"Summative Assessment 4: Work-based Research Project", kind:"summative"},
+      {when:"At the end of Part 3", t:"Project presentations", kind:"presentation"}]}
    ]}
 ];
 
@@ -909,27 +895,29 @@ const PARTS_INFO = {
      about:"Your work-based research project. There are no weekly sessions in Part 3: you work on your project with your supervisor and come together for workshops."}
 };
 
+// Part 1 weekly themes (from the MTF programme plan). Themes only: no delivery
+// mode and no assessment details. Assessment milestones are in GENS, per Gen.
 const WEEKS = [
-  {n:1, t:"Entering Technological Futures", mode:"onsite", len:"Two days onsite", d:"Programme kaupapa, getting to know your cohort, your context, creativity, the five pillars and Contextual Adaptation. Includes a context and futures studio and an introductory design sprint.", a:"Emerging Technology Explainer introduced"},
-  {n:2, t:"Understanding Emerging Technologies", mode:"online", d:"Trends, trajectories and critical technological literacy.", a:"Emerging Technology Explainer – exploration"},
-  {n:3, t:"Technological Frontiers and Possibilities", mode:"online", d:"Capabilities, affordances, limits and dependencies.", a:"Emerging Technology Explainer – development"},
-  {n:4, t:"Making Emerging Technology Understandable", mode:"online", d:"Bringing evidence together, writing for a target audience, and explaining through digital media.", a:"Emerging Technology Explainer – completion"},
-  {n:5, t:"Connecting Technologies", mode:"online", d:"Synergies, infrastructures, dependencies and ecosystems.", a:"Emerging Technology Explainer due; Disruption Report introduced"},
-  {n:6, t:"Systems, Complexity and Futures Studio", mode:"onsite", len:"Full day onsite", d:"Systems mapping, convergence, drivers, scenarios and critical making. Includes a Systems and Futures Sprint where you create a future artefact.", a:"Disruption Report – framing"},
-  {n:7, t:"Technology in Complex Systems", mode:"online", d:"Feedback, emergence, autopoiesis and unintended consequences.", a:"Disruption Report – development"},
-  {n:8, t:"Foresight and Alternative Futures", mode:"online", d:"Signals, drivers, scenarios and preferable futures.", a:"Disruption Report – development"},
-  {n:9, t:"Evaluating Technological Disruption", mode:"online", d:"Professional, social, community and ecological consequences.", a:"Disruption Report – synthesis"},
-  {n:10,t:"From Disruption to Strategic Direction", mode:"online", d:"Strategic interpretation and audience-focused recommendations.", a:"Disruption Report due"},
-  {n:11,t:"People, Experience and Technology", mode:"online", d:"Third-wave HCI, enaction, 4E+ cognition and entangled experience.", a:"Ethical Case Study and Reflection introduced"},
-  {n:12,t:"Ethics, Power and Responsible Technology", mode:"online", d:"Values, agency, equity, inclusion and algorithmic justice.", a:"Ethical Case Study – preparation"},
-  {n:13,t:"Indigenous and Plural Technological Futures", mode:"online", d:"Kaupapa Māori, Te Tiriti, data sovereignty and authority.", a:"Ethical Case Study – preparation"},
-  {n:14,t:"Technology, People and Planet", mode:"online", d:"Ecological responsibility, stakeholder tension and ethical synthesis.", a:"Ethical Case Study – preparation"},
-  {n:15,t:"Ethics, Culture and Responsibility Forum", mode:"onsite", len:"Full day onsite", d:"Group presentations, dialogue, ethical reframing and critical making. Includes a studio where you redesign, govern, limit or refuse a technology.", a:"Ethical Case Study – presentation"},
-  {n:16,t:"From Ethical Case to Personal Context", mode:"online", d:"Individual reflection, reflexivity and Contextual Adaptation.", a:"Ethical Case Study complete; Emerging Project Idea introduced"},
-  {n:17,t:"Reading the Context", mode:"online", d:"Stakeholders, place, history, regulation, capability and positionality.", a:"Emerging Project Idea – development"},
-  {n:18,t:"Reframing Challenges and Designing Possibilities", mode:"online", d:"Systemic design, alternative frames, ideation and low-fidelity concepts.", a:"Emerging Project Idea – development"},
-  {n:19,t:"Shaping an Emerging Project Idea", mode:"online", d:"Evidence, gaps, aims, questions, scope and peer critique.", a:"Emerging Project Idea – refinement"},
-  {n:20,t:"Emerging Project Ideas Forum", mode:"onsite", len:"Onsite", d:"Present your project idea, receive peer feedback, revise and submit. No new content this week.", a:"Emerging Project Idea due"}
+  {n:1,t:"Entering Technological Futures",  d:"Programme kaupapa, getting to know your cohort, your context, creativity, the five pillars and Contextual Adaptation. Includes a context and futures studio and an introductory design sprint."},
+  {n:2, t:"Understanding Emerging Technologies",  d:"Trends, trajectories and critical technological literacy."},
+  {n:3, t:"Technological Frontiers and Possibilities",  d:"Capabilities, affordances, limits and dependencies."},
+  {n:4, t:"Making Emerging Technology Understandable",  d:"Bringing evidence together, writing for a target audience, and explaining through digital media."},
+  {n:5, t:"Connecting Technologies",  d:"Synergies, infrastructures, dependencies and ecosystems."},
+  {n:6, t:"Systems, Complexity and Futures Studio",  d:"Systems mapping, convergence, drivers, scenarios and critical making. Includes a Systems and Futures Sprint where you create a future artefact."},
+  {n:7, t:"Technology in Complex Systems",  d:"Feedback, emergence, autopoiesis and unintended consequences."},
+  {n:8, t:"Foresight and Alternative Futures",  d:"Signals, drivers, scenarios and preferable futures."},
+  {n:9, t:"Evaluating Technological Disruption",  d:"Professional, social, community and ecological consequences."},
+  {n:10,t:"From Disruption to Strategic Direction",  d:"Strategic interpretation and audience-focused recommendations."},
+  {n:11,t:"People, Experience and Technology",  d:"Third-wave HCI, enaction, 4E+ cognition and entangled experience."},
+  {n:12,t:"Ethics, Power and Responsible Technology",  d:"Values, agency, equity, inclusion and algorithmic justice."},
+  {n:13,t:"Indigenous and Plural Technological Futures",  d:"Kaupapa Māori, Te Tiriti, data sovereignty and authority."},
+  {n:14,t:"Technology, People and Planet",  d:"Ecological responsibility, stakeholder tension and ethical synthesis."},
+  {n:15,t:"Ethics, Culture and Responsibility Forum",  d:"Group presentations, dialogue, ethical reframing and critical making. Includes a studio where you redesign, govern, limit or refuse a technology."},
+  {n:16,t:"From Ethical Case to Personal Context",  d:"Individual reflection, reflexivity and Contextual Adaptation."},
+  {n:17,t:"Reading the Context",  d:"Stakeholders, place, history, regulation, capability and positionality."},
+  {n:18,t:"Reframing Challenges and Designing Possibilities",  d:"Systemic design, alternative frames, ideation and low-fidelity concepts."},
+  {n:19,t:"Shaping an Emerging Project Idea",  d:"Evidence, gaps, aims, questions, scope and peer critique."},
+  {n:20,t:"Emerging Project Ideas Forum",  d:"Project idea pitches and peer feedback. No new content this week."}
 ];
 
 const BLOCKS = [
@@ -937,38 +925,30 @@ const BLOCKS = [
   {name:"Block 2: Shaping Responsible Futures in Context", weeks:[11,20], q:"What future is desirable, for whom, and how might it be responsibly investigated in context?"}
 ];
 
+// Things to be working on at each stage of Part 1. Keep these about learning,
+// not about having submitted anything: assessment timing differs by Gen, and the
+// LMS is the official source for briefs and due dates.
 const CHECKLIST = [
-  {id:"w1", by:1, items:[
-    "Attended both onsite orientation days and met your cohort.",
-    "Have a basic understanding of the five pillars and Contextual Adaptation.",
+  {id:"c5", by:5, items:[
+    "Met your cohort and the teaching team.",
+    "Got to know the five pillars and Contextual Adaptation.",
     "Thought about the context you're bringing into the programme: your organisation, profession or community.",
-    "Know about the Emerging Technology Explainer assessment."]},
-  {id:"w5", by:5, items:[
-    "Explored a range of emerging technologies and how they connect.",
-    "Chosen an emerging technology to focus on for your explainer.",
-    "Submitted your Emerging Technology Explainer (formative).",
-    "Read the Disruption Report brief."]},
-  {id:"w10", by:10, items:[
-    "Attended the Systems, Complexity and Futures Studio onsite day.",
+    "Explored a range of emerging technologies and chosen one to focus on for your explainer.",
+    "Found the EDT ‘Explainer’ brief in the LMS and noted its due date."]},
+  {id:"c10", by:10, items:[
     "Mapped a system and explored how technologies could disrupt it.",
     "Explored foresight tools such as signals, drivers and scenarios.",
-    "Submitted your Disruption Report (summative, 30 credits)."]},
-  {id:"w16", by:16, items:[
+    "Found the Disruption Report brief in the LMS and noted its due date."]},
+  {id:"c15", by:15, items:[
     "Explored people, ethics, power, kaupapa Māori and ecological responsibility in relation to technology.",
-    "Prepared and presented your Ethical Case Study at the Week 15 onsite forum.",
-    "Completed your Ethical Case Study and Reflection (formative).",
-    "Started reflecting on how your own position and assumptions shape your thinking.",
-    "Read the Emerging Project Idea brief."]},
-  {id:"w19", by:19, items:[
+    "Worked with your group on the Applied Ethics case study, using the brief in the LMS.",
+    "Started reflecting on how your own position and assumptions shape your thinking."]},
+  {id:"c20", by:20, items:[
     "Explored your own context in depth: stakeholders, place, history, regulation and capability.",
     "Generated and reframed possible project directions.",
     "Drafted your emerging project idea, including aims, questions and scope.",
-    "Shared your idea with peers for feedback."]},
-  {id:"w20", by:20, items:[
-    "Presented your project idea at the Emerging Project Ideas Forum.",
-    "Revised your idea based on feedback.",
-    "Submitted your Emerging Project Idea (summative, 30 credits).",
-    "Completed Part 1 and are ready to move into Part 2: Investigate and Design."]},
+    "Shared your idea with peers for feedback.",
+    "Found the Emerging Project Idea brief in the LMS and noted its due date."]},
   {id:"always", by:null, label:"Throughout Part 1", items:[
     "Adding work, reflections and feedback to your MTF Digital Portfolio.",
     "Joining your context group for peer feedback and discussion.",
@@ -982,15 +962,15 @@ const FIND = [
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
     ["Assessment submission","LMS",L.lms],
     ["Week-by-week schedule for Part 1","My Journey: Where am I now?","#timeline"],
-    ["Milestone checklist","My Journey: What should I have done by now?","#checklist"],
-    ["Upcoming key dates","My Journey: When is the next important date?","#dates"],
+    ["Milestone checklist","My Journey: What should I be working on?","#checklist"],
+    ["Key dates and assessment milestones","My Journey: Key dates","#dates"],
     ["Session recordings and weekly content","LMS",L.lms],
     ["Course outlines and learning outcomes","LMS",L.lms],
     ["About the MTF programme and its five pillars","About: MTF Programme",L.aboutMTF]]},
-  {cat:"Onsite days", ico:"pin", tone:"peach", items:[
-    ["Onsite days and times for your Gen","My Journey: Key dates","#dates"],
+  {cat:"Full days", ico:"pin", tone:"peach", items:[
+    ["Full days and times for your Gen","My Journey: Key dates","#dates"],
     ["Venue and travel information","To be added",L.venue],
-    ["What to bring to onsite studios","To be added",L.whatToBring]]},
+    ["What to bring to full days","To be added",L.whatToBring]]},
   {cat:"Learning resources", ico:"book", tone:"lilac", items:[
     ["Step-by-step guides and walkthroughs","Resources: Guides",L.guides],
     ["Video tutorials, software links, podcasts and videos","Resources: Resources & Links",L.resourcesLinks],
@@ -1023,7 +1003,7 @@ const FIND = [
 ];
 
 const HOW = [
-  {t:"Explain an emerging technology to an audience", ico:"mega", tone:"butter", use:"Useful for your Emerging Technology Explainer.",
+  {t:"Explain an emerging technology to an audience", ico:"mega", tone:"butter", use:"Useful for your EDT ‘Explainer’.",
    intro:"Start with who your audience is and what they need to understand, then pick a format that suits them.",
    approaches:["A visual explainer or infographic","A short video or audio piece","An illustrated slide story","An interactive walkthrough"],
    tools:["Canva (an easy starting point)","Adobe Express","Premiere Pro (more advanced video)","Figma (interactive layouts)"],
@@ -1058,7 +1038,7 @@ const HOW = [
    questionsLabel:"For each entry, ask yourself",
    questions:["What did I do or produce?","What did I learn?","What assumptions or perspectives shaped my approach?","What feedback changed my thinking?","What will I adapt next?"],
    help:[["Portfolio templates and guidance",L.portfolios]]},
-  {t:"Present my emerging project idea", ico:"mega", tone:"lilac", use:"Useful for the Week 20 forum.",
+  {t:"Present my emerging project idea", ico:"mega", tone:"lilac", use:"Useful when you pitch your Emerging Project Idea.",
    intro:"Focus on clarity: the context, the challenge or opportunity, why it matters, and your emerging questions.",
    approaches:["A short slide deck","A visual one-pager","A poster","A short video"],
    tools:["Canva","Google Slides","Adobe Express"],
@@ -1152,6 +1132,33 @@ const daysUntil = d => Math.round((d - today0()) / 864e5);
 const inDays = d => { const n = daysUntil(d); return n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? (n === -1 ? "yesterday" : `${-n} days ago`) : n < 14 ? `in ${n} days` : `in ${Math.round(n / 7)} weeks`; };
 const shortName = t => String(t).replace(/^(Formative|Summative) Assessment \d+:\s*/, "");
 
+/* ---------- Assessment milestones ----------
+   No dates: only roughly which handbook week (Parts 1 and 2) or which stage
+   (Part 3) each assessment falls in. The LMS is the official source. */
+const wkList = a => a.wk == null ? [] : [].concat(a.wk);
+const wkLabel = a => a.when || (wkList(a).length ? `Around week ${wkList(a).join(" or ")}` : "");
+const KIND_LABEL = {formative:"Formative", summative:"Summative", presentation:"Presentations"};
+const assessOf = (g, n) => { const p = g && g.parts.find(x => x.n === n); return p ? (p.assessments || []) : []; };
+const assessInWeek = (g, n, wk) => assessOf(g, n).filter(a => wkList(a).includes(wk));
+function assessItem(a, n){
+  const w = wkList(a);
+  const chip = w.length ? `<small>Week</small><b>${esc(w.join("/"))}</b>` : `<small>Part</small><b>${n}</b>`;
+  const meta = [KIND_LABEL[a.kind], `Part ${n}`, wkLabel(a)].filter(Boolean).join(" · ");
+  return `<li class="k-${esc(a.kind)}"><div class="date-chip">${chip}</div><div><b class="t">${esc(a.t)}</b><span>${esc(meta)}</span>${a.note ? `<span class="d-note">${esc(a.note)}</span>` : ""}</div></li>`;
+}
+// The next assessment milestone (not a presentation) from where the Gen is now
+function nextAssess(){
+  const g = gen(), st = state.st; if(!g || !st) return null;
+  const real = n => assessOf(g, n).filter(a => a.kind !== "presentation");
+  if(st.phase === "after") return null;
+  if(st.part.n === 3) return null;
+  const wk = st.phase === "week" ? st.week : st.phase === "pause" ? (st.next ? st.next.n : 99) : 1;
+  const here = real(st.part.n).find(a => Math.max(...wkList(a), 0) >= wk);
+  if(here) return {a:here, n:st.part.n};
+  const nx = g.parts.find(p => p.n > st.part.n);
+  return nx && real(nx.n)[0] ? {a:real(nx.n)[0], n:nx.n} : null;
+}
+
 const gen = () => GENS.find(c => c.id === state.cohort) || null;
 const modeOK = it => !it.mode || !state.mode || it.mode === state.mode;
 const MODE_LABEL = {ft:"Full time", pt:"Part time"};
@@ -1163,7 +1170,7 @@ function partEnd(p){
 }
 
 // Everything that happens for a Gen, in date order
-const ORDER = {start:0, break:1, day:2, session:3, event:4, due:5};
+const ORDER = {start:0, break:1, day:2, session:3};
 const itemCache = new Map();
 function itemsOf(g){
   if(!g) return [];
@@ -1171,17 +1178,15 @@ function itemsOf(g){
   const out = [];
   g.parts.forEach(p => {
     out.push({t:`Part ${p.n} starts: ${PARTS_INFO[p.n].name}`, type:"start", part:p.n, date:D(p.start)});
-    (p.days || []).forEach(x => out.push({...x, type:"day", kind:x.kind || "onsite", part:p.n, date:D(x.d)}));
-    (p.due || []).forEach(x => out.push({...x, type:"due", part:p.n, date:D(x.d)}));
-    (p.events || []).forEach(x => out.push({...x, type:"event", kind:"event", part:p.n, date:D(x.d), endDate:x.end ? D(x.end) : null}));
-    (p.sessions || []).forEach((s, si) => s.dates.forEach(d => out.push({t:s.label || (s.kind === "onsite" ? "Onsite session" : "Online session"), time:s.time, type:"session", kind:s.kind, part:p.n, si, date:D(d)})));
+    (p.days || []).forEach(x => out.push({...x, type:"day", kind:x.kind || "day", part:p.n, date:D(x.d)}));
+    (p.sessions || []).forEach((s, si) => s.dates.forEach(d => out.push({t:"Weekly session", time:s.time, type:"session", kind:"session", part:p.n, si, date:D(d)})));
   });
   (g.breaks || []).forEach(([t, a, b]) => out.push({t, type:"break", kind:"break", date:D(a), endDate:D(b)}));
   out.sort((a, b) => a.date - b.date || ORDER[a.type] - ORDER[b.type]);
   itemCache.set(g.id, out);
   return out;
 }
-const isOnsiteDay = i => i.type === "day" && (i.kind === "onsite" || i.kind === "workshop");
+const isFullDay = i => i.type === "day";
 const lastDay = i => i.endDate || i.date;
 
 // The weeks of Part 1 or 2, counted from the part's first day. Weeks with no
@@ -1337,7 +1342,7 @@ function renderWeekBox(){
     pause:   [`Part ${p.n} · ${st.brkName || (st.block && st.block.brkName) || "No sessions"}`, st.next ? `Back ${fShort(st.next.start)}` : "No sessions this week"],
     part:    [`Part ${p.n}`, state.mode ? `${MODE_LABEL[state.mode]}, ${info.name}` : info.name],
     between: [st.brk || "Between parts", `Part ${p.n} starts ${fShort(D(p.start))}`],
-    after:   ["Finished", "You've completed the programme"]
+    after:   ["Dates finished", "Your Gen's programme dates have ended"]
   }[st.phase];
   box.innerHTML = `<span class="wk-auto"><b>${esc(main)}</b><small>${esc(sub)}</small></span>${showModePicker() ? modeSelectHTML("modeSel") : ""}`;
   const ms = $("#modeSel"); if(ms){ ms.value = state.mode || ""; ms.onchange = () => setMode(ms.value); }
@@ -1382,10 +1387,10 @@ function renderStrip(){
   track.style.gridTemplateColumns = `repeat(${weeks.length},1fr)`;
   const t = today0(), live = st.phase === "week";
   track.innerHTML = weeks.map((b, i) => {
-    const onsite = b.items.some(isOnsiteDay);
-    const cls = [onsite ? "onsite" : "online", b.end < t ? "past" : "", live && b.n === state.week ? "current" : "", b.n === state.focus && !(live && b.n === state.week) ? "selected" : ""].join(" ");
+    const full = b.items.some(isFullDay);
+    const cls = [full ? "onsite" : "", b.end < t ? "past" : "", live && b.n === state.week ? "current" : "", b.n === state.focus && !(live && b.n === state.week) ? "selected" : ""].join(" ");
     const title = p.n === 1 && WEEKS[b.n - 1] ? WEEKS[b.n - 1].t : `Week ${b.n}`;
-    return `<button class="node ${cls}" style="--i:${i}" data-week="${b.n}" aria-label="Week ${b.n}, from ${esc(fShort(b.start))}: ${esc(title)}, ${onsite ? "onsite day" : "online"}${live && b.n === state.week ? ", your current week" : ""}" aria-pressed="${b.n === state.focus}"><i class="dot"></i><span>${b.n}</span></button>`;
+    return `<button class="node ${cls}" style="--i:${i}" data-week="${b.n}" aria-label="Week ${b.n}, from ${esc(fShort(b.start))}: ${esc(title)}${full ? ", full day" : ""}${live && b.n === state.week ? ", your current week" : ""}" aria-pressed="${b.n === state.focus}"><i class="dot"></i><span>${b.n}</span></button>`;
   }).join("") + `<div class="you" id="you">${{before:"Starts here", between:"Up next", pause:"Back soon", after:"Finished"}[st.phase] || "You're here"}</div>`;
   const you = $("#you"), n = weeks.length;
   you.style.left = ((state.week - .5) / n * 100) + "%";
@@ -1397,7 +1402,7 @@ function renderStrip(){
 function itemLine(i, opts = {}){
   const range = i.endDate && iso(i.endDate) !== iso(i.date);
   const when = opts.noDate ? "" : (range ? `${fDay(i.date)} to ${fDay(i.endDate)}` : fDay(i.date));
-  const kind = {day:{onsite:"Onsite day", online:"Full day online", workshop:"Workshop"}[i.kind], due:i.kind === "summative" ? "Summative assessment due" : "Formative assessment due", event:"Presentations", session:i.kind === "onsite" ? "Onsite session" : "Online session", break:"Break", start:"New part"}[i.type] || "";
+  const kind = {day:i.kind === "workshop" ? "Workshop" : "Full day", session:"Weekly session", break:"Break", start:"New part"}[i.type] || "";
   const meta = [when, i.time, i.mode ? MODE_LABEL[i.mode] : ""].filter(Boolean).join(" · ");
   const kindTxt = kind && kind.toLowerCase() !== String(i.t).toLowerCase() ? kind : "";
   return `<li class="it it-${i.type} k-${i.kind || ""}"><i class="it-dot" aria-hidden="true"></i><div><b>${esc(i.t)}</b><span>${esc([kindTxt, meta].filter(Boolean).join(" · "))}</span>${i.note ? `<span class="it-note">${esc(i.note)}</span>` : ""}</div></li>`;
@@ -1410,18 +1415,19 @@ function renderWeekDetail(){
   const weeks = teachingWeeks(g, p);
   if(!weeks.length){
     // Part 3, or the programme is finished
-    const up = itemsOf(g).filter(i => i.part === 3 && lastDay(i) >= today0() && modeOK(i) && (i.type === "day" || i.type === "due" || i.type === "event")).slice(0, 4);
-    box.innerHTML = `<div class="card-head"><h2>${st.phase === "after" ? "You've finished" : "Part 3"}</h2><button class="link-btn" data-go="dates">All key dates</button></div>
-      <div class="wk-body"><div class="wk-meta"><span class="pill online">${esc(st.phase === "after" ? "Programme complete" : state.mode ? MODE_LABEL[state.mode] : "Full or part time")}</span>${partEnd(p) ? `<span class="pill tbc">Ends ${esc(fShort(partEnd(p)))}</span>` : ""}</div>
+    const up = itemsOf(g).filter(i => i.part === 3 && lastDay(i) >= today0() && modeOK(i) && i.type === "day").slice(0, 4);
+    box.innerHTML = `<div class="card-head"><h2>${st.phase === "after" ? "Programme dates finished" : "Part 3"}</h2><button class="link-btn" data-go="dates">All key dates</button></div>
+      <div class="wk-body"><div class="wk-meta"><span class="pill online">${esc(st.phase === "after" ? "Dates finished" : state.mode ? MODE_LABEL[state.mode] : "Full or part time")}</span>${partEnd(p) ? `<span class="pill tbc">Ends ${esc(fShort(partEnd(p)))}</span>` : ""}</div>
         <h3>Part 3: ${esc(info.name)}</h3><p>${esc(info.about)}</p></div>
-      ${!state.mode && st.phase !== "after" ? `<div class="assess-box">${ico("flag")}<div><small>Studying full or part time?</small><b>Choose at the top of the page to see only your workshops and deadlines.</b></div></div>` : ""}
+      ${!state.mode && st.phase !== "after" ? `<div class="assess-box">${ico("flag")}<div><small>Studying full or part time?</small><b>Choose at the top of the page to see only your workshops.</b></div></div>` : ""}
       ${up.length ? `<h4 class="it-head">Coming up in Part 3</h4><ul class="its">${up.map(i => itemLine(i)).join("")}</ul>` : ""}`;
     return;
   }
   const n = weeks.length, b = weeks[state.focus - 1] || weeks[0], w = p.n === 1 ? WEEKS[b.n - 1] : null;
   const isNow = b.n === state.week;
   const items = b.items.filter(modeOK);
-  const onsite = items.some(isOnsiteDay);
+  const full = items.some(isFullDay), hasSession = items.some(i => i.type === "session");
+  const marks = assessInWeek(g, p.n, b.n);
   const head = isNow ? ({before:"Your first week", between:`Part ${p.n} starts ${fShort(D(p.start))}`, pause:"Next week", after:`Last week of Part ${p.n}`}[st.phase] || "This week") : (b.n < state.week ? "Looking back" : "Looking ahead");
   box.innerHTML = `
     <div class="card-head"><h2>${esc(head)}</h2>
@@ -1432,7 +1438,7 @@ function renderWeekDetail(){
       <div class="wk-num" aria-hidden="true">${String(b.n).padStart(2,"0")}</div>
       <div class="wk-body">
         <div class="wk-meta">
-          <span class="pill ${onsite ? "onsite" : "online"}">${onsite ? "Onsite day" : "Online"}</span>
+          ${full || hasSession ? `<span class="pill ${full ? "onsite" : "online"}">${full ? "Full day" : "Weekly session"}</span>` : ""}
           <span class="pill tbc">${p.n === 1 ? (b.n <= 10 ? "Block 1" : "Block 2") : `Part ${p.n}`}</span>
           <span class="pill tbc">${esc(fShort(b.start))} to ${esc(fShort(b.end))}</span>
         </div>
@@ -1441,8 +1447,8 @@ function renderWeekDetail(){
       </div>
     </div>
     <h4 class="it-head">In your calendar this week</h4>
-    ${items.length ? `<ul class="its">${items.map(i => itemLine(i)).join("")}</ul>` : `<p class="it-none">No scheduled sessions or deadlines this week.</p>`}
-    ${w && w.a ? `<div class="assess-box">${ico("flag")}<div><small>Assessment focus</small><b>${esc(w.a)}</b></div></div>` : ""}
+    ${items.length ? `<ul class="its">${items.map(i => itemLine(i)).join("")}</ul>` : `<p class="it-none">No scheduled sessions this week.</p>`}
+    ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">Check the LMS for the brief and the official due date.</small></div></div>` : ""}
     <div class="wk-nav">
       <button class="ghost-btn" data-step="-1" ${b.n === 1 ? "disabled" : ""}>Previous week</button>
       <button class="ghost-btn" data-step="1" ${b.n === n ? "disabled" : ""}>Next week</button>
@@ -1464,14 +1470,14 @@ function renderRing(){
     if(n){
       const doneWeeks = {week:state.week, pause:st.next ? st.next.n - 1 : n, after:n}[st.phase] || 0;
       pct = Math.round(doneWeeks / n * 100);
-      lines.push([st.phase === "week" ? `Week ${state.week} of ${n}` : st.phase === "after" ? "Programme complete" : st.phase === "pause" ? `${doneWeeks} of ${n} weeks done` : `Starts ${fShort(D(p.start))}`, `Part ${p.n}: ${info.name}`]);
+      lines.push([st.phase === "week" ? `Week ${state.week} of ${n}` : st.phase === "after" ? "Programme dates finished" : st.phase === "pause" ? `${doneWeeks} of ${n} weeks done` : `Starts ${fShort(D(p.start))}`, `Part ${p.n}: ${info.name}`]);
     } else {
       const s = D(p.start), e = partEnd(p), t = today0();
       pct = e ? Math.round(Math.max(0, Math.min(1, (t - s) / (e - s))) * 100) : 0;
       lines.push([e ? `Ends ${fShort(e)}` : `Started ${fShort(s)}`, `Part 3: ${info.name}${state.mode ? ", " + MODE_LABEL[state.mode].toLowerCase() : ""}`]);
     }
-    const due = itemsOf(g).find(i => i.type === "due" && i.date >= today0() && modeOK(i));
-    if(due) lines.push([`Next due ${inDays(due.date)}`, shortName(due.t)]);
+    const na = nextAssess();
+    if(na) lines.push([`Next assessment: ${wkLabel(na.a).toLowerCase()}${na.n !== p.n ? " of Part " + na.n : ""}`, shortName(na.a.t)]);
     if(p.n === 1){ const c = checklistProgress(); lines.push([`${c.done} of ${c.total} ticked`, "on the Part 1 checklist"]); }
   } else lines.push(["Choose your Gen", "to see your progress"]);
   fg.style.strokeDasharray = C;
@@ -1485,54 +1491,34 @@ function nextItem(pred){ const t = today0(); return itemsOf(gen()).find(i => las
 function tileHTML(icon, label, value, sub){ return `<span class="t-ico">${ico(icon)}</span><small>${label}</small><b>${value}</b>${sub ? `<span class="t-sub">${sub}</span>` : ""}`; }
 function renderTiles(){
   const has = !!gen();
-  const o = has && nextItem(isOnsiteDay);
-  $("#tileOnsite").innerHTML = tileHTML("pin", o && o.kind === "workshop" ? "Next workshop" : "Next onsite day", o ? esc(fDay(o.date)) : has ? "None scheduled" : "Choose your Gen", o ? esc([o.t, o.time].filter(Boolean).join(", ")) : "");
-  const a = has && nextItem(i => i.type === "due");
-  $("#tileAssess").innerHTML = tileHTML("flag", "Next assessment due", a ? esc(fDay(a.date)) + (a.time ? ", " + esc(a.time) : "") : has ? "Nothing due" : "Choose your Gen", a ? esc(shortName(a.t)) + (a.mode ? ` (${MODE_LABEL[a.mode].toLowerCase()})` : "") : "");
-  const s = has && nextItem(i => i.type === "session" || (i.type === "day" && i.kind === "online"));
-  const ev = !s && has && nextItem(i => i.type === "event");
-  $("#tileDate").innerHTML = s ? tileHTML("cal", s.kind === "onsite" && s.type === "session" ? "Next onsite session" : "Next online session", esc(fDay(s.date)), esc([s.type === "day" ? s.t : "", s.time].filter(Boolean).join(", ")))
-    : ev ? tileHTML("cal", "Next presentations", esc(fDay(ev.date)), esc(ev.t)) : tileHTML("cal", "Next session", has ? "None scheduled" : "Choose your Gen", has ? "Part 3 has workshops instead of weekly sessions" : "");
+  const o = has && nextItem(isFullDay);
+  $("#tileOnsite").innerHTML = tileHTML("pin", o && o.kind === "workshop" ? "Next workshop" : "Next full day", o ? esc(fDay(o.date)) : has ? "None scheduled" : "Choose your Gen", o ? esc([o.t, o.time].filter(Boolean).join(", ")) : "");
+  const na = has && nextAssess(), p3 = has && state.st && state.st.part.n === 3;
+  $("#tileAssess").innerHTML = tileHTML("flag", "Next assessment", na ? esc(wkLabel(na.a)) + (state.st && na.n !== state.st.part.n ? ` of Part ${na.n}` : "") : p3 ? "Part 3 milestones" : has ? "See Key dates" : "Choose your Gen", na ? esc(shortName(na.a.t)) + "<br>Due date: check the LMS" : p3 ? "Due dates: check the LMS" : "");
+  const s = has && nextItem(i => i.type === "session");
+  $("#tileDate").innerHTML = s ? tileHTML("cal", "Next weekly session", esc(fDay(s.date)), esc(s.time || ""))
+    : tileHTML("cal", "Next session", has ? "None scheduled" : "Choose your Gen", has ? "Part 3 has workshops instead of weekly sessions" : "");
   $("#tileWho").innerHTML = tileHTML("people", "Need help?", "Find the right person to ask");
 }
 
-function renderGantt(){
-  const g = gen(), st = state.st, box = $("#gantt");
-  if(!st){ box.innerHTML = `<p class="note" style="grid-column:1/-1">Choose your Gen to see your assessments.</p>`; $("#ganttWeek").textContent = ""; return; }
-  const p = st.part, dues = itemsOf(g).filter(i => i.part === p.n && i.type === "due" && modeOK(i));
-  $("#ganttWeek").textContent = `Part ${p.n}`;
-  if(!dues.length){ box.innerHTML = `<p class="note" style="grid-column:1/-1">No assessments listed for Part ${p.n}.</p>`; return; }
-  const s = D(p.start), e = partEnd(p) || addDays(dues[dues.length - 1].date, 14), span = e - s || 1;
-  const pos = d => Math.max(0, Math.min(100, (d - s) / span * 100));
-  const t = today0();
-  const now = t >= s && t <= e ? `<div class="g-now" style="left:calc(${pos(t)}% - 1px)"></div>` : "";
-  let prev = s;
-  const rows = dues.map(a => {
-    const from = state.mode || !a.mode ? prev : dues.filter(x => x.mode === a.mode && x.date < a.date).map(x => x.date).pop() || s;
-    const left = pos(from), width = Math.max(4, pos(a.date) - left);
-    if(state.mode || !a.mode) prev = a.date;
-    return `<div class="g-name"><b>${esc(shortName(a.t))}</b><span>${a.kind === "summative" ? "Summative" : "Formative"}${a.mode && !state.mode ? ", " + MODE_LABEL[a.mode].toLowerCase() : ""}</span></div>
-      <div class="g-track" role="img" aria-label="${esc(shortName(a.t))}: due ${esc(fLong(a.date))}">
-        <div class="g-bar ${a.kind} ${a.date < t ? "done" : ""}" style="left:${left}%;width:${width}%"><span>Due ${esc(fShort(a.date))}</span></div>${now}
-      </div>`;
-  }).join("");
-  // Month labels along the bottom
-  const months = []; const m = new Date(s.getFullYear(), s.getMonth() + 1, 1);
-  while(m <= e){ months.push(`<span style="left:${pos(m)}%">${esc(fmt(m, {month:"short"}))}</span>`); m.setMonth(m.getMonth() + 1); }
-  const axis = `<div class="g-axis months" aria-hidden="true">${months.join("")}</div>`;
-  box.innerHTML = rows + (window.matchMedia("(max-width:900px)").matches ? axis : `<div></div>` + axis);
+function renderAssess(){
+  const g = gen(), st = state.st, box = $("#assessList");
+  if(!st){ box.innerHTML = `<li><div><b class="t">Choose your Gen</b><span>Your assessment milestones will appear here.</span></div></li>`; $("#assessPart").textContent = ""; return; }
+  const n = st.part.n, list = assessOf(g, n);
+  $("#assessPart").textContent = `Part ${n}`;
+  box.innerHTML = list.length ? list.map(a => assessItem(a, n)).join("") : `<li><div><b class="t">No assessments listed for Part ${n}</b><span>Check the LMS.</span></div></li>`;
 }
 
 function dateItem(i, opts = {}){
   const range = i.endDate && iso(i.endDate) !== iso(i.date);
   const chip = `<small>${esc(fmt(i.date, {month:"short"}))}</small><b>${esc(fmt(i.date, {day:"numeric"}))}</b>`;
-  const kind = {day:{onsite:"Onsite day", online:"Full day online", workshop:"Part 3 workshop"}[i.kind], due:i.kind === "summative" ? "Summative assessment due" : "Formative assessment due", event:"Presentations", break:"Break", start:"Part starts"}[i.type] || "";
+  const kind = {day:i.kind === "workshop" ? "Part 3 workshop" : "Full day", break:"Break", start:"Part starts"}[i.type] || "";
   const when = range ? `${fmt(i.date, {weekday:"short", day:"numeric", month:"short"})} to ${fmt(i.endDate, {weekday:"short", day:"numeric", month:"short", year:"numeric"})}` : fLong(i.date);
   const meta = [kind && kind.toLowerCase() !== String(i.t).toLowerCase() ? kind : "", when, i.time, i.mode ? MODE_LABEL[i.mode] : ""].filter(Boolean).join(" · ");
   const past = lastDay(i) < today0();
   return `<li class="${past ? "past" : ""} dk-${i.type} dk-${i.kind || ""}"><div class="date-chip">${chip}</div><div><b class="t">${esc(i.t)}${opts.next ? ` <span class="pill next-pill">Next</span>` : ""}</b><span>${esc(meta)}</span>${i.note ? `<span class="d-note">${esc(i.note)}</span>` : ""}</div></li>`;
 }
-const KEY_TYPES = new Set(["day","due","event","break","start"]);
+const KEY_TYPES = new Set(["day","break","start"]);
 function renderUpcoming(){
   const g = gen(), t = today0();
   const list = g ? itemsOf(g).filter(i => KEY_TYPES.has(i.type) && lastDay(i) >= t && modeOK(i)).slice(0, 4) : [];
@@ -1541,7 +1527,7 @@ function renderUpcoming(){
 }
 
 /* ---------- Key dates ---------- */
-const DATE_FILTERS = [["all","All dates"],["onsite","Onsite days"],["due","Assessments"],["sessions","Weekly sessions"],["break","Breaks"]];
+const DATE_FILTERS = [["all","Everything"],["days","Full days and workshops"],["sessions","Weekly sessions"],["assess","Assessment milestones"],["break","Breaks"]];
 function renderDates(){
   const g = gen(), box = $("#allDates");
   $("#dateFilters").innerHTML = DATE_FILTERS.map(([k, l]) => `<button class="chip" data-dfilter="${k}" aria-pressed="${state.dateFilter === k}">${l}</button>`).join("");
@@ -1553,14 +1539,14 @@ function renderDates(){
   const all = itemsOf(g).filter(modeOK);
   const nextKey = all.find(i => KEY_TYPES.has(i.type) && i.type !== "start" && lastDay(i) >= t);
   const keep = i => f === "all" ? KEY_TYPES.has(i.type)
-    : f === "onsite" ? isOnsiteDay(i) : f === "due" ? (i.type === "due" || i.type === "event")
-    : f === "sessions" ? (i.type === "day" && i.kind === "online") : f === "break" ? i.type === "break" : false;
+    : f === "days" ? isFullDay(i) : f === "break" ? i.type === "break" : false;
   box.innerHTML = g.parts.map((p, k) => {
     const s = D(p.start), e = partEnd(p), nextStart = g.parts[k + 1] ? D(g.parts[k + 1].start) : null, info = PARTS_INFO[p.n];
     const inPart = i => i.part === p.n || (i.type === "break" && i.date >= s && (!nextStart || i.date < nextStart));
     const list = all.filter(i => inPart(i) && i.type !== "start" && keep(i));
     const sessions = (f === "all" || f === "sessions") ? (p.sessions || []) : [];
-    if(!list.length && !sessions.length) return "";
+    const marks = (f === "all" || f === "assess") ? assessOf(g, p.n) : [];
+    if(!list.length && !sessions.length && !marks.length) return "";
     const isCur = state.st && state.st.part.n === p.n;
     const done = e && e < t && !isCur;
     const headHTML = `<div><h2>Part ${p.n}: ${esc(info.name)}</h2><p class="note">${esc(fLong(s))}${e ? " to " + esc(fLong(e)) : ""}${p.n === 3 && !state.mode && p.endFT ? ` (part time; full time ends ${esc(fShort(D(p.endFT)))})` : ""}</p></div>${isCur ? `<span class="now-tag">You're here</span>` : done ? `<span class="pill tbc">Finished · show dates</span>` : ""}`;
@@ -1570,10 +1556,11 @@ function renderDates(){
       ${p.note ? `<div class="callout" style="margin:0 0 12px">${ico("info")}<p>${esc(p.note)}</p></div>` : ""}
       ${sessions.map(se => {
         const next = se.dates.map(D).find(d => d >= t);
-        return `<div class="sessions"><div><b>${esc(se.kind === "onsite" ? "Onsite sessions" : "Online sessions")}</b><span>${esc(se.when)}</span></div>
+        return `<div class="sessions"><div><b>Weekly sessions</b><span>${esc(se.when)}</span></div>
           <div class="s-dates">${se.dates.map(d => { const dd = D(d); return `<span class="${dd < t ? "past" : ""} ${next && iso(next) === d ? "next" : ""}" title="${esc(fLong(dd))}">${esc(fShort(dd))}</span>`; }).join("")}</div></div>`;
       }).join("")}
       ${list.length ? `<ul class="dates">${list.map(i => dateItem(i, {next: i === nextKey})).join("")}</ul>` : ""}
+      ${marks.length ? `<h3 class="sub-h">Assessment milestones</h3><ul class="dates as-list">${marks.map(a => assessItem(a, p.n)).join("")}</ul><p class="note" style="margin-top:8px">Roughly when, not due dates. The LMS has the briefs, official due dates and submission links.</p>` : ""}
     </${done ? "details" : "section"}>`;
   }).join("") || `<div class="card"><p style="color:var(--ink-2)">Nothing to show for this filter.</p></div>`;
 }
@@ -1585,12 +1572,13 @@ function renderTimeline(){
   const cur = state.st ? state.st.part.n : 1;
   $("#partTabs").innerHTML = g.parts.map(p => `<button class="chip" data-tab="${p.n}" aria-pressed="${state.tab === p.n}">Part ${p.n}${p.n === cur ? " · now" : ""}</button>`).join("");
   const p = g.parts.find(x => x.n === state.tab) || g.parts[0], info = PARTS_INFO[p.n];
-  $("#filterBox").hidden = p.n === 3;
   $("#tlIntro").textContent = p.n === 3 ? `Part 3: ${info.name}. ${info.about}`
     : `Part ${p.n}: ${info.name} runs for ${teachingWeeks(g, p).length} weeks${p.n === 1 ? " across two blocks" : ""}. ${p.n === state.st?.part.n ? "Select any week to see it on your dashboard." : ""}`;
   if(p.n === 3){
-    const list = itemsOf(g).filter(i => i.part === 3 && (i.type === "day" || i.type === "due" || i.type === "event") && modeOK(i));
-    box.innerHTML = `<div class="card"><div class="card-head"><h2>Workshops and deadlines</h2>${!state.mode ? `<span class="pill tbc">Full and part time</span>` : `<span class="pill online">${MODE_LABEL[state.mode]}</span>`}</div><ul class="dates">${list.map(i => dateItem(i)).join("")}</ul></div>`;
+    const list = itemsOf(g).filter(i => i.part === 3 && i.type === "day" && modeOK(i));
+    const marks = assessOf(g, 3);
+    box.innerHTML = `<div class="card"><div class="card-head"><h2>Workshops</h2>${!state.mode ? `<span class="pill tbc">Full and part time</span>` : `<span class="pill online">${MODE_LABEL[state.mode]}</span>`}</div><ul class="dates">${list.map(i => dateItem(i)).join("")}</ul>
+      ${marks.length ? `<h3 class="sub-h">Assessment milestones</h3><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">The LMS has the briefs, official due dates and submission links.</p>` : ""}</div>`;
     return;
   }
   const weeks = weeksOf(g, p), t = today0(), clickable = state.st && p.n === state.st.part.n;
@@ -1602,22 +1590,21 @@ function renderTimeline(){
     const cards = bl.map((b, k) => {
       if(b.brk){
         // One card for a run of holiday weeks
-        if(state.filter !== "all" || (bl[k - 1] && bl[k - 1].brk)) return "";
+        if(bl[k - 1] && bl[k - 1].brk) return "";
         let last = b; for(let j = k + 1; bl[j] && bl[j].brk; j++) last = bl[j];
         return `<div class="wbreak"><b>${esc(b.brkName || "No sessions")}</b><span>${esc(fShort(b.start))} to ${esc(fShort(last.end))}</span></div>`;
       }
-      const onsite = b.items.some(isOnsiteDay), mode = onsite ? "onsite" : "online";
-      if(state.filter !== "all" && state.filter !== mode) return "";
+      const full = b.items.some(isFullDay);
       const w = p.n === 1 ? WEEKS[b.n - 1] : null, isNow = live && b.n === state.week;
       const tag = clickable ? "button" : "div";
-      const dues = b.items.filter(i => i.type === "due" || i.type === "event" || isOnsiteDay(i) || (i.type === "day" && i.kind === "online"));
-      return `<${tag} class="wcard ${onsite ? "onsite-card" : ""} ${isNow ? "current" : ""} ${b.end < t ? "is-past" : ""}" id="wk-${b.n}" ${clickable ? `data-open-week="${b.n}"` : ""}>
-          <div class="wc-top"><span class="wc-n">${b.n}</span>${isNow ? '<span class="now-tag">You\'re here</span>' : `<span class="pill ${mode}">${onsite ? "Onsite day" : "Online"}</span>`}</div>
+      const days = b.items.filter(isFullDay), marks = assessInWeek(g, p.n, b.n);
+      return `<${tag} class="wcard ${full ? "onsite-card" : ""} ${isNow ? "current" : ""} ${b.end < t ? "is-past" : ""}" id="wk-${b.n}" ${clickable ? `data-open-week="${b.n}"` : ""}>
+          <div class="wc-top"><span class="wc-n">${b.n}</span>${isNow ? '<span class="now-tag">You\'re here</span>' : `${full ? `<span class="pill onsite">Full day</span>` : ""}`}</div>
           <span class="wc-date">${esc(fShort(b.start))} to ${esc(fShort(b.end))}</span>
           <h3>${w ? esc(w.t) : `Week ${b.n}`}</h3>
           ${w ? `<p>${esc(w.d)}</p>` : ""}
-          ${dues.length ? `<ul class="wc-items">${dues.map(i => `<li class="k-${i.type}">${esc(fmt(i.date, {weekday:"short", day:"numeric"}))}: ${esc(i.type === "due" ? shortName(i.t) + " due" : i.t)}</li>`).join("")}</ul>` : ""}
-          ${w && w.a ? `<div class="wc-a"><b>Assessment:</b> ${esc(w.a)}</div>` : ""}
+          ${days.length ? `<ul class="wc-items">${days.map(i => `<li class="k-day">${esc(fmt(i.date, {weekday:"short", day:"numeric"}))}: ${esc(i.t)}</li>`).join("")}</ul>` : ""}
+          ${marks.length ? `<div class="wc-a"><b>Assessment milestone:</b> ${marks.map(a => esc(shortName(a.t))).join("; ")}. Due date in the LMS.</div>` : ""}
         </${tag}>`;
     }).join("");
     if(!cards.trim()) return "";
@@ -1720,7 +1707,7 @@ function renderWho(){
 /* ---------- Global search ---------- */
 function buildIndex(){
   const idx = [];
-  WEEKS.forEach(w => idx.push({title:`Week ${w.n}: ${w.t}`, sub:w.d, view:"timeline", target:"wk-"+w.n, text:`week ${w.n} ${w.t} ${w.d} ${w.a}`}));
+  WEEKS.forEach(w => idx.push({title:`Week ${w.n}: ${w.t}`, sub:w.d, view:"timeline", target:"wk-"+w.n, text:`week ${w.n} ${w.t} ${w.d}`}));
   FIND.forEach(c => c.items.forEach(([l,w]) => idx.push({title:l, sub:`${c.cat}. ${w}`, view:"find", q:l, text:`${l} ${w} ${c.cat}`})));
   HOW.forEach((h,i) => idx.push({title:"How do I " + h.t.charAt(0).toLowerCase() + h.t.slice(1) + "?", sub:h.use, view:"how", target:"how-"+i, text:`${h.t} ${h.use} ${h.intro||""} ${(h.tools||[]).join(" ")} ${(h.approaches||[]).join(" ")}`}));
   PEOPLE.forEach(p => idx.push({title:p.name, sub:p.role, view:"who", text:`${p.name} ${p.role} ${p.helps.join(" ")}`}));
@@ -1768,7 +1755,7 @@ function renderHandbook(){
 function renderAll(){
   renderHandbook(); renderFind($("#findQ") ? $("#findQ").value : "");
   renderBrand(); renderWeekBox(); renderPrompt();
-  renderStrip(); renderWeekDetail(); renderRing(); renderTiles(); renderGantt(); renderUpcoming();
+  renderStrip(); renderWeekDetail(); renderRing(); renderTiles(); renderAssess(); renderUpcoming();
   renderTimeline(); renderDates(); renderChecklist(); renderWho();
 }
 
@@ -1829,7 +1816,6 @@ function init(){
     if(e.key === "Escape"){ $("#results").classList.remove("open"); q.focus(); }
   });
   document.addEventListener("click", e => { if(!e.target.closest(".search")) $("#results").classList.remove("open"); });
-  window.matchMedia("(max-width:900px)").addEventListener?.("change", renderGantt);
 
   go((location.hash || "#home").slice(1), {keepScroll:true});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){

@@ -565,22 +565,22 @@ const PARTS = [
    movement:["Encounter","Explore","Connect","Anticipate","Interrogate","Contextualise","Creatively reframe"],
    courses:["MTFC8001","MTFC8002","MTFC8003","MTFC8004"],
    blocks:[["Block 1: Exploring Technological Futures","Weeks 1–10. What is changing, how is it connected, and what might it mean in different contexts?"],["Block 2: Shaping Responsible Futures in Context","Weeks 11–20. What future is desirable, for whom, and how might it be responsibly investigated in context?"]],
-   delivery:"Two onsite days in Week 1, weekly sessions from Weeks 2 to 19 with full onsite days in Weeks 6 and 15, and project idea presentations and feedback in Week 20.",
-   assessments:[["Emerging Technology Explainer","Formative"],["Disruption Report","Summative, 30 credits"],["Ethical Case Study and Reflection","Formative"],["Emerging Project Idea","Summative, 30 credits"]]},
+   delivery:"Part 1 starts with two full days, followed by regular sessions and project idea pitches at the end. The pattern of sessions and full days varies by Gen: your handbook has yours.",
+   assessments:[["EDT ‘Explainer’","Formative"],["Sector or System ‘Disruption Report’","Summative"],["Applied Ethics group case study","Formative"],["Emerging Project Idea","Summative"]]},
   {n:2, name:"Investigate and Design", tone:"lilac", credits:30, level:8, weeks:12,
    q:"What must I understand, and how will I investigate and design responsibly?",
    purpose:"Part 2 turns your emerging project idea into a rigorous, ethical, culturally responsive and professionally feasible practice-based research proposal. Creative, systemic and design-led practice continues, becoming more focused: visualisation, mapping, prototyping, co-design and digital media help you investigate context, test assumptions and communicate with stakeholders.",
    movement:["Emerging idea","Contextual and evidence-based inquiry","Methodological design","Stakeholder and ethical refinement","Approved research proposal"],
    courses:["MTFC8205","MTFC8206"],
    groundedIn:["Contemporary scholarship and professional evidence","Appropriate applied research methods","Stakeholder and community engagement","Kaupapa Māori and Te Tiriti responsibilities","Ethical practice","Contextual and organisational realities","Clear project scope, methods and evaluation planning"],
-   assessments:[["Draft Project Proposal","Formative"],["Practice-Based Research Proposal","Summative, 30 credits"]]},
+   assessments:[["Draft Project Proposal","Formative"],["Practice-Based Research Proposal, Ethics & Learning Agreement","Summative"]]},
   {n:3, name:"Enact and Transform", tone:"peach", credits:90, level:9, weeks:40,
    q:"What changed through the project, and what original contribution does it make?",
    purpose:"You plan, carry out, complete and evaluate a substantial work-based research project that makes an original contribution to knowledge and delivers significant benefit to a profession, organisation, industry or community. Through implementation and reflective practice, you extend your knowledge, professional capability and capacity to contribute in complex, changing work environments.",
    movement:["Implement","Observe","Evaluate","Adapt","Synthesise","Communicate"],
    courses:["MTFC9890"],
    outputs:["A prototype or technological artefact","A strategy, service or workflow","A governance, policy or capability framework","An organisational or community intervention","A digital, immersive or interactive experience","An ecological or spatial system","A new method or professional practice","A substantial evidence-based recommendation","A reasoned decision not to deploy a proposed technology"],
-   assessments:[["Project Update","Formative"],["Work-Based Research Project","Summative, 90 credits"]]}
+   assessments:[["Project Update","Formative"],["Work-based Research Project","Summative"]]}
 ];
 const CYCLE = ["Explore","Make","Test","Break","Reflect","Adapt"];
 
@@ -697,7 +697,7 @@ function renderJourney(){
     </div>
     <div class="part-side">
       <div class="card"><h3 style="margin-bottom:10px">Courses</h3>${p.courses.map(c => `<div class="course-chip"><code>${c}</code>${esc(COURSES[c])}</div>`).join("")}</div>
-      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px;color:var(--ink-2)">An overview only. Briefs, criteria, due dates and submission are in the LMS.</p></div>
+      <div class="card"><h3 style="margin-bottom:10px">Assessments</h3><ul class="alist">${p.assessments.map(([a, s]) => `<li><span>${esc(a)}</span><span class="pill ${/Summative/.test(s) ? "summ" : "form"}">${esc(s)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px;color:var(--ink-2)">An overview only, with names as they appear in your handbook. Briefs, criteria, due dates and submission are in the LMS. My Journey shows roughly which week each one falls in for your Gen.</p></div>
     </div>`;
 }
 

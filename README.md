@@ -35,11 +35,15 @@ Read this before adding or changing content. Every page should stay within it.
 - Enrolment, fees and programme administration
 
 **Assessment information: the rules for every page**
-- Name assessments and give a high-level overview only. Don't restate or interpret briefs or marking criteria.
-- Dates shown on the site are a planning guide copied from the handbook. Always point to the LMS as the official source.
+- Name assessments (exactly as the handbook does) and give a high-level overview only. Don't restate or interpret briefs or marking criteria.
+- Never show an assessment due date or time anywhere on the site, including Patch. My Journey shows only roughly which handbook week (or, in Part 3, which stage) each assessment falls in, and always points to the LMS for due dates.
+- Don't say whether days or sessions are onsite or online. The handbook covers that.
+- Don't write as if students have already submitted or completed an assessment.
+- Other dates (full days, sessions, breaks) are a planning guide copied from the handbook.
 - Guides can help students build the skills and try the methods they'll use in assessments, but shouldn't tell them what an assessment requires.
 - Send assessment questions to the course team, and extensions to the process in the handbook.
 - If the site ever differs from the LMS or handbook, the LMS and handbook are right.
+- **After every handbook update**, follow "Reviewing after a handbook update" in [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md). It covers My Journey, the About page's assessment list, the checklist and Patch.
 
 **Duplication with the LMS.** Link to the LMS rather than copying from it. Content that only repeats what's in the LMS or handbook should be cut back to a pointer.
 
@@ -57,7 +61,7 @@ Be careful to keep the quote marks, commas and brackets around anything you edit
 
 ### My Journey (Student Journey): Gens and key dates
 
-Each Gen's official dates (onsite days, weekly sessions, assessments, breaks, for all three parts) are in `const GENS` in `student-journey/index.html`. Step-by-step instructions for adding a Gen or changing a date: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
+Each Gen's dates (full days, weekly sessions and breaks, for all three parts) and its assessment milestones (by handbook week, with no due dates) are in `const GENS` in `student-journey/index.html`. Step-by-step instructions for adding a Gen or changing a date: [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md).
 
 
 ## Resources

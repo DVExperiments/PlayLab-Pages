@@ -110,7 +110,7 @@ The entry helper can write this line for you, and suggests the image file name t
 | `maker` | Who made it. For group work, list everyone: `"Aroha Tane and Sione Fifita"` |
 | `gen` | Their Gen, e.g. `"Gen31"` |
 | `type` | `"Project"` for course work, or `"Community"` for photos of events, onsite days and so on |
-| `course` | Course or assessment, e.g. `"Ethical Case Study"`. Use `""` if not relevant |
+| `course` | Course or assessment, e.g. `"Applied Ethics group case study"` (use the name as the handbook gives it). Use `""` if not relevant |
 | `description` | One or two sentences about it |
 | `image` | `"gallery/"` followed by the exact file name you uploaded |
 | `link` | Optional link to the full piece (video, website, PDF). Use `""` if none |

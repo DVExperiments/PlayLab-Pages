@@ -11,7 +11,7 @@
 window.PATCH_SETTINGS = {
   name: "Patch",
   tagline: "Quick help for the Futures PlayLab",
-  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, your Gen's key dates, or where to find things. For course content and assessments, I'll point you to the LMS.",
+  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, your Gen's key dates, or where to find things. For course content, assessment requirements and due dates, I'll point you to the LMS.",
   // Where links go:
   //  "site":  the page on the Google Site (stays inside the site, but opens
   //           the top of the page; Patch says which section to choose)
@@ -63,7 +63,7 @@ window.PATCH_SUGGESTIONS = [
 
 /* Topics for the Ask Patch page: each opens a few popular questions. */
 window.PATCH_TOPICS = [
-  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next onsite day?", "When is my next assessment due?", "When is my next study break?", "How do I ask for an extension?", "What should I have done by week 10?"]},
+  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next full day?", "Which assessments are coming up?", "When is my next study break?", "How do I ask for an extension?", "What should I be working on by week 10?"]},
   {title: "Getting help", tone: "mint", questions: ["Who do I ask about my course?", "I need support or wellbeing help", "I can't log in", "Where is the Futures PlayLab?"]},
   {title: "Academic writing", tone: "lilac", questions: ["How do I reference in APA?", "How do I decode an assignment task?", "How do I find peer-reviewed articles?", "How do I write a good introduction?"]},
   {title: "AI", tone: "peach", questions: ["Can I use AI in my study?", "How do I write a better AI prompt?", "What is a SWOT analysis?", "How do I disclose AI use?"]},
@@ -113,7 +113,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "about", view: "visit", label: "Visit and contact"}]},
 
   {q: ["What's on this week?", "what's happening", "upcoming events", "next workshop", "what events are coming up"],
-   a: "Here's what's coming up. Workshops, drop-ins and onsite days are all on the What's On page.",
+   a: "Here's what's coming up. Workshops, drop-ins and full days are all on the What's On page.",
    special: "events",
    links: [{page: "whatson", view: "calendar", label: "Futures PlayLab calendar"}, {page: "whatson", view: "aex", label: "academyEX events"}]},
 
@@ -143,7 +143,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
-   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the official source. My Journey shows your Gen's key dates too, as a planning guide.",
+   a: "Assessment briefs, due dates and submission are in the LMS, under each course. The LMS is the official source. My Journey only shows roughly which week each assessment falls in, not due dates.",
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
   {q: ["What is Te Ara Kōtihi?", "te ara kotihi", "the tohu", "what is the koru", "niho taniwha", "kotihi", "academyex values framework"],
@@ -195,11 +195,11 @@ window.PATCH_ANSWERS = [
    links: [{page: "about", view: "programme", label: "The MTF programme"}, {page: "journey", view: "dates", label: "Key dates"}]},
 
   {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen"],
-   a: "My Journey shows the onsite days, weekly sessions, assessments and breaks for your Gen, taken from your handbook to help you plan. The LMS has the official assessment due dates. You can also ask me, for example \"When is Gen31's next onsite day?\"",
+   a: "My Journey shows the full days, weekly sessions and breaks for your Gen, taken from your handbook to help you plan, plus roughly which week each assessment falls in. Assessment due dates are in the LMS. You can also ask me, for example \"When is Gen31's next full day?\"",
    links: [{page: "journey", view: "dates", label: "Key dates"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
 
-  {q: ["Am I on track?", "what should I have done by now", "milestone checklist"],
-   a: "The milestone checklist in My Journey shows what you should have done by now, for your Gen and your week.",
+  {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist"],
+   a: "The checklist in My Journey suggests what learners usually work on at each stage of Part 1. It's a guide to pacing. If you're unsure where you're at with an assessment, check the LMS or talk to your course team.",
    links: [{page: "journey", view: "checklist", label: "Am I on track?"}]},
 
   {q: ["What are the three parts of the MTF?", "how is the programme structured", "MTF programme structure", "parts of the masters"],

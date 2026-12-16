@@ -341,7 +341,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
           <div class="hero-top">
             <div>
               <h1 id="h-ov">What's on</h1>
-              <p class="hero-intro">Keep up with what's happening in the Futures PlayLab and the Master of Technological Futures (MTF). This space brings together Futures PlayLab workshops and drop-ins, onsite days and relevant tech news, so you can find opportunities to participate, learn and connect. Your course timetable and assessment dates are in the LMS.</p>
+              <p class="hero-intro">Keep up with what's happening in the Futures PlayLab and the Master of Technological Futures (MTF). This space brings together Futures PlayLab workshops and drop-ins, programme full days and relevant tech news, so you can find opportunities to participate, learn and connect. Your course timetable and assessment dates are in the LMS.</p>
             </div>
             <div id="nextSlot" aria-live="polite"></div>
           </div>
@@ -369,7 +369,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
     <!-- ===== Calendar ===== -->
     <section class="view" id="view-calendar" aria-labelledby="h-cal">
       <div class="view-head">
-        <div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cal"></span><div><h1 id="h-cal">Futures PlayLab calendar</h1><p>Workshops, drop-ins, onsite days and other Futures PlayLab sessions. Select an event for details.</p></div></div>
+        <div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cal"></span><div><h1 id="h-cal">Futures PlayLab calendar</h1><p>Workshops, drop-ins, full days and other Futures PlayLab sessions. Select an event for details.</p></div></div>
         <a class="solid-btn" id="subMain" target="_blank" rel="noopener"><span data-ico="plus"></span>Add to my calendar</a>
       </div>
       <div id="calLive">
@@ -587,7 +587,7 @@ function dateBlock(e){
 function renderNext(){
   const slot = $("#nextSlot");
   if(!state.events){
-    slot.innerHTML = `<div class="hero-empty"><b>See what's coming up</b><p>Workshops, drop-ins and onsite days are all in the Futures PlayLab calendar.</p><button class="solid-btn" data-go="calendar">Open the Futures PlayLab calendar</button></div>`;
+    slot.innerHTML = `<div class="hero-empty"><b>See what's coming up</b><p>Workshops, drop-ins and full days are all in the Futures PlayLab calendar.</p><button class="solid-btn" data-go="calendar">Open the Futures PlayLab calendar</button></div>`;
     return;
   }
   const up = upcoming();

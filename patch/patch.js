@@ -197,9 +197,9 @@
     {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","GENS","PARTS_INFO","WEEKS","BLOCKS","CHECKLIST","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
       if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
-      (d.WEEKS || []).forEach(w => out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, w.t], text:`${w.d}${w.len ? " " + w.len + "." : w.mode === "online" ? " Online." : ""}${w.a ? " Assessment: " + w.a + "." : ""}`, words:"week topic part 1 " + (w.mode || ""), src:"Weeks", boost:1, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
+      (d.WEEKS || []).forEach(w => out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, w.t], text:`${w.d}`, words:"week topic part 1", src:"Weeks", boost:1, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
       (d.BLOCKS || []).forEach(b => out.push({title:b.name, q:[b.name], text:`Weeks ${b.weeks[0]} to ${b.weeks[1]} of Part 1. ${b.q}`, words:"block part 1", src:"Weeks", boost:.95, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
-      (d.CHECKLIST || []).forEach(c => out.push({title:`Am I on track by week ${c.by}?`, q:[`what should I have done by week ${c.by}`, `on track week ${c.by}`, `checklist week ${c.by}`], text:`By week ${c.by} you should have: ${(c.items || []).map(t => t.replace(/\.$/, "")).join("; ")}.`, words:"milestone checklist on track progress", src:"Am I on track?", boost:1.05, links:[{page:"journey", view:"checklist", label:"Am I on track?"}]}));
+      (d.CHECKLIST || []).filter(c => c.by).forEach(c => out.push({title:`What should I be working on by week ${c.by}?`, q:[`what should I be working on by week ${c.by}`, `what should I have done by week ${c.by}`, `on track week ${c.by}`, `checklist week ${c.by}`], text:`Around week ${c.by}, learners are usually working on: ${(c.items || []).map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ")}. It's a guide to pacing; the LMS has your assessment briefs and due dates.`, words:"milestone checklist on track progress", src:"Am I on track?", boost:1.05, links:[{page:"journey", view:"checklist", label:"Am I on track?"}]}));
       const link = (v, label) => !v || v === "#" ? null : String(v).startsWith("#") ? {page:"journey", view:v.slice(1), label} : /^https?:/.test(v) ? {url:v, label} : null;
       (d.FIND || []).forEach(c => (c.items || []).forEach(([t, where, to]) => out.push({title:t, text:`${t}: ${where}.`, words:c.cat + " where find", src:"Where can I find…", boost:1, links:[link(to, where), {page:"journey", view:"find", label:"Where can I find…"}].filter(Boolean)})));
       (d.HOW || []).forEach(h => out.push({title:h.t, q:["how do I " + h.t], text:[h.intro, h.use, h.approaches ? "Try: " + h.approaches.join(", ") + "." : "", h.tools ? "Tools: " + h.tools.join(", ") + "." : ""].join(" "), src:"How do I…", boost:.95, links:[{page:"journey", view:"how", label:"How do I…"}]}));
@@ -364,10 +364,8 @@
       if(p.end) out.push({t:`Part ${p.n} ends`, type:"end", part:p.n, d:p.end});
       if(p.endFT) out.push({t:`Part ${p.n} ends (full time)`, type:"end", part:p.n, d:p.endFT, mode:"ft"});
       if(p.endPT) out.push({t:`Part ${p.n} ends (part time)`, type:"end", part:p.n, d:p.endPT, mode:"pt"});
-      (p.days || []).forEach(x => out.push({t:x.t, time:x.time, type:"day", kind:x.kind || "onsite", part:p.n, d:x.d, wk:x.wk, mode:x.mode}));
-      (p.due || []).forEach(x => out.push({t:x.t, type:"due", kind:x.kind, part:p.n, d:x.d, mode:x.mode}));
-      (p.events || []).forEach(x => out.push({t:x.t, type:"event", part:p.n, d:x.d, end:x.end, mode:x.mode}));
-      (p.sessions || []).forEach(s => (s.dates || []).forEach(d => out.push({t:s.label || (s.kind === "onsite" ? "Onsite session" : "Online session"), time:s.time, when:s.when, type:"session", kind:s.kind, part:p.n, d})));
+      (p.days || []).forEach(x => out.push({t:x.t, time:x.time, type:"day", kind:x.kind || "day", part:p.n, d:x.d, wk:x.wk, mode:x.mode}));
+      (p.sessions || []).forEach(s => (s.dates || []).forEach(d => out.push({t:"Weekly session", time:s.time, when:s.when, type:"session", part:p.n, d})));
     });
     (g.breaks || []).forEach(([t, a, b]) => out.push({t, type:"break", d:a, end:b}));
     return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
@@ -406,24 +404,30 @@
     const topic = dateTopic(f);
     const say1 = (i, what) => { const x = fmtD(i.d); return `${g.name}'s ${what} is ${x.rel === "today" ? "today" : x.label}${i.time ? ", " + i.time : ""}${x.rel && x.rel !== "today" ? " (" + x.rel + ")" : ""}.`; };
     if(topic === "handbook"){
-      return {text:`Here's the ${g.name} handbook. It has everything about your programme, including the dates.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
+      return {text:`Here's the ${g.name} handbook. It has the programme rules and key dates. For assessment briefs and official due dates, check the LMS.`, links:[g.handbook ? {url:g.handbook, label:`${g.name} handbook`} : null, ...links].filter(Boolean)};
     }
     if(topic === "onsite" || topic === "workshop"){
-      const want = topic === "workshop" ? (i => i.type === "day" && i.kind === "workshop") : (i => i.type === "day" && i.kind !== "online");
+      const want = topic === "workshop" ? (i => i.type === "day" && i.kind === "workshop") : (i => i.type === "day");
       const next = upcoming.filter(want);
-      if(!next.length) return {text:`${g.name} has no more ${topic === "workshop" ? "Part 3 workshops" : "onsite days"} in My Journey.`, links};
-      return {text:say1(next[0], topic === "workshop" ? "next Part 3 workshop" : "next onsite day") + (next[1] ? " After that:" : ""), extra:list(next.slice(1, 3)), links};
+      if(!next.length) return {text:`${g.name} has no more ${topic === "workshop" ? "Part 3 workshops" : "full days"} in My Journey.`, links};
+      return {text:say1(next[0], topic === "workshop" ? "next Part 3 workshop" : "next full day") + (topic === "workshop" ? "" : " Your handbook says where and how each one runs.") + (next[1] ? " After that:" : ""), extra:list(next.slice(1, 3)), links};
     }
     if(topic === "session"){
       const next = upcoming.filter(i => i.type === "session");
       if(!next.length) return {text:`${g.name} has no more weekly sessions in My Journey. In Part 3 there are no weekly sessions: you work with your supervisor and come together for workshops.`, links};
-      return {text:`${g.name}'s weekly sessions are ${next[0].when ? next[0].when + ", " : ""}${next[0].kind === "onsite" ? "onsite" : "online"}. ` + say1(next[0], "next session").replace(g.name + "'s next session", "The next one"), extra:list(next.slice(1, 3)), links};
+      return {text:`${g.name}'s weekly sessions are ${next[0].when ? next[0].when : "listed in My Journey"}. ` + say1(next[0], "next session").replace(g.name + "'s next session", "The next one"), extra:list(next.slice(1, 3)), links};
     }
     if(topic === "due"){
-      const next = upcoming.filter(i => i.type === "due");
-      if(!next.length) return {text:`${g.name} has no more assessments due in My Journey.`, links};
-      const x = fmtD(next[0].d);
-      return {text:`${g.name}'s next assessment is ${next[0].t}${modeTag(next[0])}, due ${x.label}${x.rel ? " (" + x.rel + ")" : ""}. That's from your handbook: the LMS has the official due date and time, and the brief.`, extra:list(next.slice(1, 3)), links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
+      // No due dates: say roughly when each assessment in the current part falls, and send students to the LMS
+      const parts = g.parts || [];
+      const endOf = p => p.end || (mode === "ft" ? p.endFT : p.endPT || p.endFT) || "9999-12-31";
+      const cur = parts.find(p => p.start <= today && today <= endOf(p)) || parts.find(p => p.start > today);
+      const lms = "I don't give assessment due dates: the LMS has the official due dates and times, the briefs and the submission links.";
+      const marks = cur ? (cur.assessments || []) : [];
+      if(!marks.length) return {text:`${lms} Your course team can help with any questions about an assessment.`, links:[{page:"journey", view:"find", label:"Where can I find…"}]};
+      const wl = a => a.when || ("Around week " + [].concat(a.wk).join(" or "));
+      const lis = `<ul class="px-events">${marks.map(a => `<li><b>${esc(a.t)}</b><span>${esc(wl(a))}</span></li>`).join("")}</ul>`;
+      return {text:`Here's roughly when the assessments in ${g.name}'s Part ${cur.n} fall, from the handbook. ${lms}`, extra:lis, links:[...links, {page:"journey", view:"find", label:"Where can I find…"}]};
     }
     if(topic === "break"){
       const now = items.find(i => i.type === "break" && i.d <= today && i.end >= today);
@@ -455,7 +459,7 @@
       return {text:`${g.name}${g.intake ? ` is the ${g.intake} intake. It` : ""} started on ${fmtD(first.d).label}.` + (first.d > today ? "" : " Ask me what's next for the dates coming up."), links};
     }
     // What's next: the next few key dates
-    const key = upcoming.filter(i => ["day","due","event","break","start","end"].includes(i.type)).slice(0, 4);
+    const key = upcoming.filter(i => ["day","break","start","end"].includes(i.type)).slice(0, 4);
     if(!key.length) return {text:`${g.name} has no more key dates in My Journey.`, links};
     return {text:`Here's what's coming up for ${g.name}:`, extra:list(key), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
   }
@@ -652,7 +656,7 @@
         userGen = named.id;
         const rest = tokens(q.replace(/\b(?:gen|generation|cohort)\s*-?\s*\d{1,3}\b/ig, " ")).filter(t => !/^(in|im|i|my|is|am|part|of)$/.test(t));
         if(!dateish && rest.length <= 2){
-          await say(`Got it: ${named.name}. Ask me about your onsite days, sessions, assessments, breaks or what's next.`, {mood:"nod", after:chips(["What's next?", "When is my next onsite day?", "When is my next assessment due?", "When is my next break?"])});
+          await say(`Got it: ${named.name}. Ask me about your full days, sessions, breaks or what's next. For assessments, I'll tell you roughly when, and the LMS has the due dates.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "When is my next break?"])});
           return true;
         }
       }
@@ -794,7 +798,7 @@
         bubble("me", `<p>${esc(g ? g.name : userGen)}</p>`);
         const q0 = pendingQ; pendingQ = "";
         if(q0 && !genFrom(q0)){ const r = genAnswer(g, flat(q0)); if(r){ await say(r.text, {extra:r.extra || "", links:r.links || [], mood:"smile"}); return; } }
-        await say(`Got it: ${g.name}. Ask me about your onsite days, sessions, assessments, breaks or what's next.`, {mood:"nod", after:chips(["What's next?", "When is my next onsite day?", "When is my next assessment due?", "When is my next break?"])});
+        await say(`Got it: ${g.name}. Ask me about your full days, sessions, breaks or what's next. For assessments, I'll tell you roughly when, and the LMS has the due dates.`, {mood:"nod", after:chips(["What's next?", "When is my next full day?", "Which assessments are coming up?", "When is my next break?"])});
         return;
       }
       const c = ev.target.closest("[data-ask]");
