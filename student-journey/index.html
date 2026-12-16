@@ -217,6 +217,37 @@ p{margin:0}
 .as-list .d-note{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
 .sub-h{font-size:15px;font-weight:700;margin:16px 0 10px}
 .pill:empty{display:none}
+/* My learning journey */
+.ongoing{margin-bottom:16px;border:2px solid var(--mint)}
+.sugg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sugg .check{align-items:flex-start}
+.find-row{margin-top:14px}
+.find-row h4{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.find-links{display:flex;flex-wrap:wrap;gap:6px}
+.find-link{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);text-decoration:none}
+.find-link:hover{background:#C9D8F7}
+.find-link.off{background:var(--paper);color:var(--ink-2)}
+.jr-h{font-size:21px;font-weight:700;margin:22px 4px 12px}
+.jr-list{display:flex;flex-direction:column;gap:10px}
+details.jr{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);border:2px solid transparent}
+details.jr.me{border-color:var(--blue)}
+details.jr summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 18px}
+details.jr summary::-webkit-details-marker{display:none}
+details.jr summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:var(--r-lg)}
+.jr-n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px}
+.jr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.jr-t b{font-size:15.5px;font-weight:700;line-height:1.3}
+.jr-t small{font-size:13px;color:var(--ink-3)}
+details.jr .chev{flex:none;width:22px;height:22px;color:var(--ink-3);transition:transform .2s}
+details.jr[open] .chev{transform:rotate(180deg)}
+details.jr .chev svg{width:22px;height:22px}
+.jr-body{padding:0 18px 18px 70px}
+.jr-d{color:var(--ink-2);margin-bottom:4px}
+@media (max-width:600px){.jr-body{padding:0 16px 16px}}
+.next-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.next-steps li{background:var(--paper);border-radius:var(--r-md);padding:10px 12px}
+.next-steps b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.next-steps span{font-size:12.5px;color:var(--ink-3)}
 /* Programme at a glance */
 .glance{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .glance li{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:var(--r-md);padding:9px 12px}
@@ -521,9 +552,9 @@ div.wcard:hover{border-color:transparent}
         <div class="s12" id="cohortPrompt" hidden></div>
         <div class="hero s12">
           <div class="hero-top">
-            <h1 id="h-home">Plan your way through the MTF.</h1>
+            <h1 id="h-home">Find your way through the MTF.</h1>
             <div class="hero-intro">
-              <p>An overview of each week of the programme: what it covers, what kind of week it is and what's coming up, plus where things live and who can help. There are no dates here, because they can change: the LMS has every date and time.</p>
+              <p>Your learning journey, week by week: what each week covers, some useful next steps, where to find help and who to ask. Everyone moves at their own pace, so these are suggestions, not requirements. Dates and times are in the LMS.</p>
             </div>
           </div>
           <div class="strip" id="strip">
@@ -540,14 +571,9 @@ div.wcard:hover{border-color:transparent}
         <div class="card s7 week-detail" id="weekDetail" aria-live="polite"></div>
 
         <div class="card s5">
-          <div class="card-head"><h2>Am I on track?</h2><button class="link-btn" data-go="checklist">Open checklist</button></div>
-          <div class="ring-wrap">
-            <div class="ring" aria-hidden="true">
-              <svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="58"/><circle class="fg" id="ringPart" cx="70" cy="70" r="58"/></svg>
-              <div class="ring-label"><div><b id="ringPct">0%</b><span id="ringOf">of Part 1</span></div></div>
-            </div>
-            <div class="ring-stats" id="ringStats"></div>
-          </div>
+          <div class="card-head"><h2>Useful next steps</h2><button class="link-btn" data-go="timeline">My learning journey</button></div>
+          <ul class="next-steps" id="nextSteps"></ul>
+          <p class="note" style="margin-top:12px">Suggestions to help you plan. Take what's useful.</p>
         </div>
 
         <button class="tile peach s3" data-go="timeline" id="tileOnsite"></button>
@@ -562,40 +588,28 @@ div.wcard:hover{border-color:transparent}
         </div>
 
         <div class="card s4">
-          <div class="card-head"><h2>Coming up</h2><button class="link-btn" data-go="dates">At a glance</button></div>
+          <div class="card-head"><h2 id="upHead">Coming up</h2><button class="link-btn" data-go="dates">At a glance</button></div>
           <ul class="dates" id="upcoming"></ul>
           <p class="note" style="margin-top:12px">By week, not date. The LMS has the dates.</p>
         </div>
       </div>
     </section>
 
-    <!-- Where am I now? -->
+    <!-- My learning journey (was "Where am I now?" and "Am I on track?") -->
     <section class="view" id="view-timeline" aria-labelledby="h-tl">
       <div class="view-head">
         <div>
-          <h1 id="h-tl">Where am I now?</h1>
-          <p id="tlIntro">An overview of every week.</p>
+          <h1 id="h-tl">My learning journey</h1>
+          <p id="tlIntro">Your journey, week by week.</p>
           <div class="filters part-tabs" id="partTabs" role="group" aria-label="Choose a part"></div>
-        </div>
-      </div>
-      <div id="timeline"></div>
-    </section>
-
-    <!-- What should I be working on? -->
-    <section class="view" id="view-checklist" aria-labelledby="h-ck">
-      <div class="view-head">
-        <div>
-          <h1 id="h-ck">What should I be working on?</h1>
-          <p>What learners usually work on at each stage of Part 1. It's a guide to pacing, not a record of your assessments. Tick things off as you go. Your ticks are saved in this browser only.</p>
         </div>
         <button class="ghost-btn" id="resetChecks">Clear my ticks</button>
       </div>
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11Z"/></svg>
-        <p>Everyone's pace is a little different. If you're behind, or unsure about anything, talk to your advisor or the Futures PlayLab team early. We're here to help.</p>
+        <p>These are suggestions to help you find your way, not a list you have to finish. Everyone moves at their own pace. Tick anything you find useful: your ticks are saved in this browser only. If you're unsure about anything, talk to your advisor or the Futures PlayLab team.</p>
       </div>
-      <div class="callout warm" id="checkNote" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><p></p></div>
-      <div class="ms-grid" id="checklist"></div>
+      <div id="timeline"></div>
     </section>
 
     <!-- Programme at a glance -->
@@ -666,27 +680,27 @@ const CONFIG = {
   // Links. Replace "#" with your Google Sites page URLs or external links.
   // Google Sites links open in the top window (not inside the embed).
   links: {
-    lms: "#",
+    lms: "#",          // the LMS address: every "check the LMS" pointer uses it
     slack: "#",
-    faq: "#",
-    calendar: "#",
-    events: "#",
-    news: "#",
-    aboutMTF: "#",
-    aboutAcademyEX: "#",
-    contacts: "#",
-    guides: "#",
-    resourcesLinks: "#",
-    tools: "#",
-    playTools: "#",
-    playExperiment: "#",
-    policies: "#",
-    portfolios: "#",
-    gallery: "#",
-    xrGallery: "#",
-    profiles: "#",
-    connect: "#",
-    externalResources: "#",
+    faq: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    calendar: "https://sites.google.com/academyex.com/futures-playlab/whats-on_1",
+    events: "https://sites.google.com/academyex.com/futures-playlab/whats-on_1",
+    news: "https://sites.google.com/academyex.com/futures-playlab/whats-on_1",
+    aboutMTF: "https://sites.google.com/academyex.com/futures-playlab/about",
+    aboutAcademyEX: "https://sites.google.com/academyex.com/futures-playlab/about",
+    contacts: "https://sites.google.com/academyex.com/futures-playlab/about",
+    guides: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    resourcesLinks: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    tools: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    playTools: "https://sites.google.com/academyex.com/futures-playlab/play",
+    playExperiment: "https://sites.google.com/academyex.com/futures-playlab/play",
+    policies: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    portfolios: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+    gallery: "https://sites.google.com/academyex.com/futures-playlab/community",
+    xrGallery: "https://sites.google.com/academyex.com/futures-playlab/community",
+    profiles: "https://sites.google.com/academyex.com/futures-playlab/community",
+    connect: "https://sites.google.com/academyex.com/futures-playlab/community",
+    externalResources: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
     privacy: "https://academyex.com/privacy-policy",
     wellbeing: null,   // add link
     library: null,     // add link
@@ -811,73 +825,173 @@ const PARTS_INFO = {
 };
 
 // Part 1 weekly themes (from the MTF programme plan). Themes only: no delivery
-// mode and no assessment details. Assessment milestones are in GENS, per Gen.
+// format, dates or assessment details, because those differ by Gen.
 const WEEKS = [
-  {n:1,t:"Entering Technological Futures",  d:"Programme kaupapa, getting to know your cohort, your context, creativity, the five pillars and Contextual Adaptation. Includes a context and futures studio and an introductory design sprint."},
-  {n:2, t:"Understanding Emerging Technologies",  d:"Trends, trajectories and critical technological literacy."},
-  {n:3, t:"Technological Frontiers and Possibilities",  d:"Capabilities, affordances, limits and dependencies."},
-  {n:4, t:"Making Emerging Technology Understandable",  d:"Bringing evidence together, writing for a target audience, and explaining through digital media."},
-  {n:5, t:"Connecting Technologies",  d:"Synergies, infrastructures, dependencies and ecosystems."},
-  {n:6, t:"Systems, Complexity and Futures Studio",  d:"Systems mapping, convergence, drivers, scenarios and critical making. Includes a Systems and Futures Sprint where you create a future artefact."},
-  {n:7, t:"Technology in Complex Systems",  d:"Feedback, emergence, autopoiesis and unintended consequences."},
-  {n:8, t:"Foresight and Alternative Futures",  d:"Signals, drivers, scenarios and preferable futures."},
-  {n:9, t:"Evaluating Technological Disruption",  d:"Professional, social, community and ecological consequences."},
-  {n:10,t:"From Disruption to Strategic Direction",  d:"Strategic interpretation and audience-focused recommendations."},
-  {n:11,t:"People, Experience and Technology",  d:"Third-wave HCI, enaction, 4E+ cognition and entangled experience."},
-  {n:12,t:"Ethics, Power and Responsible Technology",  d:"Values, agency, equity, inclusion and algorithmic justice."},
-  {n:13,t:"Indigenous and Plural Technological Futures",  d:"Kaupapa Māori, Te Tiriti, data sovereignty and authority."},
-  {n:14,t:"Technology, People and Planet",  d:"Ecological responsibility, stakeholder tension and ethical synthesis."},
-  {n:15,t:"Ethics, Culture and Responsibility Forum",  d:"Group presentations, dialogue, ethical reframing and critical making. Includes a studio where you redesign, govern, limit or refuse a technology."},
-  {n:16,t:"From Ethical Case to Personal Context",  d:"Individual reflection, reflexivity and Contextual Adaptation."},
-  {n:17,t:"Reading the Context",  d:"Stakeholders, place, history, regulation, capability and positionality."},
-  {n:18,t:"Reframing Challenges and Designing Possibilities",  d:"Systemic design, alternative frames, ideation and low-fidelity concepts."},
-  {n:19,t:"Shaping an Emerging Project Idea",  d:"Evidence, gaps, aims, questions, scope and peer critique."},
-  {n:20,t:"Emerging Project Ideas Forum",  d:"Project idea pitches and peer feedback. No new content this week."}
+  {n:1, t:"Entering Technological Futures", d:"Programme kaupapa, getting to know your cohort, your context, creativity, the five pillars and Contextual Adaptation."},
+  {n:2, t:"Understanding Emerging Technologies", d:"Trends, trajectories and critical technological literacy."},
+  {n:3, t:"Technological Frontiers and Possibilities", d:"Capabilities, affordances, limits and dependencies."},
+  {n:4, t:"Making Emerging Technology Understandable", d:"Bringing evidence together, writing for a target audience, and explaining through digital media."},
+  {n:5, t:"Connecting Technologies", d:"Synergies, infrastructures, dependencies and ecosystems."},
+  {n:6, t:"Systems, Complexity and Futures", d:"Systems mapping, convergence, drivers, scenarios and critical making."},
+  {n:7, t:"Technology in Complex Systems", d:"Feedback, emergence, autopoiesis and unintended consequences."},
+  {n:8, t:"Foresight and Alternative Futures", d:"Signals, drivers, scenarios and preferable futures."},
+  {n:9, t:"Evaluating Technological Disruption", d:"Professional, social, community and ecological consequences."},
+  {n:10,t:"From Disruption to Strategic Direction", d:"Strategic interpretation and audience-focused recommendations."},
+  {n:11,t:"People, Experience and Technology", d:"Third-wave HCI, enaction, 4E+ cognition and entangled experience."},
+  {n:12,t:"Ethics, Power and Responsible Technology", d:"Values, agency, equity, inclusion and algorithmic justice."},
+  {n:13,t:"Indigenous and Plural Technological Futures", d:"Kaupapa Māori, Te Tiriti, data sovereignty and authority."},
+  {n:14,t:"Technology, People and Planet", d:"Ecological responsibility, stakeholder tension and ethical synthesis."},
+  {n:15,t:"Ethics, Culture and Responsibility", d:"Group presentations, dialogue, ethical reframing and critical making."},
+  {n:16,t:"From Ethical Case to Personal Context", d:"Individual reflection, reflexivity and Contextual Adaptation."},
+  {n:17,t:"Reading the Context", d:"Stakeholders, place, history, regulation, capability and positionality."},
+  {n:18,t:"Reframing Challenges and Designing Possibilities", d:"Systemic design, alternative frames, ideation and low-fidelity concepts."},
+  {n:19,t:"Shaping an Emerging Project Idea", d:"Evidence, gaps, aims, questions, scope and peer critique."},
+  {n:20,t:"Emerging Project Ideas", d:"Project idea pitches and peer feedback. No new content this week."}
 ];
+
+/* ============================================================
+   THE LEARNING JOURNEY: suggestions for each part and week
+   ------------------------------------------------------------
+   These are suggestions, not requirements. Write them as things a student
+   "might" do, never as things they "should have done". Keep each one right
+   for its week, and don't give dates, due dates or assessment requirements:
+   point to the LMS instead.
+     ongoing: things to keep doing all through the part (shown at the top)
+     weeks:   one entry per week, in order. Part 1 takes its titles from
+              WEEKS above; Part 2 has its own t (title) and d (focus).
+              do:   suggestions for that week (two or three)
+              find: where to find help. Use the names in RESOURCES below.
+     stages:  Part 3 only (it has no weeks)
+   ============================================================ */
+const JOURNEY = {
+  1:{
+    intro:"Part 1 moves from exploring emerging technologies, to how they disrupt systems, to ethics and responsibility, and finally to your own context and an emerging project idea.",
+    ongoing:{do:[
+      "Add work, reflections and feedback to your Digital Portfolio as you go, rather than at the end.",
+      "Join your context group for peer feedback and discussion.",
+      "Try creative and digital tools when they fit what you're working on.",
+      "Check the LMS each week for the content, session times and any changes."],
+      find:["lms","p:portfolio","play","tools"]},
+    weeks:[
+      {do:["Get to know your cohort and the teaching team.","Start thinking about the context you're bringing into the programme: your organisation, profession or community.","Find the EDT ‘Explainer’ brief in the LMS and note its due date."], find:["brief","pillars","a:back"]},
+      {do:["Explore a few emerging technologies that connect to your context.","Work out what the explainer brief is asking you to do."], find:["m:scanning","a:decode","brief"]},
+      {do:["Narrow down to one technology for your explainer.","Look for credible sources on what it can and can't do."], find:["a:search","a:sources","lms"]},
+      {do:["Decide who your explainer is for and what they need to know.","Try a format that suits that audience: a visual, a short video or an interactive piece."], find:["tools","play","a:anatomy"]},
+      {do:["Look at how your technology connects with and depends on others.","Find the Disruption Report brief in the LMS and note its due date."], find:["brief","m:systems"]},
+      {do:["Choose a sector or system to focus on for your Disruption Report.","Try mapping that system: who and what is involved, and how they connect."], find:["m:systems","m:scenarios"]},
+      {do:["Look for feedback loops and unintended consequences in your system map.","Capture what you're noticing in your Digital Portfolio."], find:["m:systems","p:reflection"]},
+      {do:["Gather signals and drivers of change for your system.","Sketch two or three alternative futures for it."], find:["m:scanning","m:scenarios","m:futures"]},
+      {do:["Weigh up the consequences of disruption for different groups, including communities and the environment.","Check each claim is backed by evidence."], find:["a:anatomy","a:sources"]},
+      {do:["Turn your analysis into clear recommendations for your audience.","Check your Disruption Report against its brief in the LMS before you submit it."], find:["brief","a:anatomy","a:starters"]},
+      {do:["Think about how people actually experience the technologies you've been exploring.","Find the Applied Ethics group case study brief in the LMS and connect with your group."], find:["brief","community"]},
+      {do:["With your group, choose a case and the ethical questions it raises.","Ask who benefits from the technology, and who carries the risk."], find:["m:codesign","lms"]},
+      {do:["Explore what kaupapa Māori, Te Tiriti and data sovereignty mean for your case.","Reflect on how your own position shapes the way you see it."], find:["p:reflection","lms"]},
+      {do:["Bring ecological responsibility into your group's case.","Start preparing your group presentation."], find:["p:pitching","lms"]},
+      {do:["Present your group case study, and listen for the feedback.","Note what you'd redesign, govern, limit or refuse, and why."], find:["p:pitching","p:reflection"]},
+      {do:["Reflect on what the ethics case taught you about your own context.","Find the Emerging Project Idea brief in the LMS and note its due date."], find:["brief","p:reflection"]},
+      {do:["Map the stakeholders, place, history, regulation and capability around your context.","Talk to people in your context, if you can."], find:["m:codesign","m:systems"]},
+      {do:["Try a few different framings of your challenge or opportunity.","Sketch some low-fidelity concepts and get quick feedback on them."], find:["m:horizons","play"]},
+      {do:["Draft the aims, questions and scope of your emerging project idea.","Share your idea with peers and ask for feedback.","Start planning your pitch."], find:["a:questions","p:pitching"]},
+      {do:["Pitch your idea, and ask for the feedback you need.","Use the feedback to refine your Emerging Project Idea, checking its brief in the LMS."], find:["p:pitching","brief"]}
+    ]},
+  2:{
+    intro:"Part 2 turns your emerging project idea into a practice-based research proposal: from evidence and methods, to stakeholders and ethics, to a proposal you can present. The weekly focuses below are suggestions based on how a proposal comes together. Your sessions may cover things in a different order: the LMS has the actual weekly content.",
+    ongoing:{do:[
+      "Keep your sources organised as you go, for example in Zotero, with notes on how each one relates to your project.",
+      "Keep adding to your Digital Portfolio, including how your thinking changes.",
+      "Share drafts with peers early, and give feedback on theirs.",
+      "Check the LMS each week for the content, session times and any changes."],
+      find:["a:sources","p:portfolio","lms"]},
+    weeks:[
+      {t:"From Idea to Inquiry", d:"Revisiting your emerging project idea and the feedback on it, and turning it into something you can investigate.",
+       do:["Re-read the feedback on your Emerging Project Idea and note what you want to change.","Write down, in a sentence or two, what you want to find out.","Find the Draft Project Proposal brief in the LMS and note its due date."], find:["brief","a:questions"]},
+      {t:"What's Already Known", d:"Contemporary scholarship and professional evidence related to your project.",
+       do:["Search for research and professional evidence on your topic.","Start a synthesis matrix: your sources down the side, themes across the top."], find:["a:search","a:litreview"]},
+      {t:"Finding the Gap", d:"Synthesising the evidence and identifying what your project adds.",
+       do:["Group your sources by theme and look for where they agree and disagree.","Note the gap your project could help fill."], find:["a:litreview","a:sources"]},
+      {t:"Choosing a Research Approach", d:"Applied research approaches, including practice-based and design-based research.",
+       do:["Compare two or three research approaches that could suit your question.","Shape your Draft Project Proposal around what its brief asks for."], find:["brief","a:questions"]},
+      {t:"Methods That Fit", d:"Matching methods to your questions, your context and the people involved.",
+       do:["Choose the methods you'd use, and say why they fit.","Find the Practice-Based Research Proposal, Ethics & Learning Agreement brief in the LMS and note its due date."], find:["brief","m:codesign"]},
+      {t:"Drafting the Proposal", d:"Bringing your aims, questions, evidence and methods together in a first draft.",
+       do:["Write a rough first draft, even if parts are thin.","Ask a peer to read it and tell you what's unclear."], find:["a:anatomy","a:starters"]},
+      {t:"Stakeholder and Community Engagement", d:"Who your project involves, and how you'll engage them.",
+       do:["Map the stakeholders in your project and what each one cares about.","Plan how you'll involve them, not just consult them."], find:["m:codesign","lms"]},
+      {t:"Kaupapa Māori and Te Tiriti Responsibilities", d:"What Te Tiriti, kaupapa Māori and Māori data sovereignty mean for your project.",
+       do:["Consider your Te Tiriti responsibilities and how they shape your project.","Ask for advice early if you're unsure, rather than guessing."], find:["who","lms"]},
+      {t:"Ethical Practice", d:"Consent, risk, privacy and care in practice-based research.",
+       do:["List the ethical risks in your project and how you'd manage each one.","Think about how you'll collect, store and share data safely."], find:["policies","lms"]},
+      {t:"Scope, Feasibility and Evaluation", d:"A realistic scope, the time and resources you'll need, and how you'll evaluate your project.",
+       do:["Check your project is doable in the time and with the resources you have.","Decide how you'll know whether your project has made a difference."], find:["lms","m:horizons"]},
+      {t:"Refining the Proposal", d:"Strengthening your proposal with the feedback you've had.",
+       do:["Work through the feedback on your draft.","Check your proposal against its brief in the LMS before you submit it."], find:["brief","a:anatomy"]},
+      {t:"Presenting the Proposal", d:"Proposal presentations and feedback, and looking ahead to Part 3.",
+       do:["Present your proposal, and note the feedback you get.","Think about what you'll need to start Part 3 with your supervisor."], find:["p:pitching","lms"]}
+    ]},
+  3:{
+    intro:"Part 3 is your work-based research project. There are no weekly sessions: you work with your supervisor and come together for workshops. It moves through implementing, observing, evaluating and adapting, then bringing it together and communicating what you found.",
+    ongoing:{do:[
+      "Meet your supervisor regularly, and bring questions and drafts.",
+      "Keep a log of what you do, what you notice and what you change.",
+      "Bring your questions and progress to the Part 3 workshops.",
+      "Check the LMS for workshop dates, assessment briefs and any changes."],
+      find:["lms","p:reflection","who"]},
+    stages:[
+      {t:"Getting started", d:"Setting up your project.",
+       do:["Agree your plan and how you'll work together with your supervisor.","Check any conditions from your ethics approval before you start.","Set up how you'll record data and reflections."], find:["lms","who"]},
+      {t:"Doing the work", d:"Implement, observe, evaluate and adapt.",
+       do:["Carry out your project in cycles: try something, observe what happens, and adapt.","Note what's changing, for whom, and why.","Find the Project Update brief in the LMS and note its due date."], find:["brief","p:reflection","m:systems"]},
+      {t:"Bringing it together", d:"Synthesise and communicate.",
+       do:["Pull your findings together and say what your project contributes.","Plan how you'll communicate your project to the people it matters to.","Check your final project against its brief in the LMS."], find:["brief","p:pitching","p:portfolio"]}
+    ]}
+};
 
 const BLOCKS = [
   {name:"Block 1: Exploring Technological Futures", weeks:[1,10], q:"What is changing, how is it connected, and what might it mean in different contexts?"},
   {name:"Block 2: Shaping Responsible Futures in Context", weeks:[11,20], q:"What future is desirable, for whom, and how might it be responsibly investigated in context?"}
 ];
 
-// Things to be working on at each stage of Part 1. Keep these about learning,
-// not about having submitted anything: assessment timing differs by Gen, and the
-// LMS is the official source for briefs and due dates.
-const CHECKLIST = [
-  {id:"c5", by:5, items:[
-    "Met your cohort and the teaching team.",
-    "Got to know the five pillars and Contextual Adaptation.",
-    "Thought about the context you're bringing into the programme: your organisation, profession or community.",
-    "Explored a range of emerging technologies and chosen one to focus on for your explainer.",
-    "Found the EDT ‘Explainer’ brief in the LMS and noted its due date."]},
-  {id:"c10", by:10, items:[
-    "Mapped a system and explored how technologies could disrupt it.",
-    "Explored foresight tools such as signals, drivers and scenarios.",
-    "Found the Disruption Report brief in the LMS and noted its due date."]},
-  {id:"c15", by:15, items:[
-    "Explored people, ethics, power, kaupapa Māori and ecological responsibility in relation to technology.",
-    "Worked with your group on the Applied Ethics case study, using the brief in the LMS.",
-    "Started reflecting on how your own position and assumptions shape your thinking."]},
-  {id:"c20", by:20, items:[
-    "Explored your own context in depth: stakeholders, place, history, regulation and capability.",
-    "Generated and reframed possible project directions.",
-    "Drafted your emerging project idea, including aims, questions and scope.",
-    "Shared your idea with peers for feedback.",
-    "Found the Emerging Project Idea brief in the LMS and noted its due date."]},
-  {id:"always", by:null, label:"Throughout Part 1", items:[
-    "Adding work, reflections and feedback to your MTF Digital Portfolio.",
-    "Joining your context group for peer feedback and discussion.",
-    "Trying out creative and digital tools. The Futures PlayLab Guides and Tools sections can help."]}
-];
-
 const L = CONFIG.links;
+
+/* Where to find help, used by "find" in JOURNEY. [label, link] */
+const SERIES = {
+  methods:"https://dvexperiments.github.io/PlayLab-Pages/futures-methods/",
+  literacy:"https://dvexperiments.github.io/PlayLab-Pages/academic-literacy/",
+  portfolio:"https://dvexperiments.github.io/PlayLab-Pages/portfolios-presenting/"
+};
+const RESOURCES = {
+  lms:["The LMS: weekly content, session times and any changes", L.lms],
+  brief:["The LMS: assessment briefs and due dates", L.lms],
+  who:["Who do I ask…", "#who"],
+  pillars:["About: the five pillars", L.aboutMTF],
+  tools:["Resources: tools and software", L.tools],
+  policies:["Resources: policies, including privacy and AI use", L.policies],
+  play:["Play: try tools hands-on", L.playTools],
+  community:["Community: find your cohort", L.connect],
+  "m:futures":["Futures thinking", SERIES.methods + "#futures"],
+  "m:scanning":["Horizon scanning", SERIES.methods + "#scanning"],
+  "m:systems":["Systems thinking", SERIES.methods + "#systems"],
+  "m:scenarios":["Scenarios", SERIES.methods + "#scenarios"],
+  "m:horizons":["Three Horizons and backcasting", SERIES.methods + "#horizons"],
+  "m:codesign":["Co-design and stakeholders", SERIES.methods + "#codesign"],
+  "a:back":["Back to study", SERIES.literacy + "#back"],
+  "a:decode":["Decode a task", SERIES.literacy + "#decode"],
+  "a:questions":["Research questions", SERIES.literacy + "#questions"],
+  "a:search":["Search smarter", SERIES.literacy + "#search"],
+  "a:sources":["Finding sources", SERIES.literacy + "#sources"],
+  "a:anatomy":["Anatomy of academic writing", SERIES.literacy + "#anatomy"],
+  "a:litreview":["Literature reviews", SERIES.literacy + "#litreview"],
+  "a:starters":["Sentence starters", SERIES.literacy + "#starters"],
+  "p:pitching":["Pitching your project idea", SERIES.portfolio + "#pitching"],
+  "p:reflection":["Reflective practice", SERIES.portfolio + "#reflection"],
+  "p:portfolio":["Curating your portfolio", SERIES.portfolio + "#portfolio"]
+};
 const FIND = [
   {cat:"Programme and assessment", ico:"doc", tone:"butter", items:[
     ["Your student handbook","Your Gen's MTF student handbook","handbook"],
     ["Assessment briefs and due dates","LMS, under each course",L.lms],
     ["Assessment submission","LMS",L.lms],
-    ["Week-by-week overview","My Journey: Where am I now?","#timeline"],
-    ["Milestone checklist","My Journey: What should I be working on?","#checklist"],
+    ["Week-by-week guide and suggestions","My Journey: My learning journey","#timeline"],
     ["Programme overview and assessment milestones","My Journey: At a glance","#dates"],
     ["Dates and times for sessions, full days and breaks","LMS",L.lms],
     ["Session recordings and weekly content","LMS",L.lms],
@@ -1026,8 +1140,7 @@ const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="current
 
 const VIEWS = [
   {id:"home", label:"Dashboard", ico:"home"},
-  {id:"timeline", label:"Where am I now?", ico:"route"},
-  {id:"checklist", label:"Am I on track?", ico:"check"},
+  {id:"timeline", label:"My learning journey", ico:"route"},
   {id:"dates", label:"At a glance", ico:"cal"},
   {id:"find", label:"Where can I find…", ico:"search"},
   {id:"how", label:"How do I…", ico:"tools"},
@@ -1037,8 +1150,9 @@ const VIEWS = [
 const shortName = t => String(t).replace(/^(Formative|Summative) Assessment \d+:\s*/, "");
 
 /* ---------- State ----------
-   No dates: students choose their Gen, part and week. It's remembered in
-   their browser. The LMS has every date and time. */
+   No dates and no automatic week tracking: students choose their Gen and
+   part (they know which part they're in), and their week if they want to.
+   It's remembered in their browser. The LMS has every date and time. */
 const gen = () => GENS.find(c => c.id === state.cohort) || null;
 const MODE_LABEL = {ft:"Full time", pt:"Part time"};
 const weeksIn = n => PARTS_INFO[n] && PARTS_INFO[n].weeks || 0;   // Part 3 has no weeks
@@ -1047,11 +1161,18 @@ const isFullWeek = (p, w) => !!(p && (p.fullDays || []).includes(w));
 const dayLabel = p => (p && p.dayLabel) || "Full day";
 const dayText = (p, w) => (p.dayNotes && p.dayNotes[w]) || dayLabel(p);
 const sessionText = p => (p && p.sessions) || "Weekly sessions";
-const lmsLink = (label = "Open the LMS") => L.lms && L.lms !== "#" ? `<a class="link-btn" href="${esc(L.lms)}" target="_blank" rel="noopener">${esc(label)}</a>` : "";
+const listWeeks = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : String(a[0] || "");
+const lmsOK = () => L.lms && L.lms !== "#";
+const lmsLink = (label = "Open the LMS") => lmsOK() ? `<a class="link-btn" href="${esc(L.lms)}" target="_blank" rel="noopener">${esc(label)}</a>` : "";
+// A week's title and focus: Part 1 from WEEKS, Part 2 from JOURNEY
+function weekInfo(n, w){
+  if(n === 1 && WEEKS[w - 1]) return {t:WEEKS[w - 1].t, d:WEEKS[w - 1].d};
+  const j = JOURNEY[n] && JOURNEY[n].weeks && JOURNEY[n].weeks[w - 1];
+  return j && j.t ? {t:j.t, d:j.d} : {t:`Week ${w}`, d:PARTS_INFO[n].q};
+}
+const weekGuide = (n, w) => (JOURNEY[n] && JOURNEY[n].weeks && JOURNEY[n].weeks[w - 1]) || {do:[], find:[]};
 
-/* ---------- Assessment milestones ----------
-   No dates: only roughly which handbook week (Parts 1 and 2) or which stage
-   (Part 3) each assessment falls in. The LMS is the official source. */
+/* ---------- Assessment milestones (no dates) ---------- */
 const wkList = a => a.wk == null ? [] : [].concat(a.wk);
 const wkLabel = a => a.when || (wkList(a).length ? `Around week ${wkList(a).join(" or ")}` : "");
 const KIND_LABEL = {formative:"Formative", summative:"Summative", presentation:"Presentations"};
@@ -1063,52 +1184,67 @@ function assessItem(a, n){
   const meta = [KIND_LABEL[a.kind], `Part ${n}`, wkLabel(a)].filter(Boolean).join(" · ");
   return `<li class="k-${esc(a.kind)}"><div class="date-chip">${chip}</div><div><b class="t">${esc(a.t)}</b><span>${esc(meta)}</span>${a.note ? `<span class="d-note">${esc(a.note)}</span>` : ""}</div></li>`;
 }
-// What's coming up after the chosen week: full days, assessments, the break and the next part
+
+/* ---------- Suggestions and where to find things ---------- */
+// A suggestion with a tick box. Ticks are only for the student's own use:
+// saved in this browser, never counted or scored.
+function suggestions(list, key){
+  return `<ul class="sugg">${(list || []).map((t, i) => { const id = `${key}-${i}`;
+    return `<li><label class="check"><input type="checkbox" data-check="${esc(id)}" ${state.checks.has(id) ? "checked" : ""}><span>${esc(t)}</span></label></li>`; }).join("")}</ul>`;
+}
+function findLinks(keys){
+  const items = (keys || []).map(k => RESOURCES[k]).filter(Boolean);
+  if(!items.length) return "";
+  return `<div class="find-row"><h4>Where to find it</h4><div class="find-links">${items.map(([label, url]) => {
+    const a = linkAttrs(url);
+    return a && url !== "#" ? `<a class="find-link" ${a}>${esc(label)}</a>` : `<span class="find-link off">${esc(label)}</span>`;
+  }).join("")}</div></div>`;
+}
+function ongoingCard(n, opts = {}){
+  const j = JOURNEY[n]; if(!j || !j.ongoing) return "";
+  return `<div class="card ongoing${opts.flat ? " flat" : ""}"><div class="card-head"><h2>Throughout Part ${n}</h2><span class="pill tbc">Ongoing</span></div>
+    <p class="note" style="margin:-6px 0 10px;color:var(--ink-2)">Things worth doing every week of this part, whatever week you're in.</p>
+    ${suggestions(j.ongoing.do, `p${n}-on`)}${findLinks(j.ongoing.find)}</div>`;
+}
+
+// What's coming up from a week (or from the start of the part if no week is chosen)
 function upcomingFrom(g, n, w){
   const out = [], p = partOf(g, n); if(!p) return out;
   const weeks = weeksIn(n);
   if(weeks){
-    for(let k = w; k <= weeks; k++){
+    for(let k = w || 1; k <= weeks; k++){
       if(isFullWeek(p, k)) out.push({wk:k, part:n, t:dayText(p, k), type:"day"});
       assessInWeek(g, n, k).forEach(a => out.push({wk:k, part:n, t:a.t, type:"assess", kind:a.kind}));
     }
-    const next = partOf(g, n + 1);
-    if(next){ out.push({part:n, t:"Study break", type:"break", sub:`After Part ${n}`}); out.push({part:n + 1, t:`Part ${n + 1} starts: ${PARTS_INFO[n + 1].name}`, type:"start", sub:`Part ${n + 1}, week 1`}); }
+    if(partOf(g, n + 1)){ out.push({part:n, t:"Study break", type:"break", sub:`After Part ${n}`}); out.push({part:n + 1, t:`Part ${n + 1} starts: ${PARTS_INFO[n + 1].name}`, type:"start", sub:`Part ${n + 1}, week 1`}); }
   } else assessOf(g, n).forEach(a => out.push({part:n, t:a.t, type:"assess", kind:a.kind, sub:a.when}));
   return out;
 }
 function nextAssess(){
-  const g = gen(); if(!g || !state.set) return null;
+  const g = gen(); if(!g || !state.set || state.part === 3) return null;
   const real = n => assessOf(g, n).filter(a => a.kind !== "presentation");
-  if(state.part === 3) return null;
-  const here = real(state.part).find(a => Math.max(...wkList(a), 0) >= state.week);
+  const here = real(state.part).find(a => Math.max(...wkList(a), 0) >= (state.week || 1));
   if(here) return {a:here, n:state.part};
-  const nx = state.part + 1;
-  return real(nx)[0] ? {a:real(nx)[0], n:nx} : null;
-}
-function nextFullDay(){
-  const g = gen(), p = partOf(g, state.part); if(!p || state.part === 3) return null;
-  const w = (p.fullDays || []).find(k => k >= state.week);
-  return w ? {wk:w, part:state.part, p} : null;
+  return real(state.part + 1)[0] ? {a:real(state.part + 1)[0], n:state.part + 1} : null;
 }
 
 const urlCohort = (new URLSearchParams(location.search).get("gen") || "").toLowerCase().replace(/\s+/g,"");
 const savedPart = store.get("part", null), savedWeek = store.get("week", null);
 const state = {
   cohort: GENS.some(c => c.id === urlCohort) ? urlCohort : store.get("cohort", GENS.length === 1 ? GENS[0].id : null),
-  set: [1,2,3].includes(savedPart),          // has the student chosen their week?
+  set: [1,2,3].includes(savedPart),          // has the student chosen their part?
   part: [1,2,3].includes(savedPart) ? savedPart : 1,
-  week: Math.max(1, +savedWeek || 1),
+  week: +savedWeek > 0 ? +savedWeek : null,  // optional: null means "not sure"
   mode: store.get("mode", null),             // Part 3: "ft" or "pt"
-  viewPart: 1, focus: 1,                     // the part and week shown on the dashboard
+  viewPart: 1, focus: null,                  // what the dashboard shows (focus null = part overview)
   checks: new Set(store.get("checks", [])),
-  tab: null,                                 // part shown in "Where am I now?"
+  tab: null,                                 // part shown in My learning journey
   route: null
 };
 if(!GENS.some(c => c.id === state.cohort)) state.cohort = null;
 if(!["ft","pt"].includes(state.mode)) state.mode = null;
-if(weeksIn(state.part) && state.week > weeksIn(state.part)) state.week = weeksIn(state.part);
-function syncView(){ state.viewPart = state.part; state.focus = weeksIn(state.part) ? state.week : 1; state.tab = state.part; }
+if(!weeksIn(state.part) || (state.week && state.week > weeksIn(state.part))) state.week = null;
+function syncView(){ state.viewPart = state.part; state.focus = state.week; state.tab = state.part; }
 syncView();
 
 /* ---------- Navigation ---------- */
@@ -1119,19 +1255,18 @@ function renderNav(){
     const b = e.target.closest("button"); if(b) go(b.dataset.view);
   });
 }
-// Go back to the top. Inside the Google Sites embed, also ask the outer
-// page to scroll up to the top of the embed.
 function toTop(){
   window.scrollTo(0, 0);
   try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){}
 }
 function go(id, opts={}){
+  if(id === "checklist") id = "timeline";      // the old "Am I on track?" view is now part of My learning journey
   if(!VIEWS.some(v => v.id === id)) id = "home";
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-"+id));
   document.querySelectorAll("#nav button").forEach(b => { if(b.dataset.view === id) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(history.replaceState) history.replaceState(null, "", "#"+id);
   if(!opts.keepScroll) toTop();
-  if(opts.scrollTo){ const el = document.getElementById(opts.scrollTo); if(el){ el.scrollIntoView({block:"center"}); el.focus({preventScroll:true}); } }
+  if(opts.scrollTo){ const el = document.getElementById(opts.scrollTo); if(el){ if(el.tagName === "DETAILS") el.open = true; el.scrollIntoView({block:"start"}); el.focus({preventScroll:true}); } }
 }
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); }
@@ -1149,8 +1284,9 @@ function setCohort(id){
   state.cohort = id || null; store.set("cohort", state.cohort);
   renderPicker(); renderAll();
 }
-function setWeek(part, week){
-  state.part = part; state.week = weeksIn(part) ? Math.min(weeksIn(part), Math.max(1, week || 1)) : 1; state.set = true;
+function setPart(part, week){
+  state.part = part; state.set = true;
+  state.week = weeksIn(part) && week ? Math.min(weeksIn(part), Math.max(1, week)) : null;
   store.set("part", state.part); store.set("week", state.week);
   syncView(); renderAll();
 }
@@ -1163,22 +1299,19 @@ function partSelectHTML(id, val){
 }
 function weekSelectHTML(id, part, val){
   const n = weeksIn(part);
-  return n ? `<select id="${id}" aria-label="Your week">${Array.from({length:n}, (_, i) => `<option value="${i + 1}" ${i + 1 === val ? "selected" : ""}>Week ${i + 1}</option>`).join("")}</select>` : "";
+  return n ? `<select id="${id}" aria-label="Your week (optional)"><option value="">Week: not sure</option>${Array.from({length:n}, (_, i) => `<option value="${i + 1}" ${i + 1 === val ? "selected" : ""}>Week ${i + 1}</option>`).join("")}</select>` : "";
 }
 function modeSelectHTML(id){
   return `<select id="${id}" aria-label="Part 3 study mode"><option value="">Full or part time?</option><option value="ft">Full time (about 20 weeks)</option><option value="pt">Part time (about 40 weeks)</option></select>`;
 }
-function wireWeekSelects(partId, weekId){
-  const ps = $("#" + partId), ws = $("#" + weekId);
-  if(ps) ps.onchange = () => setWeek(+ps.value, ws ? +ws.value : 1);
-  if(ws) ws.onchange = () => setWeek(+ps.value, +ws.value);
-}
 function renderWeekBox(){
   const box = $("#weekBox");
-  box.hidden = !gen();
-  if(!gen()){ box.innerHTML = ""; return; }
+  box.hidden = !gen() || !state.set;
+  if(box.hidden){ box.innerHTML = ""; return; }
   box.innerHTML = `<label for="partSel">I'm in</label>${partSelectHTML("partSel", state.part)}${weekSelectHTML("weekSel", state.part, state.week)}${state.part === 3 ? modeSelectHTML("modeSel") : ""}`;
-  wireWeekSelects("partSel", "weekSel");
+  const ps = $("#partSel"), ws = $("#weekSel");
+  ps.onchange = () => setPart(+ps.value, null);
+  if(ws) ws.onchange = () => setPart(+ps.value, +ws.value || null);
   const ms = $("#modeSel"); if(ms){ ms.value = state.mode || ""; ms.onchange = () => setMode(ms.value); }
 }
 function renderPrompt(){
@@ -1186,29 +1319,25 @@ function renderPrompt(){
   if(!GENS.length || (state.cohort && state.set)){ el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
   if(!state.cohort){
-    el.innerHTML = `<div class="cohort-prompt"><div><h2>Which Gen are you in?</h2><p>We'll show the overview for your Gen. You only need to do this once.</p></div>
+    el.innerHTML = `<div class="cohort-prompt"><div><h2>Which Gen are you in?</h2><p>We'll show the journey for your Gen. You only need to do this once.</p></div>
       <div class="opts">${GENS.map(c => `<button data-cohort="${esc(c.id)}">${esc(c.name)}<small>${esc(c.intake || "")}</small></button>`).join("")}</div></div>`;
     return;
   }
-  el.innerHTML = `<div class="cohort-prompt"><div><h2>Which week are you in?</h2><p>Check the LMS if you're not sure. We'll remember it, and you can move it on at the top of the page.</p></div>
-    <div class="opts pick">${partSelectHTML("promptPart", state.part)}${weekSelectHTML("promptWeek", state.part, state.week)}<button id="promptSet">Show my week</button></div></div>`;
-  const ps = $("#promptPart"), ws = $("#promptWeek");
-  ps.onchange = () => { state.part = +ps.value; state.week = 1; renderPrompt(); };
-  $("#promptSet").onclick = () => setWeek(+$("#promptPart").value, $("#promptWeek") ? +$("#promptWeek").value : 1);
+  el.innerHTML = `<div class="cohort-prompt"><div><h2>Which part are you in?</h2><p>Choose your part. Your week is optional: add it if you know it, or check the LMS. We'll remember it, and you can change it any time.</p></div>
+    <div class="opts pick">${[1,2,3].map(n => `<button data-setpart="${n}">Part ${n}<small>${esc(PARTS_INFO[n].name)}</small></button>`).join("")}</div></div>`;
 }
 
 /* ---------- Dashboard ---------- */
 function renderStrip(){
   const g = gen(), n = state.viewPart, weeks = weeksIn(n), p = partOf(g, n), track = $("#track"), blocksEl = $("#stripBlocks"), legend = $("#stripLegend");
   if(!g || !weeks){
-    // No Gen yet, or Part 3: the whole programme as three parts
     blocksEl.hidden = true; legend.hidden = true;
     track.className = "prog"; track.style.gridTemplateColumns = "";
-    if(!g){ track.innerHTML = `<p class="prog-empty">Choose your Gen to see the overview of each week.</p>`; return; }
+    if(!g){ track.innerHTML = `<p class="prog-empty">Choose your Gen to see your learning journey.</p>`; return; }
     track.innerHTML = [1,2,3].map(k => {
-      const info = PARTS_INFO[k], cur = state.set && state.part === k, past = state.set && k < state.part;
-      return `<div class="seg ${cur ? "current" : ""} ${past ? "past" : ""}" style="flex:${k === 3 ? (state.mode === "ft" ? 20 : 40) : info.weeks}">
-        <div class="seg-bar"><i style="width:${past ? 100 : 0}%"></i></div>
+      const info = PARTS_INFO[k], cur = state.set && state.part === k;
+      return `<div class="seg ${cur ? "current" : ""}" style="flex:${k === 3 ? (state.mode === "ft" ? 20 : 40) : info.weeks}">
+        <div class="seg-bar"><i style="width:0%"></i></div>
         <b>Part ${k}: ${esc(info.name)}</b><span>${k === 3 ? "About 20 weeks full time, or 40 part time" : info.weeks + " weeks"}</span>
         ${cur ? `<em>You're here</em>` : ""}</div>`;
     }).join("");
@@ -1221,17 +1350,16 @@ function renderStrip(){
   blocksEl.style.gridTemplateColumns = n === 1 ? "1fr 1fr" : "1fr";
   track.className = "track";
   track.style.gridTemplateColumns = `repeat(${weeks},1fr)`;
-  const mine = state.set && state.part === n;
+  const mineW = state.set && state.part === n ? state.week : null;
   track.innerHTML = Array.from({length:weeks}, (_, i) => {
     const w = i + 1, full = isFullWeek(p, w);
-    const cls = [full ? "onsite" : "", mine && w < state.week ? "past" : "", mine && w === state.week ? "current" : "", w === state.focus && !(mine && w === state.week) ? "selected" : ""].join(" ");
-    const title = n === 1 && WEEKS[i] ? WEEKS[i].t : `Week ${w}`;
-    return `<button class="node ${cls}" style="--i:${i}" data-week="${w}" aria-label="Week ${w}: ${esc(title)}${full ? ", " + esc(dayLabel(p).toLowerCase()) : ""}${mine && w === state.week ? ", your week" : ""}" aria-pressed="${w === state.focus}"><i class="dot"></i><span>${w}</span></button>`;
-  }).join("") + (mine ? `<div class="you" id="you">You're here</div>` : "");
+    const cls = [full ? "onsite" : "", mineW === w ? "current" : "", w === state.focus && mineW !== w ? "selected" : ""].join(" ");
+    return `<button class="node ${cls}" style="--i:${i}" data-week="${w}" aria-label="Week ${w}: ${esc(weekInfo(n, w).t)}${full ? ", " + esc(dayLabel(p).toLowerCase()) : ""}${mineW === w ? ", your week" : ""}" aria-pressed="${w === state.focus}"><i class="dot"></i><span>${w}</span></button>`;
+  }).join("") + (mineW ? `<div class="you" id="you">You're here</div>` : "");
   const you = $("#you");
   if(you){
-    you.style.left = ((state.week - .5) / weeks * 100) + "%";
-    const shift = state.week <= 2 ? 22 : state.week >= weeks - 1 ? 78 : 50;
+    you.style.left = ((mineW - .5) / weeks * 100) + "%";
+    const shift = mineW <= 2 ? 22 : mineW >= weeks - 1 ? 78 : 50;
     you.style.transform = `translateX(-${shift}%)`;
     you.style.setProperty("--ax", shift + "%");
   }
@@ -1239,88 +1367,73 @@ function renderStrip(){
 
 function renderWeekDetail(){
   const g = gen(), box = $("#weekDetail");
-  if(!g){ box.innerHTML = `<div class="card-head"><h2>This week</h2></div><p style="color:var(--ink-2)">Choose your Gen at the top of the page to see the overview of each week.</p>`; return; }
+  if(!g || !state.set){ box.innerHTML = `<div class="card-head"><h2>Your week</h2></div><p style="color:var(--ink-2)">Choose your ${g ? "part" : "Gen"} at the top of the page to see your learning journey.</p>`; return; }
   const n = state.viewPart, info = PARTS_INFO[n], p = partOf(g, n), weeks = weeksIn(n);
-  if(!weeks){
-    const marks = assessOf(g, 3);
-    box.innerHTML = `<div class="card-head"><h2>Part 3</h2><button class="link-btn" data-go="dates">Programme at a glance</button></div>
-      <div class="wk-body"><div class="wk-meta"><span class="pill online">${esc(state.mode ? MODE_LABEL[state.mode] : "Full or part time")}</span></div>
-        <h3>Part 3: ${esc(info.name)}</h3><p>${esc(info.about)}</p></div>
-      ${!state.mode ? `<div class="assess-box">${ico("flag")}<div><small>Studying full or part time?</small><b>Choose at the top of the page.</b></div></div>` : ""}
-      ${marks.length ? `<h4 class="it-head">Along the way</h4><ul class="its">${marks.map(a => `<li class="it it-due k-${a.kind}"><i class="it-dot" aria-hidden="true"></i><div><b>${esc(a.t)}</b><span>${esc(a.when || "")}</span></div></li>`).join("")}</ul>` : ""}
-      <p class="lms-note">Workshop dates, session times and assessment due dates are in the LMS. ${lmsLink()}</p>`;
+  // Part overview: Part 3, or no week chosen
+  if(!weeks || !state.focus){
+    const j = JOURNEY[n] || {};
+    box.innerHTML = `<div class="card-head"><h2>Part ${n}: ${esc(info.name)}</h2><button class="link-btn" data-go="timeline">My learning journey</button></div>
+      <div class="wk-body"><div class="wk-meta">${n === 3 ? `<span class="pill online">${esc(state.mode ? MODE_LABEL[state.mode] : "Full or part time")}</span>` : `<span class="pill tbc">${weeks} weeks</span>`}</div>
+        <p style="margin-top:8px">${esc(j.intro || info.q)}</p></div>
+      ${p && p.note ? `<p class="pause-note" style="margin-top:12px">${esc(p.note)}</p>` : ""}
+      ${weeks ? `<p class="lms-note">Select a week above to see what it covers, or add your week at the top of the page.</p>` : `<p class="lms-note">Workshop dates and assessment due dates are in the LMS. ${lmsLink()}</p>`}`;
     return;
   }
-  const w = Math.min(state.focus, weeks), theme = n === 1 ? WEEKS[w - 1] : null;
+  const w = Math.min(state.focus, weeks), wi = weekInfo(n, w), guide = weekGuide(n, w);
   const mine = state.set && state.part === n && state.week === w;
   const full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
-  const head = mine ? "This week" : !state.set ? `Week ${w}` : (n < state.part || (n === state.part && w < state.week)) ? "Looking back" : "Looking ahead";
-  const happening = [
-    full ? `<li class="it it-day"><i class="it-dot" aria-hidden="true"></i><div><b>${esc(dayText(p, w))}</b><span>The LMS has the date, time and venue.</span></div></li>`
-         : `<li class="it it-session"><i class="it-dot" aria-hidden="true"></i><div><b>${esc(sessionText(p))}</b><span>The LMS has this week's times and any changes.</span></div></li>`,
-    ...marks.map(a => `<li class="it it-due k-${a.kind}"><i class="it-dot" aria-hidden="true"></i><div><b>${esc(a.t)}</b><span>${esc(KIND_LABEL[a.kind])} · assessment milestone around this week. The brief and due date are in the LMS.</span>${a.note ? `<span class="it-note">${esc(a.note)}</span>` : ""}</div></li>`)
-  ].join("");
   box.innerHTML = `
-    <div class="card-head"><h2>${esc(head)}</h2>
-      ${mine || !state.set ? "" : `<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="link-btn" id="makeMine">This is my week</button><button class="link-btn" id="backNow">Back to my week</button></span>`}</div>
-    ${p && p.note ? `<p class="pause-note">${esc(p.note)}</p>` : ""}
+    <div class="card-head"><h2>${mine ? "Your week" : `Week ${w}`}</h2>
+      <span style="display:flex;gap:6px;flex-wrap:wrap">${mine ? "" : `<button class="link-btn" id="makeMine">Set as my week</button>`}${state.week && !mine ? `<button class="link-btn" id="backNow">Back to my week</button>` : ""}${!state.week ? `<button class="link-btn" id="toOverview">Part overview</button>` : ""}</span></div>
     <div class="wk-layout">
       <div class="wk-num" aria-hidden="true">${String(w).padStart(2,"0")}</div>
       <div class="wk-body">
         <div class="wk-meta">
-          ${full ? `<span class="pill onsite">${esc(dayLabel(p))}</span>` : ""}
+          ${full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : ""}
           <span class="pill tbc">${n === 1 ? (w <= 10 ? "Block 1" : "Block 2") : `Part ${n}`}</span>
           <span class="pill tbc">Week ${w} of ${weeks}</span>
         </div>
-        <h3>${theme ? `Week ${w}: ${esc(theme.t)}` : `Part ${n}, week ${w}`}</h3>
-        <p>${esc(theme ? theme.d : info.q)}</p>
+        <h3>${esc(wi.t)}</h3>
+        <p>${esc(wi.d)}</p>
       </div>
     </div>
-    <h4 class="it-head">What's happening this week</h4>
-    <ul class="its">${happening}</ul>
+    ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
+    <h4 class="it-head">You might</h4>
+    ${suggestions(guide.do, `p${n}w${w}`)}
+    ${findLinks(guide.find)}
     <div class="wk-nav">
       <button class="ghost-btn" data-step="-1" ${w === 1 ? "disabled" : ""}>Previous week</button>
       <button class="ghost-btn" data-step="1" ${w === weeks ? "disabled" : ""}>Next week</button>
-      <button class="ghost-btn" data-go="timeline">See all ${weeks} weeks</button>
+      <button class="ghost-btn" data-go="timeline">My learning journey</button>
     </div>`;
 }
 
-function checklistProgress(){
-  const total = CHECKLIST.reduce((a,g) => a + g.items.length, 0);
-  const done = CHECKLIST.reduce((a,g) => a + g.items.filter((_,i) => state.checks.has(g.id+"-"+i)).length, 0);
-  return {total, done};
-}
-function renderRing(){
-  const g = gen(), C = 2 * Math.PI * 58, fg = $("#ringPart");
-  let pct = 0, label = "of Part 1", lines = [];
-  if(g && state.set){
-    const n = state.part, info = PARTS_INFO[n], weeks = weeksIn(n);
-    label = `of Part ${n}`;
-    if(weeks){
-      pct = Math.round(state.week / weeks * 100);
-      lines.push([`Week ${state.week} of ${weeks}`, `Part ${n}: ${info.name}`]);
-    } else lines.push([state.mode ? MODE_LABEL[state.mode] : "Part 3", `Part 3: ${info.name}`]);
-    const na = nextAssess();
-    if(na) lines.push([`Next assessment: ${wkLabel(na.a).toLowerCase()}${na.n !== n ? " of Part " + na.n : ""}`, shortName(na.a.t)]);
-    if(n === 1){ const c = checklistProgress(); lines.push([`${c.done} of ${c.total} ticked`, "on the Part 1 checklist"]); }
-  } else lines.push([g ? "Choose your week" : "Choose your Gen", "to see your progress"]);
-  fg.style.strokeDasharray = C;
-  fg.style.strokeDashoffset = C * (1 - pct/100);
-  $("#ringPct").textContent = g && state.set && !weeksIn(state.part) ? "–" : pct + "%";
-  $("#ringOf").textContent = label;
-  $("#ringStats").innerHTML = lines.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+// Useful next steps: suggestions, never a judgement of progress
+function renderNext(){
+  const g = gen(), box = $("#nextSteps");
+  if(!g || !state.set){ box.innerHTML = `<li><span>Choose your ${g ? "part" : "Gen"} to see some useful next steps.</span></li>`; return; }
+  const n = state.part, items = [];
+  if(state.week){ weekGuide(n, state.week).do.slice(0, 2).forEach(t => items.push([t, `Week ${state.week}`])); }
+  const na = nextAssess();
+  if(na) items.push([`Look ahead to ${shortName(na.a.t)}: the brief is in the LMS.`, `${wkLabel(na.a)}${na.n !== n ? " of Part " + na.n : ""}`]);
+  ((JOURNEY[n] || {}).ongoing || {do:[]}).do.slice(0, state.week ? 1 : 3).forEach(t => items.push([t, `Throughout Part ${n}`]));
+  box.innerHTML = items.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join("");
 }
 
 function tileHTML(icon, label, value, sub){ return `<span class="t-ico">${ico(icon)}</span><small>${label}</small><b>${value}</b>${sub ? `<span class="t-sub">${sub}</span>` : ""}`; }
 const inWeeks = k => k === 0 ? "This week" : k === 1 ? "Next week" : `In ${k} weeks`;
 function renderTiles(){
-  const g = gen(), ready = g && state.set;
-  const fd = ready && nextFullDay();
-  $("#tileOnsite").innerHTML = ready && state.part === 3
-    ? tileHTML("pin", "Part 3 workshops", "Through Part 3", "The LMS has the dates")
-    : tileHTML("pin", `Next ${fd ? esc(dayLabel(fd.p).toLowerCase()) : "full day"}`, fd ? `Week ${fd.wk}` : ready ? `None left in Part ${state.part}` : g ? "Choose your week" : "Choose your Gen", fd ? `${inWeeks(fd.wk - state.week)}. The LMS has the date.` : "");
+  const g = gen(), ready = g && state.set, p = ready && partOf(g, state.part);
+  if(ready && state.part === 3) $("#tileOnsite").innerHTML = tileHTML("pin", "Part 3 workshops", "Through Part 3", "The LMS has the dates");
+  else if(ready){
+    const days = (p && p.fullDays) || [], label = dayLabel(p).toLowerCase();
+    const next = state.week ? days.find(k => k >= state.week) : null;
+    $("#tileOnsite").innerHTML = state.week
+      ? tileHTML("pin", `Next ${esc(label)}`, next ? `Week ${next}` : `None left in Part ${state.part}`, next ? `${inWeeks(next - state.week)}. The LMS has the date.` : "")
+      : tileHTML("pin", `${esc(dayLabel(p))}s in Part ${state.part}`, days.length ? `Week${days.length > 1 ? "s" : ""} ${esc(listWeeks(days))}` : "None listed", "The LMS has the dates");
+  } else $("#tileOnsite").innerHTML = tileHTML("pin", "Full days", g ? "Choose your part" : "Choose your Gen", "");
   const na = ready && nextAssess();
-  $("#tileAssess").innerHTML = tileHTML("flag", "Next assessment", na ? esc(wkLabel(na.a)) + (na.n !== state.part ? ` of Part ${na.n}` : "") : ready && state.part === 3 ? "Part 3 milestones" : ready ? "See the overview" : g ? "Choose your week" : "Choose your Gen", na ? esc(shortName(na.a.t)) + "<br>Due date: check the LMS" : ready ? "Due dates: check the LMS" : "");
+  $("#tileAssess").innerHTML = tileHTML("flag", state.week ? "Next assessment" : "First assessment", na ? esc(wkLabel(na.a)) + (na.n !== state.part ? ` of Part ${na.n}` : "") : ready && state.part === 3 ? "Part 3 milestones" : ready ? "See the overview" : g ? "Choose your part" : "Choose your Gen", na ? esc(shortName(na.a.t)) + "<br>Due date: check the LMS" : ready ? "Due dates: check the LMS" : "");
   $("#tileDate").innerHTML = tileHTML("cal", "Dates and times", "In the LMS", "Sessions, full days, breaks and due dates");
   $("#tileWho").innerHTML = tileHTML("people", "Need help?", "Find the right person to ask");
 }
@@ -1340,9 +1453,10 @@ function upItem(i){
 }
 function renderUpcoming(){
   const g = gen();
+  $("#upHead").textContent = state.week ? "Coming up" : `In Part ${state.part}`;
   const list = g && state.set ? upcomingFrom(g, state.part, state.week).slice(0, 4) : [];
   $("#upcoming").innerHTML = !g ? `<li><div><b class="t">Choose your Gen</b><span>What's coming up will appear here.</span></div></li>`
-    : !state.set ? `<li><div><b class="t">Choose your week</b><span>Then we'll show what's coming up.</span></div></li>`
+    : !state.set ? `<li><div><b class="t">Choose your part</b><span>Then we'll show what's ahead.</span></div></li>`
     : list.length ? list.map(upItem).join("") : `<li><div><b class="t">Nothing else listed</b><span>Check the LMS for what's next.</span></div></li>`;
 }
 
@@ -1353,15 +1467,15 @@ function renderDates(){
   box.innerHTML = [1,2,3].map(n => {
     const p = partOf(g, n), info = PARTS_INFO[n], weeks = weeksIn(n); if(!p) return "";
     const cur = state.set && state.part === n;
-    const head = `<div class="card-head"><div><h2>Part ${n}: ${esc(info.name)}</h2><p class="note">${weeks ? `${weeks} weeks. ${esc(sessionText(p))}, with ${esc(dayLabel(p).toLowerCase())}s in some weeks.` : "About 20 weeks full time, or 40 part time. Workshops instead of weekly sessions."}</p></div>${cur ? `<span class="now-tag">You're here</span>` : ""}</div>`;
+    const head = `<div class="card-head"><div><h2>Part ${n}: ${esc(info.name)}</h2><p class="note">${weeks ? `${weeks} weeks. ${esc(sessionText(p))}, with ${esc(dayLabel(p).toLowerCase())}s in some weeks.` : "About 20 weeks full time, or 40 part time. Workshops instead of weekly sessions."}</p></div>${cur ? `<span class="now-tag">Your part</span>` : ""}</div>`;
     const note = p.note ? `<div class="callout" style="margin:0 0 12px">${ico("info")}<p>${esc(p.note)}</p></div>` : "";
     let body;
     if(weeks){
       body = `<ol class="glance">${Array.from({length:weeks}, (_, i) => {
-        const w = i + 1, theme = n === 1 ? WEEKS[i] : null, full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
+        const w = i + 1, full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
         const tags = [full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : "", ...marks.map(a => `<span class="pill as-pill k-${a.kind}">${esc(shortName(a.t))}</span>`)].join("");
         const me = cur && state.week === w;
-        return `<li class="${me ? "me" : ""}"><span class="g-wk">${w}</span><div class="g-main"><b>${theme ? esc(theme.t) : `Week ${w}`}</b>${tags ? `<div class="g-tags">${tags}</div>` : ""}</div>${me ? `<span class="now-tag">Your week</span>` : ""}</li>`;
+        return `<li class="${me ? "me" : ""}"><span class="g-wk">${w}</span><div class="g-main"><b>${esc(weekInfo(n, w).t)}</b>${tags ? `<div class="g-tags">${tags}</div>` : ""}</div>${me ? `<span class="now-tag">Your week</span>` : ""}</li>`;
       }).join("")}</ol>`;
     } else body = `<p class="body-text" style="color:var(--ink-2);margin-bottom:10px">${esc(info.about)}</p>`;
     const marks = assessOf(g, n);
@@ -1371,56 +1485,45 @@ function renderDates(){
   }).join("");
 }
 
-/* ---------- Where am I now? ---------- */
+/* ---------- My learning journey ----------
+   One place for "where am I?" and "what might I do?": the part's ongoing
+   activities at the top, then each week (or Part 3 stage) with its focus,
+   suggestions, assessment milestones and where to find help. */
 function renderTimeline(){
   const g = gen(), box = $("#timeline");
-  if(!g){ $("#partTabs").innerHTML = ""; box.innerHTML = `<div class="card"><p style="color:var(--ink-2)">Choose your Gen at the top of the page to see your weeks.</p></div>`; return; }
+  if(!g){ $("#partTabs").innerHTML = ""; box.innerHTML = `<div class="card"><p style="color:var(--ink-2)">Choose your Gen at the top of the page to see your learning journey.</p></div>`; return; }
   const cur = state.set ? state.part : 0;
-  $("#partTabs").innerHTML = g.parts.map(p => `<button class="chip" data-tab="${p.n}" aria-pressed="${state.tab === p.n}">Part ${p.n}${p.n === cur ? " · you're here" : ""}</button>`).join("");
-  const n = (g.parts.find(x => x.n === state.tab) || g.parts[0]).n, p = partOf(g, n), info = PARTS_INFO[n], weeks = weeksIn(n);
-  $("#tlIntro").textContent = !weeks ? `Part 3: ${info.name}. ${info.about}`
-    : `Part ${n}: ${info.name} runs for ${weeks} weeks${n === 1 ? " across two blocks" : ""}. Holiday weeks aren't counted. Select a week to see it on your dashboard. The LMS has the dates.`;
+  $("#partTabs").innerHTML = [1,2,3].map(k => `<button class="chip" data-tab="${k}" aria-pressed="${state.tab === k}">Part ${k}${k === cur ? " · your part" : ""}</button>`).join("");
+  const n = state.tab || 1, p = partOf(g, n), info = PARTS_INFO[n], weeks = weeksIn(n), j = JOURNEY[n] || {};
+  $("#tlIntro").textContent = `Part ${n}: ${info.name}. ${j.intro || info.q}`;
+  const top = ongoingCard(n) + (p && p.note ? `<div class="callout">${ico("info")}<p>${esc(p.note)}</p></div>` : "");
+  let body;
   if(!weeks){
     const marks = assessOf(g, 3);
-    box.innerHTML = `<div class="card"><div class="card-head"><h2>Part 3 at a glance</h2>${!state.mode ? `<span class="pill tbc">Full and part time</span>` : `<span class="pill online">${MODE_LABEL[state.mode]}</span>`}</div>
-      <p style="color:var(--ink-2)">There are no weekly sessions in Part 3. You work on your project with your supervisor and come together for workshops. The LMS has the workshop dates.</p>
-      ${marks.length ? `<h3 class="sub-h">Assessment milestones</h3><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">The LMS has the briefs, official due dates and submission links.</p>` : ""}</div>`;
-    return;
+    body = `<h2 class="jr-h">Stages of Part 3</h2><div class="jr-list">${(j.stages || []).map((st, i) => `
+      <details class="jr" id="p3-s${i + 1}" ${i === 0 ? "open" : ""}><summary><span class="jr-n">${i + 1}</span><span class="jr-t"><b>${esc(st.t)}</b><small>${esc(st.d)}</small></span><span class="chev">${ico("chev",2.2)}</span></summary>
+        <div class="jr-body"><h4 class="it-head">You might</h4>${suggestions(st.do, `p3s${i + 1}`)}${findLinks(st.find)}</div></details>`).join("")}</div>
+      ${marks.length ? `<div class="card" style="margin-top:16px"><h2 style="margin-bottom:10px">Assessment milestones</h2><ul class="dates as-list">${marks.map(a => assessItem(a, 3)).join("")}</ul><p class="note" style="margin-top:8px">The LMS has the briefs, due dates and submission links.</p></div>` : ""}`;
+  } else {
+    const mineW = state.set && state.part === n ? state.week : null;
+    const groups = n === 1 ? BLOCKS : [{name:`Part ${n}: ${info.name}`, weeks:[1, weeks], q:info.q}];
+    body = groups.map(gr => {
+      const rows = [];
+      for(let w = gr.weeks[0]; w <= gr.weeks[1]; w++){
+        const wi = weekInfo(n, w), guide = weekGuide(n, w), full = isFullWeek(p, w), marks = assessInWeek(g, n, w), me = mineW === w;
+        rows.push(`<details class="jr ${me ? "me" : ""}" id="wk-${n}-${w}" ${me ? "open" : ""}>
+          <summary><span class="jr-n">${w}</span><span class="jr-t"><b>${esc(wi.t)}</b><span class="g-tags">${me ? `<span class="now-tag">Your week</span>` : ""}${full ? `<span class="pill onsite">${esc(dayText(p, w))}</span>` : ""}${marks.map(a => `<span class="pill as-pill k-${a.kind}">${esc(shortName(a.t))}</span>`).join("")}</span></span><span class="chev">${ico("chev",2.2)}</span></summary>
+          <div class="jr-body"><p class="jr-d">${esc(wi.d)}</p>
+            ${marks.length ? `<div class="assess-box">${ico("flag")}<div><small>Assessment milestone around this week</small><b>${marks.map(a => esc(a.t)).join("<br>")}</b><small style="margin-top:4px">The brief and due date are in the LMS.</small></div></div>` : ""}
+            <h4 class="it-head">You might</h4>${suggestions(guide.do, `p${n}w${w}`)}
+            ${findLinks(guide.find)}
+            <div class="wk-nav">${me ? "" : `<button class="ghost-btn" data-mine="${n}-${w}">Set as my week</button>`}<button class="ghost-btn" data-open-week="${w}" data-open-part="${n}">Show on dashboard</button></div>
+          </div></details>`);
+      }
+      return `<div class="block-head"><h2>${esc(gr.name)}</h2><p>Weeks ${gr.weeks[0]}–${gr.weeks[1]}. ${esc(gr.q)}</p></div><div class="jr-list">${rows.join("")}</div>`;
+    }).join("");
   }
-  const groups = n === 1 ? BLOCKS : [{name:`Part ${n}: ${info.name}`, weeks:[1, weeks], q:info.q}];
-  box.innerHTML = groups.map(gr => {
-    const cards = [];
-    for(let w = gr.weeks[0]; w <= gr.weeks[1]; w++){
-      const theme = n === 1 ? WEEKS[w - 1] : null, full = isFullWeek(p, w), marks = assessInWeek(g, n, w);
-      const isNow = state.set && state.part === n && state.week === w;
-      cards.push(`<button class="wcard ${full ? "onsite-card" : ""} ${isNow ? "current" : ""}" id="wk-${n}-${w}" data-open-week="${w}" data-open-part="${n}">
-          <div class="wc-top"><span class="wc-n">${w}</span>${isNow ? '<span class="now-tag">You\'re here</span>' : full ? `<span class="pill onsite">${esc(dayLabel(p))}</span>` : ""}</div>
-          <h3>${theme ? esc(theme.t) : `Week ${w}`}</h3>
-          ${theme ? `<p>${esc(theme.d)}</p>` : ""}
-          ${full && isNow ? `<ul class="wc-items"><li class="k-day">${esc(dayText(p, w))}</li></ul>` : full && p.dayNotes && p.dayNotes[w] ? `<ul class="wc-items"><li class="k-day">${esc(p.dayNotes[w])}</li></ul>` : ""}
-          ${marks.length ? `<div class="wc-a"><b>Assessment milestone:</b> ${marks.map(a => esc(shortName(a.t))).join("; ")}. Due date in the LMS.</div>` : ""}
-        </button>`);
-    }
-    return `<div class="block-head"><h2>${esc(gr.name)}</h2><p>Weeks ${gr.weeks[0]}–${gr.weeks[1]}. ${esc(gr.q)}</p></div><div class="weeks">${cards.join("")}</div>`;
-  }).join("");
-}
-
-/* ---------- Checklist ---------- */
-function renderChecklist(){
-  const p1week = state.set ? (state.part === 1 ? state.week : 20) : 0;
-  const nowGroup = p1week ? CHECKLIST.find(g => g.by && g.by >= p1week) : null;
-  const note = $("#checkNote");
-  if(note){ const other = state.set && state.part !== 1; note.hidden = !other; if(other) note.querySelector("p").textContent = `This checklist covers Part 1. You're in Part ${state.part} now, so use it to look back over the foundations, or clear your ticks if you've finished with it.`; }
-  $("#checklist").innerHTML = CHECKLIST.map(g => {
-    const done = g.items.filter((_,i) => state.checks.has(g.id+"-"+i)).length;
-    const label = g.label || `By the end of Week ${g.by}`;
-    const isNow = nowGroup && g.id === nowGroup.id;
-    return `<div class="ms ${isNow ? "is-now" : ""}">
-      <div class="ms-head"><h3>${esc(label)}</h3>${isNow ? '<span class="now-tag">Up next</span>' : `<span class="ms-count">${done}/${g.items.length}</span>`}</div>
-      <div class="bar" role="progressbar" aria-label="${esc(label)} progress" aria-valuemin="0" aria-valuemax="${g.items.length}" aria-valuenow="${done}"><i style="width:${done/g.items.length*100}%"></i></div>
-      ${g.items.map((it,i) => `<label class="check"><input type="checkbox" data-check="${g.id}-${i}" ${state.checks.has(g.id+"-"+i)?"checked":""}><span>${esc(it)}</span></label>`).join("")}
-    </div>`;
-  }).join("");
+  box.innerHTML = top + body;
 }
 
 /* ---------- Find ---------- */
@@ -1501,11 +1604,13 @@ function renderWho(){
 /* ---------- Global search ---------- */
 function buildIndex(){
   const idx = [];
-  WEEKS.forEach(w => idx.push({title:`Week ${w.n}: ${w.t}`, sub:w.d, view:"timeline", target:"wk-1-"+w.n, text:`week ${w.n} ${w.t} ${w.d}`}));
+  [1,2].forEach(n => { for(let w = 1; w <= weeksIn(n); w++){ const wi = weekInfo(n, w), gd = weekGuide(n, w);
+    idx.push({title:`Part ${n}, week ${w}: ${wi.t}`, sub:wi.d, view:"timeline", tab:n, target:`wk-${n}-${w}`, text:`part ${n} week ${w} ${wi.t} ${wi.d} ${(gd.do || []).join(" ")}`}); } });
+  ((JOURNEY[3] || {}).stages || []).forEach((st, i) => idx.push({title:`Part 3: ${st.t}`, sub:st.d, view:"timeline", tab:3, target:`p3-s${i + 1}`, text:`part 3 ${st.t} ${st.d} ${st.do.join(" ")}`}));
+  [1,2,3].forEach(n => { const o = (JOURNEY[n] || {}).ongoing; if(o) idx.push({title:`Throughout Part ${n}`, sub:o.do[0], view:"timeline", tab:n, text:`part ${n} ongoing throughout ${o.do.join(" ")}`}); });
   FIND.forEach(c => c.items.forEach(([l,w]) => idx.push({title:l, sub:`${c.cat}. ${w}`, view:"find", q:l, text:`${l} ${w} ${c.cat}`})));
   HOW.forEach((h,i) => idx.push({title:"How do I " + h.t.charAt(0).toLowerCase() + h.t.slice(1) + "?", sub:h.use, view:"how", target:"how-"+i, text:`${h.t} ${h.use} ${h.intro||""} ${(h.tools||[]).join(" ")} ${(h.approaches||[]).join(" ")}`}));
   PEOPLE.forEach(p => idx.push({title:p.name, sub:p.role, view:"who", text:`${p.name} ${p.role} ${p.helps.join(" ")}`}));
-  CHECKLIST.forEach(g => idx.push({title:g.label || `Checklist: end of Week ${g.by}`, sub:g.items[0], view:"checklist", text:g.items.join(" ")}));
   return idx;
 }
 let INDEX = [];
@@ -1524,7 +1629,7 @@ function openHit(h){
   $("#results").classList.remove("open");
   $("#q").value = "";
   if(h.view === "find"){ $("#findQ").value = h.q; renderFind(h.q); go("find"); return; }
-  if(h.view === "timeline"){ state.tab = 1; renderTimeline(); }
+  if(h.view === "timeline"){ state.tab = h.tab || 1; renderTimeline(); }
   go(h.view, {scrollTo:h.target});
   if(h.view === "how" && h.target){ const d = document.getElementById(h.target); if(d) d.open = true; }
 }
@@ -1540,8 +1645,8 @@ function renderLms(){ const a = $("#lmsDates"); if(!a) return; const ok = L.lms 
 function renderAll(){
   renderLms(); renderFind($("#findQ") ? $("#findQ").value : "");
   renderBrand(); renderWeekBox(); renderPrompt();
-  renderStrip(); renderWeekDetail(); renderRing(); renderTiles(); renderAssess(); renderUpcoming();
-  renderTimeline(); renderDates(); renderChecklist(); renderWho();
+  renderStrip(); renderWeekDetail(); renderNext(); renderTiles(); renderAssess(); renderUpcoming();
+  renderTimeline(); renderDates(); renderWho();
 }
 
 function init(){
@@ -1562,7 +1667,8 @@ function init(){
     const s = e.target.closest("[data-step]");
     if(s){ state.focus = Math.min(weeksIn(state.viewPart) || 1, Math.max(1, state.focus + +s.dataset.step)); renderStrip(); renderWeekDetail(); }
     if(e.target.closest("#backNow")){ syncView(); renderAll(); }
-    if(e.target.closest("#makeMine")) setWeek(state.viewPart, state.focus);
+    if(e.target.closest("#toOverview")){ state.focus = null; renderStrip(); renderWeekDetail(); }
+    if(e.target.closest("#makeMine")) setPart(state.viewPart, state.focus);
   });
   $("#timeline").addEventListener("click", e => {
     const c = e.target.closest("[data-open-week]"); if(!c) return;
@@ -1571,14 +1677,16 @@ function init(){
     document.getElementById("weekDetail").scrollIntoView({block:"start"});
   });
   $("#partTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b){ state.tab = +b.dataset.tab; renderTimeline(); } });
-  $("#checklist").addEventListener("change", e => {
+  // Ticks on suggestions: the student's own notes, saved in this browser only
+  document.addEventListener("change", e => {
     const c = e.target.closest("[data-check]"); if(!c) return;
     c.checked ? state.checks.add(c.dataset.check) : state.checks.delete(c.dataset.check);
     store.set("checks", [...state.checks]);
-    renderChecklist(); renderRing();
-    const again = document.querySelector(`[data-check="${c.dataset.check}"]`); if(again) again.focus();
+    document.querySelectorAll(`[data-check="${c.dataset.check}"]`).forEach(x => { x.checked = c.checked; });
   });
-  $("#resetChecks").addEventListener("click", () => { state.checks.clear(); store.set("checks", []); renderChecklist(); renderRing(); });
+  $("#resetChecks").addEventListener("click", () => { state.checks.clear(); store.set("checks", []); renderWeekDetail(); renderTimeline(); });
+  $("#cohortPrompt").addEventListener("click", e => { const b = e.target.closest("[data-setpart]"); if(b) setPart(+b.dataset.setpart, null); });
+  $("#timeline").addEventListener("click", e => { const b = e.target.closest("[data-mine]"); if(b){ const [n, w] = b.dataset.mine.split("-").map(Number); setPart(n, w); go("timeline", {scrollTo:`wk-${n}-${w}`}); } });
   $("#findQ").addEventListener("input", e => renderFind(e.target.value));
   $("#router").addEventListener("click", e => {
     const b = e.target.closest("[data-route]"); if(!b) return;

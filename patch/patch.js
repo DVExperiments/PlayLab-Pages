@@ -18,7 +18,7 @@
   const MODE = me.dataset.mode || "widget";
   const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CACHE_KEY = "patch-index-v9", CACHE_HOURS = 6;
+  const CACHE_KEY = "patch-index-v10", CACHE_HOURS = 6;
 
   /* ---------- Load the settings and answers, then start ---------- */
   // Load the settings and answers, then the concepts (Patch still works without them)
@@ -194,12 +194,19 @@
       });
       return out;
     }},
-    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","BLOCKS","CHECKLIST","VIEWS"], build(d){
+    {page:"journey", file:"student-journey/index.html", consts:["CONFIG","L","SERIES","RESOURCES","FIND","HOW","PEOPLE","ROUTES","P3_MILESTONES","GENS","PARTS_INFO","WEEKS","JOURNEY","BLOCKS","VIEWS"], build(d){
       const out = viewsOf(d, "journey", 1.1);
       if(Array.isArray(d.GENS)) SIDE = {gens:d.GENS, partsInfo:d.PARTS_INFO || {}};
-      (d.WEEKS || []).forEach(w => out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, w.t], text:`${w.d}`, words:"week topic part 1", src:"Weeks", boost:1, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
-      (d.BLOCKS || []).forEach(b => out.push({title:b.name, q:[b.name], text:`Weeks ${b.weeks[0]} to ${b.weeks[1]} of Part 1. ${b.q}`, words:"block part 1", src:"Weeks", boost:.95, links:[{page:"journey", view:"timeline", label:"Where am I now?"}]}));
-      (d.CHECKLIST || []).filter(c => c.by).forEach(c => out.push({title:`What should I be working on by week ${c.by}?`, q:[`what should I be working on by week ${c.by}`, `what should I have done by week ${c.by}`, `on track week ${c.by}`, `checklist week ${c.by}`], text:`Around week ${c.by}, learners are usually working on: ${(c.items || []).map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ")}. It's a guide to pacing; the LMS has your assessment briefs and due dates.`, words:"milestone checklist on track progress", src:"Am I on track?", boost:1.05, links:[{page:"journey", view:"checklist", label:"Am I on track?"}]}));
+      // My learning journey: each week's focus and suggestions (Parts 1 and 2), and the Part 3 stages
+      const JL = {page:"journey", view:"timeline", label:"My learning journey"};
+      const J = d.JOURNEY || {};
+      const res = keys => (keys || []).map(k => (d.RESOURCES || {})[k]).filter(Boolean).map(([label, url]) => /^https?:/.test(url || "") ? {url, label} : null).filter(Boolean).slice(0, 2);
+      (d.WEEKS || []).forEach((w, i) => { const g = ((J[1] || {}).weeks || [])[i] || {};
+        out.push({title:`Part 1, week ${w.n}: ${w.t}`, q:[`week ${w.n}`, `part 1 week ${w.n}`, `what's week ${w.n} about`, `what happens in week ${w.n}`, `what should I be working on in week ${w.n}`, w.t], text:`${w.d}${(g.do || []).length ? " You might: " + g.do.map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ") + "." : ""}`, words:"week topic part 1 suggestions", src:"My learning journey", boost:1, links:[JL, ...res(g.find)]}); });
+      ((J[2] || {}).weeks || []).forEach((g, i) => out.push({title:`Part 2, week ${i + 1}: ${g.t}`, q:[`part 2 week ${i + 1}`, `what's part 2 week ${i + 1} about`, g.t], text:`${g.d}${(g.do || []).length ? " You might: " + g.do.map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ") + "." : ""}`, words:"week topic part 2 proposal suggestions", src:"My learning journey", boost:.98, links:[JL, ...res(g.find)]}));
+      ((J[3] || {}).stages || []).forEach(g => out.push({title:`Part 3: ${g.t}`, q:[`part 3 ${g.t}`], text:`${g.d} You might: ${(g.do || []).map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ")}.`, words:"part 3 project stage suggestions", src:"My learning journey", boost:.95, links:[JL, ...res(g.find)]}));
+      [1,2,3].forEach(n => { const o = (J[n] || {}).ongoing; if(o) out.push({title:`Throughout Part ${n}`, q:[`what should I be doing in part ${n}`, `part ${n} ongoing`, `throughout part ${n}`], text:`Things worth doing all through Part ${n}: ${o.do.map(t => t.replace(/\.$/, "").replace(/^./, m => m.toLowerCase())).join("; ")}.`, words:"ongoing every week part " + n, src:"My learning journey", boost:1, links:[JL, ...res(o.find)]}); });
+      (d.BLOCKS || []).forEach(b => out.push({title:b.name, q:[b.name], text:`Weeks ${b.weeks[0]} to ${b.weeks[1]} of Part 1. ${b.q}`, words:"block part 1", src:"Weeks", boost:.95, links:[JL]}));
       const link = (v, label) => !v || v === "#" ? null : String(v).startsWith("#") ? {page:"journey", view:v.slice(1), label} : /^https?:/.test(v) ? {url:v, label} : null;
       (d.FIND || []).forEach(c => (c.items || []).forEach(([t, where, to]) => out.push({title:t, text:`${t}: ${where}.`, words:c.cat + " where find", src:"Where can I find…", boost:1, links:[link(to, where), {page:"journey", view:"find", label:"Where can I find…"}].filter(Boolean)})));
       (d.HOW || []).forEach(h => out.push({title:h.t, q:["how do I " + h.t], text:[h.intro, h.use, h.approaches ? "Try: " + h.approaches.join(", ") + "." : "", h.tools ? "Tools: " + h.tools.join(", ") + "." : ""].join(" "), src:"How do I…", boost:.95, links:[{page:"journey", view:"how", label:"How do I…"}]}));
@@ -424,7 +431,7 @@
       return {text:`Part 1 runs for 20 weeks, Part 2 for 12, and Part 3 for about 20 weeks full time or 40 part time. For start and end dates, check the LMS: dates can change, and the LMS is always up to date.`, links};
     }
     // What's next: from the student's week, if they've chosen it in My Journey
-    if(!myPart) return {text:`Choose your part and week in My Journey and I can tell you what's coming up, week by week. ${LMS_DATES}`, links:[{page:"journey", view:"home", label:"My Journey"}, ...links]};
+    if(!myPart) return {text:`Choose your part in My Journey and I can tell you what's coming up, week by week. ${LMS_DATES}`, links:[{page:"journey", view:"home", label:"My Journey"}, ...links]};
     const p = part(myPart), rows = [];
     if(myPart !== 3 && p){
       for(let w = myWeek; w <= (myPart === 1 ? 20 : 12) && rows.length < 4; w++){
@@ -433,7 +440,7 @@
       }
       if(rows.length < 4 && part(myPart + 1)) rows.push([`Study break, then Part ${myPart + 1}: ${pn(myPart + 1)}`, `After Part ${myPart}`]);
     } else ((p && p.assessments) || []).forEach(a => rows.push([a.t, wkL(a)]));
-    return {text:`Here's what's coming up for ${g.name} from ${myPart === 3 ? "Part 3" : `Part ${myPart}, week ${myWeek}`}. ${LMS_DATES}`, extra:ul(rows.slice(0, 4)), links:[...links, {page:"journey", view:"timeline", label:"Where am I now?"}]};
+    return {text:`Here's what's coming up for ${g.name} from ${myPart === 3 ? "Part 3" : savedJourney("week") ? `Part ${myPart}, week ${myWeek}` : `the start of Part ${myPart}`}. ${LMS_DATES}`, extra:ul(rows.slice(0, 4)), links:[...links, {page:"journey", view:"timeline", label:"My learning journey"}]};
   }
 
 

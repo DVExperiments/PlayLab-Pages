@@ -196,11 +196,11 @@ window.PATCH_ANSWERS = [
 
   {q: ["Key dates for my Gen", "where are my key dates", "dates for my gen", "Where do I find dates and times?", "session times", "timetable", "when is my next class"],
    a: "Dates and times are in the LMS: sessions, full days, workshops, breaks and assessment due dates. They can change, so the LMS is always the place to check. My Journey gives you an overview of each week, with no dates: what the week covers, whether it has a full day, and roughly where assessments fall.",
-   links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "timeline", label: "Where am I now?"}]},
+   links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "timeline", label: "My learning journey"}]},
 
-  {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist"],
-   a: "The checklist in My Journey suggests what learners usually work on at each stage of Part 1. It's a guide to pacing. If you're unsure where you're at with an assessment, check the LMS or talk to your course team.",
-   links: [{page: "journey", view: "checklist", label: "Am I on track?"}]},
+  {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist", "am I behind", "what should I do next"],
+   a: "Everyone moves at their own pace, so there's no single right place to be. My learning journey in My Journey has suggestions for each week, and things worth doing all through each part, with links to where you can find help. If you're unsure or worried about where you're at, talk to your advisor or course team: they can help.",
+   links: [{page: "journey", view: "timeline", label: "My learning journey"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["What are the three parts of the MTF?", "how is the programme structured", "MTF programme structure", "parts of the masters"],
    a: "The Master of Technological Futures has three parts. The About page explains each part, the courses and the five pillars.",

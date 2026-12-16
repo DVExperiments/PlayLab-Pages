@@ -91,7 +91,7 @@ window.PATCH_CONCEPTS = [
 
   {term: "Design sprint", aka: ["sprint", "design sprints"],
    a: "A design sprint is a short, structured process, often a few days, for moving from a problem to a tested prototype. A team maps the problem, sketches ideas, decides on one, prototypes it and tests it with real people. Part 1 of the MTF starts with an introductory design sprint.",
-   links: [{page: "journey", view: "timeline", label: "Where am I now?"}]},
+   links: [{page: "journey", view: "timeline", label: "My learning journey"}]},
 
   {term: "Co-design", aka: ["codesign", "co design", "participatory design", "co-creation", "cocreation"],
    a: "Co-design means designing with the people who'll be affected, not just for them. Their knowledge and experience shape the problem and the solution, as partners throughout the process.",
@@ -178,7 +178,7 @@ window.PATCH_CONCEPTS = [
 
   {term: "Disruptive innovation", aka: ["disruption", "disruptive technology", "disrupt", "disruptive"],
    a: "Disruptive innovation is when a new technology or business model changes how a whole sector works, often starting small or cheap and then overtaking established ways. In Part 1, the Disruption Report explores how technologies could disrupt a sector or system.",
-   links: [{page: "journey", view: "timeline", label: "Where am I now?"}]},
+   links: [{page: "journey", view: "timeline", label: "My learning journey"}]},
 
   {term: "Emerging technologies", aka: ["emerging technology", "emerging tech", "new technologies", "edt", "emerging digital technologies"],
    a: "Emerging technologies are technologies that are new or developing fast and could have a big impact, such as generative AI, extended reality (XR), robotics, the Internet of Things and digital twins. Part 1 of the MTF starts by exploring them.",

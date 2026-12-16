@@ -39,11 +39,12 @@ Read this before adding or changing content. Every page should stay within it.
 - Never show an assessment due date or time anywhere on the site, including Patch. My Journey shows only roughly which handbook week (or, in Part 3, which stage) each assessment falls in, and always points to the LMS for due dates.
 - Don't say whether days or sessions are onsite or online. The handbook covers that.
 - Don't write as if students have already submitted or completed an assessment.
+- Don't judge students' progress ("on track", "behind", "should have", percentages). Offer suggestions they might find useful, and point to where they can get help.
 - Don't show any programme dates or times (sessions, full days, breaks, part start and end dates). They change, and the LMS is the source of truth: students shouldn't have to check two places. Describe things by week instead, and point to the LMS for dates.
 - Guides can help students build the skills and try the methods they'll use in assessments, but shouldn't tell them what an assessment requires.
 - Send assessment questions to the course team, and extensions to the process in the handbook.
 - If the site ever differs from the LMS or handbook, the LMS and handbook are right.
-- **After every handbook update**, follow "Reviewing after a handbook update" in [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md). It covers My Journey, the About page's assessment list, the checklist and Patch.
+- **After every handbook update**, follow "Reviewing after a handbook update" in [`student-journey/HOW-TO-UPDATE.md`](student-journey/HOW-TO-UPDATE.md). It covers My Journey, the About page's assessment list, the journey suggestions and Patch.
 
 **Duplication with the LMS.** Link to the LMS rather than copying from it. Content that only repeats what's in the LMS or handbook should be cut back to a pointer.
 

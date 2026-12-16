@@ -13,7 +13,7 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
 2. **Concepts**, in `patch/patch-concepts.js` (`PATCH_CONCEPTS`): short explanations of ideas and methods taught in the MTF, such as prototyping, wireframes, brainstorming, mind mapping, design thinking, systems thinking, futures methods, emerging technologies and research approaches. Each has a "Try it" tip and links to the right tool or guide.
 3. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
    - Resources: FAQs, guides, external resources, student resources, policies, laws and the AI prompting glossary
-   - My Journey: every Gen's weekly pattern and assessment milestones, the Part 1 weeks and blocks, the milestone checklist, Where can I find…, How do I…, Who do I ask… and the people
+   - My Journey: every Gen's weekly pattern and assessment milestones, each week's focus and suggestions in My learning journey, Where can I find…, How do I…, Who do I ask… and the people
    - About: the team, the contact email and address, the courses, the three parts and the five pillars
    - Play: the Playground tools
    - Academic literacy: the glossary of academic terms
