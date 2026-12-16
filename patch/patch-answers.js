@@ -46,6 +46,7 @@ window.PATCH_PAGES = {
   journey:   {name: "My Journey",        site: "https://sites.google.com/academyex.com/futures-playlab/my-journey", path: "student-journey/"},
   about:     {name: "About",             site: "https://sites.google.com/academyex.com/futures-playlab/about",      path: "about/"},
   academic:  {name: "Academic literacy", site: "",                                                                  path: "academic-literacy/"},
+  methods:   {name: "Futures and design methods", site: "",                                                          path: "futures-methods/"},
   ask:       {name: "Ask Patch",         site: "",                                                                  path: "ask-patch/"}
 };
 

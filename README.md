@@ -201,3 +201,11 @@ The menu is the same block of code on every page, marked **Mobile menu (burger)*
 2. On GitHub, click **Add file → Upload files** and drag the folder in.
 3. Add the page to the table above and to the list in the root `index.html`.
 4. The page will be live at `https://YOUR-USERNAME.github.io/playlab-pages/FOLDER-NAME/`.
+
+
+## Futures and design methods (`futures-methods/`)
+
+An interactive page of futures and design methods: futures thinking, horizon scanning,
+systems thinking, scenarios, Three Horizons and backcasting, and co-design and
+stakeholders. Each method has activities, a tool students can use on their own topic,
+and an APA 7 reference list. See `futures-methods/HOW-TO-UPDATE.md`.

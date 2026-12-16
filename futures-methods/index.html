@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../playlab-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Futures and design methods · Futures PlayLab · Master of Technological Futures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Futures PlayLab · Futures and design methods
+   Interactive guides to futures, systems and design methods.
+   Shares its layout and building blocks with academic-literacy/.
+   All the words (activities, glossary, sentence starters, files)
+   are in the CONTENT section of the <script> at the bottom.
+   See futures-methods/HOW-TO-UPDATE.md.
+   ============================================================ */
+:root{
+  --paper:#F3F3F3; --card:#FFFFFF; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#6B6B6B; --line:#E3E3E3;
+  --blue:#4C85ED; --blue-deep:#2A62C9; --blue-soft:#DCE6FA;
+  --peach:#FFE7D9; --peach-ink:#A33A00;
+  --lilac:#EBC8F5; --lilac-ink:#8E2A89;
+  --mint:#CED4D0;  --mint-ink:#194641;
+  --butter:#F0F0A8; --butter-ink:#555500;
+  --sky:#EDF3FD;   --sky-ink:#1D4F99;
+  /* highlighter pens, from the Decode a task checklist */
+  --hl-pink:#F3B5EF; --hl-lime:#E6E66E; --hl-blue:#B7CEF7;
+  --ok:#194641; --ok-bg:#DDEBE3; --no:#A33A00; --no-bg:#FFE7D9;
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(42,98,201,.18);
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue-deep)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Shell (shared with the other Futures PlayLab pages) ---------- */
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;gap:18px;padding:18px}
+.side{background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
+.brand small{opacity:.75;font-size:12.5px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-weight:500;font-size:14.5px;color:rgba(255,255,255,.88)}
+.nav button svg{width:19px;height:19px;flex:none}
+.nav button .tick{margin-left:auto;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.nav button .tick svg{width:12px;height:12px}
+.nav button .tick.done{background:#fff;color:var(--blue-deep)}
+.nav button[aria-current="page"] .tick{background:var(--blue-soft)}
+.nav button[aria-current="page"] .tick.done{background:var(--blue-deep);color:#fff}
+.nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav button[aria-current="page"]{background:#fff;color:var(--blue-deep);font-weight:700}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.nav-label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;padding:12px 12px 4px}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.12);border-radius:var(--r-lg);padding:16px;font-size:13.5px}
+.side-foot p{opacity:.92;margin-bottom:10px}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:2px 0 8px}
+.meter i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s ease}
+.btn-white{all:unset;cursor:pointer;display:inline-block;background:#fff;color:var(--blue-deep);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;font-size:13px}
+.btn-white:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.view{display:none}
+.view.active{display:flex;flex-direction:column;gap:18px}
+.view-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 4px 0}
+.vh-title{display:flex;gap:14px;align-items:center;min-width:0}
+.badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.badge svg{width:26px;height:26px}
+.view-head h1{font-size:clamp(26px,3vw,34px);font-weight:800}
+.view-head p{color:var(--ink-2);max-width:70ch;margin-top:4px}
+.step-no{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:2px}
+.card{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);min-width:0}
+.card > h2{font-size:20px;font-weight:700}
+.card > h2 + p,.card .lead{color:var(--ink-2);margin-top:6px;max-width:72ch}
+.act-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.act-h h2{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.act-h p{color:var(--ink-2);margin-top:6px;max-width:72ch}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;font-family:var(--body);letter-spacing:0}
+.kind svg{width:14px;height:14px}
+.body{margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini{border-radius:var(--r-md);padding:16px}
+.mini b{display:block;font-family:var(--display);font-size:16px;margin-bottom:4px}
+.mini p{font-size:14px}
+.link-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue-deep);padding:7px 13px;border-radius:999px;background:var(--blue-soft);text-decoration:none}
+.link-btn:hover{background:#C9D8F7}
+.link-btn svg{width:15px;height:15px}
+.solid-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:var(--blue-deep);color:#fff;text-decoration:none}
+.solid-btn:hover{background:#1F4FA8}
+.solid-btn[disabled]{opacity:.45;cursor:not-allowed}
+.solid-btn svg,.ghost-btn svg{width:17px;height:17px}
+.ghost-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);text-decoration:none}
+.ghost-btn:hover{border-color:var(--blue);color:var(--blue-deep)}
+.solid-btn:focus-visible,.ghost-btn:focus-visible,.link-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.note{font-size:13px;color:var(--ink-3)}
+.t-sky{background:var(--sky);color:var(--sky-ink)}.t-lilac{background:var(--lilac);color:var(--lilac-ink)}.t-mint{background:var(--mint);color:var(--mint-ink)}
+.t-butter{background:var(--butter);color:var(--butter-ink)}.t-peach{background:var(--peach);color:var(--peach-ink)}.t-blue{background:var(--blue-soft);color:var(--blue-deep)}
+.t-ink{background:var(--ink);color:#fff}
+input[type=text],input[type=number],input[type=search],textarea,select{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+textarea{resize:vertical;line-height:1.55}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+
+/* ---------- Feedback ---------- */
+.fb{margin-top:14px;border-radius:var(--r-md);padding:12px 16px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+.fb svg{width:20px;height:20px;flex:none;margin-top:1px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.no{background:var(--no-bg);color:var(--no)}
+.fb.info{background:var(--sky);color:var(--sky-ink)}
+.fb b{font-weight:700}
+.score{font-family:var(--display);font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);white-space:nowrap}
+
+/* ---------- Start here ---------- */
+.hero{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,4vw,64px);font-weight:800;line-height:.98;letter-spacing:-.03em}
+.hero-intro{color:rgba(255,255,255,.82);font-size:clamp(15.5px,1.05vw,17.5px);margin-top:14px;max-width:58ch}
+.hero .btns .btn-white{font-size:14px;padding:11px 18px}
+.btn-line{all:unset;cursor:pointer;display:inline-block;color:#fff;font-weight:600;font-size:14px;padding:10px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-line:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.path button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07)}
+.path button:hover{background:rgba(255,255,255,.14)}
+.path button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.path .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;color:#000}
+.path b{display:block;font-family:var(--display);font-size:16.5px}
+.path small{display:block;color:rgba(255,255,255,.68);font-size:13px;line-height:1.35}
+.path .st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.path .st.done{background:#fff;color:#000}
+
+
+/* ---------- Back to Resources ---------- */
+.back-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.14);margin:0 4px 12px}
+.back-link:hover{background:rgba(255,255,255,.26)}
+.back-link svg{width:16px;height:16px}
+.back-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;color:rgba(255,255,255,.65);margin-bottom:14px}
+.crumbs a{color:#fff;font-weight:600;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+
+/* ---------- Slide viewer ---------- */
+.sv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:16px;align-items:start}
+.sv-stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line)}
+.sv-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.sv-stage:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sv-arrow{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;opacity:.85}
+.sv-arrow:hover{opacity:1;background:#000}
+.sv-arrow:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sv-arrow svg{width:22px;height:22px}
+.sv-arrow.prev{left:12px}.sv-arrow.next{right:12px}
+.sv-arrow[disabled]{opacity:0;pointer-events:none}
+.sv-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sv-count{font-family:var(--display);font-weight:800;font-size:15px}
+.sv-notes{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink-2);max-height:300px;overflow:auto;line-height:1.55}
+.sv-notes b{display:block;color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sv-thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;grid-column:1 / -1;scroll-snap-type:x proximity}
+.sv-thumbs button{all:unset;cursor:pointer;flex:none;width:120px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);scroll-snap-align:start;position:relative;background:#fff}
+.sv-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.sv-thumbs button[aria-current="true"]{box-shadow:0 0 0 3px var(--blue-deep)}
+.sv-thumbs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sv-thumbs button span{position:absolute;left:5px;bottom:4px;font-size:11px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 5px}
+
+/* handout cards with a preview */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.file{display:flex;flex-direction:column;gap:0;padding:0;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);overflow:hidden;background:#fff;transition:transform .15s ease, box-shadow .15s ease}
+.file:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(42,98,201,.45)}
+.file .f-img{aspect-ratio:4/3;background:var(--paper);overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.file .f-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.file .f-img.slide{background:#000}
+.file .f-img.slide img{object-fit:contain;object-position:center}
+.file .f-img.portrait img{width:78%;height:auto;margin:14px auto 0;box-shadow:0 6px 18px -6px rgba(0,0,0,.25);border-radius:3px}
+.file .f-txt{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.file .ft{width:40px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
+.file b{display:block;font-size:14px;line-height:1.3}
+.file small{color:var(--ink-3);font-size:12.5px}
+
+/* ---------- Choice activities (sort, classify, quiz) ---------- */
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.item .q{font-weight:600}
+.item .q small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);text-align:left}
+.opt:hover{border-color:var(--blue);color:var(--blue-deep)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[aria-pressed="true"]{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.opts.long{flex-direction:column}
+.opts.long .opt{border-radius:14px;padding:10px 14px;font-weight:500;line-height:1.45}
+.item.right{border-color:#7FC4B8;background:#F7FBF9}
+.item.wrong{border-color:#FF9C66;background:#FFFAF6}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.is-wrong{background:var(--no-bg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{font-size:14px;color:var(--ink-2);border-left:3px solid var(--line);padding-left:12px}
+.item.right .why{border-color:#7FC4B8}.item.wrong .why{border-color:#FF9C66}
+
+/* ordering */
+.order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:o}
+.order li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;counter-increment:o}
+.order li::before{content:counter(o);width:34px;height:34px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.order li.right{border-color:#7FC4B8;background:#F7FBF9}
+.order li.right::before{background:var(--ok-bg);color:var(--ok)}
+.order li.wrong{border-color:#FF9C66;background:#FFFAF6}
+.order .mv{display:flex;gap:4px}
+.order .mv button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.order .mv button:hover{border-color:var(--blue);color:var(--blue-deep)}
+.order .mv button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.order .mv button[disabled]{opacity:.3;cursor:default}
+.order .mv svg{width:16px;height:16px}
+.order .sub{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column-reverse;gap:6px;margin-top:4px}
+.rung{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:9px 14px;border-radius:12px;font-size:14px}
+.rung b{font-family:var(--display);font-size:15.5px}
+
+/* table-ish comparison */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:14px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--display);font-size:15px}
+.cmp tbody th{color:var(--ink-3);font-weight:600;width:110px}
+
+/* ---------- Highlighter (Decode a task) ---------- */
+.pens{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pen{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;background:#fff}
+.pen i{width:18px;height:18px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.pen[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.pen:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.taskbox{margin-top:14px;background:var(--paper);border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.9}
+.taskbox .tb-h{font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:6px;line-height:1.3}
+.seg{cursor:pointer;border-radius:5px;padding:2px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .12s}
+.seg:hover{background:rgba(76,133,237,.15)}
+.seg:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg.h-topic{background:var(--hl-pink)}
+.seg.h-instr{background:var(--hl-lime)}
+.seg.h-src{background:var(--hl-blue)}
+.seg.miss{box-shadow:0 0 0 2px var(--no) inset}
+.seg.extra{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.decoded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.decoded > div{border-radius:14px;padding:14px 16px;font-size:14px}
+.decoded b{font-family:var(--display);font-size:15.5px;display:block;margin-bottom:6px}
+.decoded ul{margin:0;padding-left:18px}
+
+/* checklist */
+.checks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14.5px}
+.checks label:hover{background:var(--paper)}
+.checks input{appearance:none;flex:none;width:22px;height:22px;border:2px solid #C4C4C4;border-radius:7px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.checks input:checked{background:var(--blue-deep);border-color:var(--blue-deep)}
+.checks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checks input:checked + span{color:var(--ink-3)}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.progress .bar{flex:1;height:8px;border-radius:99px;background:var(--paper);overflow:hidden;min-width:80px}
+.progress .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+
+/* ---------- Search builder ---------- */
+.concepts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.concept{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.concept.off{opacity:.5}
+.concept .c-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.concept .c-top label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:600;cursor:pointer}
+.concept input[type=text]{padding:7px 10px;font-size:14px}
+.concept .lbl{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.query{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.query .qo{color:#E1E146;font-weight:700}
+.query .qq{color:#93B8F5}
+.query .qx{color:#FF9C66}
+.query .qp{color:rgba(255,255,255,.55)}
+.opt-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+.opt-row label.fld{width:auto}
+.opt-row input{width:150px}
+.log{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.log th,.log td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.log th{font-size:12.5px;color:var(--ink-3);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.log td.qcell{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-word}
+.log select{width:auto;padding:5px 8px;font-size:13px}
+.x-btn{all:unset;cursor:pointer;color:var(--ink-3);width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.x-btn:hover{background:var(--paper);color:var(--no)}
+.x-btn svg{width:16px;height:16px}
+.empty-row{color:var(--ink-3);font-size:14px;padding:14px 0}
+
+/* source checker */
+.src-q{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.src-q b{display:block;font-size:14.5px}
+.src-q small{color:var(--ink-3);font-size:13px}
+.yn{display:flex;gap:6px}
+.yn .opt{padding:6px 12px;font-size:13px}
+.verdict{margin-top:14px;border-radius:16px;padding:16px 18px}
+.verdict b{font-family:var(--display);font-size:17px;display:block;margin-bottom:4px}
+.mysrc{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mysrc .ms{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.mysrc .ms small{display:block;color:var(--ink-3);font-size:12.5px}
+
+/* ---------- Anatomy: labelled paragraphs ---------- */
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.part{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:999px;font-weight:600;font-size:13.5px;border:1.5px solid transparent}
+.part i{width:14px;height:14px;border-radius:5px;flex:none}
+.part[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.part:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.para{margin-top:14px;font-size:16px;line-height:1.85;background:var(--paper);border-radius:16px;padding:18px 20px}
+.sent{cursor:pointer;border-radius:5px;padding:2px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px dashed rgba(0,0,0,.18)}
+.sent:hover{border-bottom-color:var(--blue)}
+.sent:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sent.lab{border-bottom:none}
+.sent.miss{box-shadow:0 0 0 2px var(--no) inset}
+.sent sup{font-size:10.5px;font-weight:800;margin-left:2px;color:var(--ink-3)}
+.c-blue{background:#C3D6F8}.c-green{background:#CFE0D9}.c-lime{background:#EEEE9B}.c-orange{background:#FFCFAF}.c-pink{background:#F2C9EF}
+.i-blue{background:var(--blue)}.i-green{background:#2E7268}.i-lime{background:#E1E146}.i-orange{background:#FF6100}.i-pink{background:#E46FDE}
+.how{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding:4px;background:var(--paper);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{all:unset;cursor:pointer;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+
+/* word plan */
+.wplan{display:flex;height:58px;border-radius:14px;overflow:hidden;margin-top:14px}
+.wplan div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden}
+.wplan div b{font-family:var(--display);font-size:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.pgrid div{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.pgrid b{display:block;font-family:var(--display);font-size:15px}
+
+/* ideas map */
+.map{display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:auto auto;gap:12px;margin-top:16px;align-items:center}
+.map .centre{grid-column:2;grid-row:1 / span 2;background:var(--ink);color:#fff;border-radius:20px;padding:22px;text-align:center;font-family:var(--display);font-weight:700;font-size:17px}
+.branch{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:14px 16px;font-size:14px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.branch b{font-family:var(--display);font-size:15px}
+.branch small{opacity:.8;font-size:12.5px}
+.branch .ts{display:none;font-style:italic;font-size:13.5px;margin-top:6px;padding-top:8px;border-top:1px solid rgba(0,0,0,.12)}
+.branch[aria-expanded="true"] .ts{display:block}
+.branch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.branch .hint{font-size:12px;font-weight:700;opacity:.7}
+
+/* reference parts */
+.ref{margin-top:14px;font-size:15.5px;line-height:2;background:var(--paper);border-radius:16px;padding:16px 18px}
+.ref em{font-style:italic}
+
+/* sentence starters */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink-2)}
+.chip small{font-size:11.5px;opacity:.7}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bank{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.sgroup{margin-top:16px}
+.sgroup h3{font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sgroup h3 i{width:12px;height:12px;border-radius:4px}
+.starter{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:12px;font-size:14.5px;border:1.5px solid transparent}
+.starter:hover{background:var(--paper);border-color:var(--line)}
+.starter:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.starter .add{font-size:12px;font-weight:700;color:var(--blue-deep);opacity:0;white-space:nowrap}
+.starter:hover .add,.starter:focus-visible .add{opacity:1}
+.starter .sub{font-size:12px;color:var(--ink-3);font-weight:600;min-width:120px;flex:none}
+.starter-row{display:flex;gap:12px;align-items:baseline}
+.pad{position:sticky;top:18px}
+.pad textarea{min-height:300px;font-size:15px}
+.wc{font-size:13px;color:var(--ink-3);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* glossary */
+.gl-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.gl-tools input{max-width:320px}
+.az{display:flex;gap:4px;flex-wrap:wrap}
+.az button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink-2)}
+.az button:hover{background:var(--paper)}
+.az button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.az button[disabled]{opacity:.25;cursor:default}
+.az button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.term{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.term b{font-family:var(--display);font-size:16.5px;display:block;margin-bottom:4px}
+.term p{font-size:14px;color:var(--ink-2)}
+.term mark{background:var(--butter);color:inherit;border-radius:3px}
+
+/* quiz card */
+.quiz{margin-top:16px;border-radius:18px;padding:22px;background:var(--paper)}
+.quiz .qtxt{font-size:17px;font-weight:600;margin:6px 0 14px;max-width:62ch}
+.quiz .qmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3);font-weight:600}
+
+/* draft x-ray */
+.xray-out{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px 16px}
+.stat b{font-family:var(--display);font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:13px;font-weight:600}
+.tslist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.plan-t{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.plan-t th,.plan-t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan-t th{font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.task-panel{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:clamp(22px,3vw,36px)}
+.task-panel .tb-h{color:rgba(255,255,255,.6);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.task-panel h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin:6px 0 14px}
+.task-panel p{font-size:16.5px;line-height:1.65;max-width:75ch;color:rgba(255,255,255,.9)}
+.task-panel p + p{margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:1180px){
+  .sv{grid-template-columns:1fr}
+  .sv-notes{max-height:none}
+  .concepts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bank{grid-template-columns:1fr}
+  .pad{position:static}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding:12px;gap:12px}
+  .brand small,.nav-label{display:none}
+  .grid2,.grid3,.decoded{grid-template-columns:1fr}
+  .grid4,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map{grid-template-columns:1fr 1fr}
+  .map .centre{grid-column:1 / span 2;grid-row:auto}
+}
+@media (max-width:600px){
+  .concepts,.grid4,.stats,.map{grid-template-columns:1fr}
+  .map .centre{grid-column:auto}
+  .rung{grid-template-columns:1fr}
+  .src-q{grid-template-columns:1fr}
+  .starter-row{flex-direction:column;gap:2px}
+  .taskbox{font-size:15.5px;padding:16px}
+  .cmp tbody th{width:auto}
+}
+/* ---------- Mobile menu (burger) ----------
+   Same block on every page. On wide screens nothing changes: the sidebar
+   shows as normal. At 900px and below, the sidebar becomes a top bar with
+   the page name and a Menu button that opens a full-screen menu. */
+.side-top{display:contents}
+.burger{display:none}
+@media (max-width:900px){
+  .side{position:sticky;top:8px;z-index:60;flex-direction:column;align-items:stretch;overflow:visible;padding:8px 8px 8px 12px;gap:0}
+  .side-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .side > .nav,.side > .side-foot,.side > .back-link{display:none}
+  .brand{min-width:0;padding:0;gap:10px}
+  .brand > div:last-child{min-width:0}
+  .brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .burger{display:inline-flex;align-items:center;gap:8px;flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer}
+  .burger:hover{background:rgba(255,255,255,.26)}
+  .burger:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .burger svg{width:20px;height:20px;flex:none}
+  .side.open{position:fixed;inset:0;z-index:1000;border-radius:0;height:auto;padding:12px 16px max(20px, env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;gap:12px}
+  .side.open .brand small{display:block}
+  .side.open > .side-top{order:-1}
+  .side.open > .back-link{display:inline-flex;margin:8px 0 0}
+  .side.open > .nav{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .side.open .nav-label{display:block}
+  .side.open .nav button{box-sizing:border-box;white-space:normal;padding:10px 14px;font-size:16px;min-height:46px;position:relative}
+  .side.open .nav button span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal}
+  .side.open .nav button .tick{display:grid}
+  .side.open > .side-foot{display:block;margin-top:auto}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+}
+
+/* ---------- Research questions and Finding sources ---------- */
+.funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.funnel li{width:var(--w);box-sizing:border-box;background:var(--paper);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.funnel li:last-child{background:var(--lilac);color:var(--lilac-ink)}
+.funnel b{font-family:var(--display);font-size:16.5px;line-height:1.3}
+.funnel small{color:var(--ink-3);font-size:13px}
+.funnel li:last-child small{color:inherit;opacity:.85}
+.fwtabs{display:flex;gap:8px;flex-wrap:wrap}
+.fwtabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);font-family:var(--display);font-weight:800;font-size:18px;display:flex;flex-direction:column}
+.fwtabs button small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.fwtabs button[aria-selected="true"]{background:var(--lilac);border-color:var(--lilac);color:var(--lilac-ink)}
+.fwtabs button[aria-selected="true"] small{color:inherit}
+.fwtabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fw-grid{display:flex;flex-direction:column;gap:8px}
+.fw-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.fw-row small{display:block;color:var(--ink-3);font-size:13px}
+.fw-ex{font-size:14px;color:var(--ink-2)}
+.fw-l{width:44px;height:44px;border-radius:12px;background:var(--peach);color:var(--peach-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px}
+.fw-l.sm{display:inline-grid;width:26px;height:26px;border-radius:8px;font-size:13px;vertical-align:middle;margin-right:4px}
+.rq-steps{display:flex;flex-direction:column;gap:14px}
+.rq-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.rq-step .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px}
+.rq-step h3{font-size:17px;margin-bottom:4px}
+.rq-step label.fld small.note{font-weight:500}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-top:10px}
+.seg button{all:unset;cursor:pointer;padding:6px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--lilac);color:var(--lilac-ink)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.sowhat{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+details.finer{margin-top:12px}
+details.finer summary{cursor:pointer;font-weight:600;color:var(--blue-deep)}
+.srch-all{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.wcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.wcard .wtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.wcard b{font-family:var(--display);font-size:16px}
+.wcard p{font-size:14px}
+.wcard small{font-size:13px;color:var(--ink-3)}
+.wcard .btns{margin-top:auto;padding-top:8px}
+.solid-btn.sm{font-size:13px;padding:7px 13px}
+.tricks{display:flex;flex-direction:column;gap:8px}
+.trick{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.trick b{display:block;font-size:14px}
+.trick code,.qchip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--paper);padding:2px 8px;border-radius:8px;display:inline-block;margin-top:4px;word-break:break-word}
+.checks-inline{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px}
+.checks-inline label{display:flex;gap:8px;align-items:center}
+.checks-inline input{width:auto}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;align-items:stretch}
+.chain-mid{background:var(--ink);color:#fff;border-radius:16px;display:grid;place-items:center;text-align:center;padding:14px}
+.chain-mid b{font-family:var(--display)}
+.chain .mini b{display:flex;align-items:center;gap:6px}
+.chain .mini b svg{width:16px;height:16px}
+.worked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:w}
+.worked li{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 12px 56px;position:relative;counter-increment:w}
+.worked li::before{content:counter(w);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:10px;background:var(--sky);color:var(--sky-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.worked li b{font-family:var(--display);font-size:15.5px}
+.worked li p{font-size:14px;color:var(--ink-2);margin-top:2px}
+.rules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+@media (max-width:1100px){ .where{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){
+  .where,.chain{grid-template-columns:1fr}
+  .fw-row{grid-template-columns:44px 1fr}
+  .fw-row .fw-ex{grid-column:2}
+  .rq-step{grid-template-columns:1fr}
+  .funnel li{width:100%!important}
+}
+
+/* ---------- Literature reviews ---------- */
+.mx-wrap{overflow-x:auto;margin-top:14px;border:1.5px solid var(--line);border-radius:16px}
+table.mx{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.mx thead th{background:var(--paper);font-weight:700;font-size:13.5px}
+.mx thead th small{display:block;font-weight:500;color:var(--ink-3)}
+.mx tr:last-child th,.mx tr:last-child td{border-bottom:0}
+.mx th:last-child,.mx td:last-child{border-right:0}
+.mx tbody th{font-weight:700;width:150px}
+.mx textarea{width:100%;box-sizing:border-box;min-height:56px;font:inherit;font-size:14px;border:1.5px solid transparent;border-radius:10px;padding:6px 8px;background:#fff;resize:vertical}
+.mx textarea:hover{border-color:var(--line)}
+.mx textarea:focus{border-color:var(--blue);outline:none}
+.mx input{width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.mx-th{display:flex;gap:4px;align-items:center}
+.mx-x{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3);font-size:18px;flex:none}
+.mx-x:hover{background:var(--peach);color:var(--peach-ink)}
+.mx-x:focus-visible{outline:3px solid var(--blue)}
+.mx .mx-act{width:34px;text-align:center;padding:8px 2px}
+.mx-ex td.gap{background:var(--peach);color:var(--peach-ink)}
+.mx-read{margin-top:16px;background:var(--paper);border-radius:16px;padding:14px}
+.mx-read-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mx-col{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mx-col li{background:#fff;border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:200px 1fr;gap:12px;font-size:14px}
+.mx-col li.gap{background:var(--peach);color:var(--peach-ink)}
+.reflist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.reflist li{padding-left:28px;text-indent:-28px;word-break:break-word}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){ .mx-col li{grid-template-columns:1fr;gap:2px} }
+
+/* ---------- Futures and design methods ---------- */
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
+.pick b{font-weight:600}
+.pick svg{width:18px;height:18px;flex:none;color:var(--ink-3)}
+.pick:hover{border-color:var(--blue)}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick[aria-pressed="true"] svg{color:#fff}
+.pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.cone svg,.th svg{width:100%;height:auto;font-family:var(--body)}
+.scanform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.grid5 .mini p{font-size:13px}
+.wheel-centre input{font-weight:700;font-size:16px;background:var(--sky);border-color:var(--sky)}
+.wheel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.wring{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.wring label.fld.small{font-weight:500;font-size:12.5px;padding-left:14px;border-left:3px solid var(--sky)}
+.iceberg{display:flex;flex-direction:column;gap:6px;max-width:640px;margin-left:auto;margin-right:auto}
+.ice{border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:130px 1fr;gap:4px 14px;align-items:baseline}
+.ice b{font-family:var(--display);font-size:16px;grid-row:span 2}
+.ice p{font-size:14px}
+.ice small{font-size:12.5px;opacity:.85}
+.ice-0{background:#fff;border:2px solid var(--sky-ink);width:60%;margin:0 auto}
+.ice-1{background:#DCE6FA;width:75%;margin:0 auto}
+.ice-2{background:#4C85ED;color:#fff;width:88%;margin:0 auto}
+.ice-3{background:#1D4F99;color:#fff;width:100%}
+.loopb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:lb}
+.loopb li{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;counter-increment:lb}
+.lb-row{display:flex;gap:6px;align-items:center}
+.lb-row::before{content:counter(lb);width:28px;height:28px;border-radius:9px;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.lb-link{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+.lb-link .seg{margin-top:0}
+.loopviz{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;background:var(--paper);border-radius:14px;padding:12px}
+.lv-node{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px}
+.lv-back{border-style:dashed;color:var(--ink-3)}
+.lv-arrow{font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:2px}
+.lv-arrow::after{content:"→";font-weight:400;color:var(--ink-3)}
+.lv-arrow.same{color:var(--mint-ink)}
+.lv-arrow.opp{color:var(--peach-ink)}
+fieldset.axis{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
+fieldset.axis legend{font-weight:700;font-size:14px;padding:0 6px}
+.matrix2{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;gap:6px;margin-top:18px}
+.m-y{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-3)}
+.m-y b,.m-x b{color:var(--ink);font-size:13px}
+.m-x{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3)}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.quad.q0{background:var(--mint)}.quad.q1{background:var(--butter)}.quad.q2{background:var(--lilac)}.quad.q3{background:var(--peach)}
+.quad small{font-size:12px;font-weight:600;opacity:.8}
+.quad input{font-weight:700}
+.th{display:flex;flex-direction:column;gap:14px}
+.th svg{max-width:560px;margin:0 auto}
+.bp-grid{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.bp-h{font-size:15px;margin:16px 0 8px}
+.bp-in{margin-bottom:6px}
+.bp-steps{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.bp-steps li{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.stake-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.pgrid2{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:6px;margin-top:16px}
+.pg-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;font-size:13px;color:var(--ink-3)}
+.pg-x{text-align:center;font-weight:700;font-size:13px;color:var(--ink-3)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pq{border-radius:16px;padding:12px 14px;min-height:150px;display:flex;flex-direction:column}
+.pq b{font-family:var(--display);font-size:16px}
+.pq small{font-size:12px;opacity:.75}
+.pq ul{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:4px;flex:1}
+.pq li{background:#fff;border-radius:10px;padding:4px 4px 4px 10px;display:flex;align-items:center;gap:2px;font-size:14px}
+.pq li span{flex:1}
+.pq-how{font-size:12.5px;opacity:.85}
+.pq-players{background:var(--mint)}.pq-subjects{background:var(--lilac)}.pq-context{background:var(--butter)}.pq-crowd{background:var(--paper)}
+@media (max-width:1100px){ .picker,.grid5{grid-template-columns:repeat(2,minmax(0,1fr))} .cone{grid-template-columns:1fr} }
+@media (max-width:900px){ .side-top .brand{min-width:0;flex:1 1 auto} .side-top .brand > div{min-width:0} .side-top .brand b{font-size:17px;line-height:1.15;white-space:normal;overflow-wrap:anywhere} .side-top .brand small{display:none} }
+@media (max-width:760px){
+  .picker,.grid5,.wheel,.scanform{grid-template-columns:1fr}
+  .scanform label{grid-column:auto!important}
+  .ice{grid-template-columns:1fr;width:100%!important}
+  .ice b{grid-row:auto}
+  .stake-form{grid-template-columns:1fr 1fr}
+  .stake-form label:first-child{grid-column:1/-1}
+  .bp-grid{grid-template-columns:1fr}
+  .m-grid,.pg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Futures and design methods sections">
+    <a class="back-link" data-resources><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Resources</a>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C85ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+      </div>
+      <div><b>Futures and design methods</b><small>Think about change, systems and futures</small></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <p id="sideProgress">Pick any method to start.</p>
+      <div class="meter" aria-hidden="true"><i id="sideMeter" style="width:0%"></i></div>
+      <button class="btn-white" data-go="start">Which method do I need?</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ============================================================
+   CONTENT
+   Everything students read on this page is below. Edit the words
+   between the quote marks and keep the commas and brackets.
+   See futures-methods/HOW-TO-UPDATE.md.
+   ============================================================ */
+
+/* Where "Back to Resources" goes: the Resources page of the Google Site. */
+const SETTINGS = {
+  resourcesPage: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
+  journeyPage: "https://sites.google.com/academyex.com/futures-playlab/my-journey"
+};
+
+/* ---------- References ----------
+   Every source used on this page, in APA 7. Sections list the ones they use by id.
+   Use <i>…</i> for italics. */
+const REFS = {
+  ackermann2011: "Ackermann, F., & Eden, C. (2011). Strategic management of stakeholders: Theory and practice. <i>Long Range Planning, 44</i>(3), 179–196. https://doi.org/10.1016/j.lrp.2010.08.001",
+  arnstein1969: "Arnstein, S. R. (1969). A ladder of citizen participation. <i>Journal of the American Institute of Planners, 35</i>(4), 216–224. https://doi.org/10.1080/01944366908977225",
+  curry2008: "Curry, A., & Hodgson, A. (2008). Seeing in multiple horizons: Connecting futures to strategy. <i>Journal of Futures Studies, 13</i>(1), 1–20.",
+  glenn2009: "Glenn, J. C. (2009). The futures wheel. In J. C. Glenn & T. J. Gordon (Eds.), <i>Futures research methodology</i> (Version 3.0). The Millennium Project.",
+  gos2024: "Government Office for Science. (2024). <i>The futures toolkit</i> (2nd ed.). https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts",
+  hiltunen2008: "Hiltunen, E. (2008). The future sign and its three dimensions. <i>Futures, 40</i>(3), 247–260.",
+  meadows1999: "Meadows, D. H. (1999). <i>Leverage points: Places to intervene in a system</i>. The Sustainability Institute.",
+  meadows2008: "Meadows, D. H. (2008). <i>Thinking in systems: A primer</i> (D. Wright, Ed.). Chelsea Green.",
+  robinson1990: "Robinson, J. B. (1990). Futures under glass: A recipe for people who hate to predict. <i>Futures, 22</i>(8), 820–842. https://doi.org/10.1016/0016-3287(90)90018-D",
+  sanders2008: "Sanders, E. B.-N., & Stappers, P. J. (2008). Co-creation and the new landscapes of design. <i>CoDesign, 4</i>(1), 5–18. https://doi.org/10.1080/15710880701875068",
+  schwartz1991: "Schwartz, P. (1991). <i>The art of the long view: Planning for the future in an uncertain world</i>. Doubleday/Currency.",
+  sharpe2016: "Sharpe, B., Hodgson, A., Leicester, G., Lyon, A., & Fazey, I. (2016). Three horizons: A pathways practice for transformation. <i>Ecology and Society, 21</i>(2), Article 47. https://doi.org/10.5751/ES-08388-210247",
+  stroh2015: "Stroh, D. P. (2015). <i>Systems thinking for social change: A practical guide to solving complex problems, avoiding unintended consequences, and achieving lasting results</i>. Chelsea Green.",
+  voros2003: "Voros, J. (2003). A generic foresight process framework. <i>Foresight, 5</i>(3), 10–21. https://doi.org/10.1108/14636680310698379",
+  voros2017: "Voros, J. (2017, February 24). <i>The futures cone, use and history</i>. The Voroscope. https://thevoroscope.com/2017/02/24/the-futures-cone-use-and-history/"
+};
+
+/* ---------- Choose a method: [what you want to do, section, why] ---------- */
+const PICKER = [
+  ["Spot what's changing in my field", "scanning", "Horizon scanning looks systematically for early signs of change."],
+  ["Think through the knock-on effects of a change", "futures", "A futures wheel maps first- and second-order consequences."],
+  ["Understand why a problem keeps coming back", "systems", "Systems thinking looks below events to patterns, structures and mindsets."],
+  ["Prepare for a future that's genuinely uncertain", "scenarios", "Scenarios explore several plausible futures, not one prediction."],
+  ["Plan a path from today to a future I want", "horizons", "Three Horizons and backcasting connect a preferred future to action now."],
+  ["Involve the people my work affects", "codesign", "Co-design and stakeholder mapping help you work with people, not just for them."]
+];
+
+/* ---------- 1. Futures thinking ---------- */
+// The futures cone (Voros, 2003, 2017): [type, the question it asks, description, example]
+const CONE = [
+  ["Projected", "What happens if nothing changes?", "The baseline: today's trends simply continued, business as usual.", "Your organisation keeps adopting AI tools at the same pace as this year."],
+  ["Probable", "What is likely to happen?", "Futures that current trends make likely.", "Most office software includes AI assistants as standard."],
+  ["Plausible", "What could happen, given what we know now?", "Futures that make sense with today's understanding of how the world works.", "A major data breach leads to strict new rules on workplace AI."],
+  ["Possible", "What might happen, if we knew more?", "Futures that depend on knowledge or technology we don't have yet.", "AI that can reliably explain every decision it makes."],
+  ["Preposterous", "What seems impossible, or that we'd laugh off?", "Futures we judge 'impossible'. Worth a second look, because today's preposterous can be tomorrow's normal.", "No one works in an office building any more."],
+  ["Preferable", "What do we want to happen?", "Futures we'd like to see. These are value judgements, so different people prefer different futures.", "AI frees up staff time for the work people find most meaningful."]
+];
+// Which question does each type ask? (uses CONE)
+// Signal, trend or driver? [example, "signal" | "trend" | "driver", why]
+const SDT_Q = [
+  ["A handful of councils start trialling AI chatbots for building consent questions.", "signal", "Small and early: it might grow into something bigger, or fade away."],
+  ["Each year for the past decade, a larger share of the population has been over 65.", "trend", "A change already under way, which you can see in data over time."],
+  ["Population ageing", "driver", "A deep force behind change. It shapes many trends: health demand, the workforce, housing and more."],
+  ["One university lets students submit a podcast instead of an essay.", "signal", "A single, early example. Is it the start of a wider shift?"],
+  ["Year on year, more people in the survey say they work from home at least one day a week.", "trend", "A pattern of change you can measure over time."],
+  ["Climate change", "driver", "A large force that pushes change across many areas at once."]
+];
+const SDT_DEFS = [
+  ["Signal", "An early, often small sign of possible change: a new product, a niche practice or an unusual event. Signals are easy to miss and may come to nothing (Hiltunen, 2008).", "sky"],
+  ["Trend", "A change that's already under way and that you can see over time, often in data.", "butter"],
+  ["Driver", "A force behind change, which can shape many trends at once: for example demographic, technological or environmental change (Government Office for Science, 2024).", "peach"]
+];
+// Futures wheel example (Glenn, 2009)
+const WHEEL_EXAMPLE = {
+  centre:"AI assistants handle most first-contact customer enquiries",
+  rings:[
+    {t:"Faster answers to simple questions", s:["Customers expect instant replies everywhere", "Fewer complaints about wait times"]},
+    {t:"Fewer entry-level customer service roles", s:["Fewer ways for new staff to learn the business", "Retraining needed for affected staff"]},
+    {t:"More customer data collected", s:["Privacy and data governance questions", "Better insight into common problems"]},
+    {t:"Complex cases reach people more quickly", s:["Staff work on harder cases all day", "Burnout risk rises without support"]}
+  ]
+};
+
+/* ---------- 2. Horizon scanning ---------- */
+const STEEP = [
+  ["Social", "People, culture, values, demographics, health and education", "lilac"],
+  ["Technological", "New technologies, how they're used, and infrastructure", "sky"],
+  ["Economic", "Markets, costs, jobs, funding and trade", "butter"],
+  ["Environmental", "Climate, resources, ecosystems and place", "mint"],
+  ["Political", "Laws, regulation, policy, governance and power", "peach"]
+];
+// STEEP sort: [change, category, note]
+const STEEP_Q = [
+  ["Growing public concern about how companies use personal data", "Social", "It's about people's attitudes and values, though it may lead to political change later."],
+  ["A new battery chemistry doubles storage capacity in lab tests", "Technological", "A new technology, still early (it's a signal, not yet a trend)."],
+  ["Interest rates rise, making it more expensive to borrow for new equipment", "Economic", "It's about costs and finance."],
+  ["More frequent extreme weather damages roads and power lines", "Environmental", "It's about climate and the physical environment."],
+  ["A government introduces new rules for how AI can be used in public services", "Political", "It's about law, regulation and governance."],
+  ["Younger workers increasingly expect flexible hours as standard", "Social", "It's about expectations and culture at work."]
+];
+// Where to scan
+const SCAN_WHERE = [
+  ["Specialist news and newsletters", "Trade press, tech newsletters and sector bulletins for your field."],
+  ["Research and reports", "New studies, preprints, and foresight or trend reports from governments and organisations."],
+  ["The edges of your field", "Start-ups, hobbyists, artists, activists and other countries: change often starts at the margins."],
+  ["People", "Conversations with colleagues, communities and people who see things differently from you."],
+  ["Your own context", "Small changes in your organisation, profession or community that others may not have noticed."]
+];
+const SCAN_EXAMPLE = [
+  {what:"A hospital trials ambient AI that drafts clinical notes during appointments", src:"", steep:"Technological", kind:"signal", why:"Could change how frontline staff document their work in my sector", when:"1–3 years"},
+  {what:"Growing number of organisations publish AI use policies", src:"", steep:"Political", kind:"trend", why:"My organisation will need one too", when:"Now"},
+  {what:"Clients ask how their information is used when AI is involved", src:"", steep:"Social", kind:"signal", why:"Trust may become a barrier to adoption", when:"Now"}
+];
+
+/* ---------- 3. Systems thinking ---------- */
+// The iceberg (see Stroh, 2015): [level, what it is, question]
+const ICEBERG = [
+  ["Events", "What just happened. The part we see.", "What happened?"],
+  ["Patterns", "What keeps happening over time.", "What's been happening? Is this a trend?"],
+  ["Structures", "The rules, resources, processes and relationships that produce the patterns.", "What's causing the pattern?"],
+  ["Mental models", "The beliefs, assumptions and values that hold the structures in place.", "What do people believe that keeps this going?"]
+];
+// Iceberg sort: [statement, level index, why]
+const ICEBERG_Q = [
+  ["The help desk was overwhelmed with calls on Monday.", 0, "A single event: what happened."],
+  ["Call volumes spike every time a new system is rolled out.", 1, "A pattern: something that keeps happening."],
+  ["Training budgets are cut first when projects run over, so staff get little training before launch.", 2, "A structure: a rule about resources that produces the pattern."],
+  ["Leaders believe good technology should be intuitive, so training is optional.", 3, "A mental model: a belief that keeps the structure in place."],
+  ["A phishing email tricked three staff members last week.", 0, "An event."],
+  ["Security is seen as the IT team's job, not everyone's.", 3, "A mental model: an assumption about who's responsible."]
+];
+// Reinforcing or balancing? [loop, "R" | "B", why] (Meadows, 2008)
+const LOOPS_Q = [
+  ["A thermostat turns the heater on when the room gets cold, and off when it warms up.", "B", "It pushes back against change to keep things near a goal. Meadows (2008) uses the thermostat as her example."],
+  ["More users join a platform, so more content is posted, which attracts more users.", "R", "Each turn of the loop amplifies the change: growth feeds growth."],
+  ["Workload rises, stress causes more errors, errors create rework, and workload rises further.", "R", "A vicious circle: the loop amplifies a change in the wrong direction."],
+  ["When the backlog grows, the team brings in temporary staff until the backlog shrinks.", "B", "It corrects the change and brings the system back towards a goal."],
+  ["Good reviews bring more customers, who leave more good reviews.", "R", "A virtuous circle: the change feeds itself."],
+  ["As prices rise, fewer people buy, so sellers lower their prices.", "B", "It counteracts the change and settles towards balance."]
+];
+const LOOP_EXAMPLE = [
+  {v:"Staff workload", link:"same"},
+  {v:"Stress", link:"same"},
+  {v:"Errors", link:"same"},
+  {v:"Rework", link:"same"}
+];
+// Leverage points (Meadows, 1999), a selection, from least to most effective: [place, example]
+const LEVERAGE = [
+  ["Numbers: budgets, targets and other settings", "Changing the size of a grant"],
+  ["Balancing feedback loops: their strength", "Faster complaint processes that catch problems earlier"],
+  ["Information flows: who knows what", "Publishing everyone's energy use where they can see it"],
+  ["Rules: incentives, punishments and constraints", "Changing what staff are rewarded for"],
+  ["Goals of the system", "Moving from 'more output' to 'better outcomes'"],
+  ["Mindsets or paradigms the system comes from", "Seeing data as belonging to the people it describes"]
+];
+
+/* ---------- 4. Scenarios ---------- */
+// The scenario process, in order (Schwartz, 1991; Government Office for Science, 2024)
+const SCEN_STEPS = [
+  ["Set a focal question", "The decision or issue the scenarios will help with, and a time horizon. For example: how should our service use AI by 2035?"],
+  ["Identify driving forces", "Use horizon scanning and STEEP to list the forces that could shape the answer."],
+  ["Rank by impact and uncertainty", "Which forces matter most, and which are most uncertain?"],
+  ["Choose two critical uncertainties", "The two most important and most uncertain forces become the axes of a 2×2."],
+  ["Build four worlds", "Give each quadrant a name and a short story of what life is like there."],
+  ["Work out implications", "What would you do in each world? Which actions work well in all four?"]
+];
+// Axis, include everywhere, or set aside? [force, answer index, why]
+const AXES_OPTS = ["Use as an axis", "Include in every scenario", "Set aside"];
+const AXES_Q = [
+  ["How strictly AI will be regulated in ten years: very little, or tightly", 0, "High impact and genuinely uncertain: a good axis."],
+  ["The population will be older in ten years than it is today", 1, "High impact but fairly certain. Schwartz (1991) calls this a predetermined element: it belongs in every scenario."],
+  ["Whether the public will trust AI services or reject them", 0, "High impact and uncertain: another candidate axis."],
+  ["The colour of next year's company logo", 2, "Low impact on your focal question. Leave it out."],
+  ["Many current staff will retire within the decade", 1, "Already largely known from the age profile, so include it everywhere."]
+];
+const SCEN_EXAMPLE = {
+  question:"How should a community health service use AI by 2035?",
+  x:{name:"Public trust in AI", lo:"Low trust", hi:"High trust"},
+  y:{name:"Regulation of AI", lo:"Light regulation", hi:"Strict regulation"},
+  q:[
+    {name:"Careful partners", story:"High trust and strict rules: AI is widely used, but every use is audited and explained."},
+    {name:"Fast and loose", story:"High trust, light rules: rapid adoption, with occasional high-profile failures."},
+    {name:"Locked down", story:"Low trust, strict rules: AI is limited to back-office tasks, and approval is slow."},
+    {name:"Quiet resistance", story:"Low trust, light rules: tools are available, but clients opt out and staff avoid them."}
+  ],
+  implications:"Investing in transparency and staff training works in all four worlds."
+};
+
+/* ---------- 5. Three Horizons and backcasting ---------- */
+const HORIZONS = [
+  ["Horizon 1", "The current way of doing things. It dominates today, but it's becoming less fit for purpose as the world changes.", "sky"],
+  ["Horizon 2", "The transition: innovations that respond to the problems of H1. Some just prop up the old system; others open the way to H3.", "butter"],
+  ["Horizon 3", "The emerging future pattern: a new way of doing things that fits the changing world better. You can already find pockets of it today.", "mint"]
+];
+// Which horizon? [example, 0 | 1 | 2, why]. Topic: health appointments
+const H_Q = [
+  ["Most appointments happen in person at a clinic, booked by phone.", 0, "The current, dominant way of doing things: Horizon 1."],
+  ["Long waiting lists and staff shortages mean the clinic model is struggling.", 0, "Signs that H1 is becoming less fit for purpose."],
+  ["A clinic adds online booking to its existing phone system.", 1, "An innovation that improves H1 without changing it much: an H2 that props up the old system."],
+  ["Video consultations are offered for follow-up appointments.", 1, "A transitional innovation that could open the way to something new."],
+  ["A community designs and runs its own preventive health service, and the community controls its own health data.", 2, "A different pattern altogether: a pocket of a possible Horizon 3 future."],
+  ["Care is organised around keeping people well at home, with clinics as a backup.", 2, "A vision of a new system: Horizon 3."]
+];
+// Forecasting or backcasting? [statement, "fore" | "back", why] (Robinson, 1990)
+const BACK_Q = [
+  ["Start from today's trends and project them forward to see where they lead.", "fore", "Forecasting asks what is likely to happen."],
+  ["Describe a future you want, then work backwards to the steps that would get there.", "back", "Backcasting asks how a desirable future could be reached (Robinson, 1990)."],
+  ["'By 2040 every public service is fully accessible. What must have happened by 2035? By 2030?'", "back", "Working back in time from a goal is the core of backcasting."],
+  ["'If adoption keeps growing at this rate, where will we be in five years?'", "fore", "Extending a trend forward is forecasting."]
+];
+const BACKPLAN_EXAMPLE = {
+  year:"2040",
+  future:"Every person who uses our service can see, question and control how AI is used with their information.",
+  conditions:["Clear consent options that people actually use", "Staff confident explaining how AI tools work", "Independent checks of every AI tool before it's used"],
+  steps:[["2035", "All AI tools audited each year, with results published"], ["2030", "Plain-language AI notices and opt-outs in every service"], ["2027", "An AI register listing every tool in use"]],
+  first:"Draft a list of the AI tools we already use, and share it with the team.",
+  obstacles:"Budget for audits; vendors who won't explain their tools."
+};
+
+/* ---------- 6. Co-design and stakeholders ---------- */
+// Arnstein's ladder (1969), bottom rung first: [rung, group]
+const LADDER = [
+  ["Manipulation", "Non-participation"],
+  ["Therapy", "Non-participation"],
+  ["Informing", "Tokenism"],
+  ["Consultation", "Tokenism"],
+  ["Placation", "Tokenism"],
+  ["Partnership", "Citizen power"],
+  ["Delegated power", "Citizen power"],
+  ["Citizen control", "Citizen power"]
+];
+// User-centred or co-design? [statement, "ucd" | "co", why] (Sanders & Stappers, 2008)
+const UCD_Q = [
+  ["Researchers observe and interview users, then designers create the solution.", "ucd", "People are treated as subjects or informants; the experts design."],
+  ["Community members and designers develop ideas together in workshops, from the start.", "co", "People are partners in the design process, not just sources of information."],
+  ["People are treated as 'experts of their experience' and given tools to express their own ideas.", "co", "Sanders and Stappers (2008) describe this shift in the role of the people being designed for."],
+  ["A finished prototype is tested with users to find usability problems.", "ucd", "Useful, but users are reacting to someone else's design."],
+  ["The people affected help decide what problem to work on in the first place.", "co", "Co-design applies collective creativity across the whole design process, including framing the problem."]
+];
+// Stakeholder power–interest grid (Eden & Ackermann, 1998, as discussed in Ackermann & Eden, 2011)
+const GRID = {
+  players:{label:"Players", where:"High interest, high power", how:"Work with them closely. Involve them in decisions from the start."},
+  subjects:{label:"Subjects", where:"High interest, low power", how:"Keep them involved and make sure their voices are heard: they're most affected and often least listened to."},
+  context:{label:"Context setters", where:"Low interest, high power", how:"Keep them informed and watch for changes in their interest: they can shape the context you work in."},
+  crowd:{label:"Crowd", where:"Low interest, low power", how:"Keep them informed in proportion. Their interest or power can change."}
+};
+const STAKE_EXAMPLE = [
+  {name:"Clients and their families", power:"low", interest:"high"},
+  {name:"Frontline staff", power:"low", interest:"high"},
+  {name:"Senior leadership team", power:"high", interest:"high"},
+  {name:"Funder", power:"high", interest:"low"},
+  {name:"Software vendor", power:"high", interest:"high"},
+  {name:"General public", power:"low", interest:"low"}
+];
+const ENGAGE_CHECKS = [
+  "I've asked who is affected, not just who is easy to reach.",
+  "People know why I'm involving them and what will happen with their input.",
+  "I've made it easy to take part: time, place, language and access needs.",
+  "I'm sharing back what I heard and what changed as a result.",
+  "I've checked whether I need ethics approval or consent for this engagement.",
+  "If my work involves Māori communities, I've talked with my supervisor early about culturally appropriate ways to engage."
+];
+
+/* ---------- Where each method fits in the MTF ---------- */
+const MTF_FIT = {
+  futures:"Part 1, Week 8 (Foresight and Alternative Futures) covers signals, drivers, scenarios and preferable futures, while the Disruption Report is in development.",
+  scanning:"Useful from Week 2 (trends and trajectories) for the Emerging Technology Explainer, and again for the Disruption Report.",
+  systems:"Part 1, Week 6 (Systems, Complexity and Futures Studio) covers systems mapping, and Week 7 (Technology in Complex Systems) covers feedback, emergence and unintended consequences.",
+  scenarios:"Part 1, Weeks 6 and 8 cover drivers and scenarios. Scenarios can help you explore disruption in your Disruption Report.",
+  horizons:"Block 2 of Part 1 asks what future is desirable and for whom: Three Horizons and backcasting help you plan towards one, and shape your Emerging Project Idea.",
+  codesign:"Useful when your project involves other people, especially in Part 2 (Applied Research Methods, Stakeholder Engagement and Ethics) and your Part 3 project."
+};
+
+/* ---------- Glossary ---------- */
+const GLOSSARY = [
+  ["Backcasting","Describing a desirable future, then working backwards to identify the steps that would get you there (Robinson, 1990)."],
+  ["Balancing loop","A feedback loop that pushes back against change and keeps a system near a goal, like a thermostat (Meadows, 2008)."],
+  ["Co-design","Designing with the people affected, as partners across the whole design process (Sanders & Stappers, 2008)."],
+  ["Critical uncertainty","A driving force that is both highly important and highly uncertain. Two of these often form the axes of a scenario matrix."],
+  ["Driver","A force behind change that can shape many trends at once, such as population ageing or climate change."],
+  ["Foresight","Systematic thinking about possible futures to inform decisions today."],
+  ["Futures cone","A diagram showing types of futures, from projected and probable to possible and preferable (Voros, 2017)."],
+  ["Futures wheel","A structured brainstorm that maps the first- and second-order consequences of a change (Glenn, 2009)."],
+  ["Horizon scanning","Systematically looking for early signs of change that could matter for your context."],
+  ["Iceberg model","A systems thinking tool that looks beneath events to patterns, structures and mental models."],
+  ["Leverage point","A place in a system where a small shift can produce big changes (Meadows, 1999)."],
+  ["Mental model","The beliefs and assumptions people hold about how things work, which shape what they do."],
+  ["Official Future","The future an organisation assumes or hopes for without question (Schwartz, 1991)."],
+  ["Predetermined element","A force whose direction is fairly certain, such as an ageing population. It appears in every scenario (Schwartz, 1991)."],
+  ["Preferable future","A future that someone wants to happen. It involves value judgements (Voros, 2017)."],
+  ["Reinforcing loop","A feedback loop that amplifies change: growth feeds growth, or decline feeds decline (Meadows, 2008)."],
+  ["Scenario","A story about one plausible future, used to test ideas and decisions. It isn't a prediction."],
+  ["Signal","An early, often small sign of possible change (Hiltunen, 2008)."],
+  ["Stakeholder","A person or group who affects, or is affected by, a decision or project."],
+  ["STEEP","A checklist for scanning change: social, technological, economic, environmental and political."],
+  ["Three Horizons","A framework for thinking about change as three overlapping patterns: the current system, the transition and an emerging future (Sharpe et al., 2016)."],
+  ["Trend","A change that's already under way and that you can see over time."]
+];
+
+const FILES = [];
+</script>
+<script>
+/* ============================================================
+   APP: you shouldn't need to edit below this line.
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const words = s => (String(s).match(/[A-Za-zÀ-ÿĀ-ž0-9’'-]+/g) || []).length;
+
+const ICONS = {
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  marker:'<path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.4"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>',
+  tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  reset:'<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+  eraser:'<path d="m7 21-4-4 10-10 7 7-7 7z"/><path d="M14 21h7"/>',
+  prev:'<path d="m15 6-6 6 6 6"/>',
+  next:'<path d="m9 6 6 6-6 6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
+  puzzle:'<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/>'
+};
+const ico = (n, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+
+/* ---------- Views ---------- */
+const VIEWS = [
+  {id:"start", label:"Start here", ico:"home"},
+  {id:"futures", label:"Futures thinking", short:"The futures cone, signals and drivers, and the futures wheel", ico:"spark", tone:"sky", step:1, stepName:"Method",
+   desc:"There's more than one future. Learn the types of future, the difference between signals, trends and drivers, and how to map the knock-on effects of a change."},
+  {id:"scanning", label:"Horizon scanning", short:"Look systematically for early signs of change", ico:"search", tone:"butter", step:2, stepName:"Method",
+   desc:"Look systematically for early signs of change across society, technology, the economy, the environment and politics, and keep a log of what you find."},
+  {id:"systems", label:"Systems thinking", short:"The iceberg, feedback loops and leverage points", ico:"layers", tone:"mint", step:3, stepName:"Method",
+   desc:"See the patterns, structures and beliefs behind events, how feedback loops drive behaviour, and where to intervene."},
+  {id:"scenarios", label:"Scenarios", short:"Explore several plausible futures, not one prediction", ico:"map", tone:"lilac", step:4, stepName:"Method",
+   desc:"Build a set of plausible futures from the forces you're most uncertain about, and test your plans against all of them."},
+  {id:"horizons", label:"Three Horizons and backcasting", short:"Plan a path from today to a future you want", ico:"target", tone:"peach", step:5, stepName:"Method",
+   desc:"See change as three overlapping patterns, then work back from a future you want to a first step you can take now."},
+  {id:"codesign", label:"Co-design and stakeholders", short:"Involve the people your work affects", ico:"users", tone:"lilac", step:6, stepName:"Method",
+   desc:"How much say do people really have? Map your stakeholders, and design with the people affected rather than for them."},
+  {id:"glossary", label:"Glossary", ico:"book", tone:"blue", desc:"Key terms from these methods, in plain language."},
+  {id:"references", label:"References", ico:"clip", tone:"blue", desc:"Every source used across these methods, in APA 7."}
+];
+// Activities that count towards progress, by view
+const ACTS = {
+  futures:["conetypes","sdt","wheel"],
+  scanning:["steep","scanlog"],
+  systems:["iceberg","loops","loopbuild","leverage"],
+  scenarios:["scensteps","axes","scenbuild"],
+  horizons:["threeh","backfore","backplan"],
+  codesign:["ladder","ucd","stakemap"],
+  glossary:["glossquiz"]
+};
+
+/* ---------- Saved progress (this browser only) ---------- */
+const KEY = "playlab-futures-methods-v1";
+let S = {done:{}, checks:{}, text:{}};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function markDone(id, on = true){
+  if(!!S.done[id] === on) return;
+  if(on) S.done[id] = true; else delete S.done[id];
+  save(); renderProgress();
+  if(on){ const v = VIEWS.find(v => (ACTS[v.id] || []).includes(id)); if(v && ACTS[v.id].every(a => S.done[a])) toast(`Nice work. ${v.label} complete.`); }
+}
+const V = id => VIEWS.find(v => v.id === id);
+const viewDone = id => (ACTS[id] || []).length && ACTS[id].every(a => S.done[a]);
+const viewCount = id => (ACTS[id] || []).filter(a => S.done[a]).length;
+function renderProgress(){
+  const all = Object.values(ACTS).flat(), n = all.filter(a => S.done[a]).length;
+  $("#sideMeter").style.width = Math.round(n / all.length * 100) + "%";
+  $("#sideProgress").textContent = n ? `${n} of ${all.length} activities done.` : "Pick any method to start.";
+  VIEWS.forEach(v => {
+    const t = $(`#nav [data-view="${v.id}"] .tick`); if(t) t.classList.toggle("done", !!viewDone(v.id));
+    const c = $(`#count-${v.id}`); if(c && ACTS[v.id]) c.textContent = `${viewCount(v.id)} of ${ACTS[v.id].length} activities done`;
+    const st = $(`[data-view-status="${v.id}"]`);
+    if(st && ACTS[v.id]){ const d = viewCount(v.id), t2 = ACTS[v.id].length; st.textContent = d === t2 ? "Done" : d ? `${d} of ${t2}` : "Start"; st.classList.toggle("done", d === t2); }
+  });
+}
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+/* ---------- Building blocks ---------- */
+const fb = (kind, html) => `<div class="fb ${kind}" role="status">${ico(kind === "ok" ? "check" : kind === "no" ? "info" : "spark")}<div>${html}</div></div>`;
+const KIND = {sort:["Sort it","sort"], quiz:["Quick quiz","quiz"], tool:["Tool","tool"], label:["Label it","marker"], order:["Put in order","sort"], write:["Write","pen"], check:["Checklist","check"]};
+function actHead(kind, title, text, tone = "blue", score = ""){
+  const [k, i] = KIND[kind];
+  return `<div class="act-h"><div><h2>${esc(title)} <span class="kind t-${tone}">${ico(i)}${k}</span></h2>${text ? `<p>${text}</p>` : ""}</div>${score}</div>`;
+}
+function fileLinks(view){
+  const f = FILES.filter(x => x.step === view);
+  return f.map(x => `<a class="link-btn" href="files/${encodeURI(x.file)}" target="_blank" rel="noopener" download>${ico("dl")}${esc(x.title)}</a>`).join("");
+}
+function viewHead(v){
+  return `<div class="view-head"><div class="vh-title"><span class="badge t-${v.tone}">${ico(v.ico)}</span><div>${v.step ? `<span class="step-no">Method ${v.step} of 6</span>` : ""}<h1>${esc(v.label)}</h1><p>${esc(v.desc)}</p></div></div>
+    <div class="btns" style="margin-top:0"><span class="pill t-blue" id="count-${v.id}"></span>${fileLinks(v.id)}</div></div>`;
+}
+
+/* Choice items: each question has options; feedback appears as soon as you pick.
+   items: [{q, sub, opts:[label…], right:index, why}] */
+function choiceSet(id, items, {long = false, after = ""} = {}){
+  const box = document.createElement("div");
+  box.className = "items"; box.dataset.choice = id;
+  const picked = items.map(() => null);
+  box.innerHTML = items.map((it, i) => `<div class="item" data-i="${i}">
+      <div class="q">${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${it.qHTML || esc(it.q)}</div>
+      <div class="opts ${long ? "long" : ""}" role="group" aria-label="Your answer">${it.opts.map((o, j) => `<button class="opt" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>
+      <div class="why" hidden aria-live="polite"></div></div>`).join("") + after;
+  const scoreEl = () => $(`#score-${id}`);
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if(!b) return;
+    const item = b.closest(".item"), i = +item.dataset.i, j = +b.dataset.j, it = items[i];
+    picked[i] = j;
+    $$(".opt", item).forEach(o => { o.setAttribute("aria-pressed", o === b); o.classList.remove("is-right","is-wrong"); });
+    const ok = j === it.right;
+    b.classList.add(ok ? "is-right" : "is-wrong");
+    item.classList.toggle("right", ok); item.classList.toggle("wrong", !ok);
+    const why = $(".why", item); why.hidden = false;
+    why.innerHTML = ok ? `<b>Yes.</b> ${esc(it.why)}` : `<b>Not quite.</b> ${it.hint ? esc(it.hint) : "Have another look and try again."}`;
+    const right = picked.filter((p, k) => p === items[k].right).length;
+    if(scoreEl()) scoreEl().textContent = `${right} / ${items.length}`;
+    if(right === items.length) markDone(id);
+  });
+  return box;
+}
+const scoreBadge = (id, n) => `<span class="score" id="score-${id}" aria-live="polite">${S.done[id] ? "Done" : `0 / ${n}`}</span>`;
+
+/* Ordering: up and down buttons, then check. items: [[label, sub]] in the right order */
+function orderSet(id, items, {checkLabel = "Check my order"} = {}){
+  const wrap = document.createElement("div");
+  let cur = shuffle(items.map((_, i) => i));
+  if(cur.every((v, i) => v === i)) cur.reverse();
+  const draw = (checked = false) => {
+    wrap.innerHTML = `<ol class="order">${cur.map((k, p) => `<li class="${checked ? (k === p ? "right" : "wrong") : ""}"><span>${esc(items[k][0])}${items[k][1] ? `<span class="sub">${esc(items[k][1])}</span>` : ""}</span>
+      <span class="mv"><button data-mv="-1" data-p="${p}" ${p === 0 ? "disabled" : ""} aria-label="Move up: ${esc(items[k][0])}">${ico("up", 2.2)}</button><button data-mv="1" data-p="${p}" ${p === cur.length - 1 ? "disabled" : ""} aria-label="Move down: ${esc(items[k][0])}">${ico("down", 2.2)}</button></span></li>`).join("")}</ol>
+      <div class="btns"><button class="solid-btn" data-check>${ico("check")}${checkLabel}</button><button class="ghost-btn" data-shuffle>${ico("reset")}Shuffle</button></div><div data-fb></div>`;
+  };
+  draw();
+  wrap.addEventListener("click", e => {
+    const m = e.target.closest("[data-mv]");
+    if(m){ const p = +m.dataset.p, q = p + +m.dataset.mv; [cur[p], cur[q]] = [cur[q], cur[p]]; draw(); const again = $(`[data-p="${q}"][data-mv="${m.dataset.mv}"]`, wrap) || $(`[data-p="${q}"]`, wrap); again && again.focus(); return; }
+    if(e.target.closest("[data-shuffle]")){ cur = shuffle(cur); draw(); return; }
+    if(e.target.closest("[data-check]")){
+      const right = cur.filter((k, p) => k === p).length;
+      draw(true);
+      $("[data-fb]", wrap).innerHTML = right === items.length ? fb("ok", "<b>All in the right order.</b>") : fb("no", `<b>${right} of ${items.length} in the right place.</b> The green ones are right. Move the others and check again.`);
+      if(right === items.length) markDone(id);
+    }
+  });
+  return wrap;
+}
+
+/* Quiz rounds: one question at a time, from a pool. pool: [{q, opts, right, why}] */
+function quizRound(id, makePool, {size = 8, title = "Question"} = {}){
+  const box = document.createElement("div"); box.className = "quiz";
+  let qs, n, right, answered;
+  const start = () => { qs = shuffle(makePool()).slice(0, size); n = 0; right = 0; draw(); };
+  const draw = () => {
+    answered = false;
+    if(n >= qs.length){
+      const pass = right >= Math.ceil(qs.length * .75);
+      box.innerHTML = `<div class="qmeta"><span>Round complete</span><span>${right} of ${qs.length} right</span></div>
+        <p class="qtxt">${pass ? "Great round. You know these well." : "Good effort. Another round will help them stick."}</p>
+        <div class="btns"><button class="solid-btn" data-again>${ico("reset")}Play another round</button></div>`;
+      if(pass) markDone(id);
+      return;
+    }
+    const q = qs[n];
+    box.innerHTML = `<div class="qmeta"><span>${title} ${n + 1} of ${qs.length}</span><span>${right} right so far</span></div>
+      <p class="qtxt">${esc(q.q)}</p>
+      <div class="opts long" role="group">${q.opts.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>
+      <div data-fb aria-live="polite"></div>`;
+  };
+  box.addEventListener("click", e => {
+    if(e.target.closest("[data-again]")){ start(); return; }
+    if(e.target.closest("[data-next]")){ n++; draw(); const f = $(".opt", box); f && f.focus(); return; }
+    const b = e.target.closest(".opt"); if(!b || answered) return;
+    answered = true;
+    const q = qs[n], j = +b.dataset.j, ok = j === q.right;
+    if(ok) right++;
+    $$(".opt", box).forEach((o, k) => { if(k === q.right) o.classList.add("is-right"); else if(o === b) o.classList.add("is-wrong"); o.setAttribute("aria-disabled", "true"); });
+    $("[data-fb]", box).innerHTML = fb(ok ? "ok" : "no", `${ok ? "<b>Right.</b>" : "<b>Not this time.</b>"} ${esc(q.why || "")}`) + `<div class="btns"><button class="solid-btn" data-next>${n + 1 < qs.length ? "Next question" : "See your score"}</button></div>`;
+    $("[data-next]", box).focus();
+  });
+  start();
+  return box;
+}
+
+/* Checklists, saved in this browser. */
+function checklist(id, list, {onAll} = {}){
+  const box = document.createElement("div");
+  S.checks[id] = S.checks[id] || [];
+  const draw = () => {
+    const c = S.checks[id], n = list.filter((_, i) => c[i]).length;
+    box.innerHTML = `<div class="progress"><span>${n} of ${list.length}</span><span class="bar"><i style="width:${n / list.length * 100}%"></i></span></div>
+      <ul class="checks">${list.map((t, i) => `<li><label><input type="checkbox" data-i="${i}" ${c[i] ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>`;
+  };
+  draw();
+  box.addEventListener("change", e => {
+    const i = e.target.dataset.i; if(i == null) return;
+    S.checks[id][i] = e.target.checked; save();
+    const all = list.every((_, k) => S.checks[id][k]);
+    if(onAll) markDone(onAll, all);
+    const n = list.filter((_, k) => S.checks[id][k]).length;
+    $(".progress span", box).textContent = `${n} of ${list.length}`; $(".progress i", box).style.width = n / list.length * 100 + "%";
+  });
+  return box;
+}
+function card(html){ const c = document.createElement("section"); c.className = "card"; c.innerHTML = html; return c; }
+function mount(view, ...nodes){ nodes.forEach(n => view.appendChild(typeof n === "string" ? card(n) : n)); }
+function slot(cardEl, sel, node){ $(sel, cardEl).appendChild(node); return cardEl; }
+
+
+/* Slide viewer: flick through a deck with its presenter's notes */
+function slideViewer(viewId){
+  const [deckId, from, to] = SLIDES_IN[viewId] || [];
+  const deck = DECKS[deckId]; if(!deck) return "";
+  const n = i => String(i).padStart(2, "0");
+  const src = i => `images/slides/${deck.folder}/s-${n(i)}.jpg`;
+  const list = Array.from({length:to - from + 1}, (_, k) => from + k);
+  let cur = 0;
+  const c = card(actHead("tool", deck.title + ": the slides", "Flick through the slides, with the presenter's notes alongside. Use the arrows, the thumbnails or your arrow keys.", V(viewId).tone) +
+    `<div class="sv"><div class="sv-stage" tabindex="0" aria-roledescription="slide viewer" aria-label="${esc(deck.title)} slides"><img alt="" data-img><button class="sv-arrow prev" data-sv="-1" aria-label="Previous slide">${ico("prev", 2.4)}</button><button class="sv-arrow next" data-sv="1" aria-label="Next slide">${ico("next", 2.4)}</button></div>
+      <div class="sv-side"><span class="sv-count" aria-live="polite" data-count></span><div class="sv-notes" data-notes></div>
+        <div class="btns" style="margin-top:0"><a class="link-btn" data-full target="_blank" rel="noopener">${ico("ext")}Open full size</a><a class="link-btn" href="files/${encodeURI(deck.file)}" download>${ico("dl")}Download slides</a></div></div>
+      <div class="sv-thumbs" role="group" aria-label="All slides">${list.map((s, k) => `<button data-k="${k}" aria-label="Slide ${s}"><img src="${src(s)}" alt="" loading="lazy"><span>${s}</span></button>`).join("")}</div></div>`);
+  const draw = (focusThumb = false) => {
+    const s = list[cur], img = $("[data-img]", c);
+    img.src = src(s); img.alt = `Slide ${s} of ${deck.title}`;
+    $("[data-full]", c).href = src(s);
+    $("[data-count]", c).textContent = `Slide ${s} of ${deck.notes.length}`;
+    $("[data-notes]", c).innerHTML = `<b>Presenter's notes</b>${esc(deck.notes[s - 1] || "No notes for this slide.")}`;
+    $('[data-sv="-1"]', c).disabled = cur === 0; $('[data-sv="1"]', c).disabled = cur === list.length - 1;
+    $$("[data-k]", c).forEach(b => b.setAttribute("aria-current", String(+b.dataset.k === cur)));
+    const t = $(`[data-k="${cur}"]`, c), box = $(".sv-thumbs", c);
+    if(t){ box.scrollTo({left:t.offsetLeft - box.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior:"smooth"}); if(focusThumb) t.focus({preventScroll:true}); }
+    if(list[cur + 1]){ const pre = new Image(); pre.src = src(list[cur + 1]); }   // load the next slide ahead of time
+  };
+  const step = d => { cur = Math.max(0, Math.min(list.length - 1, cur + d)); };
+  c.addEventListener("click", e => {
+    const a = e.target.closest("[data-sv]"); if(a){ step(+a.dataset.sv); draw(); return; }
+    const t = e.target.closest("[data-k]"); if(t){ cur = +t.dataset.k; draw(); }
+  });
+  c.addEventListener("keydown", e => {
+    if(!e.target.closest(".sv-stage, .sv-thumbs")) return;
+    if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); draw(!!e.target.closest(".sv-thumbs")); }
+  });
+  draw();
+  return c;
+}
+function nextCard(to, title, text){
+  return card(`<div class="act-h" style="align-items:center"><div><h2>${esc(title)}</h2><p>${esc(text)}</p></div><button class="solid-btn" data-go="${to}">Go</button></div>`);
+}
+/* ============================================================
+   SHARED PIECES FOR THIS PAGE
+   ============================================================ */
+// "Sources for this section" card
+function refsCard(ids){
+  const link = r => r.replace(/(https:\/\/\S+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return card(`<div class="act-h"><div><h2>Sources for this section</h2><p>In APA 7. The full list is under <a href="#references" data-go="references">References</a>.</p></div></div>
+    <ol class="reflist body">${ids.map(id => `<li>${link(REFS[id])}</li>`).join("")}</ol>`);
+}
+function fitCard(id){
+  return card(`<div class="act-h"><div><h2>Where this fits in the MTF</h2><p>${esc(MTF_FIT[id])}</p></div></div>
+    <div class="btns"><a class="link-btn" data-journey>${ico("ext")}See the weeks in My Journey</a></div>`);
+}
+// A saved list of rows, used by the scanning log and the stakeholder map
+function csvDownload(name, rows){
+  const c = x => `"${String(x ?? "").replace(/"/g, '""')}"`;
+  const blob = new Blob(["﻿" + rows.map(r => r.map(c).join(",")).join("\n")], {type:"text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+const ask = msg => { try{ return window.confirm(msg); }catch(e){ return true; } };
+
+/* ============================================================
+   START
+   ============================================================ */
+function buildStart(v){
+  const methods = VIEWS.filter(x => x.step);
+  v.innerHTML = `<section class="hero">
+    <div><nav class="crumbs" aria-label="Breadcrumb"><a data-resources>Resources</a><span aria-hidden="true">/</span><span>Guides and tutorials</span><span aria-hidden="true">/</span><span>Futures and design methods</span></nav><h1>Futures and design methods</h1>
+      <p class="hero-intro">Practical tools for thinking about change: spotting what's emerging, understanding systems, exploring different futures, planning towards the one you want, and involving the people it affects.</p>
+      <p class="hero-intro" style="font-size:14.5px">Each method has a short explanation, activities with instant feedback, a tool you can use on your own topic, and the sources it draws on.</p>
+      <div class="btns"><button class="btn-white" data-go="futures">Start with futures thinking</button><button class="btn-line" data-go="references">See the references</button></div></div>
+    <ol class="path">${methods.map((m, i) => `<li><button data-go="${m.id}"><span class="num" style="background:var(--${m.tone})">${i + 1}</span><span><b>${esc(m.label)}</b><small>${esc(m.short)}</small></span><span class="st" data-view-status="${m.id}">Start</span></button></li>`).join("")}</ol>
+  </section>`;
+  const pick = card(`<div class="act-h"><div><h2>Which method do I need?</h2><p>Choose what you're trying to do.</p></div></div>
+    <div class="picker body">${PICKER.map(([q, id, why], i) => `<button class="pick" data-pick="${i}"><b>${esc(q)}</b>${ico("next", 2.2)}</button>`).join("")}</div><div data-pickout aria-live="polite"></div>`);
+  pick.addEventListener("click", e => {
+    const b = e.target.closest("[data-pick]"); if(!b) return;
+    const [q, id, why] = PICKER[+b.dataset.pick];
+    $$("[data-pick]", pick).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("[data-pickout]", pick).innerHTML = `<div class="mini t-${V(id).tone}" style="margin-top:14px"><b>Try ${esc(V(id).label)}</b><p>${esc(why)}</p><div class="btns" style="margin-top:10px"><button class="solid-btn" data-go="${id}">Go to ${esc(V(id).label)}</button></div></div>`;
+  });
+  mount(v, pick,
+    `<div class="act-h"><div><h2>How it works</h2></div></div>
+     <div class="grid3 body">
+       <div class="mini t-sky"><b>Learn by doing</b><p>Sort, order and quiz, with feedback straight away. Try again as often as you like.</p></div>
+       <div class="mini t-lilac"><b>Use it on your own topic</b><p>Every method has a tool: a futures wheel, scanning log, loop builder, scenario matrix, backcasting planner and stakeholder map. You can copy or download what you make.</p></div>
+       <div class="mini t-mint"><b>Your work stays with you</b><p>Everything is saved in this browser only. Nothing is sent anywhere. Some browsers don't keep it inside an embedded page, so open the full page for longer sessions.</p></div>
+     </div>`,
+    `<div class="act-h"><div><h2>These methods work together</h2><p>A typical flow: scan for signals and drivers, map the system they act on, build scenarios from the most uncertain drivers, choose a preferred future, plan back from it, and involve the people affected at every step. You don't need all of them every time.</p></div></div>`);
+}
+
+/* ============================================================
+   1. FUTURES THINKING
+   ============================================================ */
+function buildFutures(v){
+  v.innerHTML = viewHead(V("futures"));
+  const cone = card(actHead("tool", "The futures cone", "There isn't one future, but many. The futures cone sorts them into types. It was adapted by Voros (2003, 2017) from earlier work by Hancock and Bezold (1994), as cited in Voros (2017). Tap a type to explore it.", "sky") +
+    `<div class="cone body"><svg viewBox="0 0 520 300" role="img" aria-label="The futures cone: from the present, futures widen into projected, probable, plausible, possible and preposterous, with preferable futures overlapping them">
+      <polygon points="40,150 500,10 500,290" fill="#F3F3F3"/>
+      <polygon points="40,150 500,30 500,270" fill="#EDF3FD"/>
+      <polygon points="40,150 500,60 500,240" fill="#DCE6FA"/>
+      <polygon points="40,150 500,95 500,205" fill="#B7CEF7"/>
+      <line x1="40" y1="150" x2="500" y2="150" stroke="#2A62C9" stroke-width="3" stroke-dasharray="6 5"/>
+      <ellipse cx="380" cy="118" rx="70" ry="34" fill="#EBC8F5" fill-opacity=".75"/>
+      <circle cx="40" cy="150" r="8" fill="#000"/>
+      <text x="40" y="180" text-anchor="middle" font-size="13" font-weight="700">Now</text>
+      <text x="492" y="24" text-anchor="end" font-size="12">Preposterous</text>
+      <text x="492" y="50" text-anchor="end" font-size="12">Possible</text>
+      <text x="492" y="82" text-anchor="end" font-size="12">Plausible</text>
+      <text x="492" y="198" text-anchor="end" font-size="12">Probable</text>
+      <text x="492" y="168" text-anchor="end" font-size="12" fill="#2A62C9" font-weight="700">Projected</text>
+      <text x="380" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8E2A89">Preferable</text>
+    </svg>
+    <div><div class="chips" role="group" aria-label="Type of future">${CONE.map(([t], i) => `<button class="chip" data-cone="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div><div data-coneout></div></div></div>`);
+  const drawCone = i => {
+    const [t, q, d, ex] = CONE[i];
+    $("[data-coneout]", cone).innerHTML = `<div class="mini" style="background:var(--paper);margin-top:12px"><b>${esc(t)} futures</b><p style="font-weight:600;margin-top:4px">${esc(q)}</p><p style="margin-top:6px">${esc(d)}</p><p class="note" style="margin-top:8px">Example: ${esc(ex)}</p></div>`;
+    $$("[data-cone]", cone).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.cone === i)));
+  };
+  drawCone(0); cone.addEventListener("click", e => { const b = e.target.closest("[data-cone]"); if(b) drawCone(+b.dataset.cone); });
+  cone.insertAdjacentHTML("beforeend", fb("info", "Which category a future falls into is a judgement, and it changes over time. A moon landing once seemed preposterous (Voros, 2017)."));
+
+  const cq = card(actHead("quiz", "Which question does each type ask?", "", "sky", scoreBadge("conetypes", CONE.length)) + `<div class="body" data-s></div>`);
+  slot(cq, "[data-s]", choiceSet("conetypes", CONE.map(([t, q], i) => {
+    const others = shuffle(CONE.filter((_, k) => k !== i)).slice(0, 2).map(x => x[1]);
+    const opts = shuffle([q, ...others]);
+    return {q:`${t} futures`, opts, right:opts.indexOf(q), why:`${t}: ${CONE[i][2]}`};
+  }), {long:true}));
+
+  const sdt = card(actHead("sort", "Signal, trend or driver?", "Three words you'll hear a lot in futures work.", "sky", scoreBadge("sdt", SDT_Q.length)) +
+    `<div class="grid3 body">${SDT_DEFS.map(([t, d, tone]) => `<div class="mini t-${tone}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div><div class="body" data-s></div>`);
+  slot(sdt, "[data-s]", choiceSet("sdt", SDT_Q.map(([q, a, why]) => ({q, opts:["Signal", "Trend", "Driver"], right:["signal", "trend", "driver"].indexOf(a), why, hint:"Is it a small early sign, a change you can see over time, or a force behind many changes?"}))));
+
+  /* Futures wheel */
+  S.wheel = S.wheel || {centre:"", rings:[0, 1, 2, 3].map(() => ({t:"", s:["", ""]}))};
+  const W = () => S.wheel;
+  const wh = card(actHead("tool", "Futures wheel", "A structured brainstorm for the knock-on effects of a change (Glenn, 2009). Put a change in the middle. Around it, write what could happen as a direct result. Then, for each of those, what could happen next. Look for consequences that are surprising, or that affect people you hadn't thought of.", "sky") +
+    `<div class="body" data-w></div>
+     <div class="btns"><button class="ghost-btn" data-wex>Load an example</button><button class="ghost-btn" data-wcopy>${ico("copy")}Copy as text</button><button class="ghost-btn" data-wclear>${ico("reset")}Clear</button></div>`);
+  const drawWheel = () => {
+    const w = W();
+    $("[data-w]", wh).innerHTML = `<label class="fld wheel-centre">The change<input type="text" data-wc value="${esc(w.centre)}" placeholder="e.g. AI assistants handle most first-contact customer enquiries"></label>
+      <div class="wheel">${w.rings.map((r, i) => `<div class="wring"><label class="fld">First-order consequence ${i + 1}<input type="text" data-wt="${i}" value="${esc(r.t)}" placeholder="What could happen as a direct result?"></label>
+        ${r.s.map((x, j) => `<label class="fld small">…which could lead to<input type="text" data-ws="${i}-${j}" value="${esc(x)}" placeholder="Second-order consequence"></label>`).join("")}</div>`).join("")}</div>`;
+  };
+  const checkWheel = () => { const w = W(); if(w.centre.trim() && w.rings.filter(r => r.t.trim()).length >= 3 && w.rings.reduce((n, r) => n + r.s.filter(x => x.trim()).length, 0) >= 3 && !w._ex) markDone("wheel"); };
+  drawWheel();
+  wh.addEventListener("input", e => {
+    const d = e.target.dataset, w = W();
+    if("wc" in d) w.centre = e.target.value;
+    else if(d.wt !== undefined) w.rings[+d.wt].t = e.target.value;
+    else if(d.ws){ const [i, j] = d.ws.split("-").map(Number); w.rings[i].s[j] = e.target.value; }
+    else return;
+    w._ex = false; save(); checkWheel();
+  });
+  wh.addEventListener("click", e => {
+    if(e.target.closest("[data-wex]")){ if(W().centre.trim() && !ask("Replace your wheel with the example?")) return; S.wheel = JSON.parse(JSON.stringify(WHEEL_EXAMPLE)); S.wheel._ex = true; save(); drawWheel(); return; }
+    if(e.target.closest("[data-wclear]")){ if(ask("Clear your futures wheel?")){ S.wheel = {centre:"", rings:[0, 1, 2, 3].map(() => ({t:"", s:["", ""]}))}; save(); drawWheel(); } return; }
+    if(e.target.closest("[data-wcopy]")){ const w = W(); copyText(w.centre.trim() ? `FUTURES WHEEL\nChange: ${w.centre}\n\n` + w.rings.filter(r => r.t.trim()).map(r => `- ${r.t}\n` + r.s.filter(x => x.trim()).map(x => `    - ${x}`).join("\n")).join("\n") : ""); }
+  });
+
+  mount(v, cone, cq, sdt, wh, fitCard("futures"), refsCard(["voros2003", "voros2017", "hiltunen2008", "gos2024", "glenn2009"]), nextCard("scanning", "Next: Horizon scanning", "Look systematically for signals of change in your field."));
+}
+
+/* ============================================================
+   2. HORIZON SCANNING
+   ============================================================ */
+function buildScanning(v){
+  v.innerHTML = viewHead(V("scanning"));
+  const intro = card(`<div class="act-h"><div><h2>What horizon scanning is</h2><p>Horizon scanning is a systematic search for early signs of change that could matter for your organisation, sector or community. It's less about predicting and more about noticing: building a habit of looking beyond what's already on your radar (Government Office for Science, 2024).</p></div></div>
+    <div class="grid2 body"><div class="mini t-butter"><b>Scan widely</b><p>Look across all areas of change, not just technology. A checklist such as STEEP helps you avoid blind spots.</p></div><div class="mini t-butter"><b>Then make sense of it</b><p>Group what you find, look for connections, and ask what it could mean for your context. That's where scanning feeds into scenarios and other methods.</p></div></div>`);
+
+  const st = card(actHead("sort", "STEEP: five areas of change", "STEEP is one common way to organise a scan. Some changes fit more than one area: pick the best fit.", "butter", scoreBadge("steep", STEEP_Q.length)) +
+    `<div class="grid5 body">${STEEP.map(([t, d, tone]) => `<div class="mini t-${tone}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div><div class="body" data-s></div>`);
+  slot(st, "[data-s]", choiceSet("steep", STEEP_Q.map(([q, a, why]) => ({q, opts:STEEP.map(s => s[0]), right:STEEP.findIndex(s => s[0] === a), why}))));
+
+  const wh = card(`<div class="act-h"><div><h2>Where to scan</h2></div></div><div class="grid3 body">${SCAN_WHERE.map(([t, d]) => `<div class="mini" style="background:var(--paper)"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+    <p class="note" style="margin-top:12px">Finding research and reports: see <a href="../academic-literacy/#sources" data-al="sources">Finding sources</a> in Academic literacy.</p>`);
+
+  /* Scanning log */
+  S.scan = S.scan || [];
+  const log = card(actHead("tool", "My scanning log", "Record what you notice as you go. Add at least three entries to complete it. It's saved in this browser and downloads as a spreadsheet.", "butter") +
+    `<div class="scanform body">
+      <label class="fld" style="grid-column:1/-1">What did you notice?<input type="text" id="scWhat" placeholder="e.g. A hospital trials AI that drafts clinical notes during appointments"></label>
+      <label class="fld">Source (link or where you saw it)<input type="text" id="scSrc" placeholder="https://…"></label>
+      <label class="fld">Area<select id="scSteep">${STEEP.map(([t]) => `<option>${t}</option>`).join("")}</select></label>
+      <label class="fld">Signal, trend or driver?<select id="scKind"><option value="signal">Signal</option><option value="trend">Trend</option><option value="driver">Driver</option></select></label>
+      <label class="fld">When might it matter?<select id="scWhen"><option>Now</option><option>1–3 years</option><option>3–10 years</option><option>10+ years</option></select></label>
+      <label class="fld" style="grid-column:1/-1">Why could it matter for my context?<input type="text" id="scWhy" placeholder="e.g. Could change how frontline staff record their work"></label>
+     </div>
+     <div class="btns"><button class="solid-btn" data-scadd>${ico("check")}Add to my log</button><button class="ghost-btn" data-scex>Add three examples</button></div>
+     <div data-sclist></div>
+     <div class="btns" data-scbtns><button class="ghost-btn" data-sccsv>${ico("dl")}Download as a spreadsheet (CSV)</button><button class="ghost-btn" data-sccopy>${ico("copy")}Copy as text</button></div>`);
+  const drawLog = () => {
+    const L = S.scan;
+    $("[data-sclist]", log).innerHTML = L.length ? `<div class="mx-wrap"><table class="mx"><thead><tr><th>What I noticed</th><th>Area</th><th>Type</th><th>When</th><th>Why it matters</th><th class="mx-act"><span class="sr">Remove</span></th></tr></thead><tbody>${L.map((r, i) => `<tr><td>${esc(r.what)}${r.src ? `<br><a href="${esc(/^https?:/.test(r.src) ? r.src : "#")}" target="_blank" rel="noopener" class="note">${esc(r.src)}</a>` : ""}</td><td>${esc(r.steep)}</td><td>${esc(r.kind[0].toUpperCase() + r.kind.slice(1))}</td><td>${esc(r.when)}</td><td>${esc(r.why)}</td><td class="mx-act"><button class="mx-x" data-scdel="${i}" aria-label="Remove entry ${i + 1}">×</button></td></tr>`).join("")}</tbody></table></div>
+      ${(() => { const c = STEEP.map(([t]) => [t, L.filter(r => r.steep === t).length]); const miss = c.filter(x => !x[1]).map(x => x[0]); return L.length >= 3 && miss.length ? fb("info", `Nothing yet under ${miss.join(", ")}. Any blind spots?`) : ""; })()}`
+      : `<p class="note" style="margin-top:14px">Your log is empty.</p>`;
+    $("[data-scbtns]", log).hidden = !L.length;
+    if(L.filter(r => !r._ex).length >= 3) markDone("scanlog");
+  };
+  drawLog();
+  log.addEventListener("click", e => {
+    if(e.target.closest("[data-scadd]")){
+      const what = $("#scWhat", log).value.trim(); if(!what){ toast("Write what you noticed first."); $("#scWhat", log).focus(); return; }
+      S.scan.push({what, src:$("#scSrc", log).value.trim(), steep:$("#scSteep", log).value, kind:$("#scKind", log).value, when:$("#scWhen", log).value, why:$("#scWhy", log).value.trim()});
+      ["#scWhat", "#scSrc", "#scWhy"].forEach(s => $(s, log).value = ""); save(); drawLog(); $("#scWhat", log).focus(); return;
+    }
+    if(e.target.closest("[data-scex]")){ S.scan.push(...SCAN_EXAMPLE.map(x => ({...x, _ex:true}))); save(); drawLog(); return; }
+    const d = e.target.closest("[data-scdel]"); if(d){ S.scan.splice(+d.dataset.scdel, 1); save(); drawLog(); return; }
+    if(e.target.closest("[data-sccsv]")){ csvDownload("scanning-log.csv", [["What I noticed", "Source", "Area", "Type", "When", "Why it matters"], ...S.scan.map(r => [r.what, r.src, r.steep, r.kind, r.when, r.why])]); return; }
+    if(e.target.closest("[data-sccopy]")) copyText("SCANNING LOG\n\n" + S.scan.map(r => `${r.what}\n  ${r.steep} · ${r.kind} · ${r.when}\n  Why: ${r.why || "-"}${r.src ? `\n  Source: ${r.src}` : ""}`).join("\n\n"));
+  });
+
+  mount(v, intro, st, wh, log, fitCard("scanning"), refsCard(["gos2024", "hiltunen2008"]), nextCard("systems", "Next: Systems thinking", "Understand how the changes you've found connect."));
+}
+
+/* ============================================================
+   3. SYSTEMS THINKING
+   ============================================================ */
+function buildSystems(v){
+  v.innerHTML = viewHead(V("systems"));
+  const ib = card(actHead("sort", "Look below the surface: the iceberg", "Events are what we notice, but they're produced by patterns, structures and mental models below the surface. The deeper you go, the more lasting the change you can make (see Stroh, 2015). Sort each statement.", "mint", scoreBadge("iceberg", ICEBERG_Q.length)) +
+    `<div class="iceberg body">${ICEBERG.map(([t, d, q], i) => `<div class="ice ice-${i}"><b>${esc(t)}</b><p>${esc(d)}</p><small>Ask: ${esc(q)}</small></div>`).join("")}</div><div class="body" data-s></div>`);
+  slot(ib, "[data-s]", choiceSet("iceberg", ICEBERG_Q.map(([q, a, why]) => ({q, opts:ICEBERG.map(x => x[0]), right:a, why}))));
+
+  const lp = card(actHead("sort", "Feedback loops: reinforcing or balancing?", "Systems behave the way they do largely because of feedback loops (Meadows, 2008). <b>Reinforcing</b> loops amplify change: growth feeds growth, or decline feeds decline. <b>Balancing</b> loops push back against change and keep things near a goal.", "mint", scoreBadge("loops", LOOPS_Q.length)) + `<div class="body" data-s></div>`);
+  slot(lp, "[data-s]", choiceSet("loops", LOOPS_Q.map(([q, a, why]) => ({q, opts:["Reinforcing", "Balancing"], right:a === "R" ? 0 : 1, why}))));
+
+  /* Loop builder */
+  S.loop = S.loop || [{v:"", link:"same"}, {v:"", link:"same"}, {v:"", link:"same"}];
+  const lb = card(actHead("tool", "Build a feedback loop", "Name three to six things in your system that affect each other in a circle. For each link, say whether an increase in one makes the next go up (same direction) or down (opposite direction). A quick check: if the number of opposite-direction links is even, the loop is reinforcing; if it's odd, it's balancing.", "mint") +
+    `<div class="body" data-lb></div><div data-lbout aria-live="polite"></div>
+     <div class="btns"><button class="ghost-btn" data-lbadd>+ Add a step</button><button class="ghost-btn" data-lbex>Load an example</button><button class="ghost-btn" data-lbcopy>${ico("copy")}Copy as text</button></div>`);
+  const drawLoop = () => {
+    const L = S.loop;
+    $("[data-lb]", lb).innerHTML = `<ol class="loopb">${L.map((s, i) => `<li><div class="lb-row"><input type="text" data-lv="${i}" value="${esc(s.v)}" placeholder="${["e.g. Staff workload", "e.g. Stress", "e.g. Errors", "e.g. Rework", "Another factor", "Another factor"][i]}" aria-label="Factor ${i + 1}">${L.length > 3 ? `<button class="mx-x" data-lbdel="${i}" aria-label="Remove factor ${i + 1}">×</button>` : ""}</div>
+      <div class="lb-link"><span>${i === L.length - 1 ? "…and back to the first: when this goes up, the first one goes" : "When this goes up, the next one goes"}</span><div class="seg" role="group" aria-label="Direction of link ${i + 1}"><button data-ll="${i}-same" aria-pressed="${s.link === "same"}">up (same)</button><button data-ll="${i}-opp" aria-pressed="${s.link === "opp"}">down (opposite)</button></div></div></li>`).join("")}</ol>`;
+    drawOut();
+  };
+  const drawOut = () => {
+    const L = S.loop, named = L.filter(s => s.v.trim());
+    if(named.length < L.length){ $("[data-lbout]", lb).innerHTML = `<p class="note" style="margin-top:10px">Name every factor to see what kind of loop it is.</p>`; return; }
+    const opp = L.filter(s => s.link === "opp").length, R = opp % 2 === 0;
+    $("[data-lbout]", lb).innerHTML = `<div class="loopviz">${L.map((s, i) => `<span class="lv-node">${esc(s.v)}</span><span class="lv-arrow ${s.link}">${s.link === "same" ? "+" : "−"}</span>`).join("")}<span class="lv-node lv-back">${esc(L[0].v)}</span></div>` +
+      fb(R ? "ok" : "info", R ? `<b>Reinforcing loop</b> (${opp} opposite-direction link${opp === 1 ? "" : "s"}). Change will keep amplifying, in whichever direction it starts. Where could you break or redirect it?` : `<b>Balancing loop</b> (${opp} opposite-direction link${opp === 1 ? "" : "s"}). It pushes back against change. What goal is it holding the system near, and is that the goal you want?`);
+    if(!L._ex && L.length >= 3) markDone("loopbuild");
+  };
+  drawLoop();
+  lb.addEventListener("input", e => { const i = e.target.dataset.lv; if(i === undefined) return; S.loop[+i].v = e.target.value; S.loop._ex = false; save(); drawOut(); });
+  lb.addEventListener("click", e => {
+    const l = e.target.closest("[data-ll]"); if(l){ const [i, k] = l.dataset.ll.split("-"); S.loop[+i].link = k; save(); drawLoop(); return; }
+    if(e.target.closest("[data-lbadd]")){ if(S.loop.length >= 6){ toast("Six steps is plenty. Keep it simple."); return; } S.loop.push({v:"", link:"same"}); save(); drawLoop(); return; }
+    const d = e.target.closest("[data-lbdel]"); if(d){ S.loop.splice(+d.dataset.lbdel, 1); save(); drawLoop(); return; }
+    if(e.target.closest("[data-lbex]")){ S.loop = JSON.parse(JSON.stringify(LOOP_EXAMPLE)); S.loop._ex = true; save(); drawLoop(); return; }
+    if(e.target.closest("[data-lbcopy]")){ const L = S.loop; copyText(L.every(s => s.v.trim()) ? "FEEDBACK LOOP\n" + L.map((s, i) => `${s.v} → (${s.link === "same" ? "+" : "−"}) → ${L[(i + 1) % L.length].v}`).join("\n") + `\n\n${L.filter(s => s.link === "opp").length % 2 === 0 ? "Reinforcing" : "Balancing"} loop` : ""); }
+  });
+
+  const lev = card(actHead("order", "Where to intervene: leverage points", "Meadows (1999) listed twelve places to intervene in a system, from least to most effective. Here are six of them. Put them in order, least effective first.", "mint") + `<div class="body" data-s></div>`);
+  slot(lev, "[data-s]", orderSet("leverage", LEVERAGE));
+  lev.insertAdjacentHTML("beforeend", `<p class="note" style="margin-top:12px">The numbers are easiest to change but rarely change behaviour much. Goals and mindsets are hardest to shift, and have the most effect.</p>`);
+
+  mount(v, ib, lp, lb, lev, fitCard("systems"), refsCard(["meadows1999", "meadows2008", "stroh2015"]), nextCard("scenarios", "Next: Scenarios", "Explore several futures your system could move into."));
+}
+
+/* ============================================================
+   4. SCENARIOS
+   ============================================================ */
+function buildScenarios(v){
+  v.innerHTML = viewHead(V("scenarios"));
+  const intro = card(`<div class="act-h"><div><h2>Scenarios aren't predictions</h2><p>Scenarios are stories about different plausible futures. Their job is to stretch your thinking and test your decisions against more than one future, not to guess which one will happen (Schwartz, 1991). Organisations often plan for a single "Official Future": the one they assume or hope for. Scenarios challenge it.</p></div></div>`);
+  const ss = card(actHead("order", "The scenario process", "One common approach, drawing on Schwartz (1991) and the Futures Toolkit (Government Office for Science, 2024). Put the six steps in order.", "lilac") + `<div class="body" data-s></div>`);
+  slot(ss, "[data-s]", orderSet("scensteps", SCEN_STEPS));
+
+  const ax = card(actHead("sort", "Axis, everywhere, or set aside?", "Rank your driving forces by impact and uncertainty. The most important and most uncertain become your axes. Important forces that are fairly certain, which Schwartz (1991) calls predetermined elements, belong in every scenario.", "lilac", scoreBadge("axes", AXES_Q.length)) + `<div class="body" data-s></div>`);
+  slot(ax, "[data-s]", choiceSet("axes", AXES_Q.map(([q, a, why]) => ({q, opts:AXES_OPTS, right:a, why}))));
+
+  /* 2×2 builder */
+  const blank = () => ({question:"", x:{name:"", lo:"", hi:""}, y:{name:"", lo:"", hi:""}, q:[0, 1, 2, 3].map(() => ({name:"", story:""})), implications:""});
+  S.scen = S.scen || blank();
+  const sb = card(actHead("tool", "Build a scenario matrix", "Choose two critical uncertainties as your axes. Each combination of their extremes makes a different world. Name each world, and describe what life is like there.", "lilac") +
+    `<div class="body" data-sb></div>
+     <div class="btns"><button class="ghost-btn" data-sbex>Load an example</button><button class="ghost-btn" data-sbcopy>${ico("copy")}Copy as text</button><button class="ghost-btn" data-sbclear>${ico("reset")}Clear</button></div>`);
+  // Quadrants: 0 = x high, y high (top right); 1 = x high, y low; 2 = x low, y high; 3 = x low, y low
+  const pos = [["hi", "hi"], ["hi", "lo"], ["lo", "hi"], ["lo", "lo"]];
+  const drawScen = () => {
+    const s = S.scen, X = s.x, Y = s.y;
+    const qd = i => `<div class="quad q${i}"><small>${esc((X[pos[i][0]] || (X.name || "Axis 1") + ": " + (pos[i][0] === "hi" ? "high" : "low")))} + ${esc((Y[pos[i][1]] || (Y.name || "Axis 2") + ": " + (pos[i][1] === "hi" ? "high" : "low")))}</small>
+      <input type="text" data-qn="${i}" value="${esc(s.q[i].name)}" placeholder="Name this world" aria-label="Name of world ${i + 1}">
+      <textarea rows="3" data-qs="${i}" placeholder="What's life like here?" aria-label="Story for world ${i + 1}">${esc(s.q[i].story)}</textarea></div>`;
+    $("[data-sb]", sb).innerHTML = `<label class="fld">Focal question<input type="text" data-sf="question" value="${esc(s.question)}" placeholder="e.g. How should our service use AI by 2035?"></label>
+      <div class="grid2" style="margin-top:12px">
+        <fieldset class="axis"><legend>Axis 1 (left to right)</legend><label class="fld">Uncertainty<input type="text" data-sx="name" value="${esc(X.name)}" placeholder="e.g. Public trust in AI"></label><div class="grid2"><label class="fld">Low end<input type="text" data-sx="lo" value="${esc(X.lo)}" placeholder="e.g. Low trust"></label><label class="fld">High end<input type="text" data-sx="hi" value="${esc(X.hi)}" placeholder="e.g. High trust"></label></div></fieldset>
+        <fieldset class="axis"><legend>Axis 2 (bottom to top)</legend><label class="fld">Uncertainty<input type="text" data-sy="name" value="${esc(Y.name)}" placeholder="e.g. Regulation of AI"></label><div class="grid2"><label class="fld">Low end<input type="text" data-sy="lo" value="${esc(Y.lo)}" placeholder="e.g. Light regulation"></label><label class="fld">High end<input type="text" data-sy="hi" value="${esc(Y.hi)}" placeholder="e.g. Strict regulation"></label></div></fieldset>
+      </div>
+      <div class="matrix2"><div class="m-y"><span>${esc(Y.lo || "Low")}</span><b>${esc(Y.name || "Axis 2")}</b><span>${esc(Y.hi || "High")}</span></div>
+        <div class="m-grid">${qd(2)}${qd(0)}${qd(3)}${qd(1)}</div>
+        <div></div><div class="m-x"><span>${esc(X.lo || "Low")}</span><b>${esc(X.name || "Axis 1")}</b><span>${esc(X.hi || "High")}</span></div></div>
+      <label class="fld" style="margin-top:14px">Implications: what would you do in each world? What works in all four?<textarea rows="3" data-sf="implications">${esc(s.implications)}</textarea></label>`;
+  };
+  const check = () => { const s = S.scen; if(!s._ex && s.x.name.trim() && s.y.name.trim() && s.q.every(q => q.name.trim())) markDone("scenbuild"); };
+  drawScen();
+  sb.addEventListener("input", e => {
+    const d = e.target.dataset, s = S.scen, val = e.target.value;
+    if(d.sf) s[d.sf] = val; else if(d.sx) s.x[d.sx] = val; else if(d.sy) s.y[d.sy] = val; else if(d.qn !== undefined) s.q[+d.qn].name = val; else if(d.qs !== undefined) s.q[+d.qs].story = val; else return;
+    s._ex = false; save(); check();
+    if(d.sx || d.sy){ // refresh the labels without losing focus
+      const X = s.x, Y = s.y; $$(".quad small", sb).forEach((el, k) => { const i = [2, 0, 3, 1][k]; el.textContent = `${X[pos[i][0]] || (X.name || "Axis 1") + ": " + (pos[i][0] === "hi" ? "high" : "low")} + ${Y[pos[i][1]] || (Y.name || "Axis 2") + ": " + (pos[i][1] === "hi" ? "high" : "low")}`; });
+      const my = $$(".m-y > *", sb), mx = $$(".m-x > *", sb);
+      [Y.lo || "Low", Y.name || "Axis 2", Y.hi || "High"].forEach((t, k) => my[k].textContent = t); [X.lo || "Low", X.name || "Axis 1", X.hi || "High"].forEach((t, k) => mx[k].textContent = t);
+    }
+  });
+  sb.addEventListener("click", e => {
+    if(e.target.closest("[data-sbex]")){ if(S.scen.x.name.trim() && !ask("Replace your matrix with the example?")) return; S.scen = JSON.parse(JSON.stringify(SCEN_EXAMPLE)); S.scen._ex = true; save(); drawScen(); return; }
+    if(e.target.closest("[data-sbclear]")){ if(ask("Clear your scenario matrix?")){ S.scen = blank(); save(); drawScen(); } return; }
+    if(e.target.closest("[data-sbcopy]")){ const s = S.scen; copyText(s.x.name.trim() ? `SCENARIO MATRIX\nFocal question: ${s.question || "-"}\nAxis 1: ${s.x.name} (${s.x.lo || "low"} to ${s.x.hi || "high"})\nAxis 2: ${s.y.name} (${s.y.lo || "low"} to ${s.y.hi || "high"})\n\n` + s.q.map((q, i) => `${q.name || "World " + (i + 1)} [${s.x[pos[i][0]] || pos[i][0]} + ${s.y[pos[i][1]] || pos[i][1]}]\n${q.story || "-"}`).join("\n\n") + `\n\nImplications: ${s.implications || "-"}` : ""); }
+  });
+
+  mount(v, intro, ss, ax, sb, fitCard("scenarios"), refsCard(["schwartz1991", "gos2024"]), nextCard("horizons", "Next: Three Horizons and backcasting", "Choose the future you want, and plan a path towards it."));
+}
+
+/* ============================================================
+   5. THREE HORIZONS AND BACKCASTING
+   ============================================================ */
+function buildHorizons(v){
+  v.innerHTML = viewHead(V("horizons"));
+  const th = card(actHead("sort", "Three Horizons", "A way of seeing change as three overlapping patterns over time (Curry & Hodgson, 2008; Sharpe et al., 2016). It helps people with different views talk about the present, the future and the transition between them. These examples are about health appointments: which horizon is each?", "peach", scoreBadge("threeh", H_Q.length)) +
+    `<div class="th body"><svg viewBox="0 0 520 220" role="img" aria-label="Three curves over time: Horizon 1 starts high and declines, Horizon 2 rises and falls in the middle, Horizon 3 starts low and rises">
+      <line x1="40" y1="190" x2="500" y2="190" stroke="#999"/><line x1="40" y1="190" x2="40" y2="20" stroke="#999"/>
+      <text x="270" y="212" text-anchor="middle" font-size="12" fill="#4A4A4A">Time</text><text x="18" y="105" text-anchor="middle" font-size="12" fill="#4A4A4A" transform="rotate(-90 18 105)">Prevalence</text>
+      <path d="M40 40 C 200 45, 300 150, 500 175" fill="none" stroke="#2A62C9" stroke-width="4"/>
+      <path d="M60 180 C 200 170, 240 70, 300 75 S 420 160, 500 165" fill="none" stroke="#9A9A1A" stroke-width="4"/>
+      <path d="M40 182 C 250 180, 330 120, 500 40" fill="none" stroke="#194641" stroke-width="4"/>
+      <text x="56" y="34" font-size="13" font-weight="700" fill="#2A62C9">H1</text><text x="290" y="66" font-size="13" font-weight="700" fill="#555500">H2</text><text x="470" y="34" font-size="13" font-weight="700" fill="#194641">H3</text>
+    </svg><div class="grid3">${HORIZONS.map(([t, d, tone]) => `<div class="mini t-${tone}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div></div><div class="body" data-s></div>`);
+  slot(th, "[data-s]", choiceSet("threeh", H_Q.map(([q, a, why]) => ({q, opts:["Horizon 1", "Horizon 2", "Horizon 3"], right:a, why}))));
+
+  const fbk = card(actHead("quiz", "Forecasting or backcasting?", "Forecasting starts from today and asks what's likely. Backcasting starts from a future you want and asks how to get there (Robinson, 1990). It's especially useful when today's trends won't get you where you need to go.", "peach", scoreBadge("backfore", BACK_Q.length)) + `<div class="body" data-s></div>`);
+  slot(fbk, "[data-s]", choiceSet("backfore", BACK_Q.map(([q, a, why]) => ({q, opts:["Forecasting", "Backcasting"], right:a === "fore" ? 0 : 1, why})), {long:true}));
+
+  /* Backcasting planner */
+  const blank = () => ({year:"", future:"", conditions:["", "", ""], steps:[["", ""], ["", ""], ["", ""]], first:"", obstacles:""});
+  S.back = S.back || blank();
+  const bp = card(actHead("tool", "Backcasting planner", "Describe a future you want, then work backwards, one milestone at a time, to a first step you could take this year.", "peach") +
+    `<div class="body" data-bp></div>
+     <div class="btns"><button class="ghost-btn" data-bpex>Load an example</button><button class="ghost-btn" data-bpcopy>${ico("copy")}Copy as text</button><button class="ghost-btn" data-bpclear>${ico("reset")}Clear</button></div>`);
+  const drawBack = () => {
+    const b = S.back;
+    $("[data-bp]", bp).innerHTML = `<div class="bp-grid"><label class="fld">Year<input type="text" inputmode="numeric" data-bf="year" value="${esc(b.year)}" placeholder="e.g. 2040"></label>
+      <label class="fld">The future I want<textarea rows="2" data-bf="future" placeholder="What's true in that future?">${esc(b.future)}</textarea></label></div>
+      <h3 class="bp-h">What has to be true for that future to exist?</h3>${b.conditions.map((c, i) => `<input type="text" class="bp-in" data-bc="${i}" value="${esc(c)}" placeholder="Condition ${i + 1}" aria-label="Condition ${i + 1}">`).join("")}
+      <h3 class="bp-h">Milestones, working back from that future</h3>
+      <ol class="bp-steps">${b.steps.map(([y, t], i) => `<li><input type="text" class="bp-y" data-by="${i}" value="${esc(y)}" placeholder="Year" aria-label="Milestone ${i + 1} year"><input type="text" data-bt="${i}" value="${esc(t)}" placeholder="What has happened by then?" aria-label="Milestone ${i + 1}"></li>`).join("")}</ol>
+      <label class="fld">My first step, this year<input type="text" data-bf="first" value="${esc(b.first)}" placeholder="Something small and concrete"></label>
+      <label class="fld" style="margin-top:10px">Obstacles to watch for<input type="text" data-bf="obstacles" value="${esc(b.obstacles)}"></label>`;
+  };
+  drawBack();
+  bp.addEventListener("input", e => {
+    const d = e.target.dataset, b = S.back, val = e.target.value;
+    if(d.bf) b[d.bf] = val; else if(d.bc !== undefined) b.conditions[+d.bc] = val; else if(d.by !== undefined) b.steps[+d.by][0] = val; else if(d.bt !== undefined) b.steps[+d.bt][1] = val; else return;
+    b._ex = false; save();
+    if(!b._ex && b.future.trim() && b.steps.filter(s => s[1].trim()).length >= 2 && b.first.trim()) markDone("backplan");
+  });
+  bp.addEventListener("click", e => {
+    if(e.target.closest("[data-bpex]")){ if(S.back.future.trim() && !ask("Replace your plan with the example?")) return; S.back = JSON.parse(JSON.stringify(BACKPLAN_EXAMPLE)); S.back._ex = true; save(); drawBack(); return; }
+    if(e.target.closest("[data-bpclear]")){ if(ask("Clear your backcasting plan?")){ S.back = blank(); save(); drawBack(); } return; }
+    if(e.target.closest("[data-bpcopy]")){ const b = S.back; copyText(b.future.trim() ? `BACKCASTING PLAN\nIn ${b.year || "the future"}: ${b.future}\n\nWhat has to be true:\n${b.conditions.filter(c => c.trim()).map(c => "- " + c).join("\n")}\n\nMilestones:\n${b.steps.filter(s => s[1].trim()).map(([y, t]) => `- ${y || "?"}: ${t}`).join("\n")}\n\nFirst step this year: ${b.first || "-"}\nObstacles: ${b.obstacles || "-"}` : ""); }
+  });
+
+  mount(v, th, fbk, bp, fitCard("horizons"), refsCard(["curry2008", "sharpe2016", "robinson1990"]), nextCard("codesign", "Next: Co-design and stakeholders", "Involve the people your future affects."));
+}
+
+/* ============================================================
+   6. CO-DESIGN AND STAKEHOLDERS
+   ============================================================ */
+function buildCodesign(v){
+  v.innerHTML = viewHead(V("codesign"));
+  const ld = card(actHead("order", "How much say do people really have?", "Arnstein's (1969) ladder of citizen participation ranks involvement by how much power people actually have over decisions. Put the eight rungs in order, from the bottom (least power) to the top.", "lilac") + `<div class="body" data-s></div>`);
+  slot(ld, "[data-s]", orderSet("ladder", LADDER));
+  ld.insertAdjacentHTML("beforeend", `<div class="grid3" style="margin-top:14px"><div class="mini" style="background:var(--paper)"><b>Non-participation</b><p>Manipulation and therapy: the aim is to change people, not to share power.</p></div><div class="mini t-butter"><b>Tokenism</b><p>Informing, consultation and placation: people can be heard, but have no power to make sure their views are acted on.</p></div><div class="mini t-mint"><b>Citizen power</b><p>Partnership, delegated power and citizen control: people share in, or hold, decision-making power.</p></div></div>`);
+
+  const ucd = card(actHead("sort", "User-centred design or co-design?", "In user-centred design, people are mostly subjects to observe and ask. In co-design, they become partners who create alongside designers, across the whole design process (Sanders & Stappers, 2008).", "lilac", scoreBadge("ucd", UCD_Q.length)) + `<div class="body" data-s></div>`);
+  slot(ucd, "[data-s]", choiceSet("ucd", UCD_Q.map(([q, a, why]) => ({q, opts:["User-centred design", "Co-design"], right:a === "ucd" ? 0 : 1, why})), {long:true}));
+
+  /* Stakeholder map */
+  S.stake = S.stake || [];
+  const quadOf = s => s.power === "high" ? (s.interest === "high" ? "players" : "context") : (s.interest === "high" ? "subjects" : "crowd");
+  const sm = card(actHead("tool", "Map your stakeholders", "Who affects your project, and who does it affect? Place each stakeholder by their power to influence it and their interest in it. This power–interest grid comes from Eden and Ackermann (1998), as discussed in Ackermann and Eden (2011). Add at least four to complete it.", "lilac") +
+    `<div class="stake-form body"><label class="fld">Stakeholder<input type="text" id="skName" placeholder="e.g. Frontline staff"></label>
+      <label class="fld">Power<select id="skPower"><option value="high">High</option><option value="low" selected>Low</option></select></label>
+      <label class="fld">Interest<select id="skInt"><option value="high" selected>High</option><option value="low">Low</option></select></label>
+      <button class="solid-btn" data-skadd>${ico("check")}Add</button></div>
+     <div class="pgrid2" data-skgrid></div>
+     <div class="btns"><button class="ghost-btn" data-skex>Load an example</button><button class="ghost-btn" data-skcsv>${ico("dl")}Download as a spreadsheet (CSV)</button><button class="ghost-btn" data-skclear>${ico("reset")}Clear</button></div>`);
+  const drawStake = () => {
+    const L = S.stake;
+    const box = k => `<div class="pq pq-${k}"><b>${GRID[k].label}</b><small>${GRID[k].where}</small><ul>${L.map((s, i) => quadOf(s) === k ? `<li><span>${esc(s.name)}</span><button class="mx-x" data-skmove="${i}" title="Swap power" aria-label="Change ${esc(s.name)}'s power">⇅</button><button class="mx-x" data-skdel="${i}" aria-label="Remove ${esc(s.name)}">×</button></li>` : "").join("")}</ul><p class="pq-how">${GRID[k].how}</p></div>`;
+    $("[data-skgrid]", sm).innerHTML = `<div class="pg-y">Power ↑</div><div class="pg">${box("context")}${box("players")}${box("crowd")}${box("subjects")}</div><div></div><div class="pg-x">Interest →</div>`;
+    const real = L.filter(s => !s._ex);
+    if(real.length >= 4 && new Set(real.map(quadOf)).size >= 2) markDone("stakemap");
+  };
+  drawStake();
+  sm.addEventListener("click", e => {
+    if(e.target.closest("[data-skadd]")){ const name = $("#skName", sm).value.trim(); if(!name){ toast("Name the stakeholder first."); $("#skName", sm).focus(); return; } S.stake.push({name, power:$("#skPower", sm).value, interest:$("#skInt", sm).value}); $("#skName", sm).value = ""; save(); drawStake(); $("#skName", sm).focus(); return; }
+    const mv = e.target.closest("[data-skmove]"); if(mv){ const s = S.stake[+mv.dataset.skmove]; s.power = s.power === "high" ? "low" : "high"; save(); drawStake(); return; }
+    const d = e.target.closest("[data-skdel]"); if(d){ S.stake.splice(+d.dataset.skdel, 1); save(); drawStake(); return; }
+    if(e.target.closest("[data-skex]")){ S.stake.push(...STAKE_EXAMPLE.map(x => ({...x, _ex:true}))); save(); drawStake(); return; }
+    if(e.target.closest("[data-skclear]")){ if(ask("Clear your stakeholder map?")){ S.stake = []; save(); drawStake(); } return; }
+    if(e.target.closest("[data-skcsv]")) csvDownload("stakeholder-map.csv", [["Stakeholder", "Power", "Interest", "Group", "How to engage"], ...S.stake.map(s => [s.name, s.power, s.interest, GRID[quadOf(s)].label, GRID[quadOf(s)].how])]);
+  });
+  sm.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "skName"){ e.preventDefault(); $("[data-skadd]", sm).click(); } });
+
+  const ck = card(actHead("check", "Before you engage", "A checklist for involving people well. Your ticks are saved in this browser.", "lilac") + `<div data-s></div>`);
+  slot(ck, "[data-s]", checklist("engage", ENGAGE_CHECKS));
+
+  mount(v, ld, ucd, sm, ck, fitCard("codesign"), refsCard(["arnstein1969", "sanders2008", "ackermann2011"]), nextCard("references", "All the references", "Every source used across these methods, in one list."));
+}
+
+/* ============================================================
+   REFERENCES
+   ============================================================ */
+function buildReferences(v){
+  v.innerHTML = viewHead(V("references"));
+  const link = r => r.replace(/(https:\/\/\S+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  const all = Object.keys(REFS).sort((a, b) => REFS[a].localeCompare(REFS[b]));
+  const c = card(`<div class="act-h"><div><h2>Reference list</h2><p>Every source used on this page, in APA 7. If you use a method in your own work, cite the original source rather than this page.</p></div></div>
+    <ol class="reflist body">${all.map(id => `<li>${link(REFS[id])}</li>`).join("")}</ol>
+    <div class="btns"><button class="ghost-btn" data-copyrefs>${ico("copy")}Copy all references</button></div>`);
+  c.addEventListener("click", e => { if(e.target.closest("[data-copyrefs]")) copyText(all.map(id => REFS[id].replace(/<\/?i>/g, "")).join("\n\n")); });
+  mount(v, c);
+}
+
+function buildGlossary(v){
+  v.innerHTML = viewHead(V("glossary"));
+  let q = "", letter = "";
+  const letters = [...new Set(GLOSSARY.map(([t]) => t[0].toUpperCase()))];
+  const c = card(`<div class="gl-tools" style="margin-top:0"><input type="search" id="glQ" placeholder="Search the glossary" aria-label="Search the glossary"><div class="az" data-az></div></div><div class="gl" data-gl aria-live="polite"></div>`);
+  const hi = (s, n) => { if(!n) return esc(s); const i = norm(s).indexOf(n); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + n.length)) + "</mark>" + esc(s.slice(i + n.length)); };
+  const draw = () => {
+    $("[data-az]", c).innerHTML = `<button data-l="" aria-pressed="${!letter}" style="width:auto;padding:0 10px">All</button>` + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => `<button data-l="${L}" aria-pressed="${letter === L}" ${letters.includes(L) ? "" : "disabled"}>${L}</button>`).join("");
+    const n = norm(q);
+    const list = GLOSSARY.filter(([t, d]) => (!letter || t[0].toUpperCase() === letter) && (!n || norm(t + " " + d).includes(n)));
+    $("[data-gl]", c).innerHTML = list.length ? list.map(([t, d]) => `<div class="term"><b>${hi(t, n)}</b><p>${hi(d, n)}</p></div>`).join("") : `<p class="empty-row">No terms match that. Try another word.</p>`;
+  };
+  draw();
+  c.addEventListener("input", e => { if(e.target.id === "glQ"){ q = e.target.value; letter = ""; draw(); } });
+  c.addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(b && !b.disabled){ letter = b.dataset.l; draw(); } });
+  const quiz = card(actHead("quiz", "Test yourself", "Read the meaning, then pick the term. Get six of eight right to complete it.", "blue") + `<div data-s></div>`);
+  slot(quiz, "[data-s]", quizRound("glossquiz", () => GLOSSARY.map(([t, d], i) => {
+    const opts = shuffle([t, ...shuffle(GLOSSARY.filter((_, k) => k !== i)).slice(0, 3).map(x => x[0])]);
+    // Hide the term itself if the meaning mentions it
+    const blank = d.replace(new RegExp(`(?<![/.\\w])${t.split(/[ /(]/)[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "ig"), "____");
+    return {q:blank, opts, right:opts.indexOf(t), why:`${t}: ${d}`};
+  }), {title:"Term"}));
+  mount(v, quiz, c);
+}
+
+/* ============================================================
+   PRACTICE TASK
+   ============================================================ */
+function buildTask(v){
+  v.innerHTML = viewHead(V("task"));
+  const panel = document.createElement("section"); panel.className = "task-panel";
+  panel.innerHTML = `<span class="tb-h">Practice task: Critical essay (1,500 words)</span><h2>Generative AI and the future of your sector</h2><p>${esc(PRACTICE_TASK)}</p><p>${esc(PRACTICE_TASK_2)}</p>
+    <div class="btns"><button class="btn-white" data-go="decode">Decode this task</button><button class="btn-line" data-go="anatomy">See an annotated example</button></div>`;
+  const why = card(`<div class="act-h"><div><h2>Why this task</h2><p>It is built like the writing you will meet across your master's study. It asks you to:</p></div></div><ul style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">${WHY_TASK.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    <h3 style="margin-top:20px;font-size:16px">A suggested plan</h3><p class="note">You don't have to follow this, but it shows how 1,500 words might divide up.</p>
+    <div style="overflow-x:auto"><table class="plan-t"><thead><tr><th>Section</th><th>About</th><th>What it does</th></tr></thead><tbody>${PLAN.map(([s, w, d]) => `<tr><td><b>${esc(s)}</b></td><td style="white-space:nowrap">${w ? w + " words" : "Not counted"}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div>`);
+  const steps = card(`<div class="act-h"><div><h2>How to use it with this series</h2></div></div><ol class="path" style="margin-top:14px">${STEPS.map(s => `<li><button data-go="${s.views[0]}" style="background:var(--paper);color:var(--ink)"><span class="num" style="background:var(--${s.tone})">${s.n}</span><span><b>${esc(s.name)}</b><small style="color:var(--ink-3)">${esc(s.sub)}</small></span><span class="st" data-step-status="${s.n}" style="background:#fff;color:var(--ink-2)">Start</span></button></li>`).join("")}</ol>`);
+  const xr = card(actHead("tool", "Draft X-ray", "Paste your draft to check its shape: word count, balance, topic sentences, citations and words that might overclaim. It runs in your browser only, and nothing is saved or sent anywhere.", "butter") +
+    `<div class="body"><textarea id="draft" rows="9" placeholder="Paste your draft here. Leave a blank line between paragraphs."></textarea>
+     <div class="opt-row"><label class="fld">Word limit<input type="number" id="limit" value="${TASK_WORDS}" min="100" step="50"></label><button class="solid-btn" data-xray>${ico("search")}X-ray my draft</button></div><div class="xray-out" data-out></div></div>`);
+  xr.addEventListener("click", e => { if(e.target.closest("[data-xray]")) xray(xr); });
+  const chk = card(actHead("check", "Check your draft", "When you have a draft, use this list to review it. These aren't marking criteria, just signs of strong academic writing.", "butter") + `<div data-s></div>`);
+  slot(chk, "[data-s]", checklist("draft", DRAFT_CHECKS, {onAll:"draftchecks"}));
+  v.append(panel, why, steps, xr, chk);
+}
+function xray(box){
+  const raw = $("#draft", box).value.replace(/\r/g, "").trim(), out = $("[data-out]", box);
+  if(!raw){ out.innerHTML = fb("no", "Paste your draft first."); return; }
+  let paras = raw.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+  if(paras.length === 1 && raw.includes("\n")) paras = raw.split(/\n/).map(p => p.trim()).filter(Boolean);
+  // Leave out a reference list at the end
+  const refAt = paras.findIndex(p => /^(references?|reference list|bibliography)\s*:?$/i.test(p));
+  const body = refAt >= 0 ? paras.slice(0, refAt) : paras;
+  const total = body.reduce((n, p) => n + words(p), 0), limit = +$("#limit", box).value || TASK_WORDS;
+  const diff = (total - limit) / limit, within = Math.abs(diff) <= .1;
+  const first = s => (s.match(/^.*?[.!?](?=\s+[A-Z“"'‘(]|\s*$)/) || [s])[0];
+  const text = body.join(" ");
+  const cites = (text.match(/\([^()]*?[A-Za-z][^()]*?\b\d{4}[a-z]?(?:,\s*pp?\.\s*[\d–-]+)?\)/g) || []).length + (text.match(/\b[A-Z][\w'’-]+(?:\s(?:et al\.|and|&)\s?(?:[A-Z][\w'’-]+)?)?\s\(\d{4}[a-z]?\)/g) || []).length;
+  const flagWords = OVERCLAIMS.map(w => [w, (text.match(new RegExp(`\\b${w}\\b`, "gi")) || []).length]).filter(([, n]) => n);
+  const iCount = (text.match(/\bI\b/g) || []).length;
+  const iShare = body.length > 2 ? words(body[0]) / total : 0, cShare = body.length > 2 ? words(body[body.length - 1]) / total : 0;
+  const pct = x => Math.round(x * 100) + "%";
+  out.innerHTML = `<div class="stats">
+      <div class="stat ${within ? "t-mint" : "t-peach"}"><b>${total.toLocaleString()}</b><span>words (${within ? "within" : diff > 0 ? "over" : "under"} 10% of ${limit.toLocaleString()})</span></div>
+      <div class="stat t-blue"><b>${body.length}</b><span>paragraphs</span></div>
+      <div class="stat ${cites >= 4 ? "t-mint" : "t-peach"}"><b>${cites}</b><span>in-text citations found</span></div>
+      <div class="stat t-butter"><b>${iCount}</b><span>uses of "I"</span></div></div>
+    ${body.length > 2 ? `<div><h3 style="font-size:16px">Balance</h3><div class="wplan"><div class="t-blue" style="flex:${Math.max(iShare, .09)}"><b>${pct(iShare)}</b>Intro</div><div class="t-mint" style="flex:${Math.max(1 - iShare - cShare, .1)}"><b>${pct(1 - iShare - cShare)}</b>Body</div><div class="t-peach" style="flex:${Math.max(cShare, .11)}"><b>${pct(cShare)}</b>Conclusion</div></div>
+      <p class="note" style="margin-top:6px">Aim for roughly 10%, 80%, 10%. ${iShare > .15 || cShare > .15 ? "Your introduction or conclusion looks long, which can mean the body is thin." : ""}</p></div>` : ""}
+    <div><h3 style="font-size:16px">Your topic sentences</h3><p class="note">The first sentence of each paragraph. Read them on their own: can you see the shape of your whole argument?</p>
+      <ol class="tslist" style="margin-top:8px">${body.map(p => `<li>${esc(first(p))} <span class="note">(${words(p)} words)</span></li>`).join("")}</ol></div>
+    <div><h3 style="font-size:16px">Words to double-check</h3>${flagWords.length ? `<p class="note">These can overclaim. Check each one is backed by evidence, or soften it (see Careful language in Sentence starters).</p><div class="flags">${flagWords.map(([w, n]) => `<span class="pill t-peach">${esc(w)} ×${n}</span>`).join("")}</div>` : `<p class="note">No common overclaiming words found.</p>`}</div>
+    <p class="note">The X-ray counts patterns, so it can miss things or count them twice. Use it as a prompt, alongside the checklist below.</p>`;
+}
+
+/* ---------- Copy ---------- */
+/* ---------- Copy ---------- */
+function copyText(t){
+  if(!t){ toast("Nothing to copy yet."); return; }
+  const done = () => toast("Copied");
+  const fallback = () => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Couldn't copy. Select the text and copy it instead."); } a.remove(); };
+  try{ navigator.clipboard.writeText(t).then(done, fallback); }catch(e){ fallback(); }
+}
+
+/* ---------- Navigation ---------- */
+const BUILD = {start:buildStart, futures:buildFutures, scanning:buildScanning, systems:buildSystems, scenarios:buildScenarios, horizons:buildHorizons, codesign:buildCodesign, glossary:buildGlossary, references:buildReferences};
+function nav(){
+  const step = id => (VIEWS.find(v => v.id === id) || {}).step;
+  $("#nav").innerHTML = VIEWS.map((v, i) => `${v.id === "glossary" ? `<div class="nav-label">Keep handy</div>` : i === 1 ? `<div class="nav-label">The methods</div>` : ""}<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span>${ACTS[v.id] ? `<i class="tick" aria-hidden="true">${ico("check", 3)}</i>` : ""}</button>`).join("");
+}
+function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){} }
+function go(id, opts = {}){
+  if(!BUILD[id]) id = "start";
+  let view = $("#view-" + id);
+  if(!view){ view = document.createElement("div"); view.className = "view"; view.id = "view-" + id; $("#main").appendChild(view); BUILD[id](view);  wireResources(); }
+  $$(".view").forEach(v => v.classList.toggle("active", v === view));
+  $$("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if(history.replaceState) history.replaceState(null, "", "#" + id);
+  renderProgress();
+  if(!opts.initial) toTop();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const n = e.target.closest("#nav [data-view]"); if(n){ go(n.dataset.view); }
+});
+// Highlightable words and sentences work with the keyboard too
+document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest('[role="button"]'); if(t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); t.click(); } });
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+/* ---------- Back to Resources ----------
+   Inside the Google Site, an embedded page can't change the page around it,
+   so the link opens the Resources page in a new tab. Opened on its own, it
+   goes straight there. */
+const EMBEDDED = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+function wireResources(){
+  const u = /^https?:\/\//.test(SETTINGS.resourcesPage || "") ? SETTINGS.resourcesPage : "../resources/#guides";
+  const set = (a, href) => { a.href = href; if(EMBEDDED){ a.target = "_blank"; a.rel = "noopener"; } else a.removeAttribute("target"); };
+  $$("[data-resources]").forEach(a => set(a, u));
+  // My Journey and Academic literacy open in a new tab inside the Google Site
+  $$("[data-journey]").forEach(a => set(a, /^https?:\/\//.test(SETTINGS.journeyPage || "") ? SETTINGS.journeyPage : "../student-journey/"));
+  $$("[data-al]").forEach(a => set(a, "../academic-literacy/#" + a.dataset.al));
+}
+nav();
+go(location.hash.slice(1) || "start", {initial:true});
+wireResources();
+</script>
+<script>
+/* ---------- Mobile menu (burger): same block on every page ---------- */
+(function(){
+  const side = document.querySelector(".side"); if(!side) return;
+  const brand = side.querySelector(".brand"), nav = side.querySelector(".nav"), main = document.querySelector("main");
+  const top = document.createElement("div"); top.className = "side-top";
+  side.insertBefore(top, brand || side.firstChild); if(brand) top.appendChild(brand);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "burger";
+  if(nav){ nav.id = nav.id || "nav"; btn.setAttribute("aria-controls", nav.id); }
+  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const narrow = matchMedia("(max-width:900px)");
+  let keepY = 0;
+  const set = (open, restore = true) => {
+    const wasOpen = side.classList.contains("open");
+    if(open && !wasOpen) keepY = window.scrollY;
+    side.classList.toggle("open", open);
+    document.documentElement.classList.toggle("menu-lock", open);
+    if(main) main.inert = open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.innerHTML = open ? svg("M6 6l12 12M18 6L6 18") + "<span>Close</span>" : svg("M4 7h16M4 12h16M4 17h16") + "<span>Menu</span>";
+    if(open){ const cur = side.querySelector('.nav [aria-current="page"]') || side.querySelector(".nav button, .nav a"); if(cur) cur.focus({preventScroll:true}); }
+    else if(wasOpen && restore) window.scrollTo(0, keepY);   // Close or Esc: back to where you were
+  };
+  top.appendChild(btn); set(false);
+  btn.addEventListener("click", () => set(!side.classList.contains("open")));
+  // Choosing anything in the menu closes it
+  side.addEventListener("click", e => { if(side.classList.contains("open") && e.target.closest(".nav button, .nav a, .side-foot a, .side-foot button, .back-link")) set(false, false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && side.classList.contains("open")){ set(false); btn.focus({preventScroll:true}); } });
+  narrow.addEventListener("change", e => { if(!e.matches) set(false); });
+})();
+</script>
+<script src="../patch/patch.js" data-page="methods" defer></script>
+</body>
+
+</html>

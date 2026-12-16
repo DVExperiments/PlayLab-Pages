@@ -95,7 +95,8 @@ window.PATCH_CONCEPTS = [
 
   {term: "Co-design", aka: ["codesign", "co design", "participatory design", "co-creation", "cocreation"],
    a: "Co-design means designing with the people who'll be affected, not just for them. Their knowledge and experience shape the problem and the solution, as partners throughout the process.",
-   try: "Invite two people affected by your project to sketch ideas with you, rather than reacting to yours."},
+   try: "Invite two people affected by your project to sketch ideas with you, rather than reacting to yours.",
+   links: [{page: "methods", view: "codesign", label: "Co-design and stakeholders"}]},
 
   {term: "Feedback", aka: ["giving feedback", "peer feedback", "critique", "crit", "i like i wish what if"],
    a: "Good feedback is specific, kind and useful. A simple structure is \"I like…, I wish…, What if…?\": something that works, something to improve, and an idea to try.",
@@ -105,19 +106,20 @@ window.PATCH_CONCEPTS = [
   {term: "Systems thinking", aka: ["systems", "system thinking", "whole systems", "complex systems", "complexity"],
    a: "Systems thinking looks at how the parts of a situation connect and affect each other over time, rather than at each part on its own. It helps you see why problems persist and where a small change could make a big difference.",
    try: "Map a problem in the Ripple Map: start with one change and follow how it spreads.",
-   links: [{page: "play", view: "tool-ripple-map", label: "Ripple Map"}, {page: "play", view: "tool-feedback-lab", label: "Feedback Lab"}]},
+   links: [{page: "methods", view: "systems", label: "Systems thinking"}, {page: "play", view: "tool-ripple-map", label: "Ripple Map"}, {page: "play", view: "tool-feedback-lab", label: "Feedback Lab"}]},
 
   {term: "Systems map", aka: ["system map", "systems mapping", "mapping a system", "map a system"],
    a: "A systems map is a picture of the parts of a system (people, organisations, technologies, resources) and the connections between them. It helps you understand who and what is involved, and how a change in one place might affect others.",
    try: "Put your topic in the middle, add everything that affects it, then draw arrows showing what influences what.",
-   links: [{page: "play", view: "tool-ripple-map", label: "Ripple Map"}]},
+   links: [{page: "methods", view: "systems", label: "Systems thinking"}, {page: "play", view: "tool-ripple-map", label: "Ripple Map"}]},
 
   {term: "Feedback loop", aka: ["feedback loops", "reinforcing loop", "balancing loop", "causal loop", "causal loop diagram", "vicious cycle", "virtuous cycle"],
    a: "A feedback loop is when a change feeds back to affect itself. A reinforcing loop amplifies change (more users attract more users), and a balancing loop pushes things back towards stability (a thermostat). A causal loop diagram maps these loops with arrows.",
-   links: [{page: "play", view: "tool-feedback-lab", label: "Feedback Lab"}, {page: "play", view: "tool-ripple-map", label: "Ripple Map"}]},
+   links: [{page: "methods", view: "systems", label: "Systems thinking"}, {page: "play", view: "tool-feedback-lab", label: "Feedback Lab"}, {page: "play", view: "tool-ripple-map", label: "Ripple Map"}]},
 
   {term: "Leverage points", aka: ["leverage point", "leverage"],
-   a: "Leverage points are places in a system where a small change can make a big difference. Changing goals, rules or the way people think about a system often has more effect than changing numbers like budgets."},
+   a: "Leverage points are places in a system where a small change can make a big difference. Changing goals, rules or the way people think about a system often has more effect than changing numbers like budgets.",
+   links: [{page: "methods", view: "systems", label: "Systems thinking"}]},
 
   {term: "Emergence", aka: ["emergent", "emergent behaviour", "self-organisation", "self organising"],
    a: "Emergence is when a whole system shows patterns that none of its parts plan or control, like an ant colony building trails from each ant following simple rules. It's a key idea in complex systems.",
@@ -126,34 +128,41 @@ window.PATCH_CONCEPTS = [
 
   {term: "Futures thinking", aka: ["futures", "futures studies", "foresight", "strategic foresight", "futures literacy"],
    a: "Futures thinking explores many possible futures rather than trying to predict one. It uses methods such as horizon scanning, scenarios and backcasting to help people prepare for change and shape the future they want.",
-   links: [{page: "resources", view: "prompting", label: "AI prompting: Futures and strategy"}, {page: "about", view: "pillars", label: "Five pillars"}]},
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}, {page: "resources", view: "prompting", label: "AI prompting: Futures and strategy"}, {page: "about", view: "pillars", label: "Five pillars"}]},
 
   {term: "Futures cone", aka: ["future cone", "cone of possibility", "possible plausible probable preferable"],
-   a: "The futures cone sorts futures into possible (could happen), plausible (could reasonably happen), probable (likely) and preferable (what we want). It reminds you that the future isn't one fixed path."},
+   a: "The futures cone sorts futures into possible (could happen), plausible (could reasonably happen), probable (likely) and preferable (what we want). It reminds you that the future isn't one fixed path.",
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}]},
 
   {term: "Signals of change", aka: ["signals", "weak signals", "signal", "weak signal"],
    a: "A signal is a small, early sign that something might be changing, like a new product, a strange news story or an unusual behaviour. Collecting signals helps you notice change before it becomes a trend.",
    try: "Spin the Earthwire globe and find one story that hints at a possible future. Note it as a signal.",
-   links: [{page: "play", view: "tool-earthwire", label: "Earthwire"}]},
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}, {page: "play", view: "tool-earthwire", label: "Earthwire"}]},
 
   {term: "Drivers of change", aka: ["drivers", "driver of change", "trends", "trend", "megatrends", "megatrend"],
-   a: "Drivers of change are the forces pushing the future in a direction, such as an ageing population, climate change or new technology. Megatrends are the biggest, long-term drivers that affect almost everything."},
+   a: "Drivers of change are the forces pushing the future in a direction, such as an ageing population, climate change or new technology. Megatrends are the biggest, long-term drivers that affect almost everything.",
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}]},
 
   {term: "Horizon scanning", aka: ["horizon scan", "environmental scanning", "scanning"],
-   a: "Horizon scanning is systematically looking for early signs of change that could affect you, across technology, society, the economy, the environment and politics."},
+   a: "Horizon scanning is systematically looking for early signs of change that could affect you, across technology, society, the economy, the environment and politics.",
+   links: [{page: "methods", view: "scanning", label: "Horizon scanning"}]},
 
   {term: "Scenarios", aka: ["scenario planning", "scenario", "future scenarios", "scenario building"],
    a: "Scenarios are several different, plausible stories about how the future could unfold. They aren't predictions: they help you test plans against different possibilities and spot risks and opportunities.",
-   try: "Pick two big uncertainties, make them the two axes of a grid, and describe the four futures in the corners."},
+   try: "Pick two big uncertainties, make them the two axes of a grid, and describe the four futures in the corners.",
+   links: [{page: "methods", view: "scenarios", label: "Scenarios"}]},
 
   {term: "Backcasting", aka: ["back casting", "backcast"],
-   a: "Backcasting starts with a future you want, then works backwards to today to find the steps that would get you there. It's the opposite of forecasting, which starts from today and extends trends forward."},
+   a: "Backcasting starts with a future you want, then works backwards to today to find the steps that would get you there. It's the opposite of forecasting, which starts from today and extends trends forward.",
+   links: [{page: "methods", view: "horizons", label: "Three Horizons and backcasting"}]},
 
   {term: "Three Horizons", aka: ["three horizons framework", "3 horizons", "h1 h2 h3"],
-   a: "Three Horizons is a futures framework. Horizon 1 is the current way of doing things, Horizon 3 is the emerging future, and Horizon 2 is the messy transition between them, where innovation happens."},
+   a: "Three Horizons is a futures framework. Horizon 1 is the current way of doing things, Horizon 3 is the emerging future, and Horizon 2 is the messy transition between them, where innovation happens.",
+   links: [{page: "methods", view: "horizons", label: "Three Horizons and backcasting"}]},
 
   {term: "PESTLE and STEEP", aka: ["pestle", "pestel", "pest", "steep", "steeple", "pestle analysis", "steep analysis"],
-   a: "PESTLE and STEEP are checklists for scanning the big forces around a topic: Political, Economic, Social, Technological, Legal and Environmental (PESTLE), or Social, Technological, Economic, Environmental and Political (STEEP)."},
+   a: "PESTLE and STEEP are checklists for scanning the big forces around a topic: Political, Economic, Social, Technological, Legal and Environmental (PESTLE), or Social, Technological, Economic, Environmental and Political (STEEP).",
+   links: [{page: "methods", view: "scanning", label: "Horizon scanning"}]},
 
   {term: "SWOT analysis", aka: ["swot", "strengths weaknesses opportunities threats"],
    a: "A SWOT analysis lists Strengths and Weaknesses (inside an organisation or idea) and Opportunities and Threats (outside it). It's a quick way to take stock before a decision.",
@@ -161,7 +170,8 @@ window.PATCH_CONCEPTS = [
 
   {term: "Stakeholder mapping", aka: ["stakeholder map", "stakeholders", "stakeholder analysis", "who is affected"],
    a: "Stakeholder mapping identifies everyone affected by or able to influence a project, and how much. A common version places stakeholders on a grid of interest against influence, and asks who's missing.",
-   try: "List everyone your project affects, then circle the people who aren't usually asked."},
+   try: "List everyone your project affects, then circle the people who aren't usually asked.",
+   links: [{page: "methods", view: "codesign", label: "Co-design and stakeholders"}]},
 
   {term: "Theory of change", aka: ["toc", "logic model"],
    a: "A theory of change explains how and why your activities should lead to the outcomes you want, step by step, including the assumptions behind each step."},
