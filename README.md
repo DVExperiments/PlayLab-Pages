@@ -48,6 +48,37 @@ Read this before adding or changing content. Every page should stay within it.
 
 **Duplication with the LMS.** Link to the LMS rather than copying from it. Content that only repeats what's in the LMS or handbook should be cut back to a pointer.
 
+## Language and terminology
+
+Every instruction on the site should tell students **what to do, where to do it, and where to find more**. Use this checklist when you write or change anything students will read.
+
+**Writing instructions**
+- Say the action, not the topic: "Email FuturesPlayLab@academyEX.com with your name and course", not "Let us know".
+- Name the place: the page, the section, the channel or the LMS. Add a link next to the instruction wherever there is one.
+- Be supportive. Use "you might", "try", "when you're ready". Avoid "must", "never", "failure", and warnings that aren't needed.
+- Don't assume everyone moves at the same pace: no "by now", "by the end of", "you should have", "you'll be".
+- Point to the LMS for course content, dates, times and assessment information, and encourage students to check it each week.
+- Leave out anything students can't act on: placeholders ("link to be added", "coming soon"), technical notes about how the site works, and announcements without context.
+
+**Terms to use**
+
+| Use | Not |
+|---|---|
+| Master of Technological Futures, or MTF after the first mention | the masters, the program |
+| the Futures PlayLab, the Futures PlayLab team | the PlayLab, the lab |
+| your Gen (for example Gen31) | your cohort, your class |
+| Part 1, Part 2, Part 3; week 4 | term, module, semester |
+| course (for example MTFC8001) | paper, module, unit |
+| assessment, formative, summative, brief | assignment (except in Patch's question variants), test |
+| your teaching team | tutor, lecturer, course team, advisor |
+| the Programme Lead (Claudio Aguayo) | programme director |
+| Dylan Verdonkschot, the Futures PlayLab Facilitator | Student Support |
+| full day, weekly sessions, workshop (Part 3) | onsite day, online day, class |
+| the LMS | Moodle, Canvas, the portal |
+| your Digital Portfolio | e-portfolio, digital portfolio |
+| learners (when describing the programme); you (when talking to students); students (for status, such as current students) | users |
+
+
 ## Updating a page
 
 All the content you're likely to change (Gens and their weekly patterns, links, contacts, checklist items, how-tos) is in the **DATA** or **SETTINGS** section near the bottom of each `index.html`. Each part has a comment explaining it.

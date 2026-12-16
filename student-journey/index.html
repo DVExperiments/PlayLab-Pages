@@ -6,7 +6,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../playlab-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Student Journey · Futures PlayLab · Master of Technological Futures</title>
+<title>My Journey · Futures PlayLab · Master of Technological Futures</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -331,7 +331,7 @@ details.jr .chev svg{width:22px;height:22px}
 .cat li a{color:var(--blue-deep);font-weight:600;text-decoration:none}
 .cat li a:hover{text-decoration:underline}
 .cat li span{color:var(--ink-3)}
-.cat li .soon{color:var(--ink-3);opacity:.75;cursor:not-allowed}
+.cat li .soon{color:var(--ink-2)}
 .cat li .soon em{font-style:normal;font-size:11.5px;font-weight:700;background:var(--paper);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
 .side-foot a.is-off{opacity:.55;cursor:not-allowed}
 mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
@@ -517,7 +517,7 @@ div.wcard:hover{border-color:transparent}
 <div class="app">
 
   <!-- ===== Sidebar ===== -->
-  <aside class="side" aria-label="Student Journey sections">
+  <aside class="side" aria-label="My Journey sections">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 18c3-8 6-12 9-12s4 3 2 6-6 3-6 0 5-6 11-5" fill="none" stroke="#4C85ED" stroke-width="2.6" stroke-linecap="round"/></svg>
@@ -526,7 +526,7 @@ div.wcard:hover{border-color:transparent}
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      <p>Can't find what you need? Ask the cohort and the Futures PlayLab team.</p>
+      <p>Can't find what you need? Ask your Gen and the Futures PlayLab team in Slack.</p>
       <a id="slackLink" href="#" target="_blank" rel="noopener">Open Slack</a>
     </div>
   </aside>
@@ -536,7 +536,7 @@ div.wcard:hover{border-color:transparent}
     <div class="topbar">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search weeks, resources, how-tos and people" aria-label="Search the Student Journey" autocomplete="off" aria-controls="results">
+        <input id="q" type="search" placeholder="Search weeks, resources, how-tos and people" aria-label="Search My Journey" autocomplete="off" aria-controls="results">
         <div class="results" id="results" role="listbox" aria-label="Search results"></div>
       </div>
       <div class="week-picker">
@@ -607,7 +607,7 @@ div.wcard:hover{border-color:transparent}
       </div>
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11Z"/></svg>
-        <p>These are suggestions to help you find your way, not a list you have to finish. Everyone moves at their own pace. Tick anything you find useful: your ticks are saved in this browser only. If you're unsure about anything, talk to your advisor or the Futures PlayLab team.</p>
+        <p>These are suggestions to help you find your way, not a list you have to finish. Everyone moves at their own pace. Tick anything you find useful: your ticks are saved in this browser only. If you're unsure about anything, talk to your teaching team or the Futures PlayLab team: see Who do I ask…</p>
       </div>
       <div id="timeline"></div>
     </section>
@@ -659,7 +659,7 @@ div.wcard:hover{border-color:transparent}
       <div class="view-head">
         <div>
           <h1 id="h-wh">Who do I ask about…</h1>
-          <p>Find the right person for academic questions, Futures PlayLab support, technical issues, programme administration and learner support. Assessment questions go to your course team, not the Futures PlayLab.</p>
+          <p>Find the right person for academic questions, Futures PlayLab support, technical issues, programme administration and learner support. Assessment questions go to your teaching team, not the Futures PlayLab.</p>
         </div>
       </div>
       <div class="router" role="group" aria-label="Choose what your question is about" id="router"></div>
@@ -827,7 +827,7 @@ const PARTS_INFO = {
 // Part 1 weekly themes (from the MTF programme plan). Themes only: no delivery
 // format, dates or assessment details, because those differ by Gen.
 const WEEKS = [
-  {n:1, t:"Entering Technological Futures", d:"Programme kaupapa, getting to know your cohort, your context, creativity, the five pillars and Contextual Adaptation."},
+  {n:1, t:"Entering Technological Futures", d:"Programme kaupapa, getting to know your Gen, your context, creativity, the five pillars and Contextual Adaptation."},
   {n:2, t:"Understanding Emerging Technologies", d:"Trends, trajectories and critical technological literacy."},
   {n:3, t:"Technological Frontiers and Possibilities", d:"Capabilities, affordances, limits and dependencies."},
   {n:4, t:"Making Emerging Technology Understandable", d:"Bringing evidence together, writing for a target audience, and explaining through digital media."},
@@ -873,7 +873,7 @@ const JOURNEY = {
       "Check the LMS each week for the content, session times and any changes."],
       find:["lms","p:portfolio","play","tools"]},
     weeks:[
-      {do:["Get to know your cohort and the teaching team.","Start thinking about the context you're bringing into the programme: your organisation, profession or community.","Find the EDT ‘Explainer’ brief in the LMS and note its due date."], find:["brief","pillars","a:back"]},
+      {do:["Get to know your Gen and the teaching team.","Start thinking about the context you're bringing into the programme: your organisation, profession or community.","Find the EDT ‘Explainer’ brief in the LMS and note its due date."], find:["brief","pillars","a:back"]},
       {do:["Explore a few emerging technologies that connect to your context.","Work out what the explainer brief is asking you to do."], find:["m:scanning","a:decode","brief"]},
       {do:["Narrow down to one technology for your explainer.","Look for credible sources on what it can and can't do."], find:["a:search","a:sources","lms"]},
       {do:["Decide who your explainer is for and what they need to know.","Try a format that suits that audience: a visual, a short video or an interactive piece."], find:["tools","play","a:anatomy"]},
@@ -999,8 +999,8 @@ const FIND = [
     ["About the MTF programme and its five pillars","About: MTF Programme",L.aboutMTF]]},
   {cat:"Full days", ico:"pin", tone:"peach", items:[
     ["Full-day dates and times","LMS",L.lms],
-    ["Venue and travel information","To be added",L.venue],
-    ["What to bring to full days","To be added",L.whatToBring]]},
+    ["Venue and travel information","About: Visit and contact",L.contacts],
+    ["What to bring to full days","LMS",L.lms]]},
   {cat:"Learning resources", ico:"book", tone:"lilac", items:[
     ["Step-by-step guides and walkthroughs","Resources: Guides",L.guides],
     ["Video tutorials, software links, podcasts and videos","Resources: Resources & Links",L.resourcesLinks],
@@ -1026,9 +1026,9 @@ const FIND = [
     ["Futures PlayLab and MTF news","What's On: News",L.news]]},
   {cat:"Other", ico:"spark", tone:"mint", items:[
     ["Learner work and projects","Community Space: Gallery and XR Gallery",L.gallery],
-    ["Learner support and wellbeing services","Link to be added",L.wellbeing],
-    ["Library and research databases","Link to be added",L.library],
-    ["IT help and log-in support","Link to be added",L.itHelp],
+    ["Learner support and wellbeing services","My Journey: Who do I ask…","#who"],
+    ["Finding research and databases","Academic literacy: Finding sources",SERIES.literacy + "#sources"],
+    ["IT help and log-in support","My Journey: Who do I ask…","#who"],
     ["About academyEX","About: About academyEX",L.aboutAcademyEX]]}
 ];
 
@@ -1038,7 +1038,7 @@ const HOW = [
    approaches:["A visual explainer or infographic","A short video or audio piece","An illustrated slide story","An interactive walkthrough"],
    tools:["Canva (an easy starting point)","Adobe Express","Premiere Pro (more advanced video)","Figma (interactive layouts)"],
    help:[["Resources: Guides",L.guides]]},
-  {t:"Map a system", ico:"nodes", tone:"lilac", use:"Useful for the systems and futures studio and your Disruption Report.",
+  {t:"Map a system", ico:"nodes", tone:"lilac", use:"Useful in the systems weeks and for your Disruption Report.",
    intro:"Systems maps help you see relationships, feedback loops and leverage points.",
    approaches:["A stakeholder map","A causal loop diagram","An ecosystem map","A rich picture (a hand-drawn sketch of a whole situation)"],
    tools:["Miro (collaborative whiteboards)","Figma or FigJam","Pen and paper, photographed for your portfolio"],
@@ -1047,13 +1047,13 @@ const HOW = [
    approaches:["Horizon scanning for signals of change","A drivers analysis","Scenario building, for example a 2×2 matrix of uncertainties","A speculative artefact: an object or story from a possible future"],
    tools:["Miro for scenario mapping","Canva or generative AI tools for visualising future artefacts"],
    help:[["Resources: External Resources",L.externalResources]]},
-  {t:"Make a quick prototype", ico:"cube", tone:"mint", use:"Useful in studios and when shaping your emerging project idea.",
+  {t:"Make a quick prototype", ico:"cube", tone:"mint", use:"Useful when you're testing ideas, and when shaping your emerging project idea.",
    intro:"Low-fidelity is fine. The goal is to test an idea, not to polish it.",
    approaches:["Paper sketches","Storyboards","Clickable mock-ups","Physical models","A simple 3D or XR concept"],
    tools:["Figma (screen mock-ups)","No-code platforms (working apps)","Blender (3D)","Cardboard and craft materials"],
    help:[["Play: Play with tools",L.playTools]]},
   {t:"Use AI tools responsibly", ico:"spark", tone:"lilac", use:"Your thinking and judgement stay at the centre.",
-   intro:"AI can help you research, brainstorm, visualise and draft, but your thinking and judgement must stay at the centre of your work.",
+   intro:"AI can help you research, brainstorm, visualise and draft. Keep your own thinking and judgement at the centre of your work, and check the academyEX AI guidelines for what's expected.",
    approaches:["Use AI for idea generation, summarising or creating visuals","Check every output against reliable sources","Acknowledge your AI use clearly and critically in your assessments"],
    help:[["Resources: Policies (responsible AI use guidance)",L.policies]]},
   {t:"Find good evidence", ico:"search", tone:"butter", use:"Useful for every assessment.",
@@ -1085,20 +1085,20 @@ const HOW = [
 const PEOPLE = [
   {id:"claudio", name:"Claudio Aguayo", role:"Programme Lead", tone:"lilac", email:null,
    helps:["Programme direction and course content","Academic questions about your learning"]},
-  {id:"dylan", name:"Dylan Verdonkschot", role:"Student Support", tone:"mint", email:null,
-   helps:["Support while you study","Programme administration questions"]},
+  {id:"dylan", name:"Dylan Verdonkschot", role:"Futures PlayLab Facilitator", tone:"mint", email:"FuturesPlayLab@academyEX.com",
+   helps:["Support while you study","Futures PlayLab tools, resources and activities","Pointing you to the right person for programme administration"]},
   {id:"richard", name:"Richard Roa", role:"Extensions", tone:"peach", email:null,
    helps:["Assessment extension requests"]}
 ];
 
 // "What's your question about?" router.
 const ROUTES = [
-  {label:"Course content or ideas", to:"claudio", why:"For academic questions about the programme and your learning, start with the Programme Lead."},
+  {label:"Course content or ideas", to:"claudio", why:"For academic questions about the programme and your learning, start with your teaching team. For questions about the programme as a whole, ask the Programme Lead. You can message them in Slack."},
   {label:"I need an extension", to:"richard", why:"Extensions are handled by the programme, not the Futures PlayLab. Your Gen's handbook explains the process, and requests go to Richard. Ask as early as you can, before the due date."},
-  {label:"Support or wellbeing", to:"dylan", why:"Dylan can help with support while you study and point you to wellbeing services."},
-  {label:"Admin or enrolment", to:"dylan", why:"Start with Student Support for programme administration questions."},
-  {label:"Futures PlayLab tools and resources", to:"slack", why:"Ask in the Futures PlayLab Slack channel. The Futures PlayLab team and your cohort can help."},
-  {label:"IT or log-in problems", to:"it", why:"Contact IT help for log-in and technical support."}
+  {label:"Support or wellbeing", to:"dylan", why:"Dylan can help with support while you study and point you to wellbeing services. Email FuturesPlayLab@academyEX.com. If you're in immediate danger, call 111. For free support any time, call or text 1737."},
+  {label:"Admin or enrolment", to:"dylan", why:"Email FuturesPlayLab@academyEX.com and Dylan will point you to the right person for enrolment and programme administration."},
+  {label:"Futures PlayLab tools and resources", to:"slack", why:"Ask in the Futures PlayLab Slack channel, where the team and your Gen can help, or book a one-to-one with Dylan on the What's On page."},
+  {label:"IT or log-in problems", to:"it", why:"For log-in or technical problems, contact academyEX IT support. If you're not sure how to reach them, email FuturesPlayLab@academyEX.com and we'll point you to the right place."}
 ];
 
 /* ============================================================
@@ -1549,7 +1549,7 @@ function renderFind(q=""){
         if(u === "handbook"){ const g = gen(); u = handbookURL(); if(g && u) w = `${g.name} student handbook`; else if(!g) w = "Choose your Gen at the top of the page"; }
         const a = linkAttrs(u);
         // Links still to be added ("#" or null) show greyed out
-        return `<li><b>${hl(l,q)}</b>${a && u !== "#" ? `<a ${a}>${hl(w,q)}</a>` : `<span class="soon" title="Link coming soon">${hl(w,q)} <em>Coming soon</em></span>`}</li>`;
+        return `<li><b>${hl(l,q)}</b>${a && u !== "#" ? `<a ${a}>${hl(w,q)}</a>` : `<span class="soon">${hl(w,q)}</span>`}</li>`;
       }).join("")}</ul></div>`;
   }).join("");
   $("#cats").innerHTML = html || `<div class="cat"><h3>No matches for "${esc(q)}"</h3><p style="color:var(--ink-2);font-size:14px">Try a shorter word, or ask in the Futures PlayLab Slack channel.</p></div>`;
@@ -1575,6 +1575,7 @@ function renderHow(){
 }
 
 /* ---------- Who ---------- */
+const mailLinks = t => String(t).replace(/\b[\w.+-]+@[\w-]+\.[\w.-]*\w/g, m => `<a href="mailto:${m}">${m}</a>`);
 const initials = n => n.split(" ").map(p => p[0]).slice(0,2).join("");
 function renderWho(){
   $("#router").innerHTML = ROUTES.map((r,i) => `<button class="chip" data-route="${i}" aria-pressed="${state.route===i}">${esc(r.label)}</button>`).join("");
@@ -1584,12 +1585,12 @@ function renderWho(){
   if(!r){
     ans = `<span class="av" style="background:var(--blue-soft);color:var(--blue-deep)">?</span><div><b>What's your question about?</b><p>Choose a topic above and we'll point you to the right person.</p></div>`;
   } else if(p){
-    ans = `<span class="av" style="background:var(--${p.tone});color:var(--${p.tone}-ink)">${initials(p.name)}</span><div><b>${esc(p.name)}, ${esc(p.role)}</b><p>${esc(r.why)}</p></div>`;
+    ans = `<span class="av" style="background:var(--${p.tone});color:var(--${p.tone}-ink)">${initials(p.name)}</span><div><b>${esc(p.name)}, ${esc(p.role)}</b><p>${mailLinks(esc(r.why))}</p></div>`;
   } else {
     const isSlack = r.to === "slack";
     const url = isSlack ? L.slack : L.itHelp;
     const a = linkAttrs(url);
-    ans = `<span class="av" style="background:var(--butter);color:var(--butter-ink)">${isSlack ? ico("chat") : ico("tools")}</span><div><b>${isSlack ? "Futures PlayLab Slack channel" : "IT help"}</b><p>${esc(r.why)} ${a && url !== "#" ? `<a ${a}>Open</a>` : ""}</p></div>`;
+    ans = `<span class="av" style="background:var(--butter);color:var(--butter-ink)">${isSlack ? ico("chat") : ico("tools")}</span><div><b>${isSlack ? "Futures PlayLab Slack channel" : "IT help"}</b><p>${mailLinks(esc(r.why))} ${a && url !== "#" ? `<a ${a}>Open</a>` : ""}</p></div>`;
   }
   $("#answer").innerHTML = ans;
   $("#people").innerHTML = PEOPLE.map(x => `
@@ -1597,7 +1598,7 @@ function renderWho(){
       <div style="display:flex;gap:14px;align-items:center"><span class="av" style="background:var(--${x.tone});color:var(--${x.tone}-ink)">${initials(x.name)}</span>
       <div><h3>${esc(x.name)}</h3><div class="role">${esc(x.role)}</div></div></div>
       <ul>${x.helps.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-      <div class="contact">${x.email ? `<a class="link-btn" href="mailto:${esc(x.email)}" target="_blank" rel="noopener">Email ${esc(x.name.split(" ")[0])}</a>` : `<span class="pill tbc">Contact details to be added</span>`}</div>
+      <div class="contact">${x.email ? `<a class="link-btn" href="mailto:${esc(x.email)}" target="_blank" rel="noopener">Email ${esc(x.name.split(" ")[0])}</a>` : `<span class="pill tbc">Message in Slack</span>`}</div>
     </div>`).join("");
 }
 

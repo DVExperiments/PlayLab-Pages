@@ -20,7 +20,7 @@ window.PATCH_SETTINGS = {
   links: "site",
   // Where students go when Patch can't help
   fallback: {
-    text: "I couldn't find an answer to that one. The Futures PlayLab team can help.",
+    text: "I couldn't find an answer to that one. The Futures PlayLab team can help: use the form below, or email FuturesPlayLab@academyEX.com.",
     links: [
       {label: "Ask the Futures PlayLab team", url: "https://docs.google.com/forms/d/e/1FAIpQLSfxuPsCw3OmJP6ZdyE_b3Qc7igKQGMFu15fjNTFvwb2Mu1iWA/viewform"},
       {label: "Who do I ask…", page: "journey", view: "who"}
@@ -131,15 +131,15 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Who do I ask about my course?", "academic question", "question about course content", "who is the programme lead"],
-   a: "For academic questions about the programme and your learning, start with the Programme Lead, Claudio Aguayo.",
+   a: "For questions about your course content and learning, start with your teaching team, in Slack or in your course channel. For questions about the programme as a whole, ask the Programme Lead, Claudio Aguayo.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["I need support or wellbeing help", "I'm struggling", "student support", "wellbeing services", "I'm stressed"],
-   a: "Dylan Verdonkschot in Student Support can help with support while you study and point you to wellbeing services. If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.",
+   a: "Dylan Verdonkschot, the Futures PlayLab Facilitator, can help with support while you study and point you to wellbeing services: email FuturesPlayLab@academyEX.com. If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["I can't log in", "login problems", "IT help", "how do I contact IT", "technical problem", "forgot password"],
-   a: "Contact IT help for log-in and technical support.",
+   a: "For log-in or technical problems, contact academyEX IT support. If you're not sure how to reach them, email FuturesPlayLab@academyEX.com and we'll point you to the right place.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Where do I find my assessment briefs?", "assessment due dates", "where do I submit", "course outlines"],
@@ -183,11 +183,11 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "find", label: "Where can I find…"}, {page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["Can you help with my assessment?", "can the playlab help with my assignment", "check my assignment", "what are the marking criteria", "will my assignment pass", "explain my assessment brief", "what does my brief mean"],
-   a: "The Futures PlayLab can help you build the skills and try the tools and methods you'll use, but it doesn't set, interpret or mark assessments. Briefs and marking criteria are in the LMS, and questions about an assessment go to your course team.",
+   a: "The Futures PlayLab can help you build the skills and try the tools and methods you'll use, but it doesn't set, interpret or mark assessments. Briefs and marking criteria are in the LMS, and questions about an assessment go to your teaching team.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}, {page: "journey", view: "find", label: "Where can I find…"}]},
 
   {q: ["Can I study part time?", "full time or part time", "study mode", "how long is part 3"],
-   a: "Parts 1 and 2 are the same for everyone. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). The LMS has your Part 3 dates.",
+   a: "Parts 1 and 2 have the same structure for every student. Part 3, your work-based research project, can be full time (about 20 weeks) or part time (about 40 weeks). The LMS has your Part 3 dates.",
    links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["What happens in Part 3?", "part 3", "work-based research project", "what is part 3"],
@@ -199,7 +199,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "journey", view: "dates", label: "Programme at a glance"}, {page: "journey", view: "timeline", label: "My learning journey"}]},
 
   {q: ["Am I on track?", "what should I have done by now", "what should I be working on", "milestone checklist", "am I behind", "what should I do next"],
-   a: "Everyone moves at their own pace, so there's no single right place to be. My learning journey in My Journey has suggestions for each week, and things worth doing all through each part, with links to where you can find help. If you're unsure or worried about where you're at, talk to your advisor or course team: they can help.",
+   a: "Everyone moves at their own pace, so there's no single right place to be. My learning journey in My Journey has suggestions for each week, and things worth doing all through each part, with links to where you can find help. If you're unsure or worried about where you're at, talk to your teaching team: they can help.",
    links: [{page: "journey", view: "timeline", label: "My learning journey"}, {page: "journey", view: "who", label: "Who do I ask…"}]},
 
   {q: ["What are the three parts of the MTF?", "how is the programme structured", "MTF programme structure", "parts of the masters"],
@@ -243,7 +243,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "academic", view: "start", label: "Academic literacy"}]},
 
   {q: ["What is the Studio Card?", "reflect on a tool", "studio card"],
-   a: "The Studio Card is a short reflection you fill in after trying a tool: what you did, what you noticed and what you'd do next. It can go straight into your digital portfolio.",
+   a: "The Studio Card is a short reflection you fill in after trying a tool: what you did, what you noticed and what you'd do next. It can go straight into your Digital Portfolio.",
    links: [{page: "play", view: "studio", label: "Studio Card"}]},
 
   {q: ["What tools can I try?", "playground", "experiments to try", "interactive tools"],
@@ -267,7 +267,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "community", label: "Community"}]},
 
   {q: ["How do I join Slack?", "slack channel", "where is the slack"],
-   a: "The Futures PlayLab Slack channel is where the team and your cohort answer questions about tools and resources. The Community page has the details.",
+   a: "The Futures PlayLab Slack channel is where the team and your Gen answer questions about tools and resources. The Community page has the details.",
    links: [{page: "community", label: "Community"}]},
 
   {q: ["Can I use images I find online?", "can I use pictures from google", "using other people's images", "copyright images", "music and video copyright", "can I use this image"],
@@ -275,7 +275,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "resources", view: "policies", label: "Policies and laws"}]},
 
   {q: ["Can you suggest a resource?", "request a resource", "I can't find what I need"],
-   a: "Tell the Futures PlayLab team what you're looking for and they'll find it for you.",
+   a: "Tell the Futures PlayLab team what you're looking for, using the request form on the Resources page, and they'll help you find it.",
    links: [{page: "resources", view: "faqs", label: "FAQs"}, {url: "https://docs.google.com/forms/d/e/1FAIpQLSfxuPsCw3OmJP6ZdyE_b3Qc7igKQGMFu15fjNTFvwb2Mu1iWA/viewform", label: "Ask the Futures PlayLab team"}]}
 ];
 

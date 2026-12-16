@@ -865,14 +865,14 @@ const PERMISSION_CHECKS = [
   "I've credited other people's work, and checked the licence of any image I didn't make.",
   "I've removed confidential workplace or client information.",
   "I've said where and how I used AI tools.",
-  "If I'm unsure, I've checked academyEX guidance or asked my facilitator."
+  "If I'm unsure, I've checked academyEX guidance or asked my teaching team."
 ];
 
 /* ---------- Where each topic fits in the MTF ---------- */
 const MTF_FIT = {
   pitching:"Part 1 ends with pitches of your Emerging Project Idea, where you present your idea and get feedback from your peers. The Applied Ethics group case study also includes group presentations. The brief in the LMS says what each one requires.",
   reflection:"Reflection runs through the programme: in your Digital Portfolio, and in assessments that ask for it. Check each brief in the LMS for what's required.",
-  portfolio:"Your Digital Portfolio runs through the programme. Studio Cards from the PlayLab's Play page can go straight in, and the Resources page has a guide to building your portfolio in Google Sites."
+  portfolio:"Your Digital Portfolio runs through the programme. Studio Cards from the Futures PlayLab's Play page can go straight in, and the Resources page has a guide to building your portfolio in Google Sites."
 };
 
 /* ---------- Glossary ---------- */
@@ -892,7 +892,7 @@ const GLOSSARY = [
   ["Reflection-in-action","Noticing a surprise and adjusting while you work (Schön, 1983)."],
   ["Reflection-on-action","Looking back at an experience afterwards, to learn from it (Schön, 1983)."],
   ["Signalling","Making the structure obvious, for example by writing each slide's main message as its title (Mayer, 2021)."],
-  ["Studio Card","A quick reflection you make on the PlayLab's Play page, which you can export for your portfolio."],
+  ["Studio Card","A quick reflection you make on the Futures PlayLab's Play page, which you can export for your portfolio."],
   ["SUCCESs","Six qualities of memorable ideas: simple, unexpected, concrete, credible, emotional and stories (Heath & Heath, 2007)."],
   ["What? So what? Now what?","A three-question model of reflection: describe, make sense of it, then decide what's next (Rolfe et al., 2001)."]
 ];
@@ -935,7 +935,7 @@ const DECKS = {
     "Hatton and Smith (1995) describe levels of reflective writing. Descriptive writing just reports events. Descriptive reflection gives reasons, but from one point of view. Dialogic reflection steps back and weighs different perspectives and explanations. Critical reflection also considers the wider context: social, political, ethical and historical. Most assessed reflection should reach at least the dialogic level.",
     "Ask the group which level each sentence reaches. Answers: 1 is descriptive writing: it just reports. 2 is descriptive reflection: a reason, from one point of view. 3 is dialogic: it weighs two explanations. 4 is critical: it considers the wider context, here who benefits and who bears the risk.",
     "Here's the same experience written two ways. The first is descriptive: it reports what happened. The second uses What? So what? Now what? It says what happened, interprets it with a source, and ends with a concrete next step. Point out that reflection can, and often should, cite sources.",
-    "The Studio Card on the PlayLab's Play page is a quick way to capture a reflection while it's fresh. Its five questions map neatly onto What? So what? Now what? You can export a card as an image or PDF and add it to your Digital Portfolio. It works for any activity in the programme, not just PlayLab tools.",
+    "The Studio Card on the Futures PlayLab's Play page is a quick way to capture a reflection while it's fresh. Its five questions map neatly onto What? So what? Now what? You can export a card as an image or PDF and add it to your Digital Portfolio. It works for any activity in the programme, not just PlayLab tools.",
     "Check the current weeks and assessment details in My Journey and your course briefs, as the programme can change.",
     "The sources used in this session. If students use these ideas in their own work, they should cite the original sources.",
     "A good closing activity: students write a short What? So what? Now what? reflection on today's session, then swap with a partner to check its depth."
@@ -1395,7 +1395,7 @@ function buildReflection(v){
     if(e.target.closest("[data-rwclear]") && ask("Clear your reflection?")){ S.refl = {topic:"", "What?":"", "So what?":"", "Now what?":""}; save(); $$("[data-rf]", rw).forEach(x => x.value = ""); counts(); }
   });
 
-  const sc = card(`<div class="act-h"><div><h2>The Studio Card</h2><p>The Studio Card on the PlayLab's Play page captures a quick reflection while it's fresh. Its five questions follow the same pattern.</p></div></div>
+  const sc = card(`<div class="act-h"><div><h2>The Studio Card</h2><p>The Studio Card on the Futures PlayLab's Play page captures a quick reflection while it's fresh. Its five questions follow the same pattern.</p></div></div>
     <div class="grid3 body"><div class="mini t-sky"><b>What?</b><p>What did you explore? What did you make or test?</p></div><div class="mini t-blue"><b>So what?</b><p>What surprised you, or what did you notice? What changed?</p></div><div class="mini t-lilac"><b>Now what?</b><p>What would you do next?</p></div></div>
     <div class="btns"><a class="link-btn" data-play>${ico("ext")}Make a Studio Card</a></div>`);
   mount(v, why, ws, gb, lv, rw, sc, fitCard("reflection"), refsCard(["schon1983", "rolfe2001", "gibbs1988", "hatton1995"]), nextCard("portfolio", "Next: Curating your portfolio", "Put your best work and reflections together."));

@@ -421,9 +421,9 @@ a.channel:hover{border-color:var(--mint)}
 
         <div class="card s5 newhere">
           <div class="card-head"><h2>New here?</h2></div>
-          <p>Starting soon, or just started? A good first week in the space:</p>
+          <p>New to the space? A few good first steps, whenever you're ready:</p>
           <ul>
-            <li>Add your profile so your cohort can find you.</li>
+            <li>Add your profile so your Gen can find you.</li>
             <li>Drop your pin on the Map Wall.</li>
             <li>Say kia ora in your course's Slack channel.</li>
             <li>Browse the Gallery to see what past Gens have made.</li>
@@ -481,7 +481,7 @@ a.channel:hover{border-color:var(--mint)}
           <div class="card-head"><h2>First time in FrameVR?</h2></div>
           <ol class="steps">
             <li><div><b>Open the link</b>Use Chrome, Edge or Safari. On a headset, open the link in the headset's browser.</div></li>
-            <li><div><b>Choose a name and avatar</b>Use the name your cohort knows you by so people can find you.</div></li>
+            <li><div><b>Choose a name and avatar</b>Use the name your Gen knows you by so people can find you.</div></li>
             <li><div><b>Allow your microphone</b>Your browser will ask. You can mute any time.</div></li>
             <li><div><b>Move around</b>Use WASD or the arrow keys on a laptop, or drag on a phone. Walk up to people to talk to them.</div></li>
           </ol>
@@ -495,13 +495,13 @@ a.channel:hover{border-color:var(--mint)}
 
     <!-- ===== Commons ===== -->
     <section class="view" id="view-commons" aria-labelledby="h-commons">
-      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><div><h1 id="h-commons">The Commons</h1><p>Slack is where the MTF community talks. You'll be added to the channels for your course.</p></div></div>
+      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><div><h1 id="h-commons">The Commons</h1><p>Slack is where the MTF community talks. You'll be added to the channels for your course. For course content, dates and assessment information, use the LMS.</p></div></div>
         <a class="solid-btn" id="slackJoin">Open Slack</a></div>
       <div class="channels">
-        <div class="channel"><span class="c-ico" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><h3>Slack is our main space</h3><p>Course conversations, questions, announcements and community kōrero all happen in Slack. It's the best place to keep up with what's going on.</p></div>
-        <div class="channel"><span class="c-ico" style="background:var(--sky);color:var(--sky-ink)" data-ico="nodes"></span><h3>Your course channels</h3><p>You'll be given access to the Slack channels relevant to your course. If you think you're missing one, let us know.</p></div>
-        <div class="channel"><span class="c-ico" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="question"></span><h3>Message your tutors</h3><p>You can message your tutors and teaching staff directly in Slack, in a direct message or in your course channel.</p></div>
-        <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Email us</h3><p>Prefer email? You can contact the Futures PlayLab team by email at any time.</p><a class="c-name" id="commonsEmail" target="_blank" rel="noopener" style="color:var(--peach-ink)"></a></div>
+        <div class="channel"><span class="c-ico" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><h3>Slack is our main space</h3><p>Use Slack for conversations with your Gen, quick questions and community kōrero. The LMS is where your course content, dates and assessment information live, so check it each week too.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--sky);color:var(--sky-ink)" data-ico="nodes"></span><h3>Your course channels</h3><p>You'll be given access to the Slack channels for your courses. If one is missing, email FuturesPlayLab@academyEX.com with your name and course, and we'll add you.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="question"></span><h3>Message your teaching team</h3><p>Send your teaching team a direct message in Slack, or post in your course channel if others might have the same question.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Email us</h3><p>Prefer email? Email the Futures PlayLab team at any time.</p><a class="c-name" id="commonsEmail" target="_blank" rel="noopener" style="color:var(--peach-ink)"></a></div>
       </div>
       <div class="card" style="margin-top:18px" id="slackSetup">
         <div class="card-head"><h2>Getting set up in Slack</h2><span class="pill plain" id="setupCount"></span></div>
@@ -522,7 +522,7 @@ a.channel:hover{border-color:var(--mint)}
         <input class="find faq-find" id="faqQ" type="search" placeholder="Search the questions" aria-label="Search the questions">
         <div class="faq" id="faqList"></div>
         <div class="faq-foot">
-          <p class="faq-more">More questions about the PlayLab, tools, cost and access are in the FAQs on the Resources page. Still stuck? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
+          <p class="faq-more">More questions about the Futures PlayLab, tools, cost and access are in the FAQs on the Resources page. Still stuck? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
           <a class="ghost-btn" id="faqMoreLink"><span data-ico="ext"></span>More FAQs</a>
         </div>
       </div>
@@ -677,9 +677,9 @@ const SHOUTOUTS = [
    ============================================================ */
 const SLACK_SETUP = [
   {id:"app", title:"Install Slack on your computer and phone", text:"Download it from slack.com/downloads so messages reach you wherever you are.", link:"https://slack.com/downloads"},
-  {id:"photo", title:"Add a photo and your full name", text:"Click your picture, then Profile, then Edit. A real photo helps your cohort put a face to your name."},
+  {id:"photo", title:"Add a photo and your full name", text:"Click your picture, then Profile, then Edit. A real photo helps your Gen put a face to your name."},
   {id:"title", title:"Say who you are in your profile", text:"Add your Gen and what you do in the Title field, e.g. \"Gen31 · Secondary teacher\"."},
-  {id:"channels", title:"Find your course channels", text:"Check the channel list on the left. If one is missing, message your tutor or email us."},
+  {id:"channels", title:"Find your course channels", text:"Check the channel list on the left. If one is missing, email FuturesPlayLab@academyEX.com with your name and course."},
   {id:"notify", title:"Turn on notifications for your course channels", text:"In each course channel, click the channel name, then Notifications, and choose All new messages so you don't miss announcements."},
   {id:"hours", title:"Set your quiet hours", text:"In Preferences, then Notifications, set a notification schedule so Slack stays quiet outside your study time."},
   {id:"kiaora", title:"Say kia ora", text:"Introduce yourself in your course channel: where you're based, what you do and what you're curious about."}
@@ -1249,7 +1249,7 @@ function renderPortal(){
   $("#sessions").innerHTML = up.length ? up.map(x => {
     const d = x.date ? new Date(x.date+"T00:00:00") : null;
     return `<li><div class="date-chip">${d ? `<small>${fmt(d,{month:"short"})}</small><b>${fmt(d,{day:"numeric"})}</b>` : `<small>Date</small><b>TBC</b>`}</div><div><b class="t">${esc(x.title)}</b><span>${esc(x.detail || "")}</span></div></li>`;
-  }).join("") : `<li><div><b class="t">Nothing scheduled right now</b><span>Watch Slack for the next session.</span></div></li>`;
+  }).join("") : `<li><div><b class="t">Nothing scheduled right now</b><span>New Portal sessions are announced in Slack and on the What's On page.</span></div></li>`;
 }
 
 /* ---------- Commons ---------- */

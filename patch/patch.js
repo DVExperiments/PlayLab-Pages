@@ -644,7 +644,7 @@
       const courseQ = named || COURSE_WORDS.test(f) || (g0 && /\b(my|our|we|next|whats next|what's next|coming up|upcoming)\b/.test(f));
       if(!courseQ || !TIME_WORDS.test(f)) return false;   // "Where do I find my assessment briefs?" isn't a date question
       if(topic === "workshop" && !named && !/part\s*3/.test(f)) return false;   // probably a Futures PlayLab workshop
-      if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can give you your dates.", {mood:"head-tilt", after:genChips()}); return true; }
+      if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can tell you about your weeks.", {mood:"head-tilt", after:genChips()}); return true; }
       const r = genAnswer(genById(g0), f);
       if(!r) return false;
       face && face.think(); await wait(REDUCED ? 0 : 350);

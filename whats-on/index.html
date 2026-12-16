@@ -327,7 +327,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      <p>Never miss a session: add the Futures PlayLab calendar to your own.</p>
+      <p>Add the Futures PlayLab calendar to your Google Calendar, and new sessions will show up there by themselves.</p>
       <a class="btn-white" id="subSide" target="_blank" rel="noopener">Add to my calendar</a>
     </div>
   </aside>
@@ -354,7 +354,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
         </div>
 
         <div class="card s5 meet-card">
-          <div style="display:flex;gap:14px;align-items:center"><span class="av" aria-hidden="true">DV</span><div><h2>Book a meeting</h2><p>Meet with Dylan from the Futures PlayLab.</p></div></div>
+          <div style="display:flex;gap:14px;align-items:center"><span class="av" aria-hidden="true">DV</span><div><h2>Book a meeting</h2><p>Book a one-to-one with Dylan, the Futures PlayLab Facilitator.</p></div></div>
           <p>Choose a date and time that suits you. Dylan will confirm, depending on availability.</p>
           <div><button class="solid-btn" data-go="meet">Request a meeting</button></div>
         </div>
@@ -426,7 +426,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
     <!-- ===== Book a meeting ===== -->
     <section class="view" id="view-meet" aria-labelledby="h-meet">
       <div class="view-head">
-        <div class="vh-title"><span class="badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="people"></span><div><h1 id="h-meet">Book a meeting</h1><p>Request a time to meet with Dylan from the Futures PlayLab.</p></div></div>
+        <div class="vh-title"><span class="badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="people"></span><div><h1 id="h-meet">Book a meeting</h1><p>Book a one-to-one with Dylan, the Futures PlayLab Facilitator.</p></div></div>
       </div>
       <div class="meet-layout">
         <div class="card meet-info">
@@ -470,7 +470,7 @@ const SETTINGS = {
   // Leave empty [] to hide it.
   meetingReasons: [
     "Getting started with a Futures PlayLab tool or piece of equipment",
-    "Talking through an idea for a project or assessment",
+    "Talking through an idea or approach for your project (your teaching team can help with assessment questions)",
     "Questions about the Futures PlayLab and what it offers"
   ],
   // Shown in Tech news until the automatic update has run for the first time
@@ -740,7 +740,7 @@ function renderNews(){
 function renderMeeting(){
   $("#meetOpen").href = SETTINGS.meetingForm;
   const r = SETTINGS.meetingReasons || [];
-  $("#meetReasons").innerHTML = r.length ? `<h2 style="font-size:17px;margin-top:6px">Things you might meet about</h2><ul>${r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  $("#meetReasons").innerHTML = r.length ? `<h2 style="font-size:17px;margin-top:6px">What you can book a meeting for</h2><ul>${r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 }
 
 /* ---------- Data ---------- */
