@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:58:11.929Z",
+ "updated": "2026-12-17T22:17:14.434Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,166 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Congress found a guy they’re madder at than Jensen Huang",
+   "link": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+   "date": "2026-12-17T21:56:23.000Z",
+   "summary": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to redirect blame for the suspected smuggling…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+   "link": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+   "date": "2026-12-17T21:45:45.000Z",
+   "summary": "OpenAI canceled plans to unveil the gadget this year.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2309291557-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Why Do Feds Care About AI Researchers’ Sex Lives?",
+   "link": "https://www.wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives/",
+   "date": "2026-12-17T21:19:42.000Z",
+   "summary": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’ questions.",
+   "image": "https://media.wired.com/photos/6b232b6a4bda9929262c4715/master/pass/Uncanny-Valley-Podcast-Lutnick-G20-Politics.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "I’ve tested many Switch 2 controllers, and these are the best",
+   "link": "https://www.theverge.com/tech/791574/best-switch-2-controllers",
+   "date": "2026-12-17T21:00:00.000Z",
+   "summary": "If you choose to get an extra controller for your Nintendo Switch 2, you can spend a lot — and get a lot in return. Buying Nintendo’s own $89 Switch 2 Pro Controller, for instance, will net you the console’s only…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/257964_Switch_2_controllers_CVirginia4.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Celebrate the holidays with this nanoscale Christmas tree",
+   "link": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
+   "date": "2026-12-17T20:51:14.000Z",
+   "summary": "The microstructure consists of 39 carbon atoms arranged in a Christmas tree shape.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/nanotree-1152x648-1797519408.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "An American Accused of Hacking Motorola Vanished in a Plane. We Found It—and Him",
+   "link": "https://www.wired.com/story/an-american-accused-of-hacking-motorola-vanished-in-a-plane-we-found-it-and-him/",
+   "date": "2026-12-17T20:47:10.000Z",
+   "summary": "Andrew Mahn disappeared earlier this week in a small plane that took off in New Hampshire. WIRED was able to track down the plane—and spoke to Mahn, who claims to be in Russia.",
+   "image": "https://media.wired.com/photos/6b2448a35f734d952d8164fa/master/pass/20261217_133902.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Hoto’s electric PixelDrive screwdriver is matching its lowest price to date",
+   "link": "https://www.theverge.com/gadgets/1058254/hoto-pixeldrive-electric-screwdriver-nex-playground-deal-sale",
+   "date": "2026-12-17T20:15:00.000Z",
+   "summary": "If you’re looking to expand your toolbox and tackle some projects over the holidays, Hoto’s rechargeable tools are discounted by up to 40 percent until December 24th. This includes the company’s excellent PixelDrive…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Hoto-PixelDrive-Deal-Image.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
+   "link": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+   "date": "2026-12-17T19:51:27.000Z",
+   "summary": "Memory production for Apple's in-house modems is expected to begin in 2028.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Micron_RAM_Facility_Manassas_Virginia-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Howard Lutnick Tells Senators the Nvidia Scandal Is Everyone’s Fault but His Own",
+   "link": "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own/",
+   "date": "2026-12-17T19:36:49.000Z",
+   "summary": "The embattled commerce secretary tried to deflect blame to others in the Trump administration—but senators weren’t buying it.",
+   "image": "https://media.wired.com/photos/6b2419cae90a304bb7ec038a/master/pass/GettyImages-2310361638.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "LG announces \"AI sidekick\" software for its 2027 monitors",
+   "link": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+   "date": "2026-12-17T19:18:22.000Z",
+   "summary": "With AIbyME, the new monitors can have an area dedicated to a chatbot.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/assets_MS2055650_000001_261216_45GX950C_Key-Visual-ID-ce462727d38b-1152x648-1797533680.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The latest MacBook Air is now as cheap as it was on Black Friday",
+   "link": "https://www.theverge.com/gadgets/1058340/apple-macbook-air-m5-neo-deal-sale",
+   "date": "2026-12-17T19:15:00.000Z",
+   "summary": "Apple’s MacBook Neo might be tempting now that it’s on sale for $629 ($70 off), but if you need a little more power for the occasional photo or video editing project, now might be a good time to invest in the MacBook…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/268408_Apple_MacBook_Air_15_M5_laptop_ADiBenedetto_0002.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Congress Quietly Bans Chinese Car Sales From the US for at Least 15 Years",
+   "link": "https://www.wired.com/story/congress-quietly-bans-chinese-car-sales-from-the-us-for-at-least-15-years/",
+   "date": "2026-12-17T19:02:36.000Z",
+   "summary": "Lawmakers say the ban protects national security. Critics say it locks Americans out of cheap EVs.",
+   "image": "https://media.wired.com/photos/6b241f438cfbc2d116caae03/master/pass/GettyImages-2189879262.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+   "date": "2026-12-17T18:53:08.000Z",
+   "summary": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to uncover information…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-17-at-1.45.23-PM.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "TikTok fined $2 billion—largest yet under strict EU tech law",
+   "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+   "date": "2026-12-17T18:46:25.000Z",
+   "summary": "TikTok plans to appeal the Digital Services Act ruling.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2308285376-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+   "link": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+   "date": "2026-12-17T18:42:51.000Z",
+   "summary": "The just-released models aren’t as powerful as Chinese offerings, but the French lab says the price point makes up for that.",
+   "image": "https://media.wired.com/photos/6b24106faacc37101073759e/master/pass/Business_Mistral%20Says%20There%E2%80%99s%20No%20Reason%20to%20Use%20Chinese%20Open-Weight%20AI%20Models%20Anymore_v1.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+   "link": "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
+   "date": "2026-12-17T18:30:17.000Z",
+   "summary": "Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. The lead characters of Death Becomes Her met an equally…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "AI Insiders Want to Audit Frontier Labs Using—You Guessed It—More AI",
+   "link": "https://www.wired.com/story/automated-auditing-research-ai-agents-hall-monitors/",
+   "date": "2026-12-17T18:16:09.000Z",
+   "summary": "The group, which includes staffers at OpenAI and Anthropic, wants to embed trusted AI agents within companies to make sure powerful models are behaving themselves.",
+   "image": "https://media.wired.com/photos/6b2438e3a270127231ddec84/master/pass/Audit-Frontier-Labs-Business.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "You can use Claude to dictate text in other apps and websites now",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+   "date": "2026-12-17T18:12:25.000Z",
+   "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Nintendo’s Switch 2 Sports Resort bundle is $50 off for the holidays",
+   "link": "https://www.theverge.com/gadgets/1051710/nintendo-switch-2-sports-resort-bundle-holiday-game-sale-2026",
+   "date": "2026-12-17T18:12:00.000Z",
+   "summary": "If you’re looking for last-minute deals on Nintendo games and consoles ahead of the holidays, you’re in luck. Now through December 19th, the Nintendo Switch 2 and Switch Sports Resort Bundle, which includes a…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/NintendoSwitch2_NintendoSwitchSportsResort_Screenshot_11.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Gazelle's Ultimate C380+: A eurobike meets Class 3",
+   "link": "https://arstechnica.com/gadgets/2026/12/gazelles-ultimate-c380-a-eurobike-meets-class-3/",
+   "date": "2026-12-17T17:57:09.000Z",
+   "summary": "Is it worth putting some extra power into a standard commuter bike package?",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/IMG_2111-1152x648.jpeg",
+   "source": "Ars Technica"
+  },
   {
    "title": "Caution: That typeface could be hazardous to your driving",
    "link": "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
@@ -56,44 +216,12 @@
    "source": "The Verge"
   },
   {
-   "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
-   "link": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
-   "date": "2026-12-17T15:00:00.000Z",
-   "summary": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute,…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Meredith-Whittaker.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "GTA VI had the biggest game launch in US history",
-   "link": "https://www.theverge.com/entertainment/1058062/gta-6-launch-sales-numbers-us",
-   "date": "2026-12-17T14:54:28.000Z",
-   "summary": "We already knew that Grand Theft Auto VI had a very good launch day, and one month later we now have some detail on just how successful Rockstar's long-awaited game is. According to analyst firm Circana, GTA VI had the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS540_GTA_VI_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app",
    "link": "https://arstechnica.com/gadgets/2026/12/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app/",
    "date": "2026-12-17T14:10:45.000Z",
    "summary": "Microsoft’s Rust-based Xbox app cuts startup times by nearly 80 percent in our tests.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/ASUS_ROG_Xbox_Ally_New_Rust_Client-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "GTA VI has made me obsessed with virtual photography",
-   "link": "https://www.theverge.com/entertainment/1056276/gta-6-photography-photo-mode",
-   "date": "2026-12-17T14:00:00.000Z",
-   "summary": "Grand Theft Auto VI is like some buried monolith peeking out from the sands of the current zeitgeist, one where players keep on uncovering new things. A popular refrain has been \"everyone is playing a different game\" -…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/1a24c08044126-screenshotUrl.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
-   "link": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
-   "date": "2026-12-17T13:30:00.000Z",
-   "summary": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don't come crying to us. As users…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "TikTok Hit With Record $2 Billion Fine for Addictive Design",
@@ -112,28 +240,12 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "TikTok hit with record $1.6 billion EU fine over ‘addictive’ design",
-   "link": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features",
-   "date": "2026-12-17T13:07:21.000Z",
-   "summary": "TikTok has been fined €1.91 billion (about $1.6 billion) under the European Union's online protection laws for \"neglecting the harmful impact of its addictive design\" on its users. The European Commission says it found…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23951406/STK051_VRG_Illo_N_Barclay_6_tiktok.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Science Corp. is making a \"living\" brain implant",
    "link": "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/",
    "date": "2026-12-17T13:00:01.000Z",
    "summary": "Company is working on device to treat Parkinson’s with living brain cells, electronic components.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2266497868-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Your Govee smart Christmas lights could have given a hacker your home address",
-   "link": "https://www.theverge.com/tech/1057665/govee-hack-fix-15-million-accounts-remote-control-shenzhen-intellirocks",
-   "date": "2026-12-17T13:00:00.000Z",
-   "summary": "'Tis the season you might be jealous of your neighbor's house, all lit up in festive color. Perhaps it's time to add a string of smart LEDs? But before you buy, you might want to hear how Govee, one of the leaders in…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/govee-xmas-lights-render.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "ESA member states approve 1% of funding required for human spaceflight program",
@@ -152,14 +264,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Tesla spent 2026 quietly quitting the car business",
-   "link": "https://www.theverge.com/transportation/1056399/tesla-2026-quitting-car-business-elon-musk-robots-cybercab",
-   "date": "2026-12-17T12:00:00.000Z",
-   "summary": "When Elon Musk took the stage at Tesla's annual shareholder meeting in Austin, Texas, earlier this month, he was flanked by two of the newest members of the family: the revamped Roadster and the Cybercab. One is a…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/TESLA.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "A Zero-Click Spyware Attack Could Use Friend Requests to Hack Your WeChat",
    "link": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
    "date": "2026-12-17T12:00:00.000Z",
@@ -168,10 +272,10 @@
    "source": "WIRED"
   },
   {
-   "title": "Meet the Nigerian Creators Posting Fake Celebrity AI Gossip for Rage Clicks",
+   "title": "These AI Slop Grifters Are Posting Fake Celeb Gossip—and People Are Falling for It",
    "link": "https://www.wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks/",
    "date": "2026-12-17T11:45:00.000Z",
-   "summary": "Slop-driven accounts are trying to monetize viral lies about famous people. One creator tells WIRED he feels bad about it—the other says it’s not his problem that people don’t fact-check.",
+   "summary": "WIRED talked to two Nigerian students behind these fake news accounts. Here’s why they do it.",
    "image": "https://media.wired.com/photos/6b218a392d32475e8875ca1e/master/pass/culture_fake_celebrity_gossip_ai.jpg",
    "source": "WIRED"
   },
@@ -192,14 +296,6 @@
    "source": "WIRED"
   },
   {
-   "title": "‘Dune: Part Three’ Is Fan Fiction. And That’s a Good Thing",
-   "link": "https://www.wired.com/story/dune-part-three-is-fan-fiction-and-thats-a-good-thing/",
-   "date": "2026-12-17T11:00:00.000Z",
-   "summary": "Dune Messiah, described by Denis Villeneuve as the inspiration for his film, is terrible. Thankfully, Dune: Part Three fulfills the book’s promise better than author Frank Herbert ever could.",
-   "image": "https://media.wired.com/photos/6b184c57aa20b95254e31068/master/pass/Dune-is-Best-Kind-of-Fan-Fiction-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Why is the world so worried about China’s control of rare earths?",
    "link": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
    "date": "2026-12-17T11:00:00.000Z",
@@ -208,92 +304,12 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "These Couples Therapists Think AI Can Help Solve Your Relationship Crisis",
-   "link": "https://www.wired.com/story/these-couples-therapists-are-embracing-ai-to-help-resolve-relationship-conflicts/",
-   "date": "2026-12-17T10:00:00.000Z",
-   "summary": "A growing cohort of mental health practitioners believes that with the right guidance, AI can help people work through relationship issues, even as the topic remains contentious.",
-   "image": "https://media.wired.com/photos/6b231292e9f5edbd1c777042/master/pass/AI-Therapist-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "These 10 charts show what changed in AI in 2026",
    "link": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
    "date": "2026-12-17T09:40:09.000Z",
    "summary": "It’s been a crazy year for AI.  The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself.  At the same time, the AI boom…",
    "image": "",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Home Depot Promo Codes: 30% Off in December 2026",
-   "link": "https://www.wired.com/story/home-depot-promo-code/",
-   "date": "2026-12-17T06:00:00.000Z",
-   "summary": "Save up to 30% today with the latest Home Depot promo codes for appliances, power tools, and more this December.",
-   "image": "https://media.wired.com/photos/67b63b9c2c751893c256c1e8/master/pass/WIRED-Coupons-R2_13.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "Pura Promo Codes: $20 Off December 2026",
-   "link": "https://www.wired.com/story/pura-promo-code/",
-   "date": "2026-12-17T06:00:00.000Z",
-   "summary": "Enhance your home's ambiance for less with active Pura promo codes. Find savings on smart diffusers, exclusive scents, and subscribe & save offers.",
-   "image": "https://media.wired.com/photos/66ea076fca863bb4c1028b64/master/pass/WIRED-Coupons-11.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Dermstore Coupons: 25% Off for December 2026",
-   "link": "https://www.wired.com/story/dermstore-promo-code/",
-   "date": "2026-12-17T06:00:00.000Z",
-   "summary": "Score major savings on premium skincare, hair care, and cosmetics with these verified Dermstore discount codes and rewards offers.",
-   "image": "https://media.wired.com/photos/67b63b919468ebbf8f0cbc7b/master/pass/WIRED-Coupons-R2_6.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "ABT Promo Codes & Discounts for December 2026",
-   "link": "https://www.wired.com/story/abt-promo-code/",
-   "date": "2026-12-17T06:00:00.000Z",
-   "summary": "Learn how to maximize your savings on major appliances, electronics, and mattresses using verified ABT discount codes, rebates, and special coupons, and save up to $1,200 in December 2026.",
-   "image": "https://media.wired.com/photos/67b63b985c0507c1bb18ab66/master/pass/WIRED-Coupons-R2_14.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "LG TV firmware suggests performance tuned for reviews site, not real-life content",
-   "link": "https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/",
-   "date": "2026-12-16T19:46:55.000Z",
-   "summary": "LG explains why its TV firmware mentions reviews-site \"RTINGS.\"",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/01/OLED-EVO_01-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
-   "link": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
-   "date": "2026-12-16T18:47:34.000Z",
-   "summary": "US tech firms found Russian recruiters using their AI and social media tools.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Russian-military-recruitment-ad-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
-   "link": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
-   "date": "2026-12-16T17:49:10.000Z",
-   "summary": "FTC gets Google to cave to parents’ demands on AI search in schools.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Win-win-1152x648.jpeg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
-   "link": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
-   "date": "2026-12-16T15:14:56.000Z",
-   "summary": "US president offered to export more semiconductors despite scrutiny over Nvidia scandal.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2309936432-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Everyone's pivoting to military space—except this deep space startup",
-   "link": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
-   "date": "2026-12-16T14:43:16.000Z",
-   "summary": "Can one build a profitable space company whose primary purpose is space exploration?",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Lore_Mars-1_flyby_highres2-1152x648.jpeg",
-   "source": "Ars Technica"
   },
   {
    "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
@@ -328,14 +344,6 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
-   "link": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
-   "date": "2026-12-16T12:15:53.000Z",
-   "summary": "Kansas man fighting Airbnb faces sanctions over his AI use.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/gavel-circuit-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "Introducing AI @ Work",
    "link": "https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work/",
    "date": "2026-12-16T10:00:00.000Z",
@@ -349,14 +357,6 @@
    "date": "2026-12-15T13:10:00.000Z",
    "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. AI taught robots to think. Now they need to learn to move. —Pulkit Agrawal,…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2023/06/20230509-MITSanders-0179-h.jpeg?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "AI taught robots to think. Now they need to learn to move.",
-   "link": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
-   "date": "2026-12-15T08:24:23.000Z",
-   "summary": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will…",
-   "image": "",
    "source": "MIT Tech Review"
   }
  ]
