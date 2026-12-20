@@ -528,6 +528,12 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
 .nav .nav-sub button{padding:7px 10px;font-size:13.5px;border-radius:10px;gap:9px}
 .nav-sub button i{width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid rgba(255,255,255,.7)}
 .nav-sub button small{margin-left:auto;font-size:11.5px;opacity:.7}
+.nav .nav-sub .nav-extra{font-weight:700}
+.nav-extra .nx-ico{width:18px;height:18px;margin-left:-4px;border-radius:6px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.nav-extra .nx-ico svg{width:12px;height:12px}
+.nav-sub .nav-extra + button:not(.nav-extra){margin-top:6px;position:relative}
+.nav-sub .nav-extra + button:not(.nav-extra)::before{content:"";position:absolute;left:10px;right:10px;top:-4px;border-top:1px solid rgba(255,255,255,.18)}
+.fly-extra{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 .nav .nav-sub button[aria-current="true"]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
 .flyout{position:fixed;z-index:80;width:min(440px,calc(100vw - 300px));background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35),0 0 0 1px var(--line);padding:16px;opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
 .flyout.show{opacity:1;transform:none;pointer-events:auto}
@@ -665,7 +671,7 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
         <div class="swap-head"><span class="swap-kicker"><span data-ico="spark"></span>Getting started</span><h2 id="h-swap">Find the right tool for your idea</h2><p>You don't need expensive software to start creating. Explore these free alternatives to commonly used professional tools.</p><span class="swap-ask">What do you want to create?</span></div>
         <div class="swap-grid" id="swapGrid" role="list"></div>
       </section>
-      <div class="toolbar"><input class="find" id="toolQ" type="search" placeholder="Search all tools, for example video, 3D, survey" aria-label="Search all tools">
+      <div class="toolbar" id="toolTop"><input class="find" id="toolQ" type="search" placeholder="Search all tools, for example video, 3D, survey" aria-label="Search all tools">
         <select class="sel" id="toolLC" aria-label="Learning curve"><option value="">Any experience level</option><option>Easy start</option><option>Some practice</option><option>More learning</option></select>
         <select class="sel" id="toolCost" aria-label="Cost"><option value="">Any cost</option><option value="free">Has free access</option><option value="paid">Paid only</option></select>
         <select class="sel" id="toolSort" aria-label="Sort"><option value="rank">Recommended order</option><option value="name">Name A–Z</option><option value="easy">Easiest to start</option></select>
@@ -1723,9 +1729,20 @@ function openArea(id){
   state.guideArea = id; state.guideTopic = "all"; $("#guideQ").value = "";
   guidesMenu.clear(); go("guides"); renderGuides(); guidesMenu.hide(true);
 }
+// Scroll to a spot inside Tools and software (works inside the Google Sites frame too)
+function toSpot(sel){
+  const el = $(sel); if(!el) return;
+  requestAnimationFrame(() => { try{ el.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){ el.scrollIntoView(); } window.scrollBy(0, -12); });
+}
 function openToolArea(id){
-  state.toolArea = id; state.toolTopic = "all"; $("#toolQ").value = "";
-  toolsMenu.clear(); go("tools"); renderTools(); toolsMenu.hide(true);
+  toolsMenu.hide(true);
+  if(id === "start"){   // Getting started: the "Find the right tool for your idea" cards
+    state.toolSpot = "start"; state.toolArea = "all"; state.toolTopic = "all"; $("#toolQ").value = "";
+    toolsMenu.clear(); go("tools"); renderTools(); toSpot("#swapSec"); return;
+  }
+  // All tools or a category: skip past Getting started, straight to the tool list
+  state.toolSpot = null; state.toolArea = id; state.toolTopic = "all"; $("#toolQ").value = "";
+  toolsMenu.clear(); go("tools"); renderTools(); toSpot("#toolTop");
 }
 function makeNavMenu(cfg){
   let fly, hideT, showT, manual = null;
@@ -1736,8 +1753,10 @@ function makeNavMenu(cfg){
     const g = group(); if(!g) return;
     const c = cfg.counts(), areas = cfg.areas();
     const cur = $("#view-" + cfg.view) && $("#view-" + cfg.view).classList.contains("active") ? cfg.current() : null;
-    document.getElementById(cfg.group + "Sub").innerHTML = [{id:"all", title:cfg.allLabel}, ...areas].map(a => `<button data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
-    if(fly) fly.innerHTML = `<h3>${esc(cfg.label)} <button data-fly-area="all" tabindex="-1">See all</button></h3><div class="fly-list">${areas.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : ""}</button>`).join("")}</div>`;
+    const extras = cfg.extras || [];
+    document.getElementById(cfg.group + "Sub").innerHTML = extras.map(a => `<button class="nav-extra" data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><span class="nx-ico" aria-hidden="true">${ico(a.ico || "spark")}</span><span>${esc(a.title)}</span></button>`).join("")
+      + [{id:"all", title:cfg.allLabel}, ...areas].map(a => `<button data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
+    if(fly) fly.innerHTML = `<h3>${esc(cfg.label)} <button data-fly-area="all" tabindex="-1">See all</button></h3>${extras.length ? `<div class="fly-list fly-extra">${extras.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "spark")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span></button>`).join("")}</div>` : ""}<div class="fly-list">${areas.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : ""}</button>`).join("")}</div>`;
   }
   function setOpen(open){
     const g = group(); if(!g) return;
@@ -1782,8 +1801,9 @@ const guidesMenu = makeNavMenu({view:"guides", group:"navGuides", label:"Guides 
   areas: () => guideAreas(), current: () => state.guideArea, open: openArea,
   counts: () => { const m = {}; GUIDES.forEach(g => { const a = areaOf(g); m[a] = (m[a] || 0) + 1; }); return m; }});
 const toolsMenu = makeNavMenu({view:"tools", group:"navTools", label:"Tools and software", allLabel:"All tools", noun:"tool categories",
+  extras: [{id:"start", title:"Getting started", ico:"spark", tone:"blue", desc:"Find a free tool for what you want to make"}],
   areas: () => !state.tools || state.toolsFailed ? [] : [...TOOL_AREAS, BROWSERS.tools.more].filter(a => state.tools.some(t => toolArea(t) === a.id)),
-  current: () => state.toolArea, open: openToolArea,
+  current: () => state.toolSpot === "start" ? "start" : state.toolArea, open: openToolArea,
   counts: () => { const m = {}; (state.tools || []).forEach(t => { const a = toolArea(t); m[a] = (m[a] || 0) + 1; }); return m; }});
 const NAV_MENUS = {guides:guidesMenu, tools:toolsMenu};
 
@@ -2011,7 +2031,7 @@ function init(){
   Object.entries(BROWSERS).forEach(([kind, B]) => {
     const view = $("#view-" + kind);
     view.addEventListener("click", e => {
-      const ar = e.target.closest("[data-area]"); if(ar){ state[B.st + "Area"] = ar.dataset.area; state[B.st + "Topic"] = "all"; $("#" + B.id + "Q").value = ""; rerender(kind); if(ar.classList.contains("link-btn") || ar.classList.contains("see-all")) toTop(); return; }
+      const ar = e.target.closest("[data-area]"); if(ar){ if(kind === "tools") state.toolSpot = null; state[B.st + "Area"] = ar.dataset.area; state[B.st + "Topic"] = "all"; $("#" + B.id + "Q").value = ""; rerender(kind); if(ar.classList.contains("link-btn") || ar.classList.contains("see-all")){ if(kind === "tools"){ state.toolSpot = null; toolsMenu.render(); toSpot("#toolTop"); } else toTop(); } return; }
       const tp = e.target.closest("#" + B.id + "Topics [data-topic]"); if(tp){ state[B.st + "Topic"] = tp.dataset.topic; rerender(kind); }
     });
     $("#" + B.id + "Q").addEventListener("input", () => rerender(kind));
@@ -2050,7 +2070,7 @@ init();
   top.appendChild(btn); set(false);
   btn.addEventListener("click", () => set(!side.classList.contains("open")));
   // Choosing anything in the menu closes it
-  side.addEventListener("click", e => { if(side.classList.contains("open") && e.target.closest(".nav button, .nav a, .side-foot a, .side-foot button")) set(false, false); });
+  side.addEventListener("click", e => { if(side.classList.contains("open") && e.target.closest(".nav button, .nav a, .side-foot a, .side-foot button")) set(false, false); }, true);   // capture: before the menu re-draws its list
   document.addEventListener("keydown", e => { if(e.key === "Escape" && side.classList.contains("open")){ set(false); btn.focus({preventScroll:true}); } });
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();

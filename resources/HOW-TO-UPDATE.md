@@ -205,6 +205,10 @@ The top of Tools and software pairs a commonly used paid tool with a free altern
 - **The free tool needs to be in the Tool Finder** for its cover, learning level and details to show. If it isn't, the card still works, but it opens the tool's website instead.
 - **Check the links now and then**, as product pages move. A free tool might not do everything the paid one does, which is why the page calls them alternatives.
 
+### Getting started in the sidebar menu
+
+The Tools and software drop-down (and its hover panel) starts with **Getting started**, which jumps to the "Find the right tool for your idea" cards. **All tools** and each category skip past those cards, straight to the search bar at the top of the tool list. "View category" and "See all" do the same. The menu item is set in `extras:` on the `toolsMenu` line in `resources/index.html`.
+
 ### "All categories" shows 6 tools per category
 
 To keep the page short, "All categories" shows the first 6 tools in each category (in the chosen order), followed by a "See all" button. Searching still shows every match. To change the number, search for `preview:6` in `resources/index.html`.
