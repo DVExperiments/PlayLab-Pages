@@ -6,11 +6,13 @@ Changes go live within about two minutes. If you don't see a change, refresh wit
 
 **Contents**
 - [Where everything lives](#where-everything-lives)
+- [One layout for every list](#one-layout-for-every-list)
 - [Editing the page safely](#editing-the-page-safely)
 - [Add a guide or tutorial video](#add-a-guide-or-tutorial-video)
 - [Add an external resource](#add-an-external-resource)
 - [Update tools and software](#update-tools-and-software)
-- [Change a policy or add its link](#change-a-policy-or-add-its-link)
+- [Learning videos in the LMS](#learning-videos-in-the-lms)
+- [Change a good practice guideline](#change-a-good-practice-guideline)
 - [Add a law or regulation link](#add-a-law-or-regulation-link)
 - [Add or change an FAQ](#add-or-change-an-faq)
 - [Connect the "Ask the Futures PlayLab" form](#connect-the-ask-the-playlab-form)
@@ -27,12 +29,28 @@ Changes go live within about two minutes. If you don't see a change, refresh wit
 | External resources | `resources/index.html`, the `EXTERNAL` list |
 | Made by students | `resources/index.html`, the `STUDENT` list |
 | "Share something you made" buttons | `resources/index.html`, `shareForm` in `SETTINGS` (empty means it uses the request form) |
-| Policies and laws | `resources/index.html`, the `POLICIES` list |
+| Good practice guidelines | `resources/index.html`, the `POLICIES` list |
+| academyEX's official policies | the footer of every page: `SITE.policies` in `site/site.js` |
+| Tool topic categories | `resources/index.html`, `TOOL_AREAS` |
+| LMS addresses of the learning videos | `resources/index.html`, `LMS_VIDEOS` |
 | Laws and regulations | `resources/index.html`, the `LAWS` list |
 | FAQs | `resources/index.html`, the `FAQS` list |
 | "Ask the Futures PlayLab" buttons | `resources/index.html`, `requestForm` in `SETTINGS` |
 
 The "What do you want to do?" search on the Resources home page searches all of these automatically.
+
+---
+
+## One layout for every list
+
+**Guides and tutorials is the template for the other lists.** Guides and tutorials, Tools and software, External resources and Made by students all work the same way:
+
+- a search box across the top
+- a **category menu** on the left (All categories, then each category with its colour dot and count)
+- under **All categories**, a section for each category: its name, a one-line description and a **View category** button
+- inside a category: a header with its icon, name and description, **topic** chips (plus **Cultural focus** where it applies), then the cards
+
+Guides, external resources and Made by students share the same categories and topics (`GUIDE_AREAS`). Tools use their own topic categories (`TOOL_AREAS`, see [Update tools and software](#update-tools-and-software)) in the same layout. Every section's heading follows the same pattern: what's in it, then "Choose a category, then a topic, or search". Keep that pattern when you edit a heading or add a section.
 
 ---
 
@@ -49,28 +67,28 @@ Keep the punctuation as it is: text inside straight double quotes `"like this"`,
 
 ## Add a guide or tutorial video
 
-Guides are videos or documents made by the Futures PlayLab team, usually stored in Google Drive. A guide can be a single video or a **whole Drive folder** of videos (a "video collection"). Folders are the easiest: add a video to the folder in Drive and it appears on the page straight away, with no editing.
-
-The page currently has three collections: **Making with AI**, **Design thinking** and **Google Sites**.
+Guides are interactive pages, documents or videos made by the Futures PlayLab team. **Learning videos now live in the LMS**: see [Learning videos in the LMS](#learning-videos-in-the-lms). The steps below still work for a document, a slide deck or a web page.
 
 ### How guides are organised
 
-Guides are grouped into six **areas**, shown down the left of the Guides page:
+Guides are grouped into six **categories** (`area:` in the code), shown down the left of the Guides page in this order. The hands-on Futures PlayLab categories come first, then the academic ones:
 
-| Area (`area:`) | For guides on… | Planned topics |
+| Category (`area:`) | For guides on… | Topics |
 |---|---|---|
-| Getting started (`"start"`) | Platforms and routines for new students | Using the LMS, Getting set up in Slack, Te Ara Kōtihi, Studying online |
-| Academic skills (`"academic"`) | Postgraduate reading, writing and thinking | Academic literacy, Academic writing, Critical reading and note-taking, Referencing and citation (APA), Using AI responsibly in your work |
-| Research and inquiry (`"research"`) | Planning and doing research | Writing research questions, Finding and evaluating sources, Literature reviews, Research methods, Research ethics, Analysing data |
-| Futures and design methods (`"methods"`) | Ways of thinking used across the programme | Design thinking, Futures thinking, Systems thinking, Prototyping |
+| Getting started (`"start"`) | Finding your feet in the MTF | Getting started (the LMS, Slack) |
+| Futures and design methods (`"methods"`) | Ways of thinking used across the programme | Futures thinking, Systems thinking, Design thinking, Prototyping, Co-design |
 | Making with technology (`"making"`) | Creating with AI, video, 3D, code | AI, Video, 3D and XR, Coding |
-| Portfolios and presenting (`"portfolio"`) | Showing your work and thinking | Portfolios, Presenting and pitching, Reflective practice |
+| Portfolios and presenting (`"portfolio"`) | Showing your work and thinking | Portfolios, Pitching and presenting, Reflective practice |
+| Academic skills (`"academic"`) | Postgraduate reading, writing and thinking | Academic literacy, Referencing |
+| Research and inquiry (`"research"`) | Planning and doing research | Research questions, Finding sources, Literature reviews, Research methods, Research ethics |
+
+To change the order, move the lines in `GUIDE_AREAS`. Te Ara Kōtihi isn't in Resources: it's on the About page.
 
 - An area with no guides doesn't show. Nothing is shown to students as "coming soon".
 - Inside an area, guides can be filtered by **topic**, and by **Cultural focus** if any guide there has one.
 - The areas are the categories for the whole page, and each has a fixed list of `topics`. Guides, external resources and Made by students all use these topics, so the filters match. To rename an area, change its description or add a topic, search for `const GUIDE_AREAS = [` in `resources/index.html`. To add a whole new area, copy one of the lines in that list and give it a new `id`. Keep each area's `id` the same once guides use it.
 - If a guide has no `area`, the page puts it in the area whose topics include its topic, or in a **More guides** area.
-- A guide with no link (`url:""`) is hidden until you add one.
+- A guide with no link (`url:""`) is hidden until you add one, except a learning video series (`lms:true`), which always shows.
 
 ### 1. Share the file so students can see it
 
@@ -95,7 +113,7 @@ In `resources/index.html`, search for `const GUIDES = [` and add a line at the t
 | `area` | Which area it belongs to: `"start"`, `"academic"`, `"research"`, `"methods"`, `"making"` or `"portfolio"` (see the table above) |
 | `topic` | One of the area's `topics` in `GUIDE_AREAS`, exactly as written there, e.g. `"Research questions"`. If none fits, add the topic to the area first |
 | `culture` | Optional. `culture:true` if the resource has a cultural focus (te ao Māori, Te Tiriti, Indigenous and Pacific perspectives, diversity). It gets a Cultural focus label and appears under Cultural focus on the Resources home page |
-| `type` | `"video"`, `"collection"` (a Drive folder) or `"guide"` (a document, slides or web page) |
+| `type` | `"guide"` (a document, slides or web page), `"lms"` (a video series in the LMS, with `lms:true`), or `"video"` / `"collection"` (a single Drive video or folder, if you ever need one outside the LMS) |
 | `url` | The Drive file or folder link. YouTube links and other web links work too |
 | `length` | Optional, e.g. `"6 min"`. Use `""` to leave it out |
 | `added` | Today's date as year-month-day. The guide shows **New** for 30 days |
@@ -165,7 +183,7 @@ Students share their guides, templates, tools and examples through the **Share s
 
 **Before launch:** the list starts with three sample resources marked "Sample" so you can see how the section looks. Delete those three lines once you've added real ones, or set `showSamples: false` in `SETTINGS` to hide them. Samples never appear in search results or on the Resources home page.
 
-**A separate form later:** if you make a form just for student submissions, paste its link into `shareForm` in `SETTINGS`. Until then the buttons use `requestForm`.
+**The submission form:** "Share something you made" opens the student submission form in `shareForm` in `SETTINGS`. If you ever leave it empty, the buttons use `requestForm` instead. Student resources use the same categories and topics as guides, so give each one a `topic` from `GUIDE_AREAS`.
 
 ---
 
@@ -177,23 +195,57 @@ The Tools section reads its tools straight from the **Futures PlayLab Tool Finde
 2. Upload it to the `data` folder of the `PlayLab-Tool-Finder` repo.
 3. Wait for its build to finish (Actions tab).
 
-The Resources page picks up the changes automatically, including new categories and cover images. The Tool Finder's own README explains the workbook columns and cover images.
+The Resources page picks up the changes automatically, including cover images. The Tool Finder's own README explains the workbook columns and cover images.
+
+### Topic categories
+
+The Tool Finder sorts tools by task ("Make and edit video"). This page groups them by **topic**, in six categories, in `TOOL_AREAS` in `resources/index.html`:
+
+| Category | Tool Finder categories it holds (and the topic name shown) |
+|---|---|
+| AI | AI and machine learning (AI tools) |
+| Research, ideas and planning | Research and referencing · Data and systems thinking (Data and systems) · Explore ideas together (Brainstorming and mapping) · Plan and organise (Planning) |
+| Design and images | Design graphics and edit images (Graphics and images) · Find assets for your projects (Free images, sound and fonts) · Quick fixes and accessibility |
+| Video, sound and 3D | Make and edit video (Video editing) · Record screens and work with sound (Screen recording and sound) · Animate in 2D and 3D (Animation and 3D) |
+| Prototypes, code and games | Prototype an app or website (App and web prototypes) · Coding and web development (Coding) · Make games and interactive stories |
+| Presenting and publishing | Present your work (Presentations) · Publish a website or portfolio (Websites and portfolios) · Work with PDFs (PDFs) |
+
+**If you add a new category in the Tool Finder**, add it to one of these lines as `["Tool Finder category", "Topic name"]`, using the Tool Finder name exactly. Until you do, its tools show under **More tools**.
 
 If the Tool Finder ever moves to a new address, change `toolFinder` in `SETTINGS`.
 
 ---
 
-## Change a policy or add its link
+## Learning videos in the LMS
+
+The Futures PlayLab's learning videos are uploaded to the LMS, not embedded on this page. Each video series keeps a card in Guides and tutorials:
+
+- **Making with AI** (Making with technology)
+- **Design thinking** (Futures and design methods)
+- **Building a portfolio in Google Sites** (Portfolios and presenting)
+
+**When a series is in the LMS**, copy its LMS address and paste it into `LMS_VIDEOS` near the top of the `<script>`, for example `makingWithAI: "https://…",`. Its card then opens the LMS in a new tab. Until then, selecting the card explains that the series is moving to the LMS. The card shows **Open the LMS** if `LMS_LINKS.home` is filled in.
+
+The Portfolios and presenting page also has a "Build your portfolio in Google Sites" button. Paste the same LMS address into `sitesVideos` in that page's `SETTINGS`. Until then, the button goes to Guides and tutorials.
+
+**To add another series:** add a line to `LMS_VIDEOS`, then add a guide with `type:"lms", lms:true, url:LMS_VIDEOS.yourName`.
+
+---
+
+## Change a good practice guideline
+
+**Good practice guidelines** (the section students see as "Good practice guidelines", address `#policies`) is practical guidance on using AI, giving credit, copyright and privacy, and accessibility, followed by the New Zealand laws behind it.
+
+**academyEX's official policies aren't here.** The code of conduct (Tikanga), the AI Guidelines, the privacy policy, and the terms and conditions are linked in the footer of every page (`SITE.policies` in `site/site.js`). A guideline card can link to the official document it summarises.
 
 In `resources/index.html`, search for `const POLICIES = [`.
 
 - Change the `summary` or the `points` (each point is in quotes, separated by commas).
-- Paste the full policy's address between the quotes after `link:`. Until then, the card tells students to email the Futures PlayLab team for it.
-- Copy a whole entry (from `{title:` to `},`) to add another policy. `ico` can be `spark`, `copy`, `access` or `shield`. `tone` can be `lilac`, `peach`, `mint`, `sky` or `butter`.
+- `link` is the official document the card summarises, and `linkLabel` is its button text. Leave `link:""` if there isn't one.
+- To make the button jump to a group of laws instead, leave `link:""` and add `more:"copyright"` (or `"other"`) and `moreLabel:"Button text"`.
+- Copy a whole entry (from `{title:` to `},`) to add another guideline. `ico` can be `spark`, `people`, `copy`, `access` or `shield`. `tone` can be `lilac`, `peach`, `mint`, `sky` or `butter`.
 
-The AI guidelines and Tikanga (code of conduct) cards link to the full documents. The Copyright card's button jumps to the copyright laws further down the page. Accessibility doesn't have a link yet.
-
-To make a card's button jump to a group of laws instead of a policy document, leave `link:""` and add `more:"copyright"` (or `"other"`) and `moreLabel:"Button text"`. These are summaries: ask the policy owner to check the wording before launch.
+These are summaries: ask the policy owner to check the wording before launch.
 
 ---
 

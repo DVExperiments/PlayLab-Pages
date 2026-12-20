@@ -245,7 +245,7 @@ window.PATCH_CONCEPTS = [
 
   {term: "Ethics in research", aka: ["research ethics", "ethics approval", "informed consent", "consent"],
    a: "Research ethics is about protecting the people involved in your research: getting informed consent, keeping their information safe and private, and avoiding harm. Projects with participants usually need ethics approval before they start.",
-   links: [{page: "resources", view: "policies", label: "Policies and laws"}]},
+   links: [{page: "resources", view: "policies", label: "Good practice guidelines"}]},
 
   {term: "Reflective practice", aka: ["reflection", "reflect", "reflecting", "critical reflection", "what so what now what", "gibbs"],
    a: "Reflective practice is thinking about your experience to learn from it and act differently next time. A simple model is What? (what happened), So what? (what it means, linked to theory) and Now what? (what you'll do next).",

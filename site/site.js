@@ -17,10 +17,13 @@ const SITE = {
   // The Site map page of the Google Site. Embed this on it:
   //   https://YOUR-USERNAME.github.io/playlab-pages/home/?view=sitemap
   sitemap: "https://sites.google.com/academyex.com/futures-playlab/site-map",
-  // academyEX's own policies, on the academyEX website. academyEX doesn't
-  // have a single policies page, so each one is listed. If one is added
-  // later, replace these with a single line pointing to it.
+  // academyEX's official policies. academyEX doesn't have a single policies
+  // page, so each one is listed. If one is added later, replace these with a
+  // single line pointing to it. Practical summaries (Good practice guidelines)
+  // are on the Resources page and link back to these.
   policies: [
+    {label: "Code of conduct (Tikanga)", url: "https://academyex-cms-assets.s3.ap-southeast-2.amazonaws.com/academyex-tikanga-(code-of-conduct)-(v3.1).pdf"},
+    {label: "AI Guidelines", url: "https://docs.google.com/document/d/1sPK2v6U71_Az5G0GrErvgBUBEU-biVUOmYmIz04Xx7U/edit"},
     {label: "Privacy policy", url: "https://academyex.com/privacy-policy"},
     {label: "Terms and conditions", url: "https://academyex.com/terms-conditions"}
   ],
@@ -144,7 +147,7 @@ const SITE = {
       : `<a ${ext(SITE.sitemap)}>${svg(ICON.map)}Site map${ok(SITE.sitemap) ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
   const pols = (SITE.policies || []).filter(p => p && p.label);
   const polLinks = pols.length
-    ? `<span class="sf-group"><span class="sf-label">${svg(ICON.shield)}academyEX policies:</span>${pols.map(p => `<a ${ext(p.url)}>${esc(p.label)}${ok(p.url) ? '<span class="sr-only"> (academyEX website, opens in a new tab)</span>' : ""}</a>`).join("")}</span>`
+    ? `<span class="sf-group"><span class="sf-label">${svg(ICON.shield)}academyEX policies:</span>${pols.map(p => `<a ${ext(p.url)}>${esc(p.label)}${ok(p.url) ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`).join("")}</span>`
     : "";
 
   foot.innerHTML = `

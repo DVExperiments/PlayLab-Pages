@@ -7,7 +7,7 @@ Everything you can change is in `const SITE` at the top of `site/site.js`. On Gi
 ## What's on every page
 
 - **Home button** (labelled Home, read out as "Futures PlayLab home"): at the top of the sidebar, under the Futures PlayLab name. On a phone it's the house icon next to **Menu** in the top bar, so it's always one tap away. The Home page itself doesn't get the button, because its own menu already starts with Home. Ask Patch (which has no sidebar) shows the button above the chat.
-- **Footer**, at the bottom of the page: Home, Site map, and academyEX policies (privacy policy, and terms and conditions), with the Futures PlayLab credit line and the year underneath. The year updates itself.
+- **Footer**, at the bottom of the page: Home, Site map, and academyEX policies (code of conduct, AI Guidelines, privacy policy, and terms and conditions), with the Futures PlayLab credit line and the year underneath. The year updates itself.
 
 Like every other link between pages, Home and Site map open in a new tab. Google Sites doesn't let an embedded page change the page around it (see "Why the links open in a new tab" in `home/HOW-TO-UPDATE.md`). The Google Site's own menu at the top still moves between pages in the same tab.
 
@@ -17,7 +17,7 @@ Like every other link between pages, Home and Site map open in a new tab. Google
 |---|---|
 | `home` | The published address of the Google Site's Home page. |
 | `sitemap` | The published address of the Google Site's **Site map** page (see below). |
-| `policies` | The academyEX policies in the footer: a `label` and a `url` for each. academyEX doesn't have a single policies page, so the privacy policy and the terms and conditions are listed separately. If academyEX adds a policies page, replace both lines with one, for example `{label: "All academyEX policies", url: "https://academyex.com/…"}`. |
+| `policies` | academyEX's official policies in the footer: a `label` and a `url` for each. They are the code of conduct (Tikanga), the AI Guidelines, the privacy policy, and the terms and conditions. Practical summaries of them are in Resources > Good practice guidelines, which link back here. academyEX doesn't have a single policies page, so each is listed separately. If academyEX adds a policies page, replace both lines with one, for example `{label: "All academyEX policies", url: "https://academyex.com/…"}`. |
 | `credit` | The line at the very bottom. |
 
 ## Set up the Site map page (once)

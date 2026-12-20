@@ -709,7 +709,11 @@ fieldset.axis legend{font-weight:700;font-size:14px;padding:0 6px}
 const SETTINGS = {
   resourcesPage: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
   journeyPage: "https://sites.google.com/academyex.com/futures-playlab/my-journey",
-  playPage: "../play/"
+  playPage: "../play/",
+  // "Build your portfolio in Google Sites": the video series' address in the
+  // LMS, once it's uploaded. Until then the button goes to Guides and
+  // tutorials on the Resources page, where the series' card explains it.
+  sitesVideos: ""
 };
 
 /* ---------- References ----------
@@ -1440,7 +1444,7 @@ function buildPortfolio(v){
 
   const pm = card(actHead("check", "Permission and credit", "Check these before you share your portfolio. Your ticks are saved in this browser.", "butter") + `<div data-s></div>`);
   slot(pm, "[data-s]", checklist("permission", PERMISSION_CHECKS, {onAll:"permission"}));
-  pm.insertAdjacentHTML("beforeend", `<div class="btns"><a class="link-btn" data-sites>${ico("ext")}Build your portfolio in Google Sites</a></div>`);
+  pm.insertAdjacentHTML("beforeend", `<div class="btns"><a class="link-btn" data-sites>${ico("ext")}Build your portfolio in Google Sites (video series)</a></div>`);
 
   mount(v, what, sel, cp, str, ac, pm, fitCard("portfolio"), refsCard(["lorenzo2005", "w3c2023"]), nextCard("references", "All the references", "Every source used across these topics, in one list."));
 }
@@ -1529,7 +1533,7 @@ function wireResources(){
   $$("[data-journey]").forEach(a => set(a, /^https?:\/\//.test(SETTINGS.journeyPage || "") ? SETTINGS.journeyPage : "../student-journey/"));
   $$("[data-al]").forEach(a => set(a, "../academic-literacy/#" + a.dataset.al));
   $$("[data-play]").forEach(a => set(a, SETTINGS.playPage || "../play/"));
-  $$("[data-sites]").forEach(a => set(a, "https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv"));
+  $$("[data-sites]").forEach(a => set(a, /^https?:\/\//.test(SETTINGS.sitesVideos || "") ? SETTINGS.sitesVideos : u));
 }
 nav();
 go(location.hash.slice(1) || "start", {initial:true});

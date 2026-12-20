@@ -527,7 +527,7 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
     <section class="view" id="view-overview" aria-labelledby="h-ov">
       <div class="hero">
         <h1 id="h-ov">Your resources</h1>
-        <p class="hero-intro">A curated collection of practical resources to support experimentation, creative practice and technological futures work in the MTF. Guides, tools, policies and answers to common questions, to use alongside your course materials in the LMS.</p>
+        <p class="hero-intro">A curated collection of practical resources to support experimentation, creative practice and technological futures work in the MTF. Guides, tools, good practice guidelines and answers to common questions, to use alongside your course materials in the LMS.</p>
         <div class="ask" role="search">
           <label for="ask">What do you want to do?</label>
           <div class="ask-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ask" type="search" placeholder="For example: make a video, build a portfolio, map a system" autocomplete="off"><button id="askGo" type="button">Search</button></div>
@@ -561,14 +561,14 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
 
     <!-- ===== Guides ===== -->
     <section class="view" id="view-guides" aria-labelledby="h-gd">
-      <div class="view-head"><div class="vh-title"><span class="badge t-lilac" data-ico="play"></span><div><h1 id="h-gd">Guides and tutorials</h1><p>Step-by-step videos and walkthroughs from the Futures PlayLab team. More are being added all the time.</p></div></div></div>
-      <div class="toolbar"><input class="find" id="guideQ" type="search" placeholder="Search all guides, for example referencing, AI, portfolio" aria-label="Search guides"></div>
+      <div class="view-head"><div class="vh-title"><span class="badge t-lilac" data-ico="play"></span><div><h1 id="h-gd">Guides and tutorials</h1><p>Step-by-step guides and walkthroughs from the Futures PlayLab team. Choose a category, then a topic, or search all guides.</p></div></div></div>
+      <div class="toolbar"><input class="find" id="guideQ" type="search" placeholder="Search all guides, for example referencing, AI, portfolio" aria-label="Search all guides"></div>
       <div class="tool-layout">
-        <div class="tool-cats" id="guideAreas" role="group" aria-label="Guide areas"></div>
-        <div id="guideMain">
+        <div class="tool-cats" id="guideAreas" role="group" aria-label="Categories"></div>
+        <div>
           <div class="area-head" id="guideHead"></div>
           <div class="chips" id="guideTopics" role="group" aria-label="Filter by topic" style="margin-bottom:16px"></div>
-          <div id="guides"></div>
+          <div id="guideList"></div>
         </div>
       </div>
     </section>
@@ -580,46 +580,63 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
     </section>
 
     <section class="view" id="view-tools" aria-labelledby="h-tl">
-      <div class="view-head"><div class="vh-title"><span class="badge t-sky" data-ico="tools"></span><div><h1 id="h-tl">Tools and software</h1><p>Creative and digital tools organised by what you want to do. Select a tool for what it does, what's free, what costs money and how to get started.</p></div></div></div>
-      <div class="toolbar">
-        <input class="find" id="toolQ" type="search" placeholder="Search tools, for example video, 3D, survey" aria-label="Search tools">
+      <div class="view-head"><div class="vh-title"><span class="badge t-sky" data-ico="tools"></span><div><h1 id="h-tl">Tools and software</h1><p>Creative and digital tools, grouped by topic. Choose a category, then a topic, or search all tools. Select a tool to see what it does, what's free and how to get started.</p></div></div></div>
+      <div class="toolbar"><input class="find" id="toolQ" type="search" placeholder="Search all tools, for example video, 3D, survey" aria-label="Search all tools">
         <select class="sel" id="toolLC" aria-label="Learning curve"><option value="">Any experience level</option><option>Easy start</option><option>Some practice</option><option>More learning</option></select>
         <select class="sel" id="toolCost" aria-label="Cost"><option value="">Any cost</option><option value="free">Has free access</option><option value="paid">Paid only</option></select>
         <select class="sel" id="toolSort" aria-label="Sort"><option value="rank">Recommended order</option><option value="name">Name A–Z</option><option value="easy">Easiest to start</option></select>
       </div>
       <div class="tool-layout">
-        <div class="tool-cats" id="toolCats" role="group" aria-label="Tool categories"></div>
-        <div><p class="count-line" id="toolCount" aria-live="polite"></p><div class="tools" id="tools"></div>
-          <p class="note" style="margin-top:14px">Learning-curve ratings are the Futures PlayLab's estimates. Plans and prices change, so check the provider's website before you commit.</p></div>
+        <div class="tool-cats" id="toolAreas" role="group" aria-label="Categories"></div>
+        <div>
+          <div class="area-head" id="toolHead"></div>
+          <div class="chips" id="toolTopics" role="group" aria-label="Filter by topic" style="margin-bottom:16px"></div>
+          <p class="count-line" id="toolCount" aria-live="polite"></p><div id="toolList"></div>
+          <p class="note" style="margin-top:14px">Learning-curve ratings are the Futures PlayLab's estimates. Plans and prices change, so check the provider's website before you commit.</p>
+        </div>
       </div>
     </section>
 
     <!-- ===== External ===== -->
     <section class="view" id="view-external" aria-labelledby="h-ex">
-      <div class="view-head"><div class="vh-title"><span class="badge t-peach" data-ico="globe"></span><div><h1 id="h-ex">External resources</h1><p>Talks, videos, articles and courses from elsewhere that are worth your time: design thinking, futures, systems, creativity and more.</p></div></div></div>
-      <div class="toolbar"><div class="chips" id="extTopics" role="group" aria-label="Filter by topic"></div><input class="find" id="extQ" type="search" placeholder="Search external resources" aria-label="Search external resources"></div>
-      <div class="media-grid" id="external"></div>
+      <div class="view-head"><div class="vh-title"><span class="badge t-peach" data-ico="globe"></span><div><h1 id="h-ex">External resources</h1><p>Talks, articles, podcasts and courses from elsewhere that are worth your time, in the same categories as Guides and tutorials. Choose a category, then a topic, or search.</p></div></div></div>
+      <div class="toolbar"><input class="find" id="extQ" type="search" placeholder="Search all external resources, for example design thinking" aria-label="Search all external resources"></div>
+      <div class="tool-layout">
+        <div class="tool-cats" id="extAreas" role="group" aria-label="Categories"></div>
+        <div>
+          <div class="area-head" id="extHead"></div>
+          <div class="chips" id="extTopics" role="group" aria-label="Filter by topic" style="margin-bottom:16px"></div>
+          <div id="extList"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Made by students ===== -->
     <section class="view" id="view-student" aria-labelledby="h-stu">
-      <div class="view-head"><div class="vh-title"><span class="badge t-blue" data-ico="hands"></span><div><h1 id="h-stu">Made by students</h1><p>Guides, templates, tools and examples made by Master of Technological Futures learners, shared so the next Gen can build on them.</p></div></div>
+      <div class="view-head"><div class="vh-title"><span class="badge t-blue" data-ico="hands"></span><div><h1 id="h-stu">Made by students</h1><p>Guides, templates, tools and examples made by Master of Technological Futures learners, in the same categories as Guides and tutorials, shared so the next Gen can build on them.</p></div></div>
         <a class="solid-btn" data-share><span data-ico="upload"></span>Share something you made</a></div>
       <div class="share-steps">
         <div><span class="t-blue">1</span><p><b>Send it to us</b>Use the form to share a link to your guide, template, tool or example.</p></div>
         <div><span class="t-blue">2</span><p><b>We check it</b>The Futures PlayLab team looks it over and confirms how you'd like to be credited.</p></div>
         <div><span class="t-blue">3</span><p><b>It appears here</b>Your resource is added with your name, ready for others to use.</p></div>
       </div>
-      <div class="toolbar"><div class="chips" id="stuTopics" role="group" aria-label="Filter by topic"></div><input class="find" id="stuQ" type="search" placeholder="Search student resources" aria-label="Search student resources"></div>
-      <div class="media-grid" id="student"></div>
+      <div class="toolbar"><input class="find" id="stuQ" type="search" placeholder="Search all student resources" aria-label="Search all student resources"></div>
+      <div class="tool-layout">
+        <div class="tool-cats" id="stuAreas" role="group" aria-label="Categories"></div>
+        <div>
+          <div class="area-head" id="stuHead"></div>
+          <div class="chips" id="stuTopics" role="group" aria-label="Filter by topic" style="margin-bottom:16px"></div>
+          <div id="stuList"></div>
+        </div>
+      </div>
       <p class="note" style="margin-top:14px">Shared with the maker's permission. Check each resource's own licence or ask the maker before reusing it in your own work, and credit them when you do.</p>
     </section>
 
-    <!-- ===== Policies ===== -->
+    <!-- ===== Good practice guidelines (id "policies", so older links still work) ===== -->
     <section class="view" id="view-policies" aria-labelledby="h-po">
-      <div class="view-head"><div class="vh-title"><span class="badge t-mint" data-ico="shield"></span><div><h1 id="h-po">Policies and guidelines</h1><p>What you need to know about using AI, conduct, sharing work, privacy and accessibility, plus the New Zealand laws behind them. Policy cards are summaries: the full policy is always the version that applies.</p></div></div></div>
+      <div class="view-head"><div class="vh-title"><span class="badge t-mint" data-ico="shield"></span><div><h1 id="h-po">Good practice guidelines</h1><p>Practical guidance on using AI, giving credit, copyright and privacy, and accessibility in your work, plus the New Zealand laws behind it. Each card is a summary: where it links to an official academyEX document, that document is the version that applies.</p></div></div></div>
       <div class="policies" id="policies"></div>
-      <p class="note" style="margin-top:12px">academyEX's own policies, including its privacy policy and terms and conditions, are linked at the bottom of every page.</p>
+      <p class="note" style="margin-top:12px">academyEX's official policies (the code of conduct, the AI Guidelines, the privacy policy, and the terms and conditions) are linked in the footer of every page.</p>
       <div id="laws"></div>
     </section>
 
@@ -656,7 +673,7 @@ const SETTINGS = {
   toolFinder: "https://dvexperiments.github.io/PlayLab-Tool-Finder/",
   // "Share something you made" buttons in Made by students. Leave "" to use
   // the request form above.
-  shareForm: "",
+  shareForm: "https://docs.google.com/forms/d/e/1FAIpQLSewvTRZY9cSprORVV0dWLFyCoDlgE_WKDEUJ6Fv3eCM40B2og/viewform?usp=header",
   // Show the sample student resources (marked "Sample") until real ones are
   // added. Set to false before launch.
   showSamples: true,
@@ -678,8 +695,9 @@ const SETTINGS = {
      topic:    a short topic name within the area, e.g. "Referencing".
                Use one of the topics in GUIDE_AREAS below. culture: true
                marks a resource with a cultural focus
-     type:     "video", "collection" (a Drive folder) or "guide" (a document,
-               slides or web page)
+     type:     "video", "collection" (a Drive folder), "guide" (a document,
+               slides or web page) or "lms" (a video series in the LMS: add
+               lms:true and use its LMS_VIDEOS address as url)
      url:      Google Drive file or folder, YouTube or any web link
      length:   optional, e.g. "6 min"
      added:    date added, "YYYY-MM-DD" (shows "New" for 30 days)
@@ -688,28 +706,31 @@ const SETTINGS = {
                YouTube and Google Drive get one automatically
    ============================================================ */
 /* CATEGORIES (GUIDE AREAS): the sections of Guides and tutorials, in order.
-   The same categories and topics are used across the whole page.
+   Guides and tutorials is the template for the other lists: External
+   resources and Made by students use these same categories and topics, and
+   Tools and software uses the same layout with its own topic categories
+   (TOOL_AREAS, below). Hands-on Futures PlayLab categories come first.
    topics: the topics in this category. Give every resource one of them.
    An area with no guides doesn't show. Nothing is shown as "coming soon". */
 const GUIDE_AREAS = [
   {id:"start", title:"Getting started", tone:"mint", ico:"flag",
-   desc:"Find your feet in the MTF: the LMS, Slack and the values the programme is built on.",
-   topics:["Getting started", "Values"]},
-  {id:"academic", title:"Academic skills", tone:"butter", ico:"doc",
-   desc:"Reading, writing and thinking at postgraduate level.",
-   topics:["Academic literacy", "Referencing"]},
-  {id:"research", title:"Research and inquiry", tone:"sky", ico:"search",
-   desc:"Plan, carry out and write up research, from your first question to your final project.",
-   topics:["Research questions", "Finding sources", "Literature reviews", "Research methods", "Research ethics"]},
+   desc:"Find your feet in the MTF and the Futures PlayLab: the LMS and Slack.",
+   topics:["Getting started"]},
   {id:"methods", title:"Futures and design methods", tone:"lilac", ico:"spark",
-   desc:"Ways of thinking and working that run through the programme.",
+   desc:"Ways of thinking and working that run through the programme: futures, systems, design and co-design.",
    topics:["Futures thinking", "Systems thinking", "Design thinking", "Prototyping", "Co-design"]},
   {id:"making", title:"Making with technology", tone:"peach", ico:"tools",
    desc:"Hands-on guides to creating with AI, video, 3D, code and more.",
    topics:["AI", "Video", "3D and XR", "Coding"]},
   {id:"portfolio", title:"Portfolios and presenting", tone:"blue", ico:"folder",
    desc:"Show your work and your thinking: portfolios, pitches, presentations and reflection.",
-   topics:["Portfolios", "Pitching and presenting", "Reflective practice"]}
+   topics:["Portfolios", "Pitching and presenting", "Reflective practice"]},
+  {id:"academic", title:"Academic skills", tone:"butter", ico:"doc",
+   desc:"Reading, writing and thinking at postgraduate level.",
+   topics:["Academic literacy", "Referencing"]},
+  {id:"research", title:"Research and inquiry", tone:"sky", ico:"search",
+   desc:"Plan, carry out and write up research, from your first question to your final project.",
+   topics:["Research questions", "Finding sources", "Literature reviews", "Research methods", "Research ethics"]}
 ];
 // Every resource (guides, external resources, Made by students) uses one of
 // the topics above, so the filters match across the page.
@@ -723,6 +744,14 @@ const LMS_LINKS = {
   home: "",          // the LMS home page
   orientation: "",   // the LMS's own "getting started" or help page
   library: ""        // academyEX library or databases, if there is one
+};
+// Learning videos are moving to the LMS. Paste each video series' LMS
+// address here when it's uploaded, and its card opens it. Until then the card
+// stays, and selecting it explains that the videos are moving to the LMS.
+const LMS_VIDEOS = {
+  makingWithAI: "",     // Making with AI
+  designThinking: "",   // Design thinking
+  googleSites: ""       // Building a portfolio in Google Sites
 };
 const COMMUNITY_PAGE = "https://dvexperiments.github.io/PlayLab-Pages/community/";
 const ABOUT_PAGE = "https://sites.google.com/academyex.com/futures-playlab/about";
@@ -738,7 +767,6 @@ const PORTFOLIOS_PRESENTING = "https://dvexperiments.github.io/PlayLab-Pages/por
 const GUIDES = [
   {title:"Using the LMS", summary:"How to find your courses, weekly content, assessment briefs and submission in the LMS: the official home of your course materials.", area:"start", topic:"Getting started", type:"guide", url:LMS_LINKS.orientation, length:"", added:"2026-12-17"},
   {title:"Getting set up in Slack", summary:"Install Slack, set up your profile, find your course channels and choose your notifications, step by step. On the Community page.", area:"start", topic:"Getting started", type:"guide", url:COMMUNITY_PAGE + "#commons", length:"", added:"2026-12-17"},
-  {title:"Te Ara Kōtihi: our values", summary:"The academyEX values framework the MTF is grounded in: the tohu, and the four values of Rangatiratanga, Manaaki, Ako and Pono. On the About page.", area:"start", topic:"Values", culture:true, type:"guide", url:ABOUT_PAGE, length:"", added:"2026-12-17"},
   {title:"Academic literacy: start here", summary:"Interactive activities on what master's-level writing expects, decoding a task, writing research questions, finding sources, literature reviews and building each paragraph, with a practice task.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#start", image:"../academic-literacy/images/covers/start.jpg", length:"", added:"2026-12-10", featured:true},
   {title:"Back to study", summary:"How academic writing differs from writing at work, what critical thinking means and how to use GenAI in your study. Sort, rank and quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#back", image:"../academic-literacy/images/covers/back.jpg", length:"", added:"2026-12-10"},
   {title:"Decode a task", summary:"Highlight what a task asks you to do, learn the instruction words and sum it up in your own words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#decode", image:"../academic-literacy/images/covers/decode.jpg", length:"", added:"2026-12-10"},
@@ -750,9 +778,9 @@ const GUIDES = [
   {title:"Sentence starter bank", summary:"Starters for every part of your writing, with a scratchpad to draft in, plus hedging and linking words.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#starters", image:"../academic-literacy/images/covers/starters.jpg", length:"", added:"2026-12-10"},
   {title:"Glossary of academic terms", summary:"Plain-language meanings for words you'll meet in readings and feedback, with a test-yourself quiz.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#glossary", image:"../academic-literacy/images/covers/glossary.jpg", length:"", added:"2026-12-10"},
   {title:"Practice task", summary:"A practice essay on generative AI in your sector, with a draft checklist and a Draft X-ray that checks your structure.", area:"academic", topic:"Academic literacy", type:"guide", url:ACADEMIC_LITERACY + "#task", image:"../academic-literacy/images/covers/task.jpg", length:"", added:"2026-12-10"},
-  {title:"Making with AI", summary:"Tutorial videos on using AI tools to create, from ideas and images to prototypes.", area:"making", topic:"AI", type:"collection", url:"https://drive.google.com/drive/folders/1b4PdAjT_pJEJ34EPs20wVE7wF3ntpXuK", image:"images/making-with-ai.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", area:"methods", topic:"Design thinking", type:"collection", url:"https://drive.google.com/drive/folders/1jaXTF_HvSh20Iii65JBCl9ewdHM9bMAK", image:"images/design-thinking.jpg", length:"", added:"2026-11-25", featured:true},
-  {title:"Building a portfolio in Google Sites", summary:"Video walkthroughs for building your Digital Portfolio with Google Sites, step by step.", area:"portfolio", topic:"Portfolios", type:"collection", url:"https://drive.google.com/drive/folders/1OnxUVnoTldh_E3ZyM8e1ZGJErwXhvXiv", image:"images/google-sites.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"Making with AI", summary:"A video series on using AI tools to create, from ideas and images to prototypes.", area:"making", topic:"AI", type:"lms", lms:true, url:LMS_VIDEOS.makingWithAI, image:"images/making-with-ai.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"Design thinking", summary:"Tutorial videos introducing design thinking and how to use it in your projects.", area:"methods", topic:"Design thinking", type:"lms", lms:true, url:LMS_VIDEOS.designThinking, image:"images/design-thinking.jpg", length:"", added:"2026-11-25", featured:true},
+  {title:"Building a portfolio in Google Sites", summary:"A video series on building your Digital Portfolio with Google Sites, step by step.", area:"portfolio", topic:"Portfolios", type:"lms", lms:true, url:LMS_VIDEOS.googleSites, image:"images/google-sites.jpg", length:"", added:"2026-11-25", featured:true},
   {title:"Portfolios and presenting: start here", summary:"Interactive guides to pitching your project idea, reflective practice and curating your portfolio, with slides, guides and worksheets for each.", area:"portfolio", topic:"Portfolios", type:"guide", url:PORTFOLIOS_PRESENTING + "#start", image:"../portfolios-presenting/images/covers/start.jpg", length:"", added:"2026-12-17", featured:true},
   {title:"Pitching your project idea", summary:"A simple pitch structure, what makes an idea stick, slides that help rather than compete, a pitch planner with timing, and how to get feedback you can use.", area:"portfolio", topic:"Pitching and presenting", type:"guide", url:PORTFOLIOS_PRESENTING + "#pitching", image:"../portfolios-presenting/images/covers/pitching.jpg", length:"", added:"2026-12-17"},
   {title:"Reflective practice", summary:"What? So what? Now what?, Gibbs' reflective cycle and the levels of reflection, with a space to write your own reflection.", area:"portfolio", topic:"Reflective practice", type:"guide", url:PORTFOLIOS_PRESENTING + "#reflection", image:"../portfolios-presenting/images/covers/reflection.jpg", length:"", added:"2026-12-17"},
@@ -764,6 +792,37 @@ const GUIDES = [
   {title:"Scenarios", summary:"Build four plausible futures from your two most critical uncertainties, and test your plans against all of them.", area:"methods", topic:"Futures thinking", type:"guide", url:FUTURES_METHODS + "#scenarios", image:"../futures-methods/images/covers/scenarios.jpg", length:"", added:"2026-12-16"},
   {title:"Three Horizons and backcasting", summary:"See change as three overlapping horizons, then plan back from a future you want to a first step you can take now.", area:"methods", topic:"Futures thinking", type:"guide", url:FUTURES_METHODS + "#horizons", image:"../futures-methods/images/covers/horizons.jpg", length:"", added:"2026-12-16"},
   {title:"Co-design and stakeholders", summary:"Arnstein's ladder of participation, user-centred design versus co-design, and a stakeholder power–interest map.", area:"methods", topic:"Co-design", type:"guide", url:FUTURES_METHODS + "#codesign", image:"../futures-methods/images/covers/codesign.jpg", length:"", added:"2026-12-16"}
+];
+
+/* ============================================================
+   TOOLS AND SOFTWARE: TOPIC CATEGORIES
+   The tools come from the Futures PlayLab Tool Finder, which sorts them by
+   task ("Make and edit video"). This page groups them by topic, in the same
+   layout as Guides and tutorials. Each category lists the Tool Finder
+   categories it holds, with the topic name shown here:
+     ["Tool Finder category, exactly as in tools.xlsx", "Topic name here"]
+   A Tool Finder category that isn't listed shows under "More tools", so
+   add new ones here when you add them to the Tool Finder.
+   ============================================================ */
+const TOOL_AREAS = [
+  {id:"ai", title:"AI", tone:"peach", ico:"spark",
+   desc:"AI assistants, models and demos for brainstorming, drafting, making sense of readings and prototyping. Check the Good practice guidelines before you use them.",
+   topics:[["AI and machine learning", "AI tools"]]},
+  {id:"research", title:"Research, ideas and planning", tone:"sky", ico:"search",
+   desc:"Find and reference sources, map systems and data, brainstorm together and plan your project.",
+   topics:[["Research and referencing", "Research and referencing"], ["Data and systems thinking", "Data and systems"], ["Explore ideas together", "Brainstorming and mapping"], ["Plan and organise", "Planning"]]},
+  {id:"design", title:"Design and images", tone:"lilac", ico:"image",
+   desc:"Make graphics, edit images, find free assets and check your work is accessible.",
+   topics:[["Design graphics and edit images", "Graphics and images"], ["Find assets for your projects", "Free images, sound and fonts"], ["Quick fixes and accessibility", "Accessibility and quick fixes"]]},
+  {id:"media", title:"Video, sound and 3D", tone:"butter", ico:"video",
+   desc:"Edit video, record your screen and sound, and animate in 2D and 3D.",
+   topics:[["Make and edit video", "Video editing"], ["Record screens and work with sound", "Screen recording and sound"], ["Animate in 2D and 3D", "Animation and 3D"]]},
+  {id:"build", title:"Prototypes, code and games", tone:"mint", ico:"code",
+   desc:"Prototype apps and websites, write code in your browser, and make games and interactive stories.",
+   topics:[["Prototype an app or website", "App and web prototypes"], ["Coding and web development", "Coding"], ["Make games and interactive stories", "Games and interactive stories"]]},
+  {id:"share", title:"Presenting and publishing", tone:"blue", ico:"present",
+   desc:"Present your work, publish a website or portfolio, and work with PDFs.",
+   topics:[["Present your work", "Presentations"], ["Publish a website or portfolio", "Websites and portfolios"], ["Work with PDFs", "PDFs"]]}
 ];
 
 /* ============================================================
@@ -1052,18 +1111,24 @@ const STUDENT = [
 ];
 
 /* ============================================================
-   POLICIES AND GUIDELINES
-   link: the full policy (leave "" until you have it).
+   GOOD PRACTICE GUIDELINES
+   Practical guidance for students. academyEX's official policies (code of
+   conduct, AI Guidelines, privacy policy, terms and conditions) are in the
+   footer of every page: see SITE.policies in site/site.js. A card can link
+   to the official document it summarises.
+     link:      the official document (leave "" if there isn't one)
+     linkLabel: the button text for that link
+     more / moreLabel: instead of a link, jump to a group of laws below
    ============================================================ */
 const POLICIES = [
-  {title:"AI guidelines", ico:"spark", tone:"lilac",
-   summary:"The academyEX AI Guidelines, co-designed with staff and students, support you to use AI responsibly in your academic work. Your thinking and judgement stay at the centre.",
-   points:["Use AI for idea generation, summarising or creating visuals","Check every output against reliable sources","Acknowledge your AI use clearly and critically in your assessments"],
-   link:"https://docs.google.com/document/d/1sPK2v6U71_Az5G0GrErvgBUBEU-biVUOmYmIz04Xx7U/edit"},
-  {title:"Tikanga (code of conduct)", ico:"people", tone:"butter",
-   summary:"The behaviour expected of everyone at academyEX: staff, students and contractors.",
-   points:["Care for and include everyone, with students at the centre","Learn together: teaching and learning go both ways","Be honest and give credit to other people's work, ideas and findings. Passing off someone else's work as your own is plagiarism","Aim high, and carry these values into every space, including online"],
-   link:"https://academyex-cms-assets.s3.ap-southeast-2.amazonaws.com/academyex-tikanga-(code-of-conduct)-(v3.1).pdf"},
+  {title:"Using AI responsibly", ico:"spark", tone:"lilac",
+   summary:"You can use generative AI in your study, as long as you use it responsibly, ethically and openly. Your own thinking and judgement stay at the centre.",
+   points:["Use AI for idea generation, summarising or creating visuals","Check every output against reliable sources","Keep private, client and community data out of AI tools","Acknowledge your AI use clearly in your assessments"],
+   link:"https://docs.google.com/document/d/1sPK2v6U71_Az5G0GrErvgBUBEU-biVUOmYmIz04Xx7U/edit", linkLabel:"Read the academyEX AI Guidelines"},
+  {title:"Respect, honesty and credit", ico:"people", tone:"butter",
+   summary:"How to work well with others in the MTF, online and in person.",
+   points:["Care for and include everyone","Learn together: teaching and learning go both ways","Be honest and give credit to other people's work, ideas and findings. Passing off someone else's work as your own is plagiarism","Carry these values into every space, including online"],
+   link:"https://academyex-cms-assets.s3.ap-southeast-2.amazonaws.com/academyex-tikanga-(code-of-conduct)-(v3.1).pdf", linkLabel:"Read the academyEX code of conduct (Tikanga)"},
   {title:"Copyright, privacy and intellectual property", ico:"copy", tone:"peach",
    summary:"Respect other people's work and privacy when you make, share and publish.",
    points:["Only use images, music and media you have permission to use, and credit the source","Ask before sharing someone else's work, words or photo","Name everyone who worked on a piece, including any AI tools you used","Keep personal information about participants and colleagues private"],
@@ -1073,8 +1138,6 @@ const POLICIES = [
    points:["Add captions to videos and alt text to images","Use clear headings, plain language and good colour contrast","Talk to your teaching team or the Futures PlayLab team about any accessibility needs"],
    link:""}
 ];
-// academyEX's own website policies (privacy policy, terms and conditions)
-// are in the footer of every page: see site/site.js.
 
 /* ============================================================
    LAWS AND REGULATIONS (shown under the policy cards)
@@ -1114,7 +1177,7 @@ const FAQS = [
     ["What if something on this site doesn't match the LMS or my handbook?","Go with the LMS and your handbook: they're the official sources. Then email FuturesPlayLab@academyEX.com so we can fix it."]
   ]},
   {group:"Choosing tools", items:[
-    ["How do I find the right software for my project?","Visit [Tools and software](#tools), where software is organised by purpose, such as video editing, prototyping, design, research and programming."],
+    ["How do I find the right software for my project?","Visit [Tools and software](#tools), where software is grouped by topic, such as AI, design and images, video, prototyping and code, and presenting."],
     ["What if I don't know which tool I need?","Start with what you want to accomplish rather than the software itself. For example, if you want to create an interactive prototype, explore the tools listed under prototyping."],
     ["Do I have to use a particular software or technology?","Check your assessment brief in the LMS first: if it names a tool, use that one. Otherwise, choose the tools that best suit your project and learning goals, and try a few before you commit."]
   ]},
@@ -1139,6 +1202,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/>',
+  video:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3z"/>',
+  code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/>',
+  present:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
   flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',
@@ -1163,17 +1230,17 @@ const ICONS = {
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
   {id:"overview", label:"Overview", ico:"overview"},
-  {id:"guides", label:"Guides and tutorials", ico:"play", tone:"lilac", desc:"Step-by-step videos and walkthroughs from the Futures PlayLab team"},
+  {id:"guides", label:"Guides and tutorials", ico:"play", tone:"lilac", desc:"Step-by-step guides and walkthroughs from the Futures PlayLab team"},
   {id:"prompting", label:"AI prompting", ico:"chat", tone:"peach", desc:"Find the words that get the result you want from AI, then build your prompt"},
-  {id:"tools", label:"Tools and software", ico:"tools", tone:"sky", desc:"Find the right tool for what you want to make"},
+  {id:"tools", label:"Tools and software", ico:"tools", tone:"sky", desc:"Creative and digital tools, grouped by topic"},
   {id:"external", label:"External resources", ico:"globe", tone:"peach", desc:"Talks, videos and articles from elsewhere worth your time"},
   {id:"student", label:"Made by students", ico:"hands", tone:"blue", desc:"Guides, templates and examples shared by MTF learners"},
-  {id:"policies", label:"Policies and laws", ico:"shield", tone:"mint", desc:"AI use, conduct, copyright, privacy and the laws behind them"},
+  {id:"policies", label:"Good practice guidelines", ico:"shield", tone:"mint", desc:"Using AI, giving credit, copyright, accessibility and the laws behind them"},
   {id:"faqs", label:"FAQs", ico:"question", tone:"butter", desc:"Quick answers to common questions"}
 ];
 const TONES = ["lilac","sky","mint","butter","peach","blue"];
 const toneFor = s => { let h = 0; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TONES[h % TONES.length]; };
-const state = {tools:null, toolsFailed:false, toolCat:"all", guideTopic:"all", guideArea:"all", extTopic:"all", stuTopic:"all", intent:null};
+const state = {tools:null, toolsFailed:false, guideArea:"all", guideTopic:"all", toolArea:"all", toolTopic:"all", extArea:"all", extTopic:"all", stuArea:"all", stuTopic:"all", intent:null};
 
 /* ---------- Links and media ---------- */
 function setLink(a, url){
@@ -1216,7 +1283,7 @@ function go(id, opts = {}){
   if(!opts.initial) toTop();
 }
 document.addEventListener("click", e => {
-  const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); if(g.dataset.cat){ state.toolCat = g.dataset.cat; renderTools(); } return; }
+  const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); if(g.dataset.cat){ state.toolArea = g.dataset.cat; renderTools(); } return; }
   const a = e.target.closest('a[href^="#"]'); if(a && VIEWS.some(v => "#" + v.id === a.getAttribute("href"))){ e.preventDefault(); go(a.getAttribute("href").slice(1)); }
 });
 
@@ -1224,17 +1291,27 @@ document.addEventListener("click", e => {
 // Student resources, with the samples hidden once SETTINGS.showSamples is false
 const studentList = () => STUDENT.filter(r => SETTINGS.showSamples || !r.sample).map(r => ({...r, source: [r.by, r.gen].filter(Boolean).join(", ")}));
 // Guides with no link yet (for example "Using the LMS" before LMS_LINKS is filled in) stay hidden
-for(let i = GUIDES.length - 1; i >= 0; i--) if(!GUIDES[i].url || GUIDES[i].url === "#") GUIDES.splice(i, 1);
+// LMS video series (lms:true) stay, so students know where the videos are going
+for(let i = GUIDES.length - 1; i >= 0; i--) if(!GUIDES[i].lms && (!GUIDES[i].url || GUIDES[i].url === "#")) GUIDES.splice(i, 1);
 const LISTS = {guide:() => GUIDES, ext:() => EXTERNAL, stu:studentList};
 function mediaCard(r, i, list){
   const m = media(r.url), tone = toneFor(r.topic || r.title);
   const playable = !!m.embed;
   const isFolder = m.kind === "folder";
+  if(r.lms) return lmsCard(r, i, list, tone);
   const extra = `${playable && m.thumb && !isFolder ? `<span class="play">${'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'}</span>` : ""}${r.length ? `<span class="len">${esc(r.length)}</span>` : ""}${isNew(r.added) ? `<span class="new">New</span>` : ""}`;
   return `<button class="media" data-open="${list}:${i}" aria-label="${esc(r.title)}${playable ? ", plays here" : m.open ? ", opens in a new tab" : ""}">
     ${thumbHTML(r.image || m.thumb, r.title, tone, extra, `<span class="ph-in">${ico(m.kind === "none" && r.type === "video" ? "play" : KIND_ICON[m.kind] || "doc", 1.6)}<small>${esc(r.source || (isFolder ? r.title + " videos" : r.topic) || "")}</small></span>`)}
     <div class="m-body"><h3>${esc(r.title)}</h3>${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
       <div class="m-meta">${r.culture ? `<span class="pill culture">Cultural focus</span>` : ""}${r.topic ? `<span class="pill t-${tone}">${esc(r.topic)}</span>` : ""}${isFolder ? `<span class="pill t-blue">Video collection</span>` : ""}${r.source ? `<span class="pill t-blue">${esc(r.source)}</span>` : ""}${r.sample ? `<span class="pill t-butter">Sample</span>` : !m.open ? `<span class="pill" style="background:var(--paper);color:var(--ink-3)">Coming soon</span>` : ""}</div></div></button>`;
+}
+// A video series in the LMS: opens the LMS when its address is set (LMS_VIDEOS)
+function lmsCard(r, i, list, tone){
+  const ready = /^https?:\/\//.test(r.url || "");
+  return `<button class="media" data-open="${list}:${i}" aria-label="${esc(r.title)}, video series in the LMS${ready ? ", opens in a new tab" : ""}">
+    ${thumbHTML(r.image, r.title, tone, isNew(r.added) ? `<span class="new">New</span>` : "", `<span class="ph-in">${ico("play", 1.6)}<small>Video series</small></span>`)}
+    <div class="m-body"><h3>${esc(r.title)}</h3>${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
+      <div class="m-meta">${r.topic ? `<span class="pill t-${tone}">${esc(r.topic)}</span>` : ""}<span class="pill t-blue">Video series in the LMS</span></div></div></button>`;
 }
 // "Cultural focus" works like a topic in the filters, but matches resources with culture: true
 const CULTURE = "__culture";
@@ -1244,79 +1321,103 @@ function topicChips(el, list, current){
   const extra = list.some(r => r.culture) ? [[CULTURE, "Cultural focus"]] : [];
   el.innerHTML = [["all","All"], ...topics.map(t => [t, t]), ...extra].map(([k, l]) => `<button class="chip${k === CULTURE ? " chip-culture" : ""}" data-topic="${esc(k)}" aria-pressed="${current === k}">${esc(l)}${k === "all" ? "" : `<small>${list.filter(r => topicMatch(r, k)).length}</small>`}</button>`).join("");
 }
-const MEDIA_UI = {
-  external:{key:"ext",   topics:"#extTopics",   q:"#extQ",   grid:"#external", st:"extTopic"},
-  student: {key:"stu",   topics:"#stuTopics",   q:"#stuQ",   grid:"#student",  st:"stuTopic"}
-};
-function renderMediaList(kind){
-  const ui = MEDIA_UI[kind], list = LISTS[ui.key](), cur = state[ui.st];
-  topicChips($(ui.topics), list, cur);
-  const q = norm($(ui.q).value);
-  const shown = list.map((r, i) => [r, i]).filter(([r]) => (cur === "all" || topicMatch(r, cur)) && (!q || norm([r.title, r.summary, r.topic, r.source, r.culture ? "cultural focus culture māori maori indigenous" : ""].join(" ")).includes(q)));
-  $(ui.grid).innerHTML = shown.length ? shown.map(([r, i]) => mediaCard(r, i, ui.key)).join("")
-    : kind === "student" && !list.length
-      ? `<div class="empty" style="grid-column:1/-1"><b>Be the first to share something</b>Made a guide, template or example that helped you? Share it and help the next Gen.<br><a class="solid-btn" data-share>${ico("upload")}Share something you made</a></div>`
-      : `<div class="empty" style="grid-column:1/-1"><b>${list.length ? "Nothing matches that yet" : "Coming soon"}</b>${list.length ? "Try another topic or search word." : "The Futures PlayLab team is adding resources here."}<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
-  wireReq();
-}
-/* ---------- Guides, grouped into areas ---------- */
-// A guide's area: its area field, else the area whose topics include its topic, else "more"
+/* ---------- Category browser ----------
+   Guides and tutorials is the template: every list (guides, tools, external
+   resources, Made by students) has the same category menu, category header,
+   topic chips, search and cards. */
+// A guide-style item's category: its area field, else the category whose topics include its topic
 function areaOf(g){
   if(GUIDE_AREAS.some(a => a.id === g.area)) return g.area;
   const hit = GUIDE_AREAS.find(a => (a.topics || []).some(t => norm(t) === norm(g.topic)));
   return hit ? hit.id : "more";
 }
-function guideAreas(){
-  const areas = GUIDE_AREAS.slice();
-  if(GUIDES.some(g => areaOf(g) === "more")) areas.push({id:"more", title:"More guides", tone:"blue", ico:"play", desc:"Guides that don't fit an area yet."});
-  return areas.filter(a => GUIDES.some(g => areaOf(g) === a.id));   // only areas that have guides
-}
-function renderGuides(){
-  const areas = guideAreas(), q = norm($("#guideQ").value);
-  if(!areas.some(a => a.id === state.guideArea)) state.guideArea = "all";
-  const all = GUIDES.map((g, i) => [g, i, areaOf(g)]);
-  const match = ([g]) => !q || norm([g.title, g.summary, g.topic].join(" ")).includes(q);
-  // Area menu
-  $("#guideAreas").innerHTML = [{id:"all", title:"All areas", tone:"ink"}, ...areas].map(a => {
-    const n = a.id === "all" ? all.length : all.filter(x => x[2] === a.id).length;
-    return `<button data-area="${a.id}" aria-pressed="${state.guideArea === a.id}"><span class="area-lbl">${a.id === "all" ? "" : `<span class="area-dot" style="background:var(--${a.tone})"></span>`}<span>${esc(a.title)}</span></span><small>${n || ""}</small></button>`;
-  }).join("");
-  const grid = list => `<div class="media-grid">${list.map(([g, i]) => mediaCard(g, i, "guide")).join("")}</div>`;
-  const head = $("#guideHead"), chips = $("#guideTopics"), box = $("#guides");
-  if(state.guideArea === "all" || q){
-    // Every area as a section (search looks across all areas)
-    head.innerHTML = q ? `<div><h2>Search results</h2><p>Guides matching "${esc($("#guideQ").value)}" across every area.</p></div>` : "";
+const MORE = {id:"more", title:"More", tone:"blue", ico:"play", desc:"Resources that don't fit a category yet."};
+// Tools: the topic and category for a Tool Finder category
+const TOOL_TOPIC = {}; TOOL_AREAS.forEach(a => a.topics.forEach(([cat, label]) => TOOL_TOPIC[cat] = {area:a.id, label}));
+const toolTopic = t => (TOOL_TOPIC[t.category] || {}).label || t.category;
+const toolArea = t => (TOOL_TOPIC[t.category] || {}).area || "more";
+const toolTone = t => ((TOOL_AREAS.find(a => a.id === toolArea(t))) || MORE).tone;
+
+const guideLike = (key, list, more) => ({
+  areas: GUIDE_AREAS, more,
+  items: () => list().map((r, i) => [r, i]),
+  area: ([r]) => areaOf(r), topic: ([r]) => r.topic,
+  text: ([r]) => [r.title, r.summary, r.topic, r.source, r.culture ? "cultural focus culture māori maori indigenous" : ""].join(" "),
+  card: ([r, i]) => mediaCard(r, i, key), grid:"media-grid"
+});
+const BROWSERS = {
+  guides:  {...guideLike("guide", () => GUIDES, {...MORE, title:"More guides"}), id:"guide", st:"guide", noun:["guide", "guides"]},
+  external:{...guideLike("ext", () => EXTERNAL, {...MORE, title:"More resources"}), id:"ext", st:"ext", noun:["resource", "resources"]},
+  student: {...guideLike("stu", studentList, {...MORE, title:"More resources"}), id:"stu", st:"stu", noun:["resource", "resources"]},
+  tools: {id:"tool", st:"tool", noun:["tool", "tools"], areas: TOOL_AREAS.map(a => ({...a, topics:a.topics.map(x => x[1])})), more:{...MORE, title:"More tools", ico:"tools"},
+    items: () => filteredTools().map(t => [t, t.id]), area: ([t]) => toolArea(t), topic: ([t]) => toolTopic(t),
+    text: ([t]) => [t.name, t.category, toolTopic(t), t.description, t.best_for, t.platform].join(" "),
+    card: ([t]) => toolCard(t), grid:"tools"}
+};
+function renderBrowser(kind){
+  const B = BROWSERS[kind], id = B.id, aKey = B.st + "Area", tKey = B.st + "Topic";
+  const q = norm($("#" + id + "Q").value);
+  const all = B.items().map(x => [x, B.area(x)]);
+  const areas = [...B.areas, ...(all.some(x => x[1] === "more") ? [B.more] : [])].filter(a => all.some(x => x[1] === a.id));
+  if(!areas.some(a => a.id === state[aKey])) state[aKey] = "all";
+  const match = ([x]) => !q || norm(B.text(x)).includes(q);
+  const n = (aid) => all.filter(x => aid === "all" || x[1] === aid).length;
+  $("#" + id + "Areas").innerHTML = [{id:"all", title:"All categories"}, ...areas].map(a =>
+    `<button data-area="${a.id}" aria-pressed="${state[aKey] === a.id}"><span class="area-lbl">${a.id === "all" ? "" : `<span class="area-dot" style="background:var(--${a.tone})"></span>`}<span>${esc(a.title)}</span></span><small>${n(a.id) || ""}</small></button>`).join("");
+  const grid = list => `<div class="${B.grid}">${list.map(([x]) => B.card(x)).join("")}</div>`;
+  const head = $("#" + id + "Head"), chips = $("#" + id + "Topics"), box = $("#" + id + "List");
+  let shown = 0;
+  if(state[aKey] === "all" || q){
+    head.innerHTML = q ? `<div><h2>Search results</h2><p>${esc(B.noun[1].charAt(0).toUpperCase() + B.noun[1].slice(1))} matching "${esc($("#" + id + "Q").value)}" in every category.</p></div>` : "";
     head.hidden = !q; chips.hidden = true;
-    // Areas with guides first; empty areas are listed together under "On the way"
-    const secs = areas.map(a => {
-      const items = all.filter(x => x[2] === a.id && match(x));
+    box.innerHTML = areas.map(a => {
+      const items = all.filter(x => x[1] === a.id && match(x)); shown += items.length;
       if(!items.length) return "";
-      return `<section class="area-sec"><div class="area-sec-h"><div><h2><span class="dot" style="background:var(--${a.tone})"></span>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div><button class="link-btn" data-area="${a.id}">View area</button></div>${grid(items)}</section>`;
+      return `<section class="area-sec"><div class="area-sec-h"><div><h2><span class="dot" style="background:var(--${a.tone})"></span>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div><button class="link-btn" data-area="${a.id}">View category</button></div>${grid(items)}</section>`;
     }).join("");
-    const empty = [];
-    const soon = empty.length ? `<section class="area-sec"><div class="area-sec-h"><div><h2>On the way</h2><p>Areas the Futures PlayLab team is building guides for.</p></div></div>
-      <div class="soon-grid">${empty.map(a => `<button class="soon-card" data-area="${a.id}"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><b>${esc(a.title)}</b><span class="soon-topics">${a.planned.map(t => `<span>${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
-      <p class="note" style="margin-top:12px">Need something here sooner? <a data-req>Ask the Futures PlayLab team</a>.</p></section>` : "";
-    box.innerHTML = (secs + soon) || `<div class="empty"><b>Nothing matches that yet</b>Try another word, or ask for a guide.<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
   } else {
-    const a = areas.find(x => x.id === state.guideArea);
-    const inArea = all.filter(x => x[2] === a.id);
-    const topics = [...new Set(inArea.map(x => x[0].topic).filter(Boolean))].sort();
-    const hasCulture = inArea.some(x => x[0].culture);
-    if(state.guideTopic !== "all" && state.guideTopic !== CULTURE && !topics.includes(state.guideTopic)) state.guideTopic = "all";
+    const a = areas.find(x => x.id === state[aKey]);
+    const inArea = all.filter(x => x[1] === a.id);
+    const topics = [...new Set(inArea.map(([x]) => B.topic(x)).filter(Boolean))];
+    const order = a.topics || [];
+    topics.sort((t1, t2) => ((order.indexOf(t1) + 1) || 99) - ((order.indexOf(t2) + 1) || 99) || t1.localeCompare(t2));
+    const hasCulture = inArea.some(([x]) => x[0] && x[0].culture);
+    if(state[tKey] !== "all" && state[tKey] !== CULTURE && !topics.includes(state[tKey])) state[tKey] = "all";
     head.hidden = false;
     head.innerHTML = `<span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><div><h2>${esc(a.title)}</h2><p>${esc(a.desc || "")}</p></div>`;
     chips.hidden = topics.length < 2 && !hasCulture;
-    chips.innerHTML = [["all","All"], ...topics.map(t => [t, t]), ...(hasCulture ? [[CULTURE, "Cultural focus"]] : [])].map(([k, l]) => `<button class="chip${k === CULTURE ? " chip-culture" : ""}" data-topic="${esc(k)}" aria-pressed="${state.guideTopic === k}">${esc(l)}${k === "all" ? "" : `<small>${inArea.filter(x => topicMatch(x[0], k)).length}</small>`}</button>`).join("");
-    const items = inArea.filter(x => state.guideTopic === "all" || topicMatch(x[0], state.guideTopic));
-    box.innerHTML = items.length ? grid(items) : `<div class="empty"><b>Nothing here yet</b>Try another area, or ask for a guide.<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
+    const tm = ([x], k) => k === CULTURE ? !!(x[0] && x[0].culture) : B.topic(x) === k;
+    chips.innerHTML = [["all","All"], ...topics.map(t => [t, t]), ...(hasCulture ? [[CULTURE, "Cultural focus"]] : [])].map(([k, l]) => `<button class="chip${k === CULTURE ? " chip-culture" : ""}" data-topic="${esc(k)}" aria-pressed="${state[tKey] === k}">${esc(l)}${k === "all" ? "" : `<small>${inArea.filter(x => tm(x, k)).length}</small>`}</button>`).join("");
+    const items = inArea.filter(x => state[tKey] === "all" || tm(x, state[tKey]));
+    shown = items.length;
+    box.innerHTML = items.length ? grid(items) : "";
+  }
+  if(!shown){
+    box.innerHTML = kind === "student" && !studentList().length
+      ? `<div class="empty"><b>Be the first to share something</b>Made a guide, template or example that helped you? Share it and help the next Gen.<br><a class="solid-btn" data-share>${ico("upload")}Share something you made</a></div>`
+      : `<div class="empty"><b>Nothing matches that yet</b>Try another category, topic or search word, or ask for something specific.<br><a class="solid-btn" data-req>Ask for something specific</a></div>`;
   }
   wireReq();
-  if(typeof guidesMenu !== "undefined") guidesMenu.render();
+  return {shown};
 }
+// Guide categories that have guides (used by the sidebar's guide menu)
+function guideAreas(){
+  const areas = GUIDE_AREAS.slice();
+  if(GUIDES.some(g => areaOf(g) === "more")) areas.push(BROWSERS.guides.more);
+  return areas.filter(a => GUIDES.some(g => areaOf(g) === a.id));
+}
+const renderGuides = () => { renderBrowser("guides"); if(typeof guidesMenu !== "undefined") guidesMenu.render(); };
+const renderMediaList = kind => renderBrowser(kind);
 
 function openMedia(list, i){
   const r = (LISTS[list] || LISTS.guide)()[i]; if(!r) return;
+  if(r.lms){
+    if(/^https?:\/\//.test(r.url || "")){ window.open(r.url, "_blank", "noopener"); return; }
+    $("#dlgContent").innerHTML = `<div class="dlg-body" style="padding-top:26px"><h2 id="dlgTitle">${esc(r.title)}</h2>${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
+      <div class="verdict"><b>This video series is moving to the LMS</b>The Futures PlayLab's learning videos are being uploaded to the LMS. Once this series is there, this card will take you straight to it.</div>
+      <div class="dlg-btns">${LMS_LINKS.home ? `<a class="solid-btn" href="${esc(LMS_LINKS.home)}" target="_blank" rel="noopener">${ico("ext")}Open the LMS</a>` : ""}<a class="ghost-btn" data-req>Ask the Futures PlayLab team</a></div></div>`;
+    wireReq(); $("#dlg").showModal(); return;
+  }
   const m = media(r.url);
   if(!m.open){ return; }
   if(!m.embed){ window.open(m.open, "_blank", "noopener"); return; }
@@ -1342,42 +1443,37 @@ async function loadTools(){
   }catch(e){ state.toolsFailed = true; state.tools = []; console.warn("Couldn't load the Tool Finder:", e); }
 }
 function filteredTools(){
-  const q = norm($("#toolQ").value), lc = $("#toolLC").value, cost = $("#toolCost").value, sort = $("#toolSort").value;
-  let list = (state.tools || []).filter(t => (state.toolCat === "all" || t.category === state.toolCat) && (!lc || t.learning_curve === lc) &&
-    (!cost || (cost === "free" ? isFree(t.cost) : !isFree(t.cost))) &&
-    (!q || norm([t.name, t.category, t.description, t.best_for, t.platform].join(" ")).includes(q)));
+  const lc = $("#toolLC").value, cost = $("#toolCost").value, sort = $("#toolSort").value;
+  let list = (state.tools || []).filter(t => (!lc || t.learning_curve === lc) &&
+    (!cost || (cost === "free" ? isFree(t.cost) : !isFree(t.cost))));
   list.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name) : sort === "easy" ? (a, b) => (LC_ORDER[a.learning_curve] ?? 9) - (LC_ORDER[b.learning_curve] ?? 9) || a.rank - b.rank : (a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
   return list;
 }
 function toolCard(t){
-  const tone = toneFor(t.category);
+  const tone = toolTone(t);
   return `<button class="tool" data-tool="${esc(t.id)}" aria-label="${esc(t.name)}: ${esc(t.best_for || t.category)}. Open details.">
     ${thumbHTML(coverURL(t), t.name, tone)}
     <div class="t-body"><h3>${esc(t.name)}</h3><p>${esc(t.best_for || t.description.slice(0, 110))}</p>
       <div class="t-meta"><span class="pill ${lcClass(t.learning_curve)}">${esc(t.learning_curve)}</span><span class="pill ${isFree(t.cost) ? "cost-free" : "cost-paid"}">${esc(t.cost)}</span></div></div></button>`;
 }
 function renderTools(){
-  if(!state.tools){ $("#tools").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Loading tools…</b></div>`; return; }
+  if(!state.tools){ $("#toolList").innerHTML = `<div class="empty"><b>Loading tools…</b></div>`; return; }
   if(state.toolsFailed){
-    $("#toolCats").hidden = true;
-    $("#tools").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>The tool list didn't load</b>Open the Tool Finder directly instead.<br><a class="solid-btn" href="${esc(SETTINGS.toolFinder)}" target="_blank" rel="noopener">${ico("ext")}Open the Tool Finder</a></div>`;
+    $("#toolAreas").hidden = true;
+    $("#toolList").innerHTML = `<div class="empty"><b>The tool list didn't load</b>Open the Tool Finder directly instead.<br><a class="solid-btn" href="${esc(SETTINGS.toolFinder)}" target="_blank" rel="noopener">${ico("ext")}Open the Tool Finder</a></div>`;
     $("#toolCount").textContent = ""; return;
   }
-  const cats = {}; state.tools.forEach(t => cats[t.category] = (cats[t.category] || 0) + 1);
-  $("#toolCats").innerHTML = [["all", "All tools", state.tools.length], ...Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, c, n])]
-    .map(([k, l, n]) => `<button data-tcat="${esc(k)}" aria-pressed="${state.toolCat === k}"><span>${esc(l)}</span><small>${n}</small></button>`).join("");
-  const list = filteredTools();
-  $("#toolCount").textContent = `${list.length} ${list.length === 1 ? "tool" : "tools"}${state.toolCat === "all" ? "" : " for " + state.toolCat.toLowerCase()}`;
-  $("#tools").innerHTML = list.length ? list.map(toolCard).join("") : `<div class="empty" style="grid-column:1/-1"><b>No tools match those filters</b>Try removing a filter or a different search word.</div>`;
+  const {shown} = renderBrowser("tools");
+  $("#toolCount").textContent = shown ? `${shown} ${shown === 1 ? "tool" : "tools"}` : "";
 }
 function openTool(id){
   const t = (state.tools || []).find(x => x.id === id); if(!t) return;
-  const tone = toneFor(t.category);
+  const tone = toolTone(t);
   const similar = state.tools.filter(x => x.category === t.category && x.id !== t.id).sort((a, b) => a.rank - b.rank).slice(0, 5);
   const field = (h, v) => v ? `<div><h4>${h}</h4><p>${esc(v)}</p></div>` : "";
   const links = [[t.website, "Visit website"], [t.tutorial, "Beginner tutorial"], [t.pricing_url, "Compare plans"]].filter(([u]) => /^https?:\/\//.test(u || ""));
   $("#dlgContent").innerHTML = `<div class="dlg-body" style="padding-top:26px">
-    <div class="tool-head"><img src="${esc(coverURL(t))}" alt="" data-tone="${tone}" data-ph="${esc(initials(t.name))}" onerror="phSwap(this)"><div><h2 id="dlgTitle">${esc(t.name)}</h2><span class="pill t-${tone}">${esc(t.category)}</span></div></div>
+    <div class="tool-head"><img src="${esc(coverURL(t))}" alt="" data-tone="${tone}" data-ph="${esc(initials(t.name))}" onerror="phSwap(this)"><div><h2 id="dlgTitle">${esc(t.name)}</h2><span class="pill t-${tone}">${esc(toolTopic(t))}</span></div></div>
     <p>${esc(t.description)}</p>
     <div class="facts"><div><small>Learning curve</small><b>${esc(t.learning_curve)}</b></div><div><small>Cost</small><b>${esc(t.cost)}</b></div><div><small>Account needed</small><b>${esc(t.account_required || "Check the website")}</b></div>
       ${t.platform && !/check official/i.test(t.platform) ? `<div><small>Platform</small><b>${esc(t.platform)}</b></div>` : ""}${t.best_for ? `<div style="grid-column:span 2"><small>Best for</small><b>${esc(t.best_for)}</b></div>` : ""}</div>
@@ -1395,7 +1491,7 @@ function openTool(id){
 function renderPolicies(){
   $("#policies").innerHTML = POLICIES.map(p => `<article class="card policy"><span class="p-ico t-${p.tone}">${ico(p.ico)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>
     ${p.points.length ? `<ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    <div class="p-link">${/^https?:\/\//.test(p.link || "") ? `<a class="link-btn" href="${esc(p.link)}" target="_blank" rel="noopener">Read the full policy</a>` : p.more ? `<button class="link-btn" data-law="${esc(p.more)}">${esc(p.moreLabel || "See related laws")}</button>` : `<span class="note">For the full policy, email FuturesPlayLab@academyEX.com</span>`}</div></article>`).join("");
+    <div class="p-link">${/^https?:\/\//.test(p.link || "") ? `<a class="link-btn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "Read the official document")}</a>` : p.more ? `<button class="link-btn" data-law="${esc(p.more)}">${esc(p.moreLabel || "See related laws")}</button>` : ""}</div></article>`).join("");
   $("#laws").innerHTML = `<h2 class="section-title" style="margin-top:26px">Laws and regulations in Aotearoa</h2>
     <p class="note" style="margin:-6px 4px 14px;color:var(--ink-2)">Official sources for the rules behind these guidelines. Links open the publisher's website.</p>` +
     LAWS.map(g => `<div class="card law-group" id="law-${esc(g.id)}"><h2>${esc(g.group)}</h2><p class="note" style="color:var(--ink-2);margin:2px 0 10px">${esc(g.intro)}</p>
@@ -1419,11 +1515,11 @@ function searchAll(q){
   const hit = s => { const t = norm(s); return words.some(w => t.includes(w)); };
   return {
     guides: GUIDES.map((r, i) => [r, i]).filter(([r]) => hit([r.title, r.summary, r.topic].join(" "))),
-    tools: (state.tools || []).filter(t => hit([t.name, t.category, t.best_for, t.description].join(" "))).sort((a, b) => a.rank - b.rank),
+    tools: (state.tools || []).filter(t => hit([t.name, t.category, toolTopic(t), t.best_for, t.description].join(" "))).sort((a, b) => a.rank - b.rank),
     external: EXTERNAL.map((r, i) => [r, i]).filter(([r]) => hit([r.title, r.summary, r.topic, r.source].join(" "))),
     student: studentList().map((r, i) => [r, i]).filter(([r]) => !r.sample && hit([r.title, r.summary, r.topic, r.source].join(" "))),
     faqs: FAQS.flatMap(g => g.items).filter(([qq, a]) => hit(qq + " " + a)),
-    laws: [...POLICIES.map(p => [p.title, "Policy", p.summary + " " + p.points.join(" "), p.link || ""]), ...LAWS.flatMap(g => g.links.map(([t, src, d, u]) => [t, src, d + " " + g.group, u]))].filter(([t, src, d]) => hit(t + " " + src + " " + d))
+    laws: [...POLICIES.map(p => [p.title, "Good practice", p.summary + " " + p.points.join(" "), p.link || ""]), ...LAWS.flatMap(g => g.links.map(([t, src, d, u]) => [t, src, d + " " + g.group, u]))].filter(([t, src, d]) => hit(t + " " + src + " " + d))
   };
 }
 const GO = '<svg class="r-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1434,10 +1530,10 @@ function renderResults(q){
   const total = r.guides.length + r.tools.length + r.external.length + r.student.length + r.faqs.length + r.laws.length;
   box.innerHTML = total ? [
     sec("Guides", r.guides, "guides", ([g, i]) => `<button class="r-item" data-open="guide:${i}"><span class="r-ico ph t-lilac">${ico("play")}</span><span class="r-txt"><b>${esc(g.title)}</b><span class="r-sub">${esc(g.topic || "Guide")}</span></span>${GO}</button>`),
-    sec("Tools", r.tools, "tools", t => `<button class="r-item" data-tool="${esc(t.id)}"><span class="r-ico ph t-${toneFor(t.category)}">${esc(initials(t.name))}</span><span class="r-txt"><b>${esc(t.name)}</b><span class="r-sub">${esc(t.category)}</span></span>${GO}</button>`),
+    sec("Tools", r.tools, "tools", t => `<button class="r-item" data-tool="${esc(t.id)}"><span class="r-ico ph t-${toolTone(t)}">${esc(initials(t.name))}</span><span class="r-txt"><b>${esc(t.name)}</b><span class="r-sub">${esc(toolTopic(t))}</span></span>${GO}</button>`),
     sec("External resources", r.external, "external", ([x, i]) => `<button class="r-item" data-open="ext:${i}"><span class="r-ico ph t-peach">${ico("globe")}</span><span class="r-txt"><b>${esc(x.title)}</b><span class="r-sub">${esc(x.source || x.topic || "")}</span></span>${GO}</button>`),
     sec("Made by students", r.student, "student", ([x, i]) => `<button class="r-item" data-open="stu:${i}"><span class="r-ico ph t-blue">${ico("hands")}</span><span class="r-txt"><b>${esc(x.title)}</b><span class="r-sub">${esc(x.source || x.topic || "")}</span></span>${GO}</button>`),
-    sec("Policies and laws", r.laws, "policies", ([t, src, d, u]) => u ? `<a class="r-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="r-ico ph t-mint">${ico("shield")}</span><span class="r-txt"><b>${esc(t)}</b><span class="r-sub">${esc(src)}</span></span>${GO}</a>` : `<button class="r-item" data-go="policies"><span class="r-ico ph t-mint">${ico("shield")}</span><span class="r-txt"><b>${esc(t)}</b><span class="r-sub">${esc(src)}</span></span>${GO}</button>`),
+    sec("Good practice and laws", r.laws, "policies", ([t, src, d, u]) => u ? `<a class="r-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="r-ico ph t-mint">${ico("shield")}</span><span class="r-txt"><b>${esc(t)}</b><span class="r-sub">${esc(src)}</span></span>${GO}</a>` : `<button class="r-item" data-go="policies"><span class="r-ico ph t-mint">${ico("shield")}</span><span class="r-txt"><b>${esc(t)}</b><span class="r-sub">${esc(src)}</span></span>${GO}</button>`),
     sec("Answers", r.faqs, "faqs", ([qq]) => `<button class="r-item" data-faq="${esc(qq)}"><span class="r-ico ph t-butter">${ico("question")}</span><span class="r-txt"><b>${esc(qq)}</b><span class="r-sub">FAQ</span></span>${GO}</button>`)
   ].join("") : `<p class="r-none">Nothing matches "${esc(q)}" yet. Try different words, browse the categories below, or <a data-req>ask the Futures PlayLab team</a>.</p>`;
   box.hidden = false; wireReq();
@@ -1445,7 +1541,7 @@ function renderResults(q){
 function renderOverview(){
   $("#intents").innerHTML = INTENTS.map(([l, q]) => `<button data-intent="${esc(q)}" aria-pressed="${state.intent === q}">${esc(l)}</button>`).join("");
   const counts = {prompting:prompting.total(), guides:GUIDES.length, tools:state.tools ? state.tools.length : "…", external:EXTERNAL.length, student:studentList().filter(r => !r.sample).length || "New", policies:POLICIES.length + LAWS.reduce((a, g) => a + g.links.length, 0), faqs:FAQS.reduce((a, g) => a + g.items.length, 0)};
-  const unit = {prompting:"terms", guides:"guides", tools:"tools", external:"resources", student:"shared", policies:"policies and laws", faqs:"answers"};
+  const unit = {prompting:"terms", guides:"guides", tools:"tools", external:"resources", student:"shared", policies:"guidelines and laws", faqs:"answers"};
   $("#cats").innerHTML = VIEWS.slice(1).map(v => `<button class="cat t-${v.tone}" data-go="${v.id}"><span class="c-ico">${ico(v.ico)}</span><b>${esc(v.label)}</b><span>${esc(v.desc)}</span><span class="c-n">${counts[v.id]}${counts[v.id] === "New" ? "" : " " + unit[v.id]}</span></button>`).join("");
   const feat = [...GUIDES.map((r, i) => [r, i, "guide"]), ...EXTERNAL.map((r, i) => [r, i, "ext"]), ...studentList().map((r, i) => [r, i, "stu"])].filter(([r]) => !r.sample && (r.featured || isNew(r.added))).slice(0, 6);
   $("#featured").innerHTML = feat.length ? feat.map(([r, i, l]) => mediaCard(r, i, l)).join("") : `<p class="note">Featured guides and resources will appear here.</p>`;
@@ -1722,7 +1818,7 @@ function init(){
   });
   guidesMenu.init();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
-  renderOverview(); renderGuides(); renderMediaList("external"); renderMediaList("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
+  renderOverview(); renderGuides(); renderBrowser("external"); renderBrowser("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
   document.addEventListener("click", e => {
     const o = e.target.closest("[data-open]"); if(o){ const [l, i] = o.dataset.open.split(":"); openMedia(l, +i); return; }
     const t = e.target.closest("[data-tool]"); if(t){ openTool(t.dataset.tool); return; }
@@ -1737,18 +1833,17 @@ function init(){
   $("#askGo").addEventListener("click", () => renderResults(ask.value));
   $("#intents").addEventListener("click", e => { const b = e.target.closest("[data-intent]"); if(!b) return;
     state.intent = state.intent === b.dataset.intent ? null : b.dataset.intent; ask.value = state.intent || ""; renderOverview(); renderResults(ask.value); });
-  Object.entries(MEDIA_UI).forEach(([kind, ui]) => {
-    $(ui.topics).addEventListener("click", e => { const b = e.target.closest("[data-topic]"); if(!b) return; state[ui.st] = b.dataset.topic; renderMediaList(kind); });
-    $(ui.q).addEventListener("input", () => renderMediaList(kind));
+  // Every category browser: category menu, "View category" buttons, topic chips and search
+  const rerender = kind => kind === "guides" ? renderGuides() : kind === "tools" ? renderTools() : renderBrowser(kind);
+  Object.entries(BROWSERS).forEach(([kind, B]) => {
+    const view = $("#view-" + kind);
+    view.addEventListener("click", e => {
+      const ar = e.target.closest("[data-area]"); if(ar){ state[B.st + "Area"] = ar.dataset.area; state[B.st + "Topic"] = "all"; $("#" + B.id + "Q").value = ""; rerender(kind); if(ar.classList.contains("link-btn")) toTop(); return; }
+      const tp = e.target.closest("#" + B.id + "Topics [data-topic]"); if(tp){ state[B.st + "Topic"] = tp.dataset.topic; rerender(kind); }
+    });
+    $("#" + B.id + "Q").addEventListener("input", () => rerender(kind));
   });
-  // Guides: area menu, "View area" buttons, topic chips and search
-  $("#view-guides").addEventListener("click", e => {
-    const ar = e.target.closest("[data-area]"); if(ar){ state.guideArea = ar.dataset.area; state.guideTopic = "all"; $("#guideQ").value = ""; renderGuides(); if(ar.classList.contains("link-btn")) toTop(); return; }
-    const tp = e.target.closest("#guideTopics [data-topic]"); if(tp){ state.guideTopic = tp.dataset.topic; renderGuides(); }
-  });
-  $("#guideQ").addEventListener("input", renderGuides);
-  $("#toolCats").addEventListener("click", e => { const b = e.target.closest("[data-tcat]"); if(b){ state.toolCat = b.dataset.tcat; renderTools(); } });
-  ["#toolQ","#toolLC","#toolCost","#toolSort"].forEach(s => $(s).addEventListener("input", renderTools));
+  ["#toolLC","#toolCost","#toolSort"].forEach(sel => $(sel).addEventListener("input", renderTools));
   $("#faqQ").addEventListener("input", renderFaqs);
   go((location.hash || "#overview").slice(1), {initial:true});
   window.addEventListener("hashchange", () => go((location.hash || "#overview").slice(1)));

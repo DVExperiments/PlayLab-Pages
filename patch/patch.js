@@ -175,11 +175,12 @@
     {page:"resources", file:"resources/index.html", consts:["LMS_LINKS","COMMUNITY_PAGE","ABOUT_PAGE","ACADEMIC_LITERACY","FUTURES_METHODS","PORTFOLIOS_PRESENTING","GUIDES","EXTERNAL","STUDENT","POLICIES","LAWS","FAQS","PROMPTING","VIEWS"], build(d){
       const out = viewsOf(d, "resources");
       (d.LAWS || []).forEach(g => {
-        out.push({title:`${g.group}: the rules`, q:[g.group], text:g.intro, words:"law laws rules legal " + g.group, src:"Laws", boost:.95, links:[{page:"resources", view:"policies", label:"Policies and laws"}]});
-        (g.links || []).forEach(([t, org, desc, url]) => out.push({title:t, text:`${desc} (${org})`, words:"law legal rules " + g.group + " " + g.intro, src:"Laws", boost:.9, links:[/^https?:/.test(url || "") ? {url, label:`Open on ${org}`} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
+        out.push({title:`${g.group}: the rules`, q:[g.group], text:g.intro, words:"law laws rules legal " + g.group, src:"Laws", boost:.95, links:[{page:"resources", view:"policies", label:"Good practice guidelines"}]});
+        (g.links || []).forEach(([t, org, desc, url]) => out.push({title:t, text:`${desc} (${org})`, words:"law legal rules " + g.group + " " + g.intro, src:"Laws", boost:.9, links:[/^https?:/.test(url || "") ? {url, label:`Open on ${org}`} : null, {page:"resources", view:"policies", label:"Good practice guidelines"}].filter(Boolean)}));
       });
       (d.STUDENT || []).filter(x => !x.sample).forEach(x => out.push({title:x.title, text:`${x.summary} Shared by ${x.by}${x.gen ? ", " + x.gen : ""}.`, words:"student made resource " + (x.topic || ""), src:"Student resource", boost:.85, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:"Open " + x.title} : null, {page:"resources", view:"student", label:"Student resources"}].filter(Boolean)}));
       (d.FAQS || []).forEach(g => (g.items || []).forEach(([q, a]) => out.push({title:q, q:[q], text:stripMd(a), words:g.group, src:"FAQ", boost:1.12, links:[...mdLinks(a, "resources"), {page:"resources", view:"faqs", label:"FAQs"}]})));
+      (d.GUIDES || []).filter(g => g.lms && !/^https?:/.test(g.url || "")).forEach(g => out.push({title:g.title, text:`${g.summary} This video series is moving to the LMS.`, words:[g.topic, g.area, "video videos tutorial lms"].join(" "), src:"Guide", boost:.95, links:[{page:"resources", view:"guides", label:"Guides and tutorials"}]}));
       (d.GUIDES || []).filter(g => g.url && g.url !== "#").forEach(g => {
         let l = /^https?:/.test(g.url || "") ? {url:g.url, label:"Open " + g.title} : null;
         if(l && d.ACADEMIC_LITERACY && g.url.startsWith(d.ACADEMIC_LITERACY)) l = {page:"academic", view:(g.url.split("#")[1] || "start"), label:g.title};
@@ -188,7 +189,7 @@
         out.push({title:g.title, text:g.summary, words:[g.topic, g.area, "guide tutorial"].join(" "), src:"Guide", boost:.95, links:[l, {page:"resources", view:"guides", label:"Guides and tutorials"}].filter(Boolean)});
       });
       (d.EXTERNAL || []).forEach(x => out.push({title:x.title, text:x.summary, words:[x.topic, x.source].join(" "), src:"External resource", boost:.8, links:[/^https?:/.test(x.url || "") ? {url:x.url, label:`Open on ${x.source || "the web"}`} : null, {page:"resources", view:"external", label:"External resources"}].filter(Boolean)}));
-      (d.POLICIES || []).forEach(p => out.push({title:p.title, text:p.summary + ((p.points || []).length ? " " + p.points.join(". ") + "." : ""), words:"policy rules guidelines", src:"Policy", boost:1, links:[/^https?:/.test(p.link || "") ? {url:p.link, label:"Read the full policy"} : null, {page:"resources", view:"policies", label:"Policies and laws"}].filter(Boolean)}));
+      (d.POLICIES || []).forEach(p => out.push({title:p.title, text:p.summary + ((p.points || []).length ? " " + p.points.join(". ") + "." : ""), words:"policy policies rules guidelines good practice", src:"Good practice", boost:1, links:[/^https?:/.test(p.link || "") ? {url:p.link, label:p.linkLabel || "Read the official document"} : null, {page:"resources", view:"policies", label:"Good practice guidelines"}].filter(Boolean)}));
       (d.PROMPTING || []).forEach(c => {
         out.push({title:`AI prompting: ${c.name}`, q:["I want to " + c.outcome], text:c.intro, words:"ai prompt prompting", src:"AI prompting", boost:.9, links:[{page:"resources", view:"prompting", label:"AI prompting"}]});
         (c.terms || []).forEach(([t, m, ex]) => out.push({title:t, q:["what is " + t], text:`${m} Try saying: "${ex}"`, words:"ai prompt " + c.outcome, src:"AI prompting term", boost:.72, links:[{page:"resources", view:"prompting", label:"AI prompting"}]}));

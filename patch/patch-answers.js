@@ -149,9 +149,9 @@ window.PATCH_ANSWERS = [
    a: "I'm not connected to the LMS, and I can't see your personal student information, such as your enrolment, submissions, grades or feedback. I only know what's on the Futures PlayLab website. Check the LMS for your courses, submissions and grades. For questions about an assessment, ask your teaching team. For enrolment, fees or anything else, Who do I ask… shows who can help.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}, {page: "journey", view: "find", label: "Where can I find…"}]},
 
-  {q: ["academyEX privacy policy", "academyEX policies", "terms and conditions", "where are the academyEX policies", "privacy policy"],
-   a: "academyEX's own policies, including its privacy policy and terms and conditions, are on the academyEX website. You'll find links to them at the bottom of every page of the Futures PlayLab.",
-   links: [{url: "https://academyex.com/privacy-policy", label: "academyEX privacy policy"}, {url: "https://academyex.com/terms-conditions", label: "academyEX terms and conditions"}]},
+  {q: ["academyEX privacy policy", "academyEX policies", "terms and conditions", "where are the academyEX policies", "privacy policy", "code of conduct", "tikanga"],
+   a: "academyEX's official policies (the code of conduct (Tikanga), the AI Guidelines, the privacy policy, and the terms and conditions) are linked at the bottom of every page of the Futures PlayLab. For practical guidance on using AI, giving credit, copyright and accessibility, see Good practice guidelines on the Resources page.",
+   links: [{url: "https://academyex-cms-assets.s3.ap-southeast-2.amazonaws.com/academyex-tikanga-(code-of-conduct)-(v3.1).pdf", label: "academyEX code of conduct (Tikanga)"}, {url: "https://academyex.com/privacy-policy", label: "academyEX privacy policy"}, {page: "resources", view: "policies", label: "Good practice guidelines"}]},
 
   {q: ["How do I get back to the home page?", "go home", "home page", "site map", "where is everything", "list of pages"],
    a: "Use the Home button at the top of the menu on any page (on a phone, it's the house icon next to Menu). The Site map, linked at the bottom of every page, lists every page and what's on it.",
@@ -274,7 +274,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "resources", view: "guides", label: "Guides and tutorials"}, {page: "resources", view: "tools", label: "Tools and software"}]},
 
   {q: ["How do I build a portfolio?", "digital portfolio", "google sites portfolio", "what should go in my portfolio", "what to include in my portfolio", "what goes in my portfolio", "curate my portfolio"],
-   a: "Curating your portfolio covers what to include, how to caption each piece, structure and accessibility. There's also a video collection on building a portfolio with Google Sites in Guides and tutorials.",
+   a: "Curating your portfolio covers what to include, how to caption each piece, structure and accessibility. There's also a video series on building a portfolio with Google Sites, which is moving to the LMS. Its card is in Guides and tutorials.",
    links: [{page: "portfolio", view: "portfolio", label: "Curating your portfolio"}, {page: "resources", view: "guides", label: "Guides and tutorials"}]},
 
   {q: ["How do I pitch my project idea?", "pitch", "pitching", "presentation tips", "emerging project ideas forum", "how do I present"],
@@ -291,7 +291,7 @@ window.PATCH_ANSWERS = [
 
   {q: ["Can I use images I find online?", "can I use pictures from google", "using other people's images", "copyright images", "music and video copyright", "can I use this image"],
    a: "Only if you have permission. Look for images with a licence that allows reuse, such as Creative Commons, and credit the source. If you're not sure, use your own images or ones from a free stock library, or ask the creator. Policies and laws has the copyright rules for New Zealand.",
-   links: [{page: "resources", view: "policies", label: "Policies and laws"}]},
+   links: [{page: "resources", view: "policies", label: "Good practice guidelines"}]},
 
   {q: ["Can you suggest a resource?", "request a resource", "I can't find what I need"],
    a: "Tell the Futures PlayLab team what you're looking for, using the request form on the Resources page, and they'll help you find it.",
