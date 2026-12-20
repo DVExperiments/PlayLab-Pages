@@ -125,7 +125,7 @@ The home page links to every other page of the Google Site. Paste the site's pub
 
 ## Play
 
-The Studio Card and the playground tools are lists in `play/index.html`. Each tool runs inside the page, with a button to open its full page. Step-by-step instructions: [`play/HOW-TO-UPDATE.md`](play/HOW-TO-UPDATE.md).
+The Studio Card, the tool categories and the tools are lists in `play/index.html`. Each tool runs inside the page, with a button to open its full page. Step-by-step instructions: [`play/HOW-TO-UPDATE.md`](play/HOW-TO-UPDATE.md).
 
 ## About
 

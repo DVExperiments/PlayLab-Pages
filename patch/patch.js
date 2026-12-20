@@ -232,7 +232,8 @@
     }},
     {page:"play", file:"play/index.html", consts:["THEMES","TOOLS","VIEWS"], build(d){
       const out = viewsOf(d, "play");
-      (d.TOOLS || []).forEach(t => out.push({title:t.name, q:["what is " + t.name], text:`${t.tagline} ${t.about}`, words:"tool playground experiment " + (t.theme || ""), src:"Playground tool", boost:1, links:[{page:"play", view:"tool-" + t.id, label:t.name}]}));
+      (d.THEMES || []).forEach(th => th.what && out.push({title:`${th.name}: tool category`, q:[th.name, th.name + " tools"], text:`${th.what} ${th.mtf || ""}`, words:"tool category play experiment " + th.id, src:"Play", boost:.95, links:[{page:"play", view:"start", label:"Tool categories"}, {page:"play", view:"playground", label:"Experiment with tools"}]}));
+      (d.TOOLS || []).forEach(t => out.push({title:t.name, q:["what is " + t.name, "why use " + t.name], text:`${t.tagline} ${t.about}${t.try ? " Try this: " + t.try : ""}`, words:"tool playground experiment " + (t.theme || "") + " " + (t.why || "") + " " + (t.mtf || ""), src:"Play tool", boost:1, links:[{page:"play", view:"tool-" + t.id, label:t.name}]}));
       return out;
     }},
     {page:"whatson", file:"whats-on/index.html", consts:["SETTINGS","VIEWS"], build(d){

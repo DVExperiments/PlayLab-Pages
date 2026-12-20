@@ -54,7 +54,7 @@ p{margin:0}
 .nav button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .nav-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 4px 22px;padding-left:10px;border-left:2px solid rgba(255,255,255,.18)}
 .nav-sub button{padding:6px 10px;font-size:13.5px;border-radius:10px;gap:10px}
-.nav-sub button i{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor;opacity:.55}
+.nav-sub button i{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}
 .nav-sub button[aria-current="page"]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
 .nav-sub button[aria-current="page"] i{opacity:1}
 .side-foot{margin-top:auto;background:rgba(255,255,255,.12);border-radius:var(--r-lg);padding:16px;font-size:13.5px}
@@ -134,12 +134,45 @@ a.is-off{opacity:.5;cursor:not-allowed}
 .f-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 
 /* ---------- Tool cards ---------- */
-.theme-row{margin-bottom:18px}
-.theme-row h3{font-size:16.5px;font-weight:700;margin:0 4px 4px;display:flex;align-items:center;gap:9px}
-.theme-row h3 i{width:12px;height:12px;border-radius:4px;flex:none}
-.theme-row > p{color:var(--ink-2);font-size:14px;margin:0 4px 12px}
-.theme-row .tools,#tools{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1000px){.theme-row .tools,#tools{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.section-intro{color:var(--ink-2);margin:-6px 4px 14px;max-width:72ch}
+
+/* ---------- How Play works ---------- */
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.path li{display:flex;flex-direction:column;gap:8px;position:relative}
+.path .p-n{width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px}
+.path h3{font-size:18px;font-weight:800}
+.path p{font-size:14px;color:var(--ink-2)}
+.path .link-btn{align-self:flex-start;margin-top:auto}
+@media (max-width:1180px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.path{grid-template-columns:1fr}}
+
+/* ---------- Tool categories ----------
+   Each category's colours come from CAT_COLOURS in the <script>, as
+   --c (soft background), --ci (text), --ca (accent) and --cd (dot on the
+   blue menu). They're kept separate from the white Start here cycle. */
+.cat-tone{background:var(--c);color:var(--ci)}
+.cat{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);border-top:6px solid var(--ca);padding:22px;margin-bottom:18px;display:flex;flex-direction:column;gap:16px}
+.cat-head{display:flex;align-items:center;gap:14px}
+.cat-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--c);color:var(--ci)}
+.cat-ico svg{width:24px;height:24px}
+.cat-head h3{font-size:20px;font-weight:800}
+.cat-head small{display:block;font-size:13px;font-weight:600;color:var(--ci);margin-top:2px}
+.cat-qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat-qs h4,.tool-explain h4{font-family:var(--body);font-size:14.5px;font-weight:700;margin-bottom:4px}
+.cat-qs p,.tool-explain p{font-size:14px;color:var(--ink-2)}
+.try{border-radius:var(--r-md);padding:14px 16px;background:var(--c);color:var(--ink);border:1px solid color-mix(in srgb, var(--ca) 30%, transparent)}
+.try b{display:block;font-size:14.5px;color:var(--ci);margin-bottom:2px}
+.try p{font-size:14px}
+.cat .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+#catExplain .cat{margin-bottom:18px}
+@media (max-width:1000px){.cat .tools,#tools{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.cat-qs{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- One tool: what it is, why it's here, how it helps ---------- */
+.tool-explain{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);border-top:6px solid var(--ca);padding:20px 22px;margin-bottom:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:18px;align-items:start}
+.tool-explain .try{align-self:stretch}
+@media (max-width:1180px){.tool-explain{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.tool-explain{grid-template-columns:1fr}}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .tool{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
 .tool:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.04), 0 14px 30px -14px rgba(42,98,201,.35)}
@@ -298,35 +331,49 @@ a.is-off{opacity:.5;cursor:not-allowed}
     <section class="view" id="view-start" aria-labelledby="h-st">
       <div class="hero">
         <div>
-          <h1 id="h-st">Play, then reflect</h1>
-          <p class="hero-intro">Try experimental tools right here in the page: map a system, glitch an image, trace a word or watch a colony grow. When something shifts your thinking, capture it with a Studio Card and add it to your Digital Portfolio.</p>
+          <h1 id="h-st">Experiment with tools</h1>
+          <p class="hero-intro">Play is where you can experiment with creative and digital tools that connect to ideas in the Master of Technological Futures (MTF): how systems work, how to spot signals of change, and how to make things with technology. Every tool runs right here in the page. There's nothing to hand in and nothing to get right.</p>
+          <p class="hero-intro">Choose a tool, start with its suggestion, notice what it shows you, then capture what you learned on a Studio Card for your Digital Portfolio.</p>
           <div class="hero-btns">
-            <button class="btn-white" type="button" data-go="playground">Browse the tools</button>
+            <button class="btn-white" type="button" data-go="playground">Experiment with tools</button>
             <button class="btn-line" type="button" data-reflect>Make a Studio Card</button>
           </div>
           <div class="jump"><p>Or jump straight into a tool</p><div class="jump-list" id="jumpList"></div></div>
         </div>
-        <div class="loop" aria-label="How play turns into portfolio evidence, as a cycle: try a tool, notice what changes, reflect with a Studio Card, add it to your portfolio, then go round again.">
+        <div class="loop" aria-label="How Play works, as a cycle: discover a tool, experiment with it, reflect with a Studio Card, apply it in your own work, then go round again.">
           <svg class="ring" viewBox="0 0 560 400" aria-hidden="true">
-            <defs><marker id="ah-m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7FC4B8"/></marker><marker id="ah-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#93B8F5"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#E1E146"/></marker><marker id="ah-l" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#E46FDE"/></marker><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
+            <defs><marker id="ah-m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFFFFF"/></marker><marker id="ah-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFFFFF"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFFFFF"/></marker><marker id="ah-l" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFFFFF"/></marker><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
             <circle cx="280" cy="200" r="130" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/>
-            <path d="M 221.0 84.2 A 130 130 0 0 1 332.9 81.2" fill="none" stroke="#7FC4B8" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-m)"/>
-            <path d="M 395.8 141.0 A 130 130 0 0 1 398.8 252.9" fill="none" stroke="#93B8F5" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-s)"/>
-            <path d="M 339.0 315.8 A 130 130 0 0 1 227.1 318.8" fill="none" stroke="#E1E146" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-b)"/>
-            <path d="M 164.2 259.0 A 130 130 0 0 1 161.2 147.1" fill="none" stroke="#E46FDE" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-l)"/>
+            <path d="M 221.0 84.2 A 130 130 0 0 1 332.9 81.2" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-m)"/>
+            <path d="M 395.8 141.0 A 130 130 0 0 1 398.8 252.9" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-s)"/>
+            <path d="M 339.0 315.8 A 130 130 0 0 1 227.1 318.8" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-b)"/>
+            <path d="M 164.2 259.0 A 130 130 0 0 1 161.2 147.1" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-l)"/>
             <g><circle r="9" fill="#fff" opacity=".55" filter="url(#glow)"/><circle r="4.5" fill="#fff"/><animateMotion dur="12s" repeatCount="indefinite" path="M 188.1 108.1 A 130 130 0 1 1 188.1 291.9 A 130 130 0 0 1 188.1 108.1"/></g>
-            <circle cx="188.1" cy="108.1" r="27" fill="#7FC4B8" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5v9l7.5-4.5z"/></g>
-            <circle cx="371.9" cy="108.1" r="27" fill="#93B8F5" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></g>
-            <circle cx="371.9" cy="291.9" r="27" fill="#E1E146" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></g>
-            <circle cx="188.1" cy="291.9" r="27" fill="#E46FDE" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></g>
+            <circle cx="188.1" cy="108.1" r="27" fill="#FFFFFF" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></g>
+            <circle cx="371.9" cy="108.1" r="27" fill="#FFFFFF" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 96.1)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></g>
+            <circle cx="371.9" cy="291.9" r="27" fill="#FFFFFF" stroke="#000000" stroke-width="5"/><g transform="translate(359.9 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/></g>
+            <circle cx="188.1" cy="291.9" r="27" fill="#FFFFFF" stroke="#000000" stroke-width="5"/><g transform="translate(176.1 279.9)" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></g>
           </svg>
-          <div class="lab l1"><b><span style="background:#7FC4B8">1</span>Try</b><p>Open a tool and poke at it. Nothing breaks.</p></div>
-          <div class="lab l2"><b><span style="background:#93B8F5">2</span>Notice</b><p>What surprised you? What didn't work?</p></div>
-          <div class="lab l3"><b><span style="background:#E1E146">3</span>Reflect</b><p>Answer five questions on a Studio Card.</p></div>
-          <div class="lab l4"><b><span style="background:#E46FDE">4</span><em class="wide" style="font-style:normal">Add to portfolio</em><em class="narrow" style="font-style:normal">Portfolio</em></b><p>Export it as evidence of your learning.</p></div>
+          <div class="lab l1"><b><span style="background:#FFFFFF">1</span>Discover</b><p>Choose a category and a tool.</p></div>
+          <div class="lab l2"><b><span style="background:#FFFFFF">2</span>Experiment</b><p>Start with its suggestion. Nothing breaks.</p></div>
+          <div class="lab l3"><b><span style="background:#FFFFFF">3</span>Reflect</b><p>Capture what you noticed on a Studio Card.</p></div>
+          <div class="lab l4"><b><span style="background:#FFFFFF">4</span>Apply</b><p>Use it in your project or Digital Portfolio.</p></div>
           <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>and again</div>
         </div>
       </div>
+
+      <h2 class="section-title">How Play works</h2>
+      <p class="section-intro">Four steps, from finding a tool to using what you learned. Go round as many times as you like.</p>
+      <ol class="path">
+        <li class="card"><span class="p-n">1</span><h3>Discover</h3><p>Start with a tool category below. Each one explains what its tools are for and how they connect to the MTF, so you can choose one that fits what you're working on.</p><button class="link-btn" type="button" data-scroll="h-cats">See the categories</button></li>
+        <li class="card"><span class="p-n">2</span><h3>Experiment</h3><p>Open a tool and begin with its <b>Try this</b> suggestion. Then work through the other ideas, or follow your curiosity. You can't break anything.</p><button class="link-btn" type="button" data-go="playground">Experiment with tools</button></li>
+        <li class="card"><span class="p-n">3</span><h3>Reflect</h3><p>When something surprises you or changes your thinking, answer the five Studio Card questions while it's fresh.</p><button class="link-btn" type="button" data-reflect>Make a Studio Card</button></li>
+        <li class="card"><span class="p-n">4</span><h3>Apply</h3><p>Think about where the tool or idea fits your own work: a project, a presentation, or evidence for your Digital Portfolio. Want to talk it through? Book a meeting with Dylan on the Home page.</p></li>
+      </ol>
+
+      <h2 class="section-title" id="h-cats"><span>Tool categories</span><button class="link-btn" type="button" data-go="playground">See all tools</button></h2>
+      <p class="section-intro">The tools are grouped into three categories. Each one is a different way into technological futures.</p>
+      <div id="startThemes"></div>
 
       <h2 class="section-title">The Studio Card</h2>
       <div class="card feature">
@@ -348,8 +395,6 @@ a.is-off{opacity:.5;cursor:not-allowed}
         </div>
       </div>
 
-      <h2 class="section-title"><span>In the playground</span><button class="link-btn" type="button" data-go="playground">See all tools</button></h2>
-      <div id="startThemes"></div>
     </section>
 
     <!-- ===== Studio Card ===== -->
@@ -370,15 +415,16 @@ a.is-off{opacity:.5;cursor:not-allowed}
       </div>
     </section>
 
-    <!-- ===== Playground ===== -->
+    <!-- ===== Experiment with tools (id "playground", so older links still work) ===== -->
     <section class="view" id="view-playground" aria-labelledby="h-pg">
       <div class="view-head">
-        <div class="vh-title"><span class="badge t-mint" data-ico="grid"></span><div><h1 id="h-pg">Playground</h1><p>Experimental tools you can use right here in the page. Each one opens a different way into technological futures. Pick one and see where it takes you.</p></div></div>
+        <div class="vh-title"><span class="badge" style="background:var(--ink);color:#fff" data-ico="flask"></span><div><h1 id="h-pg">Experiment with tools</h1><p>Every tool runs right here in the page. Choose a category to see what its tools are for and how they support the MTF, or pick a tool and start experimenting.</p></div></div>
       </div>
       <div class="toolbar">
         <div class="chips" id="themeChips" role="group" aria-label="Filter tools by theme"></div>
         <input class="find" id="toolQ" type="search" placeholder="Search tools, for example systems, images, news" aria-label="Search tools">
       </div>
+      <div id="catExplain"></div>
       <div class="tools" id="tools"></div>
     </section>
 
@@ -395,12 +441,13 @@ a.is-off{opacity:.5;cursor:not-allowed}
           <button class="solid-btn" type="button" id="toolReflect">Reflect on this</button>
         </div>
       </div>
+      <div class="tool-explain" id="toolExplain"></div>
       <div class="phone-tip"><span>On a phone? This tool has more room on its own page.</span><a id="toolFullPhone">Open full page</a></div>
       <div class="stage" id="toolStage"></div>
       <div class="below">
-        <div class="card"><h2>Things to try</h2><ul class="ideas" id="toolIdeas"></ul></div>
+        <div class="card"><h2>More ways to experiment</h2><ul class="ideas" id="toolIdeas"></ul></div>
         <div class="card"><h2>Good to know</h2><ul class="know" id="toolKnow"></ul></div>
-        <div class="card reflect-card"><h2>Then reflect</h2><p id="toolReflectText"></p><button class="solid-btn" type="button" id="toolReflect2">Make a Studio Card</button><div id="toolPairs"></div></div>
+        <div class="card reflect-card"><h2>Then reflect and apply</h2><p id="toolReflectText"></p><button class="solid-btn" type="button" id="toolReflect2">Make a Studio Card</button><div id="toolPairs"></div></div>
       </div>
     </section>
 
@@ -419,14 +466,39 @@ const SETTINGS = {
 };
 
 /* ============================================================
-   THEMES
-   Each tool belongs to one theme. Add a theme here before using it.
-     tone: sky, lilac, mint, butter, peach or blue
+   TOOL CATEGORIES
+   Each tool belongs to one category. Add a category here before using it.
+   Every category uses the same structure, shown on Start here and when a
+   category is chosen in Experiment with tools:
+     name:    the category's name
+     colour:  orange, blue, purple or green (see CAT_COLOURS further down).
+              Keep each category a different colour, and don't use the
+              white of the Start here cycle.
+     about:   one short line (used in search and by Patch)
+     what:    What are these tools?
+     why:     Why experiment with them?
+     mtf:     How can they support your MTF journey?
+     try:     Try this: one small, concrete activity
    ============================================================ */
 const THEMES = [
-  {id:"systems", name:"Think in systems", tone:"mint", about:"See how things connect, what depends on what, and what happens when something changes."},
-  {id:"signals", name:"Read the signals", tone:"sky",  about:"Work with words, news and data to spot patterns and tell stories with evidence."},
-  {id:"make",    name:"Make and remix",   tone:"lilac", about:"Treat images, sound and code as materials. Bend the rules and see what comes out."}
+  {id:"systems", name:"Think in systems", colour:"orange",
+   about:"See how things connect, what depends on what, and what happens when something changes.",
+   what:"Tools that show how things connect: the people, infrastructure, data and rules behind a technology, and how one change ripples through a whole system.",
+   why:"Systems are hard to see from the inside. A model lets you break things safely, watch the knock-on effects and question your assumptions about cause and effect.",
+   mtf:"Systems thinking runs through the MTF, from Pillar 1 (Futures, Systems and Complexity) to the Part 1 weeks on systems and complexity (weeks 6 and 7). Use these tools when you're mapping a system, looking for where to intervene, or working out who and what a technology depends on.",
+   try:"Pick a technology you use every day. Map it in Ripple Map, make one part fail, and list three things that would change."},
+  {id:"signals", name:"Read the signals", colour:"blue",
+   about:"Work with words, news and data to spot patterns and tell stories with evidence.",
+   what:"Tools for working with words, news and data: seeing what's being reported around the world, tracing where words come from, and turning numbers into charts and stories.",
+   why:"Futures work starts with noticing signals of change and backing up ideas with evidence. These tools help you look beyond your usual sources and show what you find clearly.",
+   mtf:"Useful for horizon scanning and foresight (Part 1, week 8: Foresight and Alternative Futures), for keeping up with emerging technologies, and whenever you want to show evidence or data in a presentation or your Digital Portfolio.",
+   try:"Spend ten minutes on Earthwire and note one story that hints at a possible future. Then look up a key word from it in Etymology."},
+  {id:"make", name:"Make and remix", colour:"purple",
+   about:"Treat images, sound and code as materials. Bend the rules and see what comes out.",
+   what:"Creative tools that treat images, sound, code and even the weather as materials you can shape, glitch and remix.",
+   why:"Making is a way of thinking. Bending and breaking digital media shows how it works underneath, and gives you something visual to share.",
+   mtf:"Supports the Futures PlayLab cycle (explore, make, test, break, reflect, adapt), helps you make ideas understandable to others (Part 1, week 4: Making Emerging Technology Understandable), and gives you visuals for presentations and your Digital Portfolio.",
+   try:"Take one image from your project and glitch it in Wrong Machine or turn it into text art in Glyph Lab. What does the new version say that the original didn't?"}
 ];
 
 /* ============================================================
@@ -435,11 +507,14 @@ const THEMES = [
      id:      short name used in the page address, lower case with dashes
      name:    the tool's name
      tagline: one line for the card
-     about:   a sentence or two shown under the name on the tool's page
+     about:   What is it? A sentence or two on what the tool does
+     why:     Why experiment with it? Why it's here and what it helps you see
+     mtf:     How can it support your MTF journey?
+     try:     Try this: the first thing to do when you open it
      theme:   one of the theme ids above
      url:     the tool's web address (opens in the page and in a new tab)
      image:   a cover picture in play/images (optional)
-     ideas:   things to try, short sentences
+     ideas:   more ways to experiment, short sentences
      know:    good to know: saving, data, privacy, limits
      pairs:   ids of tools that go well with this one (optional)
      allow:   browser permissions the tool needs, e.g. "geolocation" (optional)
@@ -449,6 +524,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/Ripple-Map/",
    tagline:"Uncover the hidden systems behind everyday technology.",
    about:"Pick a familiar technology or service and reveal the people, infrastructure, rules, data and ecosystems it depends on. Then break something and watch the ripples spread.",
+   why:"It's here because most technologies look simple from the outside. Ripple Map makes the hidden layers visible, which is the first step in thinking in systems.",
+   mtf:"Use it when you're exploring how a technology is changing a system, industry or community, or when you want to show who and what your own project depends on.",
+   try:"Choose a system you know, reveal its hidden layers one at a time, then make one part fail and trace what goes down with it.",
    ideas:["Choose a system and switch on one hidden layer at a time. Which surprised you most?","Make one part fail and trace everything it takes down with it.","Write your own hypothesis about a connection the map doesn't show.","Export your project and carry on designing a response in Feedback Lab."],
    know:["Your maps save in this browser only. Export your work to keep it.","It's a teaching model, simplified on purpose. Question it."],
    pairs:["feedback-lab","formicarium"]},
@@ -457,6 +535,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/Feedback-Lab/",
    tagline:"Design a response that learns and adapts.",
    about:"A guided five-step workspace on feedback loops and cybernetics. Design a response to a real problem, test it as conditions change, and develop a better second version. Takes about 40 minutes.",
+   why:"It's here because good responses to complex problems learn and adjust as things change. It's a hands-on introduction to feedback loops and cybernetics.",
+   mtf:"Useful when you're moving from understanding a problem to designing a response, and want to test how that response might cope as conditions change.",
+   try:"Set one clear goal for an intervention, run it, change one condition, then compare your first and second versions.",
    ideas:["Start the activity and set a clear goal for your intervention.","Change one condition in the simulation and watch how your response copes.","Import a Ripple Map project to start from a system you've already mapped.","Compare your first and second versions. What did feedback teach you?"],
    know:["Progress saves in this browser. Export your project to keep it or move devices.","The models are simplified demonstrations, not predictions of a real situation."],
    pairs:["ripple-map","openviz-studio"]},
@@ -465,6 +546,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/formicarium/",
    tagline:"Watch a living ant colony organise itself.",
    about:"A real-time ant ecosystem you observe rather than control. Every ant follows simple rules, and trails, nests, booms and collapses emerge from them.",
+   why:"It's here as a living example of emergence: complex patterns that come from simple rules, with no one in charge.",
+   mtf:"Helps you think about complexity and unintended consequences, and why systems can boom or collapse in ways no single part intended.",
+   try:"Add some food and watch a trail form. Then predict what will happen when a second colony arrives, and test your prediction.",
    ideas:["Drag some food onto the ground and watch a trail form.","Click an ant to see what it's doing and why, then follow it underground.","Found a second colony nearby and watch the territories meet.","Speed time up to 10× and notice what changes over a season."],
    know:["Space pauses; keys 1 to 4 change the speed.","Nothing is saved. Take screenshots of moments worth reflecting on."],
    pairs:["ripple-map","lumin"]},
@@ -473,6 +557,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/earthwire/",
    tagline:"The world's news from the last 24 hours, on a globe.",
    about:"A holographic globe of world news, updated every 30 minutes from the GDELT project. Colour stories by what happened or by topic, and click a place to read what's being reported there.",
+   why:"It's here to help you look beyond your own news feed and notice signals of change happening around the world.",
+   mtf:"Use it for horizon scanning: spotting trends, events and weak signals that might shape the future of your field or practice.",
+   try:"Colour the stories by topic, find a cluster of technology stories, and note one that hints at a possible future.",
    ideas:["Switch the colours to Topic and find where tech and science stories cluster.","Click Aotearoa New Zealand. What's being reported here today?","Compare the last hour with the last 24 hours.","Spot one story that hints at a possible future. Note it as a signal."],
    know:["Drag to spin, scroll or pinch to zoom, space to pause.","Stories come from automated news analysis, so check the original article before relying on one."],
    pairs:["openviz-studio","etymology"]},
@@ -481,6 +568,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/OpenViz-Studio/",
    tagline:"Turn your data into charts, dashboards and stories.",
    about:"Free data visualisation that runs in your browser. Bring an Excel, CSV or JSON file, or start from a template, and make charts, maps, dashboards, slides and scrolling stories.",
+   why:"It's here because evidence is more convincing when people can see it. It's free, needs no account, and your data stays on your device.",
+   mtf:"Use it to turn research or workplace data into clear charts and short visual stories for presentations and your Digital Portfolio.",
+   try:"Open a template, swap in a few numbers from your own work, and see which chart tells the story most clearly.",
    ideas:["Open a template and swap in your own numbers.","Drop in a spreadsheet from your project and let it suggest a chart.","Build a small dashboard where clicking one chart filters the others.","Turn three charts into a short scrolling story."],
    know:["Your data stays on your device and needs no account.","Projects save in this browser only. Use Back up to keep a copy.","For bigger projects, open the full page."],
    pairs:["earthwire","feedback-lab"]},
@@ -489,6 +579,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/etymology/",
    tagline:"Trace any word back through its family tree.",
    about:"Type a word and see every older form it came from, how each was pronounced, when and where it was spoken, and its relatives in other languages. Covers nine languages.",
+   why:"It's here because the words we use shape how we think about technology. A word's history can reveal the assumptions built into it.",
+   mtf:"Useful when you're defining key terms, questioning the language around a technology, or looking at an idea from another perspective.",
+   try:"Look up a key word from your project and note one thing its history tells you that you didn't expect.",
    ideas:["Trace technology, then future. Where do they meet?","Look up a word from your project. Does its history change how you see it?","Press Random word for one with a surprising history.","Follow a relative into another language and keep going."],
    know:["Word histories come live from Wiktionary, so some entries are fuller than others."],
    pairs:["earthwire","glyph-lab"]},
@@ -497,6 +590,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/glyph-lab/",
    tagline:"Turn images into ASCII, pixel art and halftone.",
    about:"Convert your own pictures into text art, colour ASCII, pixel mosaics and halftone dots. Then edit the characters by hand and watch the artwork redraw.",
+   why:"It's here to show that digital images are data you can reshape, and to give you a quick way to make striking visuals.",
+   mtf:"Use it to make visuals for slides and your Digital Portfolio, and to think about how the way something is shown changes what it means.",
+   try:"Upload one image from your project, try all four styles, and choose the one that best fits your idea.",
    ideas:["Upload a photo from your project and try all four styles.","Open the Character Workshop and type into the artwork.","Make your own character set, like 01 or your initials.","Export a PNG to use on a slide or your portfolio."],
    know:["Images never leave your browser.","Files up to 25 MB."],
    pairs:["wrong-machine","etymology"]},
@@ -505,6 +601,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/Wrong-Machine/",
    tagline:"Data is a material. Glitch it, hear it, break it.",
    about:"An experimental media lab where images become sound and sound becomes images. Edit a picture's pixels as text and watch it glitch.",
+   why:"It's here because breaking things on purpose is one of the best ways to learn how they work. It turns glitches into a way of seeing data.",
+   mtf:"Connects to the break and reflect stages of the Futures PlayLab cycle, and to thinking critically about how digital media is built.",
+   try:"Type a word into an image's pixel text, watch it glitch, then listen to the result as sound.",
    ideas:["Open the text glitcher and type a word into the pixel text.","Delete a block of pixels and see how everything after it shifts.","Send your glitched image to Image → Sound and listen to it.","Export a valid PNG of your favourite mistake."],
    know:["Everything runs in your browser. Nothing is uploaded.","Turn your volume down before you try the sound tools."],
    pairs:["glyph-lab","lumin"]},
@@ -513,6 +612,9 @@ const TOOLS = [
    url:"https://dvexperiments.github.io/LUMIN2/",
    tagline:"A creature of light shaped by the weather it lives through.",
    about:"A generative artwork that reacts to real weather and remembers it. Weeks of wind streamline it, cold makes it crystalline, storms leave growth rings. Come back in a few days and it will have changed.",
+   why:"It's here as an example of a technology that changes over time and responds to its environment, instead of doing the same thing every time.",
+   mtf:"Helps you think about adaptive, responsive technologies and the relationship between technology, place and environment (Pillar 4: Ecology, Place and Regenerative Futures).",
+   try:"Choose your own location, notice how it looks today, and come back in a few days to see what the weather has done to it.",
    ideas:["Choose a place so it lives in real weather.","Move slowly near it, then fast. How does it react?","Tap it again and again. Notice how it stops responding as much.","Come back in a few days and read what happened while you were away."],
    know:["Only the place you choose is sent anywhere, to get the weather.","No account, tracking, camera or microphone.","H hides the controls, O opens the Observatory and L the Laboratory."],
    pairs:["formicarium","wrong-machine"]}
@@ -534,6 +636,7 @@ const ICONS = {
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
   download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  flask:'<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
   idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
   systems:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.2l2.6 8.6M15.7 7.2l-2.6 8.6M8.5 6h7"/>',
   signals:'<path d="M3 12h3l3-7 4 14 3-7h5"/>',
@@ -542,10 +645,19 @@ const ICONS = {
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
   {id:"start", label:"Start here", ico:"overview"},
-  {id:"studio", label:"Studio Card", ico:"card"},
-  {id:"playground", label:"Playground", ico:"grid"}
+  {id:"playground", label:"Experiment with tools", ico:"flask"},
+  {id:"studio", label:"Studio Card", ico:"card"}
 ];
-const themeOf = t => THEMES.find(x => x.id === t.theme) || {id:"", name:"Other", tone:"blue", about:""};
+// Category colours: soft background, text, accent, and a dot that shows on the blue menu
+const CAT_COLOURS = {
+  orange: {c:"#FFE7D9", ci:"#A33A00", ca:"#FF6100", cd:"#FFA772"},
+  blue:   {c:"#DCE6FA", ci:"#1D4F99", ca:"#2A62C9", cd:"#A9C5F7"},
+  purple: {c:"#EBC8F5", ci:"#8E2A89", ca:"#B23BAC", cd:"#EFA6EB"},
+  green:  {c:"#DDEFD9", ci:"#2B5E22", ca:"#3E9330", cd:"#9AD68C"}
+};
+const themeOf = t => THEMES.find(x => x.id === t.theme) || {id:"", name:"Other", colour:"blue", about:""};
+const cc = th => CAT_COLOURS[(th || {}).colour] || CAT_COLOURS.blue;
+const cs = th => { const k = cc(th); return `--c:${k.c};--ci:${k.ci};--ca:${k.ca};--cd:${k.cd}`; };
 const toolById = id => TOOLS.find(t => t.id === id);
 const isUrl = u => /^https?:\/\//.test(String(u || ""));
 const state = {theme:"all", tool:null, reflectOn:"", studioSrc:""};
@@ -565,7 +677,7 @@ function go(id, opts = {}){
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
   document.querySelectorAll("#nav button").forEach(b => {
     if(b.dataset.view === id) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
-    b.classList.toggle("on", !!tool && b.dataset.view === "playground");   // a tool is part of the Playground
+    b.classList.toggle("on", !!tool && b.dataset.view === "playground");   // a tool is part of Experiment with tools
   });
   if(view !== "tool") document.title = "Play · Futures PlayLab · Master of Technological Futures";
   // Only the tool on screen runs: leaving a tool stops it (and any sound).
@@ -600,7 +712,7 @@ function loadStudio(){
   const box = $("#reflecting");
   if(state.reflectOn){
     const t = TOOLS.find(x => x.name === state.reflectOn);
-    box.innerHTML = `<span class="pill t-${themeOf(t || {}).tone}">Reflecting on ${esc(state.reflectOn)}</span><span class="note">Its name is added to the card's Tools field.</span>${t ? `<button type="button" data-go="tool-${esc(t.id)}">Back to ${esc(t.name)}</button>` : ""}`;
+    box.innerHTML = `<span class="pill cat-tone" style="${cs(themeOf(t || {}))}">Reflecting on ${esc(state.reflectOn)}</span><span class="note">Its name is added to the card's Tools field.</span>${t ? `<button type="button" data-go="tool-${esc(t.id)}">Back to ${esc(t.name)}</button>` : ""}`;
     box.hidden = false;
   } else box.hidden = true;
   const src = studioUrl();
@@ -612,28 +724,36 @@ function loadStudio(){
 /* ---------- Tool cards ---------- */
 function toolCard(t){
   const th = themeOf(t);
-  return `<button class="tool" type="button" data-go="tool-${esc(t.id)}">
-    <div class="thumb"><span class="ph t-${th.tone}" aria-hidden="true">${ico(th.id || "grid", 1.6)}</span>${t.image ? `<img src="${esc(t.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
-    <div class="t-body"><span class="pill t-${th.tone}" style="align-self:flex-start">${esc(th.name)}</span><h4>${esc(t.name)}</h4><p>${esc(t.tagline)}</p>
-    <span class="t-go">Try it here ${ico("arrow")}</span></div></button>`;
+  return `<button class="tool" type="button" data-go="tool-${esc(t.id)}" style="${cs(th)}">
+    <div class="thumb"><span class="ph cat-tone" aria-hidden="true">${ico(th.id || "grid", 1.6)}</span>${t.image ? `<img src="${esc(t.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="t-body"><span class="pill cat-tone" style="align-self:flex-start">${esc(th.name)}</span><h4>${esc(t.name)}</h4><p>${esc(t.tagline)}</p>
+    <span class="t-go">Experiment with it ${ico("arrow")}</span></div></button>`;
+}
+// One category, in the same structure everywhere
+function catBlock(th, withTools){
+  const list = TOOLS.filter(t => t.theme === th.id);
+  const q = (h, txt) => txt ? `<div><h4>${h}</h4><p>${esc(txt)}</p></div>` : "";
+  return `<article class="cat" style="${cs(th)}" aria-labelledby="cat-${esc(th.id)}${withTools ? "" : "-x"}">
+    <div class="cat-head"><span class="cat-ico">${ico(th.id || "grid")}</span><div><h3 id="cat-${esc(th.id)}${withTools ? "" : "-x"}">${esc(th.name)}</h3><small>Tool category · ${list.length} tool${list.length === 1 ? "" : "s"}</small></div></div>
+    <div class="cat-qs">${q("What are these tools?", th.what || th.about)}${q("Why experiment with them?", th.why)}${q("How can they support your MTF journey?", th.mtf)}</div>
+    ${th.try ? `<div class="try"><b>Try this</b><p>${esc(th.try)}</p></div>` : ""}
+    ${withTools && list.length ? `<div class="tools">${list.map(toolCard).join("")}</div>` : ""}
+  </article>`;
 }
 function renderStart(){
-  const dot = {mint:"#7FC4B8", sky:"#93B8F5", lilac:"#E46FDE", butter:"#E1E146", peach:"#FF6100", blue:"#C9D8F7"};
-  $("#jumpList").innerHTML = TOOLS.map(t => `<button type="button" data-go="tool-${esc(t.id)}"><i style="background:${dot[themeOf(t).tone] || "#fff"}"></i>${esc(t.name)}</button>`).join("");
-  $("#startThemes").innerHTML = THEMES.map(th => {
-    const list = TOOLS.filter(t => t.theme === th.id);
-    if(!list.length) return "";
-    return `<div class="theme-row"><h3><i class="t-${th.tone}"></i>${esc(th.name)}</h3><p>${esc(th.about)}</p><div class="tools">${list.map(toolCard).join("")}</div></div>`;
-  }).join("");
+  $("#jumpList").innerHTML = TOOLS.map(t => `<button type="button" data-go="tool-${esc(t.id)}"><i style="background:${cc(themeOf(t)).cd}"></i>${esc(t.name)}</button>`).join("");
+  $("#startThemes").innerHTML = THEMES.filter(th => TOOLS.some(t => t.theme === th.id)).map(th => catBlock(th, true)).join("");
 }
 const words = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 function renderPlayground(){
   const counts = t => TOOLS.filter(x => t === "all" || x.theme === t).length;
   $("#themeChips").innerHTML = [{id:"all", name:"All tools"}].concat(THEMES).map(th =>
-    `<button class="chip" type="button" data-theme="${th.id}" aria-pressed="${state.theme === th.id}">${th.tone ? `<i class="t-${th.tone}"></i>` : ""}${esc(th.name)} <small style="opacity:.6;font-weight:700">${counts(th.id)}</small></button>`).join("");
+    `<button class="chip" type="button" data-theme="${th.id}" aria-pressed="${state.theme === th.id}">${th.colour ? `<i style="background:${cc(th).ca}"></i>` : ""}${esc(th.name)} <small style="opacity:.6;font-weight:700">${counts(th.id)}</small></button>`).join("");
+  const cur = THEMES.find(th => th.id === state.theme);
+  $("#catExplain").innerHTML = cur ? catBlock(cur, false) : "";
   const q = words($("#toolQ").value.trim());
   const list = TOOLS.filter(t => (state.theme === "all" || t.theme === state.theme) &&
-    (!q || q.split(/\s+/).every(w => words([t.name, t.tagline, t.about, themeOf(t).name, (t.ideas||[]).join(" ")].join(" ")).includes(w.replace(/s$/, "")))));
+    (!q || q.split(/\s+/).every(w => words([t.name, t.tagline, t.about, t.why, t.mtf, themeOf(t).name, (t.ideas||[]).join(" ")].join(" ")).includes(w.replace(/s$/, "")))));
   $("#tools").innerHTML = list.length ? list.map(toolCard).join("") :
     `<div class="empty" style="grid-column:1/-1"><b>No tools match that</b>Try another word, or show all tools.</div>`;
 }
@@ -643,16 +763,20 @@ function showTool(t){
   if(state.tool === t.id && $("#toolStage iframe")) return;
   state.tool = t.id;
   const th = themeOf(t);
-  $("#toolBadge").className = "badge t-" + th.tone; $("#toolBadge").innerHTML = ico(th.id || "grid");
+  $("#toolBadge").className = "badge cat-tone"; $("#toolBadge").setAttribute("style", cs(th)); $("#toolBadge").innerHTML = ico(th.id || "grid");
   $("#h-tool").textContent = t.name;
-  $("#toolTagline").textContent = t.about || t.tagline;
+  $("#toolTagline").textContent = `${th.name} · ${t.tagline}`;
+  const q = (h, txt) => txt ? `<div><h4>${h}</h4><p>${esc(txt)}</p></div>` : "";
+  $("#toolExplain").setAttribute("style", cs(th));
+  $("#toolExplain").innerHTML = q("What is it?", t.about) + q("Why experiment with it?", t.why) + q("How can it support your MTF journey?", t.mtf) +
+    (t.try ? `<div class="try"><b>Try this</b><p>${esc(t.try)}</p></div>` : "");
   setLink($("#toolFull"), t.url); setLink($("#toolFullPhone"), t.url);
-  $("#toolIdeas").innerHTML = (t.ideas || []).map(i => `<li><span style="color:var(--${th.tone}-ink, var(--blue-deep))">${ico("idea")}</span><span>${esc(i)}</span></li>`).join("");
+  $("#toolIdeas").innerHTML = (t.ideas || []).map(i => `<li><span style="color:${cc(th).ci}">${ico("idea")}</span><span>${esc(i)}</span></li>`).join("");
   $("#toolKnow").innerHTML = (t.know || []).map(i => `<li>${esc(i)}</li>`).join("");
   $("#toolKnow").closest(".card").hidden = !(t.know || []).length;
-  $("#toolReflectText").textContent = `Did ${t.name} surprise you, or change how you think about your project? Capture it on a Studio Card while it's fresh.`;
+  $("#toolReflectText").textContent = `Did ${t.name} surprise you, or change how you think about your project? Capture it on a Studio Card while it's fresh, then think about where it could fit your own work.`;
   const pairs = (t.pairs || []).map(toolById).filter(Boolean);
-  $("#toolPairs").innerHTML = pairs.length ? `<p class="note" style="margin-top:16px;color:var(--butter-ink)">Goes well with</p><div class="pairs" style="margin-top:6px">${pairs.map(p => `<button type="button" data-go="tool-${esc(p.id)}"><i style="background:var(--${themeOf(p).tone}-ink)"></i>${esc(p.name)}</button>`).join("")}</div>` : "";
+  $("#toolPairs").innerHTML = pairs.length ? `<p class="note" style="margin-top:16px;color:var(--butter-ink)">Goes well with</p><div class="pairs" style="margin-top:6px">${pairs.map(p => `<button type="button" data-go="tool-${esc(p.id)}"><i style="background:${cc(themeOf(p)).ca}"></i>${esc(p.name)}</button>`).join("")}</div>` : "";
   const i = TOOLS.indexOf(t);
   $("#prevTool").dataset.go = "tool-" + TOOLS[(i - 1 + TOOLS.length) % TOOLS.length].id;
   $("#nextTool").dataset.go = "tool-" + TOOLS[(i + 1) % TOOLS.length].id;
@@ -666,13 +790,14 @@ function showTool(t){
 /* ---------- Wiring ---------- */
 function init(){
   $("#nav").innerHTML = VIEWS.map(v => `<button type="button" data-view="${v.id}">${ico(v.ico)}<span>${v.label}</span></button>` +
-    (v.id === "playground" ? `<div class="nav-sub">${TOOLS.map(t => `<button type="button" data-view="tool-${esc(t.id)}"><i style="color:var(--${themeOf(t).tone})"></i><span>${esc(t.name)}</span></button>`).join("")}</div>` : "")).join("");
+    (v.id === "playground" ? `<div class="nav-sub">${TOOLS.map(t => `<button type="button" data-view="tool-${esc(t.id)}"><i style="color:${cc(themeOf(t)).cd}"></i><span>${esc(t.name)}</span></button>`).join("")}</div>` : "")).join("");
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   document.querySelectorAll("[data-studio-full]").forEach(a => setLink(a, SETTINGS.studioCard));
   renderStart(); renderPlayground();
   document.addEventListener("click", e => {
     const n = e.target.closest("#nav button"); if(n){ if(n.dataset.view === "studio") state.reflectOn = ""; go(n.dataset.view); return; }
     const r = e.target.closest("[data-reflect]"); if(r){ reflect(""); return; }
+    const sc = e.target.closest("[data-scroll]"); if(sc){ const el = document.getElementById(sc.dataset.scroll); if(el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); return; }
     const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
     const c = e.target.closest("[data-theme]"); if(c){ state.theme = c.dataset.theme; renderPlayground(); return; }
   });

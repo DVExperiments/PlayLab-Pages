@@ -175,7 +175,7 @@ window.PATCH_ANSWERS = [
 
   {q: ["Do I need to know how to code?", "do I need to be technical", "I'm not technical", "I can't code", "you don't need to code"],
    a: "No. You don't need to code. You need curiosity and the ambition to experiment. The Futures PlayLab pairs tools with facilitation, support and a community to learn with.",
-   links: [{page: "about", view: "overview", label: "Futures PlayLab"}, {page: "play", view: "playground", label: "Playground"}]},
+   links: [{page: "about", view: "overview", label: "Futures PlayLab"}, {page: "play", view: "playground", label: "Experiment with tools"}]},
 
   {q: ["How do I write a research question?", "research question help", "narrow my topic", "my question is too broad", "PICO or SPIDER"],
    a: "Narrow your area to a topic in a setting, then to one focused question. Use PICO to measure or compare an effect, or SPIDER to understand experiences. Check it's specific, open, neutral and feasible. The Research questions section has a step-by-step builder.",
@@ -265,9 +265,9 @@ window.PATCH_ANSWERS = [
    a: "The Studio Card is a short reflection you fill in after trying a tool: what you did, what you noticed and what you'd do next. It can go straight into your Digital Portfolio.",
    links: [{page: "play", view: "studio", label: "Studio Card"}]},
 
-  {q: ["What tools can I try?", "playground", "experiments to try", "interactive tools"],
-   a: "The Playground has experimental tools you can try right in the page, from systems maps to an ant colony. Find tools and software for your own projects in Resources too.",
-   links: [{page: "play", view: "playground", label: "Playground"}, {page: "resources", view: "tools", label: "Tools and software"}]},
+  {q: ["What tools can I try?", "playground", "experiment with tools", "experiments to try", "interactive tools"],
+   a: "On the Play page you can experiment with tools right in the page, from systems maps to an ant colony. They're grouped into three categories (Think in systems, Read the signals, Make and remix), and each tool explains what it is, why it's there and how it can support your MTF studies. Find tools and software for your own projects in Resources too.",
+   links: [{page: "play", view: "playground", label: "Experiment with tools"}, {page: "resources", view: "tools", label: "Tools and software"}]},
 
   {q: ["How do I make a video?", "video editing", "make a film"],
    a: "Resources has video guides and a Tool Finder with free and paid video software.",
@@ -336,7 +336,7 @@ window.PATCH_SMALLTALK = [
    a: [
      "Doing well, thanks for asking! My battery's at 100% and my screen's freshly polished. How can I help?",
      "Pretty good! The ants in the Formicarium are thriving, so it's a good day. What can I find for you?",
-     "All systems go. Slightly overexcited about the Playground, but that's normal. What do you need?",
+     "All systems go. Slightly overexcited about the Play tools, but that's normal. What do you need?",
      "Great, thanks! The APA referencing guide is one of my favourite things to point people to. What can I find for you?",
      "Pretty good! A little dusty, but cheerful. What are you working on?",
      "I'm good! Every time someone says hello my face does the smiley thing. See? Now, how can I help?"
@@ -394,7 +394,7 @@ window.PATCH_SMALLTALK = [
   {id: "bored", mood: "nod", suggest: true,
    q: ["i'm bored", "im bored", "i am bored", "something fun", "i need a break"],
    a: [
-     "Try the Playground! You can watch an ant colony, spin a news globe or turn a photo into ASCII art.",
+     "Try experimenting with the tools on the Play page! You can watch an ant colony, spin a news globe or turn a photo into ASCII art.",
      "Fancy a break? The Formicarium is very relaxing. Drop some food and watch a trail form."
    ]},
   {id: "nice", mood: "smile",

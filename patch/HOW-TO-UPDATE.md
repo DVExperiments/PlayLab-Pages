@@ -26,7 +26,7 @@ Patch is not a generative AI chatbot or a large language model (LLM). It matches
    - My Journey: every Gen's weekly pattern, the overview of assessments in each part, each week's focus and suggestions in My learning journey, Where can I find…, How do I…, Who do I ask… and the people
    - About: the team, the contact email, the courses, the three parts and the five pillars
    - Home: the meeting form link (`SETTINGS.meetingForm`) and the site map
-   - Play: the Playground tools
+   - Play: the tool categories and the tools (what each is, why it's there and its Try this suggestion)
    - Academic literacy: the glossary of academic terms
    - Home: the site map
    - Every page's sections
