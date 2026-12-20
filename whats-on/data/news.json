@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:21:20.390Z",
+ "updated": "2026-12-20T12:39:57.429Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,70 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "The Best AT&T iPhone Deals: Trade-Ins, Plans, and iPhone Models",
+   "link": "https://www.wired.com/story/best-atandt-iphone-deal/",
+   "date": "2026-12-20T12:30:00.000Z",
+   "summary": "We looked through the best AT&T iPhone deals to help you get your dream Apple smartphone.",
+   "image": "https://media.wired.com/photos/68cb83e86a7338e553645554/master/pass/iPhone%2017%20Sage%20SOURCE%20Julian%20Chokkattu.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
+   "link": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
+   "date": "2026-12-20T12:05:36.000Z",
+   "summary": "Average global surface air temperature for an entire month was more than 2° Celsius.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2299705386-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "This Screen-Free Digital Camera Makes It Painless to Print Photos",
+   "link": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/",
+   "date": "2026-12-20T12:00:00.000Z",
+   "summary": "Tired of AI-polished smartphone photos? Rolling Square’s Await gives you charming, grainy snaps and automates the trip to the print shop.",
+   "image": "https://media.wired.com/photos/6b21d05f44848602c18cd079/master/pass/DSC_0722.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+   "date": "2026-12-20T11:59:15.000Z",
+   "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
+   "link": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
+   "date": "2026-12-20T11:30:00.000Z",
+   "summary": "BAAJA will weaken or entirely remove some of the ways factory farms are regulated, including how they manage their massive amounts of waste.",
+   "image": "https://media.wired.com/photos/6b22c25be9f5edbd1c777028/master/pass/climate-animal-manure-congress.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Best Aer Deals (2026): 15% Off Travel Backpacks, Slings, and More",
+   "link": "https://www.wired.com/story/best-aer-deals-december-2026/",
+   "date": "2026-12-20T11:15:00.000Z",
+   "summary": "Our favorite commuter, weekend, and travel backpacks are a clean 15 percent off, with fast and free holiday shipping too.",
+   "image": "https://media.wired.com/photos/6b25b7c269822405d39bdac9/master/pass/Aer-Quietly-Dropped-the-Price-on-Last-Year%E2%80%99s-Best-Backpacks.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "10 Best Coffee Subscriptions (2026), Tested by Caffeine Hounds",
+   "link": "https://www.wired.com/story/best-coffee-subscription/",
+   "date": "2026-12-20T11:06:00.000Z",
+   "summary": "We tried dozens of the best coffee subscriptions to find freshly roasted, delicious coffee for every taste.",
+   "image": "https://media.wired.com/photos/6ab5b6a391f3c7f71908e5ec/master/pass/I-Tried-Dozens-of-Roasters.-These-Are-the-10-Best-Coffee-Subscriptions.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+   "link": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
+   "date": "2026-12-20T10:30:00.000Z",
+   "summary": "OpenAI’s desktop agent played Candy Crush, replied to my TikTok DMs, and haggled over a pair of Doc Martens. It’s scary fast and got me $20 off.",
+   "image": "https://media.wired.com/photos/6b25bc7dea3a6017c8ff353d/master/pass/Gear_I%20Let%20OpenAI%E2%80%99s%20Skydive%20Loose%20on%20My%20iPhone%E2%80%94and%20I%20Could%20Barely%20Keep%20Up_v2.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
    "link": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
@@ -104,14 +168,6 @@
    "source": "WIRED"
   },
   {
-   "title": "The ‘Dune’ Universe Hates AI Weapons. We All Should",
-   "link": "https://www.wired.com/story/dune-ai-weapons-warfare/",
-   "date": "2026-12-19T11:00:00.000Z",
-   "summary": "Frank Herbert’s Dune novels take place in a universe where “thinking machines” are banned. Maybe 21st-century humans should pay attention.",
-   "image": "https://media.wired.com/photos/6b185250bd095ab69d2dd6bb/master/pass/What-Dune-Teaches-Us-About-AI-Warfare-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "The Best Sonos Deals (2026): 30% Off Soundbars and Speakers",
    "link": "https://www.wired.com/story/best-sonos-deals-december-2026/",
    "date": "2026-12-19T11:00:00.000Z",
@@ -120,35 +176,11 @@
    "source": "WIRED"
   },
   {
-   "title": "The Biggest Finding of a 20-Year Cosmological Survey Is That Something Is Missing",
-   "link": "https://www.wired.com/story/the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing/",
-   "date": "2026-12-19T10:00:00.000Z",
-   "summary": "The results don’t fit with a long-standing central theory of cosmology. “It’s certainly enough to make you either uncomfortable or excited,” one expert said.",
-   "image": "https://media.wired.com/photos/6b1bff418b70ba29c758c29a/master/pass/DES-cr.CTIO_NOIRLab_NSF_AURA_T.%20Matsopoulos-Lede.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "I Spent Months in Strutt’s Smart Wheelchair. Here’s What It’s Actually Like",
-   "link": "https://www.wired.com/story/i-spent-months-in-strutts-smart-wheelchair-heres-what-its-actually-like/",
-   "date": "2026-12-19T10:00:00.000Z",
-   "summary": "I turned down a review unit at CES. Three months later, a broken leg gave me a crash course in smart wheelchairs—and accessibility.",
-   "image": "https://media.wired.com/photos/6b2409f65f734d952d8163f0/master/pass/DSC_0751.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Vevor Coupon Codes & Discounts for January 2027",
-   "link": "https://www.wired.com/story/vevor-promo-code/",
-   "date": "2026-12-19T06:00:00.000Z",
-   "summary": "Learn how to maximize your savings on machinery, home tools, and heavy-duty equipment using verified Vevor promo codes and checkout strategies.",
-   "image": "https://media.wired.com/photos/67b63b9a4816461befb48207/master/pass/WIRED-Coupons-R2_12.png",
-   "source": "WIRED"
-  },
-  {
-   "title": "DAZN Promo Code & Deals: Get an 8-Day Free Trial January 2027",
-   "link": "https://www.wired.com/story/dazn-promo-code/",
-   "date": "2026-12-19T06:00:00.000Z",
-   "summary": "Streaming live boxing, MMA, and global sports is more affordable when you use a DAZN promo code or leverage the latest Pay-Per-View free trial offers.",
-   "image": "https://media.wired.com/photos/67b63b985a505b018b67ed90/master/pass/WIRED-Coupons-R2_17.png",
+   "title": "The ‘Dune’ Universe Hates AI Weapons. We All Should",
+   "link": "https://www.wired.com/story/dune-ai-weapons-warfare/",
+   "date": "2026-12-19T11:00:00.000Z",
+   "summary": "Frank Herbert’s Dune novels take place in a universe where “thinking machines” are banned. Maybe 21st-century humans should pay attention.",
+   "image": "https://media.wired.com/photos/6b185250bd095ab69d2dd6bb/master/pass/What-Dune-Teaches-Us-About-AI-Warfare-Culture.jpg",
    "source": "WIRED"
   },
   {
@@ -158,14 +190,6 @@
    "summary": "Googlebooks finally have something they should have launched with: a full desktop version of Chrome. When we tested the first handful of Googlebooks earlier this year, they were limited to mobile browsers. The version…",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/asus-googlebook-android-17.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
-  },
-  {
-   "title": "Soldier Acquitted of Insider Trading Charges in Landmark Polymarket Case",
-   "link": "https://www.wired.com/story/soldier-acquitted-of-insider-trading-charges-in-landmark-polymarket-case/",
-   "date": "2026-12-18T23:41:56.000Z",
-   "summary": "The split verdict in the trial of a special forces soldier who made more than $400,000 betting on Nicolás Maduro’s capture is a setback for federal efforts to police insider trading on prediction markets",
-   "image": "https://media.wired.com/photos/6b2597d075b2b3fa1386b2af/master/pass/GettyImages-2273039583.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
@@ -200,14 +224,6 @@
    "source": "The Verge"
   },
   {
-   "title": "Verizon Is Offering Bundles on Our Favorite Android Phones",
-   "link": "https://www.wired.com/story/verizon-samsung-google-december-2026-promotion/",
-   "date": "2026-12-18T22:30:00.000Z",
-   "summary": "Verizon’s limited-time deals include two of our favorite Android phones, plus a tablet and smartwatch.",
-   "image": "https://media.wired.com/photos/6b1c31915b1e55c0e02358a6/master/pass/Switch-to-Verizon-and-Get-Two-Free-Gadgets,-Plus-Powerful-AI.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Mom sues Google, says Gemini urged teen daughter to run away",
    "link": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
    "date": "2026-12-18T21:59:31.000Z",
@@ -240,14 +256,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
-   "link": "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
-   "date": "2026-12-18T19:01:12.000Z",
-   "summary": "Vampire Survivors developer Poncle's next title is Vampire Party, a party game with a retro style where you throw rocks at your opponents. It's out now on Steam, and you can get it for free until December 20th at 11AM…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ss_14fa82dfffbc9cbf71fd0b1820c6a6b68bd2c627.1920x1080.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Dozens of ICE critics may be unmasked as judge declines to block data demands",
    "link": "https://arstechnica.com/tech-policy/2026/12/dozens-of-ice-critics-may-be-unmasked-as-judge-declines-to-block-data-demands/",
    "date": "2026-12-18T18:41:54.000Z",
@@ -269,14 +277,6 @@
    "date": "2026-12-18T17:45:32.000Z",
    "summary": "Help raise a charity haul that's already near $9,000 in just a few days.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2017/01/charity.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
-   "link": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
-   "date": "2026-12-18T17:23:52.000Z",
-   "summary": "A raft of reports document that more than 100 sites have been infected in recent weeks.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/data-theft-online-1152x648.jpg",
    "source": "Ars Technica"
   },
   {
