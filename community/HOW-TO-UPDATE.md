@@ -13,7 +13,7 @@ Changes go live within about two minutes. If you don't see a change, refresh the
 - [Add pins to the Map Wall](#add-pins-to-the-map-wall)
 - [Add profiles and shout-outs](#add-profiles-and-shout-outs)
 - [Add or change links (forms, Slack, FrameVR)](#add-or-change-links-forms-slack-framevr)
-- [Add a FrameVR session](#add-a-framevr-session)
+- [Areas of expertise and the MTF Padlet](#areas-of-expertise-and-the-mtf-padlet)
 - [Change The Commons](#change-the-commons)
 - [Edit the FAQ and the Slack checklist](#edit-the-faq-and-the-slack-checklist)
 - [Hide the sample content before launch](#hide-the-sample-content-before-launch)
@@ -78,6 +78,8 @@ If you need an apostrophe inside text, that's fine: `"Aroha's project"` works be
 ## Add a student project to the Gallery
 
 Students send their work through the private Gallery Google Form. Only pieces you choose go on the page, and only with the maker's consent.
+
+**Limit: five pieces per student across the whole programme** (`galleryLimit` in `SETTINGS`). The page and the form say so. When you paste Gallery responses into the entry helper, it warns you if anyone has sent more than five, so check with them which to keep. Count any of their pieces already on the page too.
 
 ### 1. Get the image ready
 
@@ -187,9 +189,7 @@ Profiles come from the **Join the Lounge** form and shout-outs from the **Send a
 
 The old way of pasting profiles under `const PEOPLE = [` still works, and those people show alongside `people.csv`.
 
-**Profile photos:** give the photo a simple file name like `aroha-tane.jpg` and put that name in the Photo column. Download the photo from the form's upload folder, resize it to about 600px wide, and upload it to the `community/people` folder on GitHub with that name (**Add file → Upload files**). Until the photo is uploaded, their profile shows their initials.
-
-**Map Wall:** profiles appear on the map automatically, unless the person answered "No" to "Show me on the Map Wall?".
+**Less personal information:** profiles ask for a first name only, with no location or photo, so every profile shows coloured initials. To appear on the Map Wall, people use the separate Map Wall form.
 
 **To change or remove someone:** change or delete their row in your people sheet and upload a fresh `people.csv`, or set **Show on page** to `FALSE`.
 
@@ -222,25 +222,24 @@ Avoid Slack's "get started" or "create new" pages. Those create a brand-new, emp
 
 ---
 
-## Add a FrameVR session
+## Areas of expertise and the MTF Padlet
 
-1. In `community/index.html`, search for `sessions: [`.
-2. Add a line for each session. The date goes as year-month-day:
+**The Lounge is for peer connection, collaboration and feedback.** Each profile lists the person's areas of expertise, and the **Expertise in our community** panel shows every area, how many people are in it and the most common interests. Selecting an area shows the people in it.
 
-```js
-      {date:"2027-03-12", title:"Gallery walk-through", detail:"Thursday 7pm, hosted by Kenji"},
-```
+- **The list of areas** is `expertise` in `SETTINGS`. Keep it the same as the checkbox options in the profile form (see `FORMS.md`), and don't use commas inside an option. If someone picks "Other" and writes their own, it shows as its own area.
+- **The MTF Padlet** button at the top of the Lounge uses `padlet` in `SETTINGS`.
 
-Past sessions disappear from the page automatically. Use `date:null` (no quote marks) if the date isn't set yet.
+**Portal sessions** aren't listed on the page. They're announced in the Futures PlayLab Slack. The Portal's background picture is `community/images/portal-space.jpg`. To change it, upload a new picture with the same name. Keep the left side dark, so the white text stays readable over the gradient.
 
 ---
 
 ## Change The Commons
 
-The Commons explains how the community keeps in touch: Slack is the main space, students are added to the channels for their course, they can message tutors and teaching staff in Slack, and they can email the Futures PlayLab team.
+The Commons explains how the community keeps in touch (Slack is the main space, and students are added to the channels for their course) and **who to contact** for what.
 
 - **The explainer text** is written in the page itself. In `community/index.html`, search for `Slack is our main space` and edit the four cards' words.
-- **The email address** on the "Email us" card is `email` in `SETTINGS`.
+- **Who to contact** is `contacts` in `SETTINGS`: one line per need, with `need` (I need help with…), `contact` (who) and `does` (what they look after). Add `go:"lounge"` to make the contact a button to that room.
+- **The MTF inbox** is named in words only, with no link, until there's an address to add.
 - **The Open Slack button** uses `slackJoin` in `SETTINGS` (see above).
 
 ---

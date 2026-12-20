@@ -1,6 +1,6 @@
 # The people list (people.csv)
 
-`people.csv` in this folder is the master list for **the Lounge** and **the Map Wall**. Each person is one row. The page reads it every time someone opens it, so you never need to edit `index.html` to add, change or remove people.
+`people.csv` in this folder is the master list for **the Lounge**. Each person is one row. The page reads it every time someone opens it, so you never need to edit `index.html` to add, change or remove people.
 
 `people-template.csv` is a copy with one example row, for reference or for starting a fresh sheet.
 
@@ -26,27 +26,20 @@ Keep the heading row exactly as it is. The page finds each column by its heading
 
 | Heading | What to put |
 |---|---|
-| First name | Required. Rows without a name are skipped |
-| Last name | Optional |
+| First name | Required. First name only. Rows without a name are skipped |
 | Are you a... | `Current student`, `Alumni`, `Future student` or `Staff` |
 | Which Gen are you in? | e.g. `Gen31`. Staff can leave it blank |
-| Town or city you live in | e.g. `Rotorua` |
-| Country you live in | e.g. `New Zealand`. Fill this in so their map pin lands in the right place |
-| Where are you from? | Optional second pin, e.g. `Samoa` or `Apia, Samoa` |
-| What do you do? | Profession or context |
-| Interests | Separate with commas |
+| Your areas of expertise | One or more areas from the list in `SETTINGS.expertise` (the same as the form's checkboxes), separated by commas, inside double quotes, e.g. `"Education and training, Technology and data"`. Anything not in the list shows as its own area |
+| What do you do? | Optional. Their role or field, e.g. `Nurse educator`. No need for an employer |
 | Ask me about | One short line |
+| Interests | Separate with commas |
+| What do you hope to gain from the community? | One or two sentences |
 | Portfolio or LinkedIn link | Optional, full link starting `https://` |
-| Photo | A file name in the `community/people` folder (e.g. `aroha-tane.jpg`), or a Google Drive link to a photo shared as "Anyone with the link". Blank shows their initials |
-| Show me on the Map Wall? | `Yes` or `No`. Blank counts as Yes |
 | Show on page | `TRUE` or `FALSE`. Set to FALSE (or untick, if you use checkboxes in Google Sheets) to hide someone without deleting their row. Blank counts as TRUE |
 
+**Less personal information.** Profiles no longer ask for a last name, a location or a photo. If an older sheet still has `Last name`, `Town or city you live in`, `Country you live in`, `Where are you from?`, `Photo` or `Show me on the Map Wall?` columns, the page still reads them (people with a town appear on the Map Wall), but you can delete those columns. The Map Wall has its own form.
+
 Rows whose first name starts with "EXAMPLE" are always skipped.
-
-## Photos
-
-- **In the repo (most reliable):** resize to about 600px wide, upload to `community/people` with a simple name with no spaces, e.g. `aroha-tane.jpg`, and put that name in the Photo column.
-- **From Google Drive:** set the photo's sharing to "Anyone with the link", copy the link and paste it in the Photo column. If your organisation blocks public Drive links, the profile shows initials instead.
 
 ## Sample people
 

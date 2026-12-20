@@ -1,2 +1,2 @@
-First name,Last name,Are you a...,Which Gen are you in?,Town or city you live in,Country you live in,Where are you from?,What do you do?,Interests,Ask me about,Portfolio or LinkedIn link,Photo,Show me on the Map Wall?,Show on page
-EXAMPLE - delete this row,,Current student,Gen31,Rotorua,New Zealand,"Apia, Samoa",Secondary school teacher,"games, design, kai",Running a maker space,https://www.linkedin.com/in/example,aroha-tane.jpg,Yes,TRUE
+First name,Are you a...,Which Gen are you in?,Your areas of expertise,What do you do?,Ask me about,Interests,What do you hope to gain from the community?,Portfolio or LinkedIn link,Show on page
+EXAMPLE - delete this row,Current student,Gen31,"Education and training, Community and not-for-profit",Secondary school teacher,Running a maker space,"games, design, kai","Feedback on my project ideas, and people to collaborate with",https://www.linkedin.com/in/example,TRUE

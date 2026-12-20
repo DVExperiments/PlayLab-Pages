@@ -63,6 +63,7 @@ code{background:rgba(76,133,237,.1);border-radius:6px;padding:1px 6px;font-size:
 .notes li{border-radius:12px;padding:10px 14px;font-size:14px}
 .notes li.todo{background:var(--butter);color:var(--butter-ink)}
 .notes li.warn{background:var(--peach);color:var(--peach-ink)}
+.notes li.info{background:var(--sky, #EDF3FD);color:var(--sky-ink, #1D4F99)}
 .notes li.ok{background:var(--mint);color:var(--mint-ink)}
 .status{font-size:13.5px;font-weight:600;color:var(--mint-ink)}
 @media (max-width:700px){.types{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.fields label.wide{grid-column:auto}}
@@ -148,10 +149,14 @@ const countrySet = new Set(COUNTRIES.map(norm));
 const isCountry = t => { const k = norm(t); return !!k && (!!ALIASES[k] || countrySet.has(k)); };
 const slug = t => norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "image";
 
+// Gallery: pieces each student can send across the programme (the same as SETTINGS.galleryLimit on the Community page)
+const GALLERY_LIMIT = 5;
 // Same column matching as the Community page
 const COLUMNS = [
   ["consent", /consent|imhappy|iagree|permission|imokay|iamhappy/],
   ["onmap", /mapwall|onthemap|showmeon|addmetothemap/],
+  ["hope", /hopetogain|hopetoget|gainfrom|hopeforfrom|wantfromthecommunity|whatdoyouhope/],
+  ["expertise", /areasofexpertise|areaofexpertise|expertisearea|yourareas|fieldofexpertise|sector/],
   ["lastname", /lastname|surname|familyname/],
   ["timestamp", /^timestamp|submitted|^date/],
   ["lat", /^lat/], ["lng", /^(lng|lon)/],
@@ -213,10 +218,11 @@ function roleText(r, kind){
 
 const TYPES = {
   profile: {label:"Profile", sub:"The Lounge", tone:"lilac", list:"PEOPLE",
-    fields:[["name","First and last name"],["role","Are you a…","select",["Current student","Alumni","Future student","Staff"]],["gen","Gen","",null,"e.g. Gen31. Leave blank for staff"],
-      ["city","Town or city they live in"],["country","Country they live in"],["fromcountry","Where they're from","",null,"Optional"],
-      ["profession","What they do (profession or context)","wide"],["interests","Interests","wide",null,"Separate with commas"],["askmeabout","Ask me about","wide"],
-      ["link","Portfolio or LinkedIn link","",null,"Optional, starts with https://"],["photo","Photo file name","",null,"Optional, e.g. people/aroha-tane.jpg"],["onmap","Show on the Map Wall?","select",["Yes","No"]]]},
+    fields:[["name","First name"],["role","Are you a…","select",["Current student","Alumni","Future student","Staff"]],["gen","Gen","",null,"e.g. Gen31. Leave blank for staff"],
+      ["expertise","Areas of expertise","wide",null,"From the form's list, separated by commas, e.g. Education and training, Technology and data"],
+      ["profession","What they do","wide",null,"Optional, e.g. Nurse educator"],["askmeabout","Ask me about","wide"],["interests","Interests","wide",null,"Separate with commas"],
+      ["hope","What they hope to gain from the community","wide textarea"],
+      ["link","Portfolio or LinkedIn link","",null,"Optional, starts with https://"]]},
   pin: {label:"Map pin", sub:"The Map Wall", tone:"peach", list:"PINS",
     fields:[["name","First name","",null,"Optional"],["role","Are you a…","select",["Student","Staff","Alumni","Future student"]],["city","Town or city they live in"],["country","Country they live in","",null,"Recommended, so the pin lands in the right place"],["from","Where they're from","wide",null,"A country, or a place like Apia, Samoa"]]},
   gallery: {label:"Gallery piece", sub:"The Gallery", tone:"butter", list:"GALLERY",
@@ -226,7 +232,7 @@ const TYPES = {
     fields:[["message","Shout-out message","wide textarea"],["from","From","",null,"Optional"]]}
 };
 const KEYS = {
-  profile:["name","role","gen","city","country","fromcountry","profession","interests","askmeabout","link","photo","onmap","timestamp"],
+  profile:["name","role","gen","expertise","profession","askmeabout","interests","hope","link","timestamp"],
   pin:["name","role","city","country","from"],
   gallery:["title","maker","gen","type","course","description","image","link"],
   shoutout:["message","from","timestamp"]
@@ -242,13 +248,13 @@ function build(kind, r, notes, who){
   const yes = v => /^(yes|y|true|ticked|i agree|agree)/i.test(String(v||"").trim()) || (String(v||"").trim().length > 3 && !/^(no|n|false)$/i.test(String(v).trim()));
   if("consent" in r && !yes(r.consent)){ notes.push(["warn", `Skipped ${who}: the consent box wasn't ticked.`]); return null; }
   if(kind === "profile"){
-    const name = [r.name, r.lastname].filter(x => x && x.trim()).join(" ");
+    // Profiles ask for as little personal information as possible: first name only, no location or photo.
+    // (Older responses with a last name, town or photo still work: those columns are simply left out.)
+    const name = String(r.name || "").trim();
     if(!name){ notes.push(["warn", `Skipped a row with no name.`]); return null; }
-    let photo = (r.photo || "").trim();
-    if(photo && !/^people\//.test(photo)){ const f = `people/${slug(name)}.jpg`; notes.push(["todo", `Photo for ${name}: download it, resize to about 600px wide, and upload it to the community/people folder named <code>${esc(f.slice(7))}</code>.`]); photo = f; }
-    const o = {name, role: roleText(r.role), gen: r.gen, city: r.city, country: r.country, fromcountry: r.fromcountry || r.from, profession: r.profession, interests: r.interests, askmeabout: r.askmeabout, link: /^https?:\/\//.test(r.link||"") ? r.link : "", photo, onmap: /^n/i.test(r.onmap||"") ? "No" : "Yes", timestamp: isoDate(r.timestamp) || today()};
-    if(o.onmap !== "No") pinCheck(o.city, o.country, name, notes);
-    return o;
+    if(r.lastname || r.city || r.photo) notes.push(["info", `${esc(name)}: the profile only keeps their first name. Their last name, location and photo (if any) were left out. For the Map Wall, they can use the Map Wall form.`]);
+    if(!r.expertise) notes.push(["todo", `${esc(name)} didn't choose any areas of expertise, so they won't appear under an area in the Lounge.`]);
+    return {name, role: roleText(r.role), gen: r.gen, expertise: r.expertise, profession: r.profession, askmeabout: r.askmeabout, interests: r.interests, hope: r.hope, link: /^https?:\/\//.test(r.link||"") ? r.link : "", timestamp: isoDate(r.timestamp) || today()};
   }
   if(kind === "pin"){
     const o = {name: r.name, role: roleText(r.role, "pin"), city: r.city, country: r.country, from: r.from || r.fromcountry};
@@ -293,6 +299,14 @@ function render(){
           const e = build(state.type, o, notes, `row ${i + 1}`); if(e) entries.push(e);
         });
         if(entries[0] && entries[0].timestamp) entries.sort((a,b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+        if(state.type === "gallery"){
+          // Each student can send up to GALLERY_LIMIT pieces across the programme
+          const per = {};
+          entries.forEach(e => String(e.maker || "").split(/,| and | & /).map(x => x.trim()).filter(Boolean).forEach(m => {
+            const k = norm(m); per[k] = per[k] || {n:m, c:0}; per[k].c++;
+          }));
+          Object.values(per).filter(x => x.c > GALLERY_LIMIT).forEach(x => notes.push(["warn", `${esc(x.n)} has ${x.c} pieces here. The limit is ${GALLERY_LIMIT} per student across the programme, so check with them which ones to keep, and count any already on the page.`]));
+        }
       }
     }
   } else {

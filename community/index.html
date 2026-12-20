@@ -209,11 +209,13 @@ dialog.lightbox::backdrop{background:rgba(0,0,0,.6)}
 .lb-nav{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
 
 /* ---------- Portal ---------- */
-.portal-hero{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;overflow:hidden}
+/* Space background: images/portal-space.jpg. The dark gradient on the left keeps the text readable. */
+.portal-hero{background-color:#060A1C;background-image:linear-gradient(90deg, rgba(4,7,22,.92) 0%, rgba(4,7,22,.78) 38%, rgba(4,7,22,.25) 70%, rgba(4,7,22,0) 100%), url("images/portal-space.jpg");background-size:cover;background-position:center;color:#fff;border-radius:var(--r-xl);padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.portal-hero h2{text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .portal-hero h2{font-size:clamp(24px,3vw,34px);font-weight:800}
-.portal-hero p{color:rgba(255,255,255,.8);margin:10px 0 18px;max-width:52ch}
+.portal-hero p{color:rgba(255,255,255,.9);margin:10px 0 18px;max-width:52ch;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .portal-hero .btns{display:flex;gap:10px;flex-wrap:wrap}
-.portal-hero .ghost-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.portal-hero .ghost-btn{background:rgba(4,7,22,.55);color:#fff;border-color:rgba(255,255,255,.5)}
 .portal-hero .ghost-btn:hover{border-color:#fff;color:#fff}
 .portal-art{width:100%;max-width:300px;justify-self:center}
 .portal-art circle{fill:none;stroke-width:2}
@@ -225,6 +227,51 @@ dialog.lightbox::backdrop{background:rgba(0,0,0,.6)}
 .steps li{counter-increment:s;display:flex;gap:14px;font-size:14.5px;color:var(--ink-2)}
 .steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:10px;background:var(--sky);color:var(--sky-ink);font-weight:800;display:grid;place-items:center;font-family:var(--display)}
 .steps b{color:var(--ink);display:block}
+/* ---------- Lounge: Padlet, how it works, expertise ---------- */
+.padlet-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--blue-deep);color:#fff;border-radius:var(--r-lg);padding:20px 22px;margin-bottom:16px}
+.padlet-card h2{font-size:20px;font-weight:800}
+.padlet-card p{color:rgba(255,255,255,.85);font-size:14.5px;margin-top:4px;max-width:60ch}
+.padlet-card > div{flex:1;min-width:240px}
+.padlet-card .pd-ico{width:48px;height:48px;border-radius:14px;background:#fff;color:var(--blue-deep);display:grid;place-items:center;flex:none}
+.padlet-card .pd-ico svg{width:24px;height:24px}
+.padlet-card .solid-btn{background:#fff;color:var(--blue-deep)}
+.lounge-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.lounge-how > div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow)}
+.lounge-how .lh-n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--lilac);color:var(--lilac-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.lounge-how p{font-size:14px;color:var(--ink-2)}
+.lounge-how b{display:block;color:var(--ink);font-size:14.5px}
+.expertise-card{margin-bottom:16px}
+.exp-intro{color:var(--ink-2);font-size:14.5px;margin:-4px 0 12px}
+.exp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.exp-chips button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
+.exp-chips button small{font-weight:700;color:var(--ink-3)}
+.exp-chips button:hover{border-color:var(--lilac-ink)}
+.exp-chips button[aria-pressed="true"]{background:var(--lilac-ink);color:#fff;border-color:var(--lilac-ink)}
+.exp-chips button[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.exp-chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.exp-chips button.zero{opacity:.55}
+.int-wrap{margin-top:14px}
+.int-wrap h3{font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.p-exp{display:flex;flex-wrap:wrap;gap:6px}
+.p-exp span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lilac);color:var(--lilac-ink)}
+.hope{font-size:13.5px;color:var(--ink-2);background:var(--sky);border-radius:var(--r-md);padding:9px 12px}
+.hope b{display:block;font-size:12px;color:var(--sky-ink);margin-bottom:1px}
+@media (max-width:760px){.lounge-how{grid-template-columns:1fr}}
+/* ---------- Commons: who to contact ---------- */
+.contacts-wrap{overflow-x:auto}
+.contacts{width:100%;border-collapse:collapse;font-size:14.5px}
+.contacts th,.contacts td{text-align:left;vertical-align:top;padding:12px 12px;border-top:1px solid var(--line)}
+.contacts thead th{font-size:12.5px;font-weight:700;color:var(--ink-3);border-top:0;padding-top:4px}
+.contacts tbody th{font-weight:700;width:26%}
+.contacts td:nth-child(2){width:26%}
+.contacts td{color:var(--ink-2)}
+.contacts td b{color:var(--ink)}
+.urgent{margin-top:12px}
+@media (max-width:700px){
+  .contacts thead{display:none}
+  .contacts tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  .contacts th,.contacts td{display:block;border:0;padding:2px 0;width:auto!important}
+}
 .sessions{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .sessions li{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:var(--r-md);padding:10px}
 .date-chip{flex:none;width:54px;height:54px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
@@ -314,7 +361,7 @@ a.channel:hover{border-color:var(--mint)}
   .nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}   /* hidden visually, still read by screen readers */
   .nav button,.nav a{position:relative}
   .nav button[aria-current="page"] span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none}
-  .portal-hero{grid-template-columns:1fr}
+  .portal-hero{grid-template-columns:1fr;background-image:linear-gradient(180deg, rgba(4,7,22,.88) 0%, rgba(4,7,22,.72) 60%, rgba(4,7,22,.45) 100%), url("images/portal-space.jpg")}
   .portal-art{max-width:200px}
 }
 @media (max-width:600px){
@@ -422,7 +469,8 @@ a.channel:hover{border-color:var(--mint)}
           <div class="card-head"><h2>New here?</h2></div>
           <p>New to the space? A few good first steps, whenever you're ready:</p>
           <ul>
-            <li>Add your profile so your Gen can find you.</li>
+            <li>Add your profile, with your areas of expertise, so others can find you.</li>
+            <li>Introduce yourself on the MTF Padlet (in The Lounge).</li>
             <li>Drop your pin on the Map Wall.</li>
             <li>Say kia ora in your course's Slack channel.</li>
             <li>Browse the Gallery to see what past Gens have made.</li>
@@ -433,19 +481,35 @@ a.channel:hover{border-color:var(--mint)}
 
     <!-- ===== Lounge ===== -->
     <section class="view" id="view-lounge" aria-labelledby="h-lounge">
-      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="sofa"></span><div><h1 id="h-lounge">The Lounge</h1><p>Meet the people in the MTF community and find someone who knows about the thing you're stuck on.</p></div></div>
+      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="sofa"></span><div><h1 id="h-lounge">The Lounge</h1><p>Connect with your peers. Everyone here shares their areas of expertise, so you can find someone who knows the field you're working in, collaborate on ideas and swap feedback on your work.</p></div></div>
         <a class="solid-btn" data-form="profile">Add your profile</a></div>
+      <div class="padlet-card">
+        <span class="pd-ico" data-ico="board"></span>
+        <div><h2>The MTF Padlet</h2><p>The main Padlet for the Master of Technological Futures, with a board for every Gen. Introduce yourself, and see what other Gens are sharing.</p></div>
+        <a class="solid-btn" id="padletLink"><span data-ico="ext"></span>Open the MTF Padlet</a>
+      </div>
+      <div class="lounge-how">
+        <div><span class="lh-n">1</span><p><b>Find expertise</b>Choose an area below, or search for a skill, to see who knows about it.</p></div>
+        <div><span class="lh-n">2</span><p><b>Say kia ora</b>Message them in Slack. Say what you're working on and what you'd like help with.</p></div>
+        <div><span class="lh-n">3</span><p><b>Give and get feedback</b>Share drafts and ideas, and offer your own expertise in return.</p></div>
+      </div>
+      <div class="card expertise-card">
+        <div class="card-head"><h2>Expertise in our community</h2><span class="pill plain" id="expCount"></span></div>
+        <p class="exp-intro">The areas people in the Lounge work in. Choose one to see who's in it.</p>
+        <div class="exp-chips" id="expChips" role="group" aria-label="Filter by area of expertise"></div>
+        <div class="int-wrap" id="intWrap" hidden><h3>Common interests</h3><div class="exp-chips" id="intChips" role="group" aria-label="Search by interest"></div></div>
+      </div>
       <div class="toolbar">
         <div role="group" aria-label="Filter by role" id="roleChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
         <select class="sel" id="genSel" aria-label="Filter by Gen"></select>
-        <input class="find" id="peopleQ" type="search" placeholder="Search names, skills or interests" aria-label="Search people">
+        <input class="find" id="peopleQ" type="search" placeholder="Search names, expertise, skills or interests" aria-label="Search people">
       </div>
       <div class="people" id="people"></div>
     </section>
 
     <!-- ===== Gallery ===== -->
     <section class="view" id="view-gallery" aria-labelledby="h-gallery">
-      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--butter);color:var(--butter-ink)" data-ico="frame"></span><div><h1 id="h-gallery">The Gallery</h1><p>Project work from across the programme, and moments from onsite days, events and life beyond study. Want your work here? Send it to the Futures PlayLab team and we'll add it.</p></div></div>
+      <div class="view-head"><div class="vh-title"><span class="room-badge" style="background:var(--butter);color:var(--butter-ink)" data-ico="frame"></span><div><h1 id="h-gallery">The Gallery</h1><p>Project work from across the programme, and moments from onsite days, events and life beyond study. Want your work here? Send it to the Futures PlayLab team and we'll add it. You can send up to five pieces across the whole programme, so choose the work you're proudest of.</p></div></div>
         <a class="solid-btn" data-form="gallery">Send us your work</a></div>
       <div class="toolbar">
         <div role="group" aria-label="Filter by type" id="typeChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
@@ -476,7 +540,7 @@ a.channel:hover{border-color:var(--mint)}
           </svg>
         </div>
         <div class="s12" id="frameSlot" hidden></div>
-        <div class="card s7">
+        <div class="card s12">
           <div class="card-head"><h2>First time in FrameVR?</h2></div>
           <ol class="steps">
             <li><div><b>Open the link</b>Use Chrome, Edge or Safari. On a headset, open the link in the headset's browser.</div></li>
@@ -484,10 +548,7 @@ a.channel:hover{border-color:var(--mint)}
             <li><div><b>Allow your microphone</b>Your browser will ask. You can mute any time.</div></li>
             <li><div><b>Move around</b>Use WASD or the arrow keys on a laptop, or drag on a phone. Walk up to people to talk to them.</div></li>
           </ol>
-        </div>
-        <div class="card s5">
-          <div class="card-head"><h2>Upcoming in the Portal</h2></div>
-          <ul class="sessions" id="sessions"></ul>
+          <p class="note" style="margin-top:12px">Portal sessions are announced in the Futures PlayLab Slack.</p>
         </div>
       </div>
     </section>
@@ -498,9 +559,15 @@ a.channel:hover{border-color:var(--mint)}
         <a class="solid-btn" id="slackJoin">Open Slack</a></div>
       <div class="channels">
         <div class="channel"><span class="c-ico" style="background:var(--mint);color:var(--mint-ink)" data-ico="chat"></span><h3>Slack is our main space</h3><p>Use Slack for conversations with your Gen, quick questions and community kōrero. The LMS is where your course content, dates and assessment information live, so check it each week too.</p></div>
-        <div class="channel"><span class="c-ico" style="background:var(--sky);color:var(--sky-ink)" data-ico="nodes"></span><h3>Your course channels</h3><p>You'll be given access to the Slack channels for your courses. If one is missing, email FuturesPlayLab@academyEX.com with your name and course, and we'll add you.</p></div>
+        <div class="channel"><span class="c-ico" style="background:var(--sky);color:var(--sky-ink)" data-ico="nodes"></span><h3>Your course channels</h3><p>You'll be given access to the Slack channels for your courses. If one is missing, contact the MTF inbox with your name and course.</p></div>
         <div class="channel"><span class="c-ico" style="background:var(--lilac);color:var(--lilac-ink)" data-ico="question"></span><h3>Message your teaching team</h3><p>Send your teaching team a direct message in Slack, or post in your course channel if others might have the same question.</p></div>
-        <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Email us</h3><p>Prefer email? Email the Futures PlayLab team at any time.</p><a class="c-name" id="commonsEmail" target="_blank" rel="noopener" style="color:var(--peach-ink)"></a></div>
+        <div class="channel"><span class="c-ico" style="background:var(--peach);color:var(--peach-ink)" data-ico="mail"></span><h3>Programme questions</h3><p>For programme administration, contact the MTF inbox. The table below shows who to contact for everything else.</p></div>
+      </div>
+      <div class="card contacts-card" style="margin-top:18px" id="contacts">
+        <div class="card-head"><h2>Who to contact</h2></div>
+        <p class="setup-intro">Find what you need help with, then contact the person or team next to it. Each one looks after something different, so going straight to the right place gets you an answer sooner.</p>
+        <div class="contacts-wrap"><table class="contacts"><thead><tr><th scope="col">I need help with…</th><th scope="col">Who to contact</th><th scope="col">What they look after</th></tr></thead><tbody id="contactRows"></tbody></table></div>
+        <p class="note urgent">If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.</p>
       </div>
       <div class="card" style="margin-top:18px" id="slackSetup">
         <div class="card-head"><h2>Getting set up in Slack</h2><span class="pill plain" id="setupCount"></span></div>
@@ -521,7 +588,7 @@ a.channel:hover{border-color:var(--mint)}
         <input class="find faq-find" id="faqQ" type="search" placeholder="Search the questions" aria-label="Search the questions">
         <div class="faq" id="faqList"></div>
         <div class="faq-foot">
-          <p class="faq-more">More questions about the Futures PlayLab, tools, cost and access are in the FAQs on the Resources page. Still stuck? Ask in your course channel in Slack, or <a id="faqEmail" target="_blank" rel="noopener">email us</a>.</p>
+          <p class="faq-more">More questions about the Futures PlayLab, tools, cost and access are in the FAQs on the Resources page. Still stuck? Check <a href="#contacts" data-contacts>Who to contact</a> above.</p>
           <a class="ghost-btn" id="faqMoreLink"><span data-ico="ext"></span>More FAQs</a>
         </div>
       </div>
@@ -598,14 +665,24 @@ const SETTINGS = {
   // workspace's invite link (in Slack: workspace name > Invite people >
   // Copy invite link) or its address, e.g. https://playlab-mtf.slack.com
   slackJoin: "https://slack.com/signin",
-  // "Email us" in The Commons
-  email: "FuturesPlayLab@academyEX.com",
+  // The MTF Padlet, linked at the top of The Lounge
+  padlet: "https://padlet.com/academyex/masters-of-technological-futures-cohorts-tl3eaut3dakql5fj",
+  // Gallery: how many pieces each student can send across the programme
+  galleryLimit: 5,
+  // Areas of expertise for Lounge profiles. Use the same wording as the
+  // checkbox options in the profile form. No commas inside an option.
+  expertise: ["Education and training", "Health and wellbeing", "Business and leadership", "Government and public sector", "Technology and data", "Design and creative industries", "Engineering and construction", "Environment and sustainability", "Community and not-for-profit", "Research and academia"],
+  // "Who to contact" in The Commons. contact: who; does: what they look after
+  contacts: [
+    {need:"Programme administration", contact:"The MTF inbox", does:"Enrolment, course and Slack access, and general questions about the programme."},
+    {need:"Assessment requirements", contact:"Richard Roa", does:"Questions about what an assessment requires, and extensions. Briefs, marking criteria and due dates are in the LMS, so check there first."},
+    {need:"Research and project direction", contact:"Your allocated advisor", does:"Your research question, methods and the direction of your project."},
+    {need:"Digital tools and prototyping", contact:"Dylan Verdonkschot, Futures PlayLab Facilitator", does:"Choosing and using digital tools, prototyping and Futures PlayLab resources. Book a one-to-one on the Home page."},
+    {need:"Technical difficulties", contact:"The relevant technical support team", does:"Problems logging in to, or using, the LMS, Slack or other academyEX systems. Not sure who that is? Contact the MTF inbox."},
+    {need:"Peer feedback and collaboration", contact:"The Lounge", does:"Other students and alumni. Find someone with the expertise you need and ask them for feedback, or to work on something together.", go:"lounge"}
+  ],
   frame: {
-    url: "https://framevr.io/mtf-studio",   // your FrameVR space link, e.g. https://framevr.io/playlab
-    sessions: [ // add upcoming sessions: date "YYYY-MM-DD"
-      {date:null, title:"Drop-in hangout", detail:"Date to be confirmed"},
-      {date:null, title:"Gallery walk-through", detail:"Date to be confirmed"}
-    ]
+    url: "https://framevr.io/mtf-studio"   // your FrameVR space link, e.g. https://framevr.io/playlab
   },
   // Show the made-up sample people, gallery and shout-outs while a
   // section has no real entries yet. Set to false before launch: empty
@@ -678,7 +755,7 @@ const SLACK_SETUP = [
   {id:"app", title:"Install Slack on your computer and phone", text:"Download it from slack.com/downloads so messages reach you wherever you are.", link:"https://slack.com/downloads"},
   {id:"photo", title:"Add a photo and your full name", text:"Click your picture, then Profile, then Edit. A real photo helps your Gen put a face to your name."},
   {id:"title", title:"Say who you are in your profile", text:"Add your Gen and what you do in the Title field, e.g. \"Gen31 · Secondary teacher\"."},
-  {id:"channels", title:"Find your course channels", text:"Check the channel list on the left. If one is missing, email FuturesPlayLab@academyEX.com with your name and course."},
+  {id:"channels", title:"Find your course channels", text:"Check the channel list on the left. If one is missing, contact the MTF inbox with your name and course."},
   {id:"notify", title:"Turn on notifications for your course channels", text:"In each course channel, click the channel name, then Notifications, and choose All new messages so you don't miss announcements."},
   {id:"hours", title:"Set your quiet hours", text:"In Preferences, then Notifications, set a notification schedule so Slack stays quiet outside your study time."},
   {id:"kiaora", title:"Say kia ora", text:"Introduce yourself in your course channel: where you're based, what you do and what you're curious about."}
@@ -690,20 +767,20 @@ const SLACK_SETUP = [
    ============================================================ */
 const SAMPLE = {
   people: [
-    {name:"Aroha Tane", role:"Student", gen:"Gen31", city:"Rotorua", country:"New Zealand", fromcountry:"New Zealand", profession:"Learning designer, iwi education trust", interests:"Mātauranga Māori, game-based learning, weaving", askmeabout:"Designing learning with communities", timestamp:"2026-11-20"},
-    {name:"Sione Fifita", role:"Student", gen:"Gen31", city:"Auckland", country:"New Zealand", fromcountry:"Tonga", profession:"IT project lead, local council", interests:"Smart cities, rugby, Pacific futures", askmeabout:"Running digital projects in government", timestamp:"2026-11-18"},
-    {name:"Priya Raman", role:"Student", gen:"Gen30", city:"Wellington", country:"New Zealand", fromcountry:"India", profession:"Product manager, fintech", interests:"AI ethics, Carnatic music, running", askmeabout:"Product roadmaps and user research", timestamp:"2026-11-12"},
-    {name:"Mei Lin Chen", role:"Student", gen:"Gen30", city:"Christchurch", country:"New Zealand", fromcountry:"China", profession:"Architect", interests:"Parametric design, XR, ceramics", askmeabout:"Blender and 3D modelling", timestamp:"2026-10-30"},
-    {name:"Lealofi Tuilagi", role:"Future student", gen:"Gen32", city:"Apia", country:"Samoa", fromcountry:"Samoa", profession:"Secondary school teacher", interests:"Climate resilience, storytelling", askmeabout:"Teaching with mobile devices", timestamp:"2026-11-22"},
-    {name:"Tom Hargreaves", role:"Alumni", gen:"Gen24", city:"London", country:"United Kingdom", fromcountry:"New Zealand", profession:"Innovation lead, healthcare", interests:"Systems thinking, cycling", askmeabout:"Taking a project idea into a real organisation", timestamp:"2026-09-02"},
-    {name:"Ana Souza", role:"Alumni", gen:"Gen26", city:"Hamilton", country:"New Zealand", fromcountry:"Brazil", profession:"UX researcher", interests:"Speculative design, samba, data viz", askmeabout:"Futures workshops and scenario building", timestamp:"2026-08-14"},
-    {name:"Josefa Ravai", role:"Student", gen:"Gen29", city:"Suva", country:"Fiji", fromcountry:"Fiji", profession:"Telecommunications engineer", interests:"Connectivity, ocean conservation", askmeabout:"Network infrastructure in the Pacific", timestamp:"2026-07-21"},
-    {name:"Hannah Müller", role:"Student", gen:"Gen29", city:"Tauranga", country:"New Zealand", fromcountry:"Germany", profession:"Marketing director", interests:"Generative AI, sailing", askmeabout:"Brand strategy and storytelling", timestamp:"2026-07-19"},
-    {name:"Kenji Watanabe", role:"Staff", gen:"", city:"Auckland", country:"New Zealand", fromcountry:"Japan", profession:"Learning technologist, Futures PlayLab", interests:"Robotics, analogue photography", askmeabout:"FrameVR, Arduino and the Futures PlayLab kit", timestamp:"2026-06-01"},
-    {name:"Grace Okafor", role:"Staff", gen:"", city:"Auckland", country:"New Zealand", fromcountry:"Nigeria", profession:"Academic advisor", interests:"Decolonising tech, poetry", askmeabout:"Academic writing and finding evidence", timestamp:"2026-06-01"},
-    {name:"Liam O'Connor", role:"Alumni", gen:"Gen22", city:"Dunedin", country:"New Zealand", fromcountry:"Ireland", profession:"Founder, ag-tech startup", interests:"Drones, regenerative farming", askmeabout:"Starting a business from your project", timestamp:"2026-05-11"},
-    {name:"Maria Santos", role:"Student", gen:"Gen31", city:"Auckland", country:"New Zealand", fromcountry:"Philippines", profession:"Nurse educator", interests:"Health simulation, VR", askmeabout:"Simulation in healthcare training", timestamp:"2026-11-19"},
-    {name:"Daniel Kim", role:"Student", gen:"Gen30", city:"Sydney", country:"Australia", fromcountry:"South Korea", profession:"Data analyst, retail", interests:"Machine learning, film photography", askmeabout:"Python and dashboards", timestamp:"2026-10-02"}
+    {name:"Aroha Tane", expertise:"Education and training, Community and not-for-profit", hope:"Feedback on my project from people outside education, and ideas for engaging rangatahi", role:"Student", gen:"Gen31", city:"Rotorua", country:"New Zealand", fromcountry:"New Zealand", profession:"Learning designer, iwi education trust", interests:"Mātauranga Māori, game-based learning, weaving", askmeabout:"Designing learning with communities", timestamp:"2026-11-20"},
+    {name:"Sione Fifita", expertise:"Government and public sector, Technology and data", hope:"People to test ideas with, and examples of digital projects in other councils", role:"Student", gen:"Gen31", city:"Auckland", country:"New Zealand", fromcountry:"Tonga", profession:"IT project lead, local council", interests:"Smart cities, rugby, Pacific futures", askmeabout:"Running digital projects in government", timestamp:"2026-11-18"},
+    {name:"Priya Raman", expertise:"Business and leadership, Technology and data", hope:"A sounding board for responsible AI ideas, and collaborators for a futures workshop", role:"Student", gen:"Gen30", city:"Wellington", country:"New Zealand", fromcountry:"India", profession:"Product manager, fintech", interests:"AI ethics, Carnatic music, running", askmeabout:"Product roadmaps and user research", timestamp:"2026-11-12"},
+    {name:"Mei Lin Chen", expertise:"Design and creative industries, Engineering and construction", hope:"Feedback on my XR prototypes", role:"Student", gen:"Gen30", city:"Christchurch", country:"New Zealand", fromcountry:"China", profession:"Architect", interests:"Parametric design, XR, ceramics", askmeabout:"Blender and 3D modelling", timestamp:"2026-10-30"},
+    {name:"Lealofi Tuilagi", expertise:"Education and training, Environment and sustainability", hope:"Advice from students who've done Part 1, and Pacific connections", role:"Future student", gen:"Gen32", city:"Apia", country:"Samoa", fromcountry:"Samoa", profession:"Secondary school teacher", interests:"Climate resilience, storytelling", askmeabout:"Teaching with mobile devices", timestamp:"2026-11-22"},
+    {name:"Tom Hargreaves", expertise:"Health and wellbeing, Business and leadership", hope:"To give back: happy to give feedback on project ideas", role:"Alumni", gen:"Gen24", city:"London", country:"United Kingdom", fromcountry:"New Zealand", profession:"Innovation lead, healthcare", interests:"Systems thinking, cycling", askmeabout:"Taking a project idea into a real organisation", timestamp:"2026-09-02"},
+    {name:"Ana Souza", expertise:"Design and creative industries, Research and academia", hope:"To stay connected with the MTF and meet people running futures work", role:"Alumni", gen:"Gen26", city:"Hamilton", country:"New Zealand", fromcountry:"Brazil", profession:"UX researcher", interests:"Speculative design, samba, data viz", askmeabout:"Futures workshops and scenario building", timestamp:"2026-08-14"},
+    {name:"Josefa Ravai", expertise:"Technology and data, Engineering and construction", hope:"Collaborators on Pacific connectivity ideas", role:"Student", gen:"Gen29", city:"Suva", country:"Fiji", fromcountry:"Fiji", profession:"Telecommunications engineer", interests:"Connectivity, ocean conservation", askmeabout:"Network infrastructure in the Pacific", timestamp:"2026-07-21"},
+    {name:"Hannah Müller", expertise:"Education and training, Design and creative industries", hope:"Feedback on my speculative design work", role:"Student", gen:"Gen29", city:"Tauranga", country:"New Zealand", fromcountry:"Germany", profession:"Marketing director", interests:"Generative AI, sailing", askmeabout:"Brand strategy and storytelling", timestamp:"2026-07-19"},
+    {name:"Kenji Watanabe", expertise:"Technology and data, Research and academia", hope:"People to swap feedback with on data visualisation", role:"Staff", gen:"", city:"Auckland", country:"New Zealand", fromcountry:"Japan", profession:"Learning technologist, Futures PlayLab", interests:"Robotics, analogue photography", askmeabout:"FrameVR, Arduino and the Futures PlayLab kit", timestamp:"2026-06-01"},
+    {name:"Grace Okafor", expertise:"Health and wellbeing, Government and public sector", hope:"Peer feedback, and someone to study with", role:"Staff", gen:"", city:"Auckland", country:"New Zealand", fromcountry:"Nigeria", profession:"Academic advisor", interests:"Decolonising tech, poetry", askmeabout:"Academic writing and finding evidence", timestamp:"2026-06-01"},
+    {name:"Liam O'Connor", expertise:"Business and leadership, Environment and sustainability", hope:"To give back: happy to talk through turning a project into a business", role:"Alumni", gen:"Gen22", city:"Dunedin", country:"New Zealand", fromcountry:"Ireland", profession:"Founder, ag-tech startup", interests:"Drones, regenerative farming", askmeabout:"Starting a business from your project", timestamp:"2026-05-11"},
+    {name:"Maria Santos", expertise:"Health and wellbeing, Education and training", hope:"Feedback on my simulation project, and people who use VR in teaching", role:"Student", gen:"Gen31", city:"Auckland", country:"New Zealand", fromcountry:"Philippines", profession:"Nurse educator", interests:"Health simulation, VR", askmeabout:"Simulation in healthcare training", timestamp:"2026-11-19"},
+    {name:"Daniel Kim", expertise:"Technology and data, Business and leadership", hope:"Someone to swap feedback with on data projects", role:"Student", gen:"Gen30", city:"Sydney", country:"Australia", fromcountry:"South Korea", profession:"Data analyst, retail", interests:"Machine learning, film photography", askmeabout:"Python and dashboards", timestamp:"2026-10-02"}
   ],
   gallery: [
     {title:"Kai Futures 2040", maker:"Aroha Tane", gen:"Gen31", type:"Project", course:"Disruption Report", description:"A speculative menu from a 2040 marae kitchen, exploring food sovereignty and lab-grown kai."},
@@ -765,6 +842,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 
 const ICONS = {
+  board:'<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><rect x="6.5" y="7" width="5" height="4.5" rx="1"/><rect x="13" y="7" width="4.5" height="7" rx="1"/><rect x="6.5" y="13.5" width="5" height="3.5" rx="1"/>',
   door:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/>',
   sofa:'<path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>',
   frame:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',
@@ -789,14 +867,14 @@ const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="current
 
 const ROOMS = [
   {id:"foyer", label:"Foyer", ico:"door", tone:"paper"},
-  {id:"lounge", label:"The Lounge", ico:"sofa", tone:"lilac", sub:"People", desc:"Meet students, alumni and staff"},
+  {id:"lounge", label:"The Lounge", ico:"sofa", tone:"lilac", sub:"Peers and expertise", desc:"Find people by expertise, collaborate and swap feedback"},
   {id:"gallery", label:"The Gallery", ico:"frame", tone:"butter", sub:"Work and moments", desc:"See work and moments from every Gen"},
   {id:"portal", label:"The Portal", ico:"portal", tone:"sky", sub:"FrameVR", desc:"Step into our FrameVR space"},
-  {id:"commons", label:"The Commons", ico:"chat", tone:"mint", sub:"Slack and email", desc:"How we keep in touch: Slack and email"},
+  {id:"commons", label:"The Commons", ico:"chat", tone:"mint", sub:"Slack and who to contact", desc:"How we keep in touch, and who to contact for what"},
   {id:"map", label:"The Map Wall", ico:"globe", tone:"peach", sub:"Where we're from", desc:"See where we're from and call home"}
 ];
 
-const state = { people:[], mapPeople:[], gallery:[], shoutouts:[], sample:{}, role:"all", gen:"all", q:"", type:"all", galGen:"all", mapMode:"home", zoom:"world" };
+const state = { people:[], mapPeople:[], gallery:[], shoutouts:[], sample:{}, role:"all", gen:"all", area:"all", q:"", type:"all", galGen:"all", mapMode:"home", zoom:"world" };
 
 /* ---------- Data loading ---------- */
 function parseCSV(text){
@@ -822,6 +900,8 @@ const COLUMNS = [
   ["show", /^(show|showonpage|onpage|onthepage|approved|visible)$/],
   ["consent", /consent|imhappy|iagree|permission|imokay|iamhappy/],
   ["onmap", /mapwall|onthemap|showmeon|addmetothemap/],
+  ["hope", /hopetogain|hopetoget|gainfrom|hopeforfrom|wantfromthecommunity|whatdoyouhope/],
+  ["expertise", /areasofexpertise|areaofexpertise|expertisearea|yourareas|fieldofexpertise|sector/],
   ["lastname", /lastname|surname|familyname/],
   ["timestamp", /^timestamp|submitted|^date/],
   ["lat", /^lat/], ["lng", /^(lng|lon)/],
@@ -892,6 +972,21 @@ async function load(key){
 }
 
 /* ---------- Helpers ---------- */
+// A profile's areas of expertise: the form's checkbox answers, matched to SETTINGS.expertise
+function expertiseOf(p){
+  const raw = String(p.expertise || "").split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+  const list = SETTINGS.expertise || [];
+  // Google Forms joins checkbox answers with ", ": rejoin pieces that belong to one option
+  const out = []; let buf = "";
+  raw.forEach(part => {
+    buf = buf ? buf + ", " + part : part;
+    const hit = list.find(a => norm(a) === norm(buf));
+    if(hit){ out.push(hit); buf = ""; }
+    else if(!list.some(a => norm(a).startsWith(norm(buf)))){ out.push(buf.replace(/^other:?\s*/i, "")); buf = ""; }
+  });
+  if(buf) out.push(buf);
+  return [...new Set(out.filter(Boolean))];
+}
 function roleOf(r){
   const s = norm(r);
   if(/staff|kaimahi|lecturer|team/.test(s)) return "staff";
@@ -1179,12 +1274,28 @@ function renderLoungeControls(){
   $("#genSel").innerHTML = `<option value="all">All Gens</option>` + gens.map(g => `<option>${esc(g)}</option>`).join("");
   $("#genSel").value = state.gen;
 }
+function renderExpertise(){
+  const list = SETTINGS.expertise || [];
+  const counts = {}; state.people.forEach(p => p._exp.forEach(x => counts[x] = (counts[x] || 0) + 1));
+  const extra = Object.keys(counts).filter(x => !list.includes(x)).sort();
+  const areas = [...list, ...extra];
+  const with_ = state.people.filter(p => p._exp.length).length;
+  $("#expCount").textContent = with_ ? `${Object.keys(counts).length} areas · ${with_} ${with_ === 1 ? "person" : "people"}` : "";
+  $("#expChips").innerHTML = [`<button data-area="all" aria-pressed="${state.area === "all"}">All areas</button>`, ...areas.map(x =>
+    `<button data-area="${esc(x)}" aria-pressed="${state.area === x}" class="${counts[x] ? "" : "zero"}">${esc(x)}<small>${counts[x] || 0}</small></button>`)].join("");
+  // The most common interests, as quick searches
+  const ic = {}; state.people.forEach(p => String(p.interests || "").split(/[,;]+/).map(t => t.trim().toLowerCase()).filter(Boolean).forEach(t => ic[t] = (ic[t] || 0) + 1));
+  const top = Object.entries(ic).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 14);
+  $("#intWrap").hidden = !top.length;
+  $("#intChips").innerHTML = top.map(([t, n]) => `<button data-interest="${esc(t)}" aria-pressed="${norm(state.q) === norm(t)}">${esc(t)}${n > 1 ? `<small>${n}</small>` : ""}</button>`).join("");
+}
 function renderPeople(){
   const q = norm(state.q);
   const list = state.people.filter(p =>
     (state.role === "all" || p._role === state.role) &&
     (state.gen === "all" || p.gen === state.gen) &&
-    (!q || norm([p.name,p.profession,p.interests,p.askmeabout,p.city,p.country,p.gen].join(" ")).includes(q))
+    (state.area === "all" || p._exp.includes(state.area)) &&
+    (!q || norm([p.name,p.profession,p.interests,p.askmeabout,p._exp.join(" "),p.hope,p.gen].join(" ")).includes(q))
   ).sort((a,b) => (a._role === "staff") - (b._role === "staff") || genNum(b.gen) - genNum(a.gen) || String(a.name).localeCompare(b.name));
   $("#people").innerHTML = list.length ? list.map(p => {
     const link = safeURL(p.link);
@@ -1192,13 +1303,14 @@ function renderPeople(){
     return `<article class="person">
       <div class="p-top">${avatarHTML(p)}<div><h3>${esc(displayName(p.name))}</h3>
         <div class="p-meta"><span class="pill ${p._role}">${ROLE_LABEL[p._role]}</span>${p.gen ? `<span class="pill plain">${esc(p.gen)}</span>` : ""}</div></div></div>
+      ${p._exp.length ? `<div class="p-exp" aria-label="Areas of expertise">${p._exp.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${p.profession ? `<div class="p-line">${ico("briefcase")}<span>${esc(p.profession)}</span></div>` : ""}
-      ${p._home ? `<div class="p-line">${ico("pin")}<span>${esc(p._home.label)}${p._from && p._from.country !== p._home.country ? `, from ${esc(countryLabel(p._from.country))}` : ""}</span></div>` : ""}
-      ${interests.length ? `<div class="tags">${interests.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
       ${p.askmeabout ? `<div class="ask"><b>Ask me about</b>${esc(p.askmeabout)}</div>` : ""}
+      ${interests.length ? `<div class="tags">${interests.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+      ${p.hope ? `<div class="hope"><b>Hoping to gain</b>${esc(p.hope)}</div>` : ""}
       ${link ? `<div class="p-link"><a class="link-btn" href="${esc(link)}" target="_blank" rel="noopener">Portfolio or LinkedIn</a></div>` : ""}
     </article>`;
-  }).join("") : (state.people.length ? `<div class="empty" style="grid-column:1/-1"><b>No one matches that yet</b>Try a different filter or search word.</div>` : `<div class="empty" style="grid-column:1/-1"><b>No profiles yet</b>Add yours and be the first in the Lounge.</div>`);
+  }).join("") : (state.people.length ? `<div class="empty" style="grid-column:1/-1"><b>No one matches that yet</b>Try a different area, filter or search word.</div>` : `<div class="empty" style="grid-column:1/-1"><b>No profiles yet</b>Add yours and be the first in the Lounge.</div>`);
 }
 
 /* ---------- Gallery ---------- */
@@ -1242,20 +1354,11 @@ function renderPortal(){
   const url = safeURL(SETTINGS.frame.url);
   setLink($("#frameOpen"), url);
   $("#frameLoad").hidden = !url;
-  const s = SETTINGS.frame.sessions.slice().sort((a,b) => (a.date ? new Date(a.date) : Infinity) - (b.date ? new Date(b.date) : Infinity));
-  const today = new Date(); today.setHours(0,0,0,0);
-  const up = s.filter(x => !x.date || new Date(x.date+"T00:00:00") >= today);
-  $("#sessions").innerHTML = up.length ? up.map(x => {
-    const d = x.date ? new Date(x.date+"T00:00:00") : null;
-    return `<li><div class="date-chip">${d ? `<small>${fmt(d,{month:"short"})}</small><b>${fmt(d,{day:"numeric"})}</b>` : `<small>Date</small><b>TBC</b>`}</div><div><b class="t">${esc(x.title)}</b><span>${esc(x.detail || "")}</span></div></li>`;
-  }).join("") : `<li><div><b class="t">Nothing scheduled right now</b><span>New Portal sessions are announced in Slack and on the What's On page.</span></div></li>`;
 }
 
 /* ---------- Commons ---------- */
 function renderCommons(faq){
-  const e = String(SETTINGS.email || "").trim(), a = $("#commonsEmail");
-  if(e){ a.href = "mailto:" + e; a.textContent = e; } else a.hidden = true;
-  const fe = $("#faqEmail"); if(e) fe.href = "mailto:" + e; else fe.removeAttribute("href");
+  $("#contactRows").innerHTML = (SETTINGS.contacts || []).map(c => `<tr><th scope="row">${esc(c.need)}</th><td>${c.go ? `<button class="link-btn" data-go="${esc(c.go)}">${esc(c.contact)}</button>` : `<b>${esc(c.contact)}</b>`}</td><td>${esc(c.does)}</td></tr>`).join("");
   setLink($("#faqMoreLink"), SETTINGS.faqMore);
   renderSetup(); renderFAQ(faq || []);
 }
@@ -1430,7 +1533,12 @@ function renderMapStats(){
 function wire(){
   $("#roleChips").addEventListener("click", e => { const b = e.target.closest("[data-role]"); if(!b) return; state.role = b.dataset.role; renderLoungeControls(); renderPeople(); });
   $("#genSel").addEventListener("change", e => { state.gen = e.target.value; renderPeople(); });
-  $("#peopleQ").addEventListener("input", e => { state.q = e.target.value; renderPeople(); });
+  $("#peopleQ").addEventListener("input", e => { state.q = e.target.value; renderExpertise(); renderPeople(); });
+  $("#expChips").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if(!b) return; state.area = b.dataset.area; renderExpertise(); renderPeople(); });
+  $("#intChips").addEventListener("click", e => { const b = e.target.closest("[data-interest]"); if(!b) return;
+    state.q = norm(state.q) === norm(b.dataset.interest) ? "" : b.dataset.interest; $("#peopleQ").value = state.q; renderExpertise(); renderPeople(); });
+  document.addEventListener("click", e => { const c = e.target.closest("[data-contacts]"); if(!c) return; e.preventDefault();
+    const el = $("#contacts"); if(el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
   $("#typeChips").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if(!b) return; state.type = b.dataset.type; renderGalleryControls(); renderGallery(); });
   $("#galGen").addEventListener("change", e => { state.galGen = e.target.value; renderGallery(); });
   $("#gallery").addEventListener("click", e => { const b = e.target.closest("[data-work]"); if(b) openWork(+b.dataset.work); });
@@ -1476,6 +1584,7 @@ async function init(){
   state.people = people.filter(p => !no(p.show) && !/^example/i.test(String(p.name || "").trim()))
     .map(p => ({...p, photo: photoPath(p.photo), name: [p.name, p.lastname].filter(x => x && String(x).trim()).join(" ")})).filter(p => p.name).map(p => ({...p,
     _role: roleOf(p.role),
+    _exp: expertiseOf(p),
     _home: locate(p.city || "", p.country || "", p.lat, p.lng),
     _from: p.fromcountry ? locate(p.fromcountry, "") : null }));
   const pinPeople = pins.filter(p => p.city || p.country || p.fromcountry || p.from).map(p => ({...p,
@@ -1488,7 +1597,8 @@ async function init(){
     .sort((a,b) => (dateOf(b.timestamp)||0) - (dateOf(a.timestamp)||0));
   state.shoutouts = shoutouts.map(s => ({...s, from: s.from || s.fromcountry || s.name || ""})).filter(s => s.message);
   renderPlan(); wirePlan(); renderFoyer();
-  renderLoungeControls(); renderPeople();
+  setLink($("#padletLink"), SETTINGS.padlet);
+  renderLoungeControls(); renderExpertise(); renderPeople();
   renderGalleryControls(); renderGallery();
   renderPortal(); renderCommons(faq);
   go((location.hash || "#foyer").slice(1), {initial:true});

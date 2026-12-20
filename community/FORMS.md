@@ -4,7 +4,7 @@ There are four Google Forms behind the Community page. Students fill them in, th
 
 | Form | Feeds | Status |
 |---|---|---|
-| 1. Join the Lounge (profile) | The Lounge, Recently joined, the Map Wall | Made and connected |
+| 1. Join the Lounge (profile) | The Lounge, Recently joined | Made and connected. **Update its questions (see below)** |
 | 2. Send a shout-out | Shout-outs in the Foyer | Made and connected |
 | 3. Map Wall pin | The Map Wall | Made and connected. Two small changes suggested |
 | 4. Gallery submission | The Gallery | Made and connected. Check against the list below |
@@ -20,27 +20,27 @@ Keep the question wording close to what's shown here. The entry helper (`communi
 
 ## 1. Join the Lounge (profile)
 
-**Form title:** Join the Futures PlayLab Community Lounge
-**Description:** Add yourself to the Futures PlayLab Community page so others in the MTF can find you. The Futures PlayLab team checks every profile before it appears. Only academyEX staff and students can see the page.
+**Form title:** Join the Lounge
+**Description:** The Lounge is where people in the Master of Technological Futures find each other for collaboration and feedback. Share your areas of expertise so others know what you could help with, and what you're hoping to get from the community. We only ask for what's needed: your first name, no location and no photo. The Futures PlayLab team checks every profile before it appears.
+
+**Update the form to match this list.** It asks for less personal information than before (no last name, location or photo), and adds areas of expertise and what students hope to gain.
 
 | # | Question | Type | Required | Options / help text |
 |---|---|---|---|---|
 | 1 | First name | Short answer | Yes | |
-| 2 | Last name | Short answer | No | Help text: "Leave blank if you'd rather show your first name only" |
-| 3 | Are you a... | Multiple choice | Yes | Current student · Alumni · Future student · Staff |
-| 4 | Which Gen are you in? | Short answer | No | Help text: "For example Gen31. Staff can leave this blank" |
-| 5 | Town or city you live in | Short answer | Yes | |
-| 6 | Country you live in | Short answer | Yes | |
-| 7 | Where are you from? | Short answer | No | Help text: "A country, or a place and country, e.g. Apia, Samoa. This adds a second pin on the map" |
-| 8 | What do you do? (profession or context) | Short answer | Yes | Help text: "For example: Nurse educator, Te Whatu Ora" |
-| 9 | Interests | Short answer | No | Help text: "A few words, separated by commas" |
-| 10 | Ask me about | Short answer | No | Help text: "Something you could help others with" |
-| 11 | Portfolio or LinkedIn link | Short answer | No | Response validation: Text → URL |
-| 12 | Photo | File upload | No | 1 file, images only, max 10MB. Help text: "A head-and-shoulders photo. Optional" |
-| 13 | Show me on the Map Wall? | Multiple choice | Yes | Yes · No |
-| 14 | I'm happy for this profile to appear on the Futures PlayLab Community page | Checkboxes | Yes | One option: "Yes, I agree" |
+| 2 | Are you a... | Multiple choice | Yes | Current student · Alumni · Future student · Staff |
+| 3 | Which Gen are you in? | Short answer | No | Help text: "For example Gen31. Staff can leave this blank" |
+| 4 | Your areas of expertise | Checkboxes | Yes | Education and training · Health and wellbeing · Business and leadership · Government and public sector · Technology and data · Design and creative industries · Engineering and construction · Environment and sustainability · Community and not-for-profit · Research and academia · Other. Help text: "The areas you work in or know well. Choose up to three". Response validation: Select at most 3 |
+| 5 | What do you do? | Short answer | No | Help text: "Your role or field, e.g. Nurse educator. No need to name your employer" |
+| 6 | Ask me about | Short answer | No | Help text: "Something you could help others with" |
+| 7 | Interests | Short answer | No | Help text: "A few words, separated by commas" |
+| 8 | What do you hope to gain from the community? | Paragraph | No | Help text: "For example: feedback on my project, people to collaborate with, or a chance to share what I know" |
+| 9 | Portfolio or LinkedIn link | Short answer | No | Response validation: Text → URL |
+| 10 | I'm happy for this profile to appear on the Futures PlayLab Community page | Checkboxes | Yes | One option: "Yes, I agree" |
 
-**About the photo question:** Google Forms makes people sign in to Google to upload a file, and uploads go into a private folder in the form owner's Drive. Students use their own Google accounts for this (they don't have academyEX accounts), and anyone without a Google account can't upload. If you'd rather not, leave the photo question out and people show as coloured initials.
+**Delete these old questions:** Last name, Town or city you live in, Country you live in, Where are you from?, Photo, and Show me on the Map Wall?. The Map Wall has its own form (form 3).
+
+**Keep the area options the same as `expertise` in `SETTINGS`** in `community/index.html`, with no commas inside an option (Google Forms separates the answers with commas).
 
 ---
 
@@ -73,6 +73,8 @@ Optional extras: add "Alumni" and "Future student" to "Are you a...", add help t
 ---
 
 ## 4. Gallery submission (already made)
+
+**Add the limit to the form's description:** "You can send up to five pieces across the whole programme, so choose the work you're proudest of." The page says the same. (The limit is `galleryLimit` in `SETTINGS`. Google Forms can't count submissions per person, so the entry helper warns you if anyone sends more.)
 
 Check your form has these questions (the wording can vary a little):
 
