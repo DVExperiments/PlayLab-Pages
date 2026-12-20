@@ -197,6 +197,14 @@ The Tools section reads its tools straight from the **Futures PlayLab Tool Finde
 
 The Resources page picks up the changes automatically, including cover images. The Tool Finder's own README explains the workbook columns and cover images.
 
+### Getting started: "Find the right tool for your idea"
+
+The top of Tools and software pairs a commonly used paid tool with a free alternative for 12 things students might want to make (video editing, image editing, 3D modelling and so on). Students can pick what they want to create to narrow it down. Each card links to the paid tool's website, shows the free tool's learning curve, and has an **Explore** button.
+
+- **Explore** opens the free tool's details here (what's free, what it's best for, a tutorial link) when the tool is in the Tool Finder. darktable and jamovi aren't, so their Explore button opens their own websites. If you add them to the Tool Finder, put their Tool Finder `id` in the list and Explore will open their details instead.
+- **To change or add a pair**, search for `const TOOL_SWAPS = [` in `resources/index.html`. Each line has a `task`, a `paid` tool (`name` and `url`) and a `free` tool (`name`, Tool Finder `id` and `url`).
+- **Check the links now and then**, as product pages move. A free tool might not do everything the paid one does (darktable's makers say it isn't a Lightroom replacement), which is why the page calls them alternatives.
+
 ### Topic categories
 
 The Tool Finder sorts tools by task ("Make and edit video"). This page groups them by **topic**, in six categories, in `TOOL_AREAS` in `resources/index.html`:

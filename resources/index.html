@@ -245,6 +245,32 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.6)}
 .share-steps b{display:block;font-size:14.5px;color:var(--ink)}
 @media (max-width:900px){.share-steps{grid-template-columns:1fr}}
 
+/* ---------- Tools: getting started (paid tool → free alternative) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.swap-sec{margin-bottom:20px;display:flex;flex-direction:column;gap:14px}
+.swap-head{display:flex;gap:14px;align-items:flex-start}
+.swap-head h2{font-size:22px;font-weight:800}
+.swap-head p{color:var(--ink-2);margin-top:4px;max-width:70ch}
+.swap-kicker{display:block;font-size:12.5px;font-weight:700;color:var(--mint-ink);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.swap-ask{display:flex;flex-direction:column;gap:8px}
+.swap-ask > span{font-weight:700;font-size:14.5px}
+.swap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.swap{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.swap h3{font-size:16px;font-weight:800}
+.swap .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+.swap .tool-from,.swap .tool-to{display:flex;flex-direction:column;gap:3px;min-width:0}
+.swap .tool-from a,.swap .tool-to b{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.swap .tool-from a{color:var(--ink-2);font-weight:600}
+.swap .tool-from a:hover{text-decoration:underline}
+.swap .arrow{color:var(--ink-3);margin-top:22px}
+.swap .arrow svg{width:18px;height:18px}
+.swap .tag-paid,.swap .tag-free{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.swap .tag-paid{background:var(--paper);color:var(--ink-3)}
+.swap .tag-free{background:var(--mint);color:var(--mint-ink)}
+.swap .s-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.swap .s-foot .solid-btn{font-size:13.5px;padding:8px 14px}
+.swap.is-hit{border-color:var(--mint-ink);box-shadow:0 0 0 2px var(--mint)}
+
 /* ---------- Policies ---------- */
 .policies{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .policy{display:flex;flex-direction:column;gap:10px}
@@ -580,7 +606,13 @@ mark.hl{background:#E1E146;color:#000;font-weight:700;border-radius:3px;padding:
     </section>
 
     <section class="view" id="view-tools" aria-labelledby="h-tl">
-      <div class="view-head"><div class="vh-title"><span class="badge t-sky" data-ico="tools"></span><div><h1 id="h-tl">Tools and software</h1><p>Creative and digital tools, grouped by topic. Choose a category, then a topic, or search all tools. Select a tool to see what it does, what's free and how to get started.</p></div></div></div>
+      <div class="view-head"><div class="vh-title"><span class="badge t-sky" data-ico="tools"></span><div><h1 id="h-tl">Tools and software</h1><p>Creative and digital tools, grouped by topic. Start with a free tool below, or choose a category, then a topic, or search all tools. Select a tool to see what it does, what's free and how to get started.</p></div></div></div>
+      <section class="card swap-sec" id="swapSec" aria-labelledby="h-swap">
+        <div class="swap-head"><span class="badge t-mint" data-ico="spark"></span><div><span class="swap-kicker">Getting started</span><h2 id="h-swap">Find the right tool for your idea</h2><p>You don't need expensive software to start creating. Explore these free alternatives to commonly used professional tools.</p></div></div>
+        <div class="swap-ask"><span id="swapAskLbl">What do you want to create?</span><div class="chips" id="swapChips" role="group" aria-labelledby="swapAskLbl"></div></div>
+        <div class="swap-grid" id="swapGrid"></div>
+        <p class="note" style="margin-top:12px">A free tool might not do everything the paid one does, but it's plenty to start with. Select <b>Explore</b> to see what each free tool does, what's free and how to get started.</p>
+      </section>
       <div class="toolbar"><input class="find" id="toolQ" type="search" placeholder="Search all tools, for example video, 3D, survey" aria-label="Search all tools">
         <select class="sel" id="toolLC" aria-label="Learning curve"><option value="">Any experience level</option><option>Easy start</option><option>Some practice</option><option>More learning</option></select>
         <select class="sel" id="toolCost" aria-label="Cost"><option value="">Any cost</option><option value="free">Has free access</option><option value="paid">Paid only</option></select>
@@ -823,6 +855,31 @@ const TOOL_AREAS = [
   {id:"share", title:"Presenting and publishing", tone:"blue", ico:"present",
    desc:"Present your work, publish a website or portfolio, and work with PDFs.",
    topics:[["Present your work", "Presentations"], ["Publish a website or portfolio", "Websites and portfolios"], ["Work with PDFs", "PDFs"]]}
+];
+
+/* ============================================================
+   TOOLS: GETTING STARTED ("Find the right tool for your idea")
+   A commonly used paid tool and a free alternative, for each thing
+   students might want to make. Shown at the top of Tools and software.
+     task:  what they want to create
+     paid:  the paid tool's name and website
+     free:  the free tool's name, its Tool Finder id (so "Explore" opens
+            its details here) and its website (used if it isn't in the
+            Tool Finder)
+   ============================================================ */
+const TOOL_SWAPS = [
+  {task:"Video editing", paid:{name:"Adobe Premiere Pro", url:"https://www.adobe.com/products/premiere.html"}, free:{name:"DaVinci Resolve", id:"davinci-resolve", url:"https://www.blackmagicdesign.com/products/davinciresolve"}},
+  {task:"Image editing", paid:{name:"Adobe Photoshop", url:"https://www.adobe.com/products/photoshop.html"}, free:{name:"GIMP", id:"gimp", url:"https://www.gimp.org/"}},
+  {task:"Photography", paid:{name:"Adobe Lightroom", url:"https://www.adobe.com/products/photoshop-lightroom.html"}, free:{name:"darktable", id:"", url:"https://www.darktable.org/", cost:"Free; open source"}},
+  {task:"Graphic design", paid:{name:"Adobe Illustrator", url:"https://www.adobe.com/products/illustrator.html"}, free:{name:"Affinity", id:"affinity", url:"https://www.affinity.studio/"}},
+  {task:"Audio editing", paid:{name:"Adobe Audition", url:"https://www.adobe.com/products/audition.html"}, free:{name:"Audacity", id:"audacity", url:"https://www.audacityteam.org/"}},
+  {task:"3D modelling", paid:{name:"Autodesk Maya", url:"https://www.autodesk.com/products/maya/overview"}, free:{name:"Blender", id:"blender", url:"https://www.blender.org/"}},
+  {task:"Website creation", paid:{name:"Squarespace", url:"https://www.squarespace.com/"}, free:{name:"Google Sites", id:"google-sites", url:"https://sites.google.com/"}},
+  {task:"Interface prototyping", paid:{name:"Figma Professional", url:"https://www.figma.com/pricing/"}, free:{name:"Penpot", id:"penpot", url:"https://penpot.app/"}},
+  {task:"Systems mapping", paid:{name:"Microsoft Visio", url:"https://www.microsoft.com/en-us/microsoft-365/visio/flowchart-software"}, free:{name:"draw.io", id:"diagrams-net", url:"https://app.diagrams.net/"}},
+  {task:"Data visualisation", paid:{name:"Tableau", url:"https://www.tableau.com/"}, free:{name:"Flourish (free plan)", id:"flourish", url:"https://flourish.studio/"}},
+  {task:"Statistical analysis", paid:{name:"IBM SPSS", url:"https://www.ibm.com/products/spss-statistics"}, free:{name:"jamovi", id:"", url:"https://www.jamovi.org/", cost:"Free; open source"}},
+  {task:"Screen recording", paid:{name:"Camtasia", url:"https://www.techsmith.com/camtasia/"}, free:{name:"OBS Studio", id:"obs-studio", url:"https://obsproject.com/"}}
 ];
 
 /* ============================================================
@@ -1202,6 +1259,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/>',
   video:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3z"/>',
   code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/>',
@@ -1240,7 +1298,7 @@ const VIEWS = [
 ];
 const TONES = ["lilac","sky","mint","butter","peach","blue"];
 const toneFor = s => { let h = 0; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TONES[h % TONES.length]; };
-const state = {tools:null, toolsFailed:false, guideArea:"all", guideTopic:"all", toolArea:"all", toolTopic:"all", extArea:"all", extTopic:"all", stuArea:"all", stuTopic:"all", intent:null};
+const state = {swap:"all", tools:null, toolsFailed:false, guideArea:"all", guideTopic:"all", toolArea:"all", toolTopic:"all", extArea:"all", extTopic:"all", stuArea:"all", stuTopic:"all", intent:null};
 
 /* ---------- Links and media ---------- */
 function setLink(a, url){
@@ -1456,7 +1514,26 @@ function toolCard(t){
     <div class="t-body"><h3>${esc(t.name)}</h3><p>${esc(t.best_for || t.description.slice(0, 110))}</p>
       <div class="t-meta"><span class="pill ${lcClass(t.learning_curve)}">${esc(t.learning_curve)}</span><span class="pill ${isFree(t.cost) ? "cost-free" : "cost-paid"}">${esc(t.cost)}</span></div></div></button>`;
 }
+/* ---------- Tools: getting started ---------- */
+function renderSwaps(){
+  const pick = state.swap || "all";
+  $("#swapChips").innerHTML = [["all", "Show all"], ...TOOL_SWAPS.map(x => [x.task, x.task])].map(([k, l]) => `<button class="chip" data-swap="${esc(k)}" aria-pressed="${pick === k}">${esc(l)}</button>`).join("");
+  const list = TOOL_SWAPS.filter(x => pick === "all" || x.task === pick);
+  $("#swapGrid").innerHTML = list.map(x => {
+    const t = (state.tools || []).find(y => y.id === x.free.id);
+    const lc = t ? `<span class="pill ${lcClass(t.learning_curve)}">${esc(t.learning_curve)}</span>` : "";
+    const explore = t
+      ? `<button class="solid-btn" data-tool="${esc(t.id)}" aria-label="Explore ${esc(x.free.name)}">Explore</button>`
+      : `<a class="solid-btn" href="${esc(x.free.url)}" target="_blank" rel="noopener" aria-label="Explore ${esc(x.free.name)} (opens its website in a new tab)">Explore ${ico("ext")}</a>`;
+    return `<article class="swap${pick === x.task ? " is-hit" : ""}"><h3>${esc(x.task)}</h3>
+      <div class="pair"><div class="tool-from"><span class="tag-paid">Paid</span><a href="${esc(x.paid.url)}" target="_blank" rel="noopener">${esc(x.paid.name)}<span class="sr-only"> (opens its website in a new tab)</span></a></div>
+        <span class="arrow" aria-label="free alternative">${ico("arrow")}</span>
+        <div class="tool-to"><span class="tag-free">Free</span><b>${esc(x.free.name)}</b></div></div>
+      <div class="s-foot">${lc || (x.free.cost ? `<span class="pill cost-free">${esc(x.free.cost)}</span>` : "<span></span>")}${explore}</div></article>`;
+  }).join("");
+}
 function renderTools(){
+  renderSwaps();   // works without the Tool Finder: Explore then opens each tool's website
   if(!state.tools){ $("#toolList").innerHTML = `<div class="empty"><b>Loading tools…</b></div>`; return; }
   if(state.toolsFailed){
     $("#toolAreas").hidden = true;
@@ -1859,6 +1936,7 @@ function init(){
     $("#" + B.id + "Q").addEventListener("input", () => rerender(kind));
   });
   ["#toolLC","#toolCost","#toolSort"].forEach(sel => $(sel).addEventListener("input", renderTools));
+  $("#swapChips").addEventListener("click", e => { const b = e.target.closest("[data-swap]"); if(!b) return; state.swap = b.dataset.swap; renderSwaps(); });
   $("#faqQ").addEventListener("input", renderFaqs);
   go((location.hash || "#overview").slice(1), {initial:true});
   window.addEventListener("hashchange", () => go((location.hash || "#overview").slice(1)));
