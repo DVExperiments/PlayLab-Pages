@@ -199,11 +199,15 @@ The Resources page picks up the changes automatically, including cover images. T
 
 ### Getting started: "Find the right tool for your idea"
 
-The top of Tools and software pairs a commonly used paid tool with a free alternative for 12 things students might want to make (video editing, image editing, 3D modelling and so on). Students can pick what they want to create to narrow it down. Each card links to the paid tool's website, shows the free tool's learning curve, and has an **Explore** button.
+The top of Tools and software pairs a commonly used paid tool with a free alternative for 12 things students might want to make (video editing, image editing, 3D modelling and so on). Each card shows the free tool's cover picture from the Tool Finder, its name, a link to the paid tool's website and how much learning it takes. Selecting anywhere on the card opens the free tool's details (what's free, what it's best for, a tutorial link).
 
-- **Explore** opens the free tool's details here (what's free, what it's best for, a tutorial link) when the tool is in the Tool Finder. darktable and jamovi aren't, so their Explore button opens their own websites. If you add them to the Tool Finder, put their Tool Finder `id` in the list and Explore will open their details instead.
-- **To change or add a pair**, search for `const TOOL_SWAPS = [` in `resources/index.html`. Each line has a `task`, a `paid` tool (`name` and `url`) and a `free` tool (`name`, Tool Finder `id` and `url`).
-- **Check the links now and then**, as product pages move. A free tool might not do everything the paid one does (darktable's makers say it isn't a Lightroom replacement), which is why the page calls them alternatives.
+- **To change or add a pair**, search for `const TOOL_SWAPS = [` in `resources/index.html`. Each line has a `task`, an `ico` (the small picture next to the task: video, image, camera, pen, wave, cube, globe, layout, nodes, chart, stats or screen), a `paid` tool (`name` and `url`) and a `free` tool (`name`, Tool Finder `id` and `url`).
+- **The free tool needs to be in the Tool Finder** for its cover, learning level and details to show. If it isn't, the card still works, but it opens the tool's website instead.
+- **Check the links now and then**, as product pages move. A free tool might not do everything the paid one does, which is why the page calls them alternatives.
+
+### "All categories" shows 6 tools per category
+
+To keep the page short, "All categories" shows the first 6 tools in each category (in the chosen order), followed by a "See all" button. Searching still shows every match. To change the number, search for `preview:6` in `resources/index.html`.
 
 ### Topic categories
 
