@@ -38,7 +38,7 @@ The full guide, with every column explained, is in [`SHEET-TEMPLATE.md`](SHEET-T
 
 Map pins, Gallery pieces and shout-outs (and, if you prefer, profiles) is added the same way: copy the responses from your private sheet into the **entry helper**, then paste what it gives you into the page.
 
-The helper is at `https://YOUR-USERNAME.github.io/playlab-pages/community/add.html` (bookmark it). It isn't linked from the site. Nothing you paste into it is saved or sent anywhere.
+The helper is at `https://dvexperiments.github.io/PlayLab-Pages/community/add.html` (bookmark it). It isn't linked from the site. Nothing you paste into it is saved or sent anywhere.
 
 1. **In your responses sheet**, select the heading row and the rows you want to add, and copy them (Ctrl+C or Cmd+C). You can select rows that aren't next to each other by holding Ctrl (Cmd on a Mac).
 2. **In the helper**, choose what you're adding (Profile, Map pin, Gallery piece or Shout-out) and paste into the box.

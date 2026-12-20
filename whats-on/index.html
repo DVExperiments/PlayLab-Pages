@@ -153,10 +153,6 @@ p{margin:0}
 .story-mini .thumb{flex:none;width:92px;height:66px;border-radius:12px;object-fit:cover;background:var(--paper)}
 .story-mini h3{font-family:var(--body);font-size:15px;font-weight:700;line-height:1.3}
 .story-mini .src{font-size:12.5px;color:var(--ink-3);margin-top:4px;display:flex;gap:8px;align-items:center}
-.meet-card{background:var(--mint);color:var(--mint-ink);display:flex;flex-direction:column;gap:12px}
-.meet-card h2{color:var(--ink)}
-.meet-card p{color:var(--ink-2);font-size:14.5px}
-.meet-card .av{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;color:var(--mint-ink)}
 .aex-card{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--lilac)}
 .aex-card h2{color:var(--ink)}
 .aex-card p{color:var(--ink-2);font-size:14.5px;margin-top:4px;max-width:60ch}
@@ -236,18 +232,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
 .story .ph{font-size:34px}
 .updated{font-size:13px;color:var(--ink-3);margin:16px 4px 0}
 
-/* ---------- Meeting ---------- */
-.meet-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
-.meet-info{display:flex;flex-direction:column;gap:14px}
-.meet-info ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
-.meet-info li{margin:4px 0}
-.steps{counter-reset:s;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.steps li{counter-increment:s;display:flex;gap:12px;font-size:14.5px;color:var(--ink-2)}
-.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:9px;background:var(--mint);color:var(--mint-ink);font-weight:800;display:grid;place-items:center;font-family:var(--display)}
-.form-card{padding:0;overflow:hidden}
-.form-card .embed{border-radius:0;height:760px}
-.form-card .fc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-.form-card .fc-head b{font-size:14.5px}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .days.animate .day{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*30ms)}
@@ -255,7 +239,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
 @media (max-width:1180px){
   .grid>.s8,.grid>.s7,.grid>.s5,.grid>.s4{grid-column:span 12}
   .hero-top{grid-template-columns:1fr}
-  .meet-layout{grid-template-columns:1fr}
 }
 @media (max-width:900px){
   .app{grid-template-columns:1fr;padding:12px;gap:12px}
@@ -347,15 +330,9 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
           <div class="fortnight" id="fortnight"></div>
         </div>
 
-        <div class="card s7">
+        <div class="card s12">
           <div class="card-head"><h2>Latest in tech</h2><button class="link-btn" data-go="news">All tech news</button></div>
           <div id="newsMini"></div>
-        </div>
-
-        <div class="card s5 meet-card">
-          <div style="display:flex;gap:14px;align-items:center"><span class="av" aria-hidden="true">DV</span><div><h2>Book a meeting</h2><p>Book a one-to-one with Dylan, the Futures PlayLab Facilitator.</p></div></div>
-          <p>Choose a date and time that suits you. Dylan will confirm, depending on availability.</p>
-          <div><button class="solid-btn" data-go="meet">Request a meeting</button></div>
         </div>
 
         <div class="card s12 aex-card">
@@ -422,28 +399,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
       <p class="updated" id="newsUpdated"></p>
     </section>
 
-    <!-- ===== Book a meeting ===== -->
-    <section class="view" id="view-meet" aria-labelledby="h-meet">
-      <div class="view-head">
-        <div class="vh-title"><span class="badge" style="background:var(--mint);color:var(--mint-ink)" data-ico="people"></span><div><h1 id="h-meet">Book a meeting</h1><p>Book a one-to-one with Dylan, the Futures PlayLab Facilitator.</p></div></div>
-      </div>
-      <div class="meet-layout">
-        <div class="card meet-info">
-          <h2>How it works</h2>
-          <ol class="steps">
-            <li><div>Choose the date and time you'd like to meet, using the form.</div></li>
-            <li><div>Dylan checks his availability and gets back to you to confirm.</div></li>
-            <li><div>If that time doesn't work, he'll suggest another.</div></li>
-          </ol>
-          <div id="meetReasons"></div>
-        </div>
-        <div class="card form-card">
-          <div class="fc-head"><b>Meeting request form</b><a class="link-btn" id="meetOpen" target="_blank" rel="noopener">Open in a new tab</a></div>
-          <iframe class="embed" id="meetEmbed" title="Meeting request form" loading="lazy"></iframe>
-        </div>
-      </div>
-    </section>
-
     <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
@@ -464,14 +419,6 @@ const SETTINGS = {
   // Where "Add to my calendar" goes
   calendarSubscribe: "https://calendar.google.com/calendar/u/0?cid=Y185YmIxMWVlZDg2M2FhZTY2YzAwYmUzM2QxZmNkN2YxZTI4MDEyMDI3ODIyYWE2OGQ2ZjRlNjZkMWNkOTY5YjBhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20",
   aexEvents: "https://academyex.com/browse/events",
-  meetingForm: "https://docs.google.com/forms/d/e/1FAIpQLSct_3YepEFVjF5kKT-GRhBWrAFIIg43TFlRS-huoe7rwq29-Q/viewform",
-  // Optional list shown under "How it works" on the Book a meeting page.
-  // Leave empty [] to hide it.
-  meetingReasons: [
-    "Getting started with a Futures PlayLab tool or piece of equipment",
-    "Talking through an idea or approach for your project (your teaching team can help with assessment questions)",
-    "Questions about the Futures PlayLab and what it offers"
-  ],
   // Shown in Tech news until the automatic update has run for the first time
   techNewsFallback: "https://dvexperiments.github.io/tech-brief/",
   timeZone: "Pacific/Auckland"
@@ -502,8 +449,7 @@ const VIEWS = [
   {id:"overview", label:"Overview", ico:"overview"},
   {id:"calendar", label:"Futures PlayLab calendar", ico:"cal"},
   {id:"aex", label:"academyEX events", ico:"star"},
-  {id:"news", label:"Tech news", ico:"news"},
-  {id:"meet", label:"Book a meeting", ico:"people"}
+  {id:"news", label:"Tech news", ico:"news"}
 ];
 const state = { events:null, news:null, cview:"list", month:null, src:"all", when:"any", selDay:null };
 
@@ -571,7 +517,6 @@ function go(id, opts = {}){
   if(!opts.initial) toTop();
   // Load embeds only when their section is opened
   if(id === "aex" && !loaded.aex){ $("#aexEmbed").src = SETTINGS.aexEvents; loaded.aex = true; }
-  if(id === "meet" && !loaded.meet){ $("#meetEmbed").src = SETTINGS.meetingForm.replace(/\?.*$/, "") + "?embedded=true"; loaded.meet = true; }
   if(id === "calendar" && !state.events && !loaded.cal){
     $("#calEmbed").src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(SETTINGS.calendarId)}&ctz=${encodeURIComponent(TZ)}&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0&showTz=0&wkst=2&bgcolor=%23ffffff`;
     loaded.cal = true;
@@ -736,12 +681,6 @@ function renderNews(){
   $("#newsUpdated").textContent = state.news.updated ? `Updated ${ago(state.news.updated)}. Stories link to the original publishers.` : "";
 }
 
-/* ---------- Meeting ---------- */
-function renderMeeting(){
-  $("#meetOpen").href = SETTINGS.meetingForm;
-  const r = SETTINGS.meetingReasons || [];
-  $("#meetReasons").innerHTML = r.length ? `<h2 style="font-size:17px;margin-top:6px">What you can book a meeting for</h2><ul>${r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-}
 
 /* ---------- Data ---------- */
 async function getJSON(path){
@@ -775,7 +714,7 @@ function wire(){
   }));
 }
 async function init(){
-  renderNav(); wire(); renderMeeting();
+  renderNav(); wire();
   go((location.hash || "#overview").slice(1), {initial:true});
   const [ev, news] = await Promise.all([getJSON("data/events.json"), getJSON("data/news.json")]);
   state.events = ev && Array.isArray(ev.events) ? ev.events : null;

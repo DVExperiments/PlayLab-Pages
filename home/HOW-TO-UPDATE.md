@@ -30,13 +30,25 @@ Google Sites shows embedded pages in a protected box that isn't allowed to chang
 
 Edit `PAGES`. The order in the list is the order in the sidebar and the tiles. `about` is the description on its tile. Set `tile:false` to show a page in the sidebar only.
 
-## Coming up and In tech news
+## Book a meeting with Dylan
 
-These lists read the same files as the What's On page (`whats-on/data/events.json` and `news.json`), which update automatically every few hours. There's nothing to do here. If those files don't exist yet, both boxes show a short note pointing to the What's On page instead. Change `showEvents` and `showNews` to show more or fewer.
+Students request a one-to-one with Dylan, the Futures PlayLab Facilitator, from the Home page. (This used to be on What's On.)
 
-## Pillars, address and year
+- `meetingForm` in `SETTINGS` is the Google Form link. The form only loads when someone selects **Request a meeting**, so it doesn't slow the page down. **Open in a new tab** opens the same form. Leave `meetingForm` empty to hide the whole section.
+- `meetingReasons` is the "What you can book a meeting for" list. Use `[]` to hide it.
+- Dylan's photo comes from `about/people/dylan.jpg`, the same photo as the About page. Until it's there, his initials show.
 
-`PILLARS` holds the five pillars (keep them the same as the About page). `address` in `SETTINGS` sets the visit panel.
+## In tech news
+
+This list reads the same file as the What's On page (`whats-on/data/news.json`), which updates automatically every few hours. There's nothing to do here. If the file doesn't exist yet, the box shows a short note pointing to the What's On page instead. Change `showNews` to show more or fewer headlines.
+
+Upcoming events are on the What's On page only.
+
+## Pillars and Visit academyEX
+
+`PILLARS` holds the five pillars (keep them the same as the About page). `academyEX` in `SETTINGS` is where the **Visit academyEX** button goes.
+
+The Futures PlayLab doesn't have its own physical space, so don't add an address or "visit us" wording to any page.
 
 The footer (Home, Site map, academyEX policies and the credit line) is the same on every page and comes from `site/site.js`: see `site/HOW-TO-UPDATE.md`. Its year updates itself.
 

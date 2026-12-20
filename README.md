@@ -4,16 +4,16 @@ Interactive pages for the Futures PlayLab Google Site (Master of Technological F
 
 | Page | Folder | Live link |
 |---|---|---|
-| Student Journey | `student-journey/` | `https://YOUR-USERNAME.github.io/playlab-pages/student-journey/` |
-| Community | `community/` | `https://YOUR-USERNAME.github.io/playlab-pages/community/` |
-| What's On | `whats-on/` | `https://YOUR-USERNAME.github.io/playlab-pages/whats-on/` |
-| About | `about/` | `https://YOUR-USERNAME.github.io/playlab-pages/about/` |
-| Resources | `resources/` | `https://YOUR-USERNAME.github.io/playlab-pages/resources/` |
-| Home | `home/` | `https://YOUR-USERNAME.github.io/playlab-pages/home/` |
-| Play | `play/` | `https://YOUR-USERNAME.github.io/playlab-pages/play/` |
-| Ask Patch | `ask-patch/` | `https://YOUR-USERNAME.github.io/playlab-pages/ask-patch/` |
-| Academic literacy | `academic-literacy/` | `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/` |
-| Site map | `home/` (site map only) | `https://YOUR-USERNAME.github.io/playlab-pages/home/?view=sitemap` |
+| Student Journey | `student-journey/` | `https://dvexperiments.github.io/PlayLab-Pages/student-journey/` |
+| Community | `community/` | `https://dvexperiments.github.io/PlayLab-Pages/community/` |
+| What's On | `whats-on/` | `https://dvexperiments.github.io/PlayLab-Pages/whats-on/` |
+| About | `about/` | `https://dvexperiments.github.io/PlayLab-Pages/about/` |
+| Resources | `resources/` | `https://dvexperiments.github.io/PlayLab-Pages/resources/` |
+| Home | `home/` | `https://dvexperiments.github.io/PlayLab-Pages/home/` |
+| Play | `play/` | `https://dvexperiments.github.io/PlayLab-Pages/play/` |
+| Ask Patch | `ask-patch/` | `https://dvexperiments.github.io/PlayLab-Pages/ask-patch/` |
+| Academic literacy | `academic-literacy/` | `https://dvexperiments.github.io/PlayLab-Pages/academic-literacy/` |
+| Site map | `home/` (site map only) | `https://dvexperiments.github.io/PlayLab-Pages/home/?view=sitemap` |
 
 **Home button and footer.** Every page loads `site/site.js`, which adds the Futures PlayLab home button and the footer (Home, Site map, academyEX policies). Change them there, once. See [`site/HOW-TO-UPDATE.md`](site/HOW-TO-UPDATE.md).
 
@@ -23,11 +23,14 @@ Read this before adding or changing content. Every page should stay within it.
 
 **What the Futures PlayLab is.** The Futures PlayLab is a learning and support resource for the Master of Technological Futures (MTF), and only the MTF. It sits alongside the programme's own resources and doesn't replace them. Don't add content for other academyEX programmes.
 
+**No physical location.** The Futures PlayLab doesn't have a dedicated physical space. Don't add an address, a map, or wording like "visit us", "come in" or "our space". To point students to people, use email, Slack and Book a meeting with Dylan (on Home). For academyEX itself, link to academyex.com.
+
 **What it's responsible for**
 - Hands-on experimentation with tools and technologies (Play)
 - Practical guides on methods, academic skills, portfolios, presenting and AI (Resources and the learning series)
 - Help choosing and using creative and digital tools
-- Futures PlayLab workshops, drop-ins, meetings and tech news (What's On)
+- Futures PlayLab workshops, drop-ins and tech news (What's On)
+- One-to-one meetings with Dylan, the Futures PlayLab Facilitator (booked from Home)
 - Community: profiles, the Gallery, shout-outs and the Portal (Community)
 - A week-by-week overview of the programme, with no dates, and signposting to where things live (My Journey)
 
@@ -270,7 +273,7 @@ The menu is the same block of code on every page, marked **Mobile menu (burger)*
 1. Make a new folder named after the page, for example `whats-on`, containing an `index.html`.
 2. On GitHub, click **Add file → Upload files** and drag the folder in.
 3. Add the page to the table above and to the list in the root `index.html`.
-4. The page will be live at `https://YOUR-USERNAME.github.io/playlab-pages/FOLDER-NAME/`.
+4. The page will be live at `https://dvexperiments.github.io/PlayLab-Pages/FOLDER-NAME/`.
 
 
 ## Futures and design methods (`futures-methods/`)

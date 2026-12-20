@@ -2,7 +2,7 @@
 
 The Academic literacy page is the interactive version of the academyEX Academic literacy series. It's one file, `academic-literacy/index.html`, and the original handouts and slides are in `academic-literacy/files/`.
 
-Live link: `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/`
+Live link: `https://dvexperiments.github.io/PlayLab-Pages/academic-literacy/`
 
 ## What's on the page
 

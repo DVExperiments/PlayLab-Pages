@@ -182,23 +182,18 @@ a.sm-page[href]:hover .go{opacity:1}
 .page.is-off{cursor:default}
 .page.is-off:hover{transform:none;box-shadow:none}
 
-/* ---------- Live from What's On ---------- */
-.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.live .card{display:flex;flex-direction:column;gap:14px}
+/* ---------- Tech news (from the What's On data) ---------- */
+.news-card{display:flex;flex-direction:column;gap:14px}
+.news-card .news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.news-card .news-list li:nth-child(2){border-top:0}
+@media (max-width:760px){.news-card .news-list{grid-template-columns:1fr}.news-card .news-list li:nth-child(2){border-top:1px solid var(--line)}}
 .live-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .live-head h2{display:flex;align-items:center;gap:10px}
 .live-head h2 span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
 .live-head h2 svg{width:18px;height:18px}
-.ev-list,.news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.ev-list li,.news-list li{border-top:1px solid var(--line)}
-.ev-list li:first-child,.news-list li:first-child{border-top:0}
-.ev{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;padding:12px 2px;text-decoration:none;color:var(--ink)}
-.ev .d{border-radius:14px;background:var(--blue-soft);color:var(--blue-deep);text-align:center;padding:6px 0;line-height:1.05}
-.ev .d small{display:block;font-size:11.5px;font-weight:700}
-.ev .d b{display:block;font-family:var(--display);font-size:22px;font-weight:800}
-.ev .t{display:block;font-weight:700;font-size:15px;line-height:1.3}
-.ev .m{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
-a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
+.news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.news-list li{border-top:1px solid var(--line)}
+.news-list li:first-child{border-top:0}
 .news{display:block;padding:12px 2px;text-decoration:none;color:var(--ink)}
 .news .t{display:block;font-weight:700;font-size:15px;line-height:1.35}
 .news .m{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}
@@ -214,7 +209,31 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
 .pillar p{font-size:14px;line-height:1.45;color:var(--ink);opacity:.88}
 .pillars-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 4px 0}
 
-/* ---------- Visit ---------- */
+/* ---------- Book a meeting with Dylan ---------- */
+.meet{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.meet-info{display:flex;flex-direction:column;gap:14px;background:var(--mint);color:var(--mint-ink)}
+.meet-info h3{font-size:17px;color:var(--ink)}
+.meet-info ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+.meet-info li{margin:4px 0}
+.meet-who{display:flex;gap:14px;align-items:center}
+.meet-who b{display:block;font-family:var(--display);font-size:19px;color:var(--ink)}
+.meet-who span{display:block;font-size:14px;font-weight:600}
+.meet-av{position:relative;width:60px;height:60px;border-radius:18px;background:#fff;overflow:hidden;display:grid!important;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;flex:none}
+.meet-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:14.5px;color:var(--ink-2);margin:0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:9px;background:#fff;color:var(--mint-ink);font-weight:800;display:grid;place-items:center;font-family:var(--display)}
+.form-card{padding:0;overflow:hidden}
+.form-card .fc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.form-card .fc-head b{font-size:14.5px}
+.fc-start{padding:36px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;color:var(--ink-2)}
+.solid-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--blue-deep);color:#fff;text-decoration:none}
+.solid-btn:hover{background:var(--blue)}
+.solid-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.embed{width:100%;height:760px;border:0;display:block;background:#fff}
+@media (max-width:1000px){.meet{grid-template-columns:1fr}}
+
+/* ---------- Visit academyEX ---------- */
 .visit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--blue-deep);color:#fff;border-radius:var(--r-xl);padding:24px 28px}
 .visit .v-ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.15);display:grid;place-items:center}
 .visit .v-ico svg{width:26px;height:26px}
@@ -228,7 +247,6 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
   .hero{grid-template-columns:1fr}
   .verbs{max-width:620px}
   .pages{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .live{grid-template-columns:1fr}
 }
 @media (max-width:900px){
   .app{grid-template-columns:1fr;padding:12px;gap:12px}
@@ -306,7 +324,7 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
     <section class="hero" aria-labelledby="h-home">
       <div>
         <h1 id="h-home">Welcome to the Futures PlayLab</h1>
-        <p class="lead">The Futures PlayLab is the Master of Technological Futures (MTF) space for hands-on experimentation, creative practice and critical engagement with emerging technologies. It's where ideas from your courses become things you can try, test and learn from.</p>
+        <p class="lead">The Futures PlayLab is the Master of Technological Futures (MTF) hub for hands-on experimentation, creative practice and critical engagement with emerging technologies. It's where ideas from your courses become things you can try, test and learn from.</p>
         <p class="lead">It sits alongside your courses rather than replacing them. Your course content, assessment briefs and submissions stay in the LMS. The Futures PlayLab adds the tools, skills, support and community to help you explore. You don't need to be a technical expert, and you don't need a finished project.</p>
         <div class="hero-btns">
           <a class="btn-white" data-page="play">Start exploring</a>
@@ -324,18 +342,40 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
       <div class="pages" id="pages"></div>
     </section>
 
+    <section aria-labelledby="h-meet" id="meet">
+      <h2 class="section-title" id="h-meet">Book a meeting with Dylan</h2>
+      <p class="section-intro">Book a one-to-one with Dylan Verdonkschot, the Futures PlayLab Facilitator. Choose a date and time that suits you, and Dylan will confirm, depending on availability.</p>
+      <div class="meet">
+        <div class="card meet-info">
+          <div class="meet-who">
+            <span class="meet-av"><span aria-hidden="true">DV</span><img src="../about/people/dylan.jpg" alt="" onerror="this.remove()"></span>
+            <div><b>Dylan Verdonkschot</b><span>Futures PlayLab Facilitator</span></div>
+          </div>
+          <h3>How it works</h3>
+          <ol class="steps">
+            <li><div>Choose the date and time you'd like to meet, using the form.</div></li>
+            <li><div>Dylan checks his availability and gets back to you to confirm.</div></li>
+            <li><div>If that time doesn't work, he'll suggest another.</div></li>
+          </ol>
+          <div id="meetReasons"></div>
+        </div>
+        <div class="card form-card">
+          <div class="fc-head"><b>Meeting request form</b><a class="link-btn" id="meetOpen" target="_blank" rel="noopener">Open in a new tab</a></div>
+          <div class="fc-start" id="meetStart">
+            <p>The form opens here. You can also open it in a new tab.</p>
+            <button class="solid-btn" type="button" id="meetShow">Request a meeting</button>
+          </div>
+          <iframe class="embed" id="meetEmbed" title="Meeting request form" hidden></iframe>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="h-live">
-      <h2 class="section-title" id="h-live">What's happening</h2>
-      <p class="section-intro">Coming up in the Futures PlayLab, and the latest from the tech world. Updated every few hours.</p>
-      <div class="live">
-        <div class="card">
-          <div class="live-head"><h2><span class="t-blue" data-ico="calendar"></span>Coming up</h2><a class="link-btn" data-page="whatson">Full calendar</a></div>
-          <div id="events"><div class="live-empty"><b>Loading events</b>Checking the Futures PlayLab calendar.</div></div>
-        </div>
-        <div class="card">
-          <div class="live-head"><h2><span class="t-peach" data-ico="news"></span>In tech news</h2><a class="link-btn" data-page="whatson">More news</a></div>
-          <div id="news"><div class="live-empty"><b>Loading news</b>Fetching the latest headlines.</div></div>
-        </div>
+      <h2 class="section-title" id="h-live">In tech news</h2>
+      <p class="section-intro">The latest from the tech world, updated every few hours.</p>
+      <div class="card news-card">
+        <div class="live-head"><h2><span class="t-peach" data-ico="news"></span>Latest headlines</h2><a class="link-btn" data-page="whatson">More tech news</a></div>
+        <div id="news"><div class="live-empty"><b>Loading news</b>Fetching the latest headlines.</div></div>
       </div>
     </section>
 
@@ -347,9 +387,9 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
     </section>
 
     <section class="visit" aria-labelledby="h-visit">
-      <span class="v-ico" data-ico="pin"></span>
-      <div><h2 id="h-visit">Visit the Futures PlayLab</h2><p id="address"></p></div>
-      <a class="btn-white" data-page="about">Find us</a>
+      <span class="v-ico" data-ico="globe"></span>
+      <div><h2 id="h-visit">Visit academyEX</h2><p>The Futures PlayLab is part of the Master of Technological Futures at academyEX. Find out about academyEX's programmes, events and student support on its website.</p></div>
+      <a class="btn-white" id="aexLink" target="_blank" rel="noopener">Go to academyex.com</a>
     </section>
 
     <section class="card sitemap" id="sitemap" aria-labelledby="h-sitemap">
@@ -381,13 +421,20 @@ const SETTINGS = {
   // Every page link is built from it (see PAGES). Leave empty to grey out
   // the links until it's ready.
   siteAddress: "https://sites.google.com/academyex.com/futures-playlab",
-  address: ["99 Khyber Pass Road", "Grafton", "Tāmaki Makaurau / Auckland", "New Zealand"],
-  // Where the "Coming up" and "In tech news" lists come from. These files
-  // are kept up to date by the What's On page's automatic update.
-  eventsFile: "../whats-on/data/events.json",
+  // "Visit academyEX" panel
+  academyEX: "https://academyex.com",
+  // Book a meeting with Dylan: the Google Form people use to request a time
+  meetingForm: "https://docs.google.com/forms/d/e/1FAIpQLSct_3YepEFVjF5kKT-GRhBWrAFIIg43TFlRS-huoe7rwq29-Q/viewform",
+  // Optional list under "How it works". Leave empty [] to hide it.
+  meetingReasons: [
+    "Getting started with a Futures PlayLab tool",
+    "Talking through an idea or approach for your project (your teaching team can help with assessment questions)",
+    "Questions about the Futures PlayLab and what it offers"
+  ],
+  // Where the "In tech news" list comes from. This file is kept up to date
+  // by the What's On page's automatic update.
   newsFile: "../whats-on/data/news.json",
-  showEvents: 4,
-  showNews: 4
+  showNews: 6
 };
 
 /* ============================================================
@@ -403,7 +450,7 @@ const PAGES = [
   {id:"home",      name:"Home",       slug:"home",       url:"https://sites.google.com/academyex.com/futures-playlab/home", ico:"home",    tile:false},
   {id:"play",      name:"Play",       slug:"play",       url:"https://sites.google.com/academyex.com/futures-playlab/play", ico:"play",    tone:"mint",   about:"Try experimental tools right in the page, then capture what you learned with a Studio Card."},
   {id:"resources", name:"Resources",  slug:"resources",  url:"https://sites.google.com/academyex.com/futures-playlab/resources_1", ico:"book",    tone:"sky",    about:"Guides, tools, policies and answers to common questions, to help you explore, make and test."},
-  {id:"whatson",   name:"What's On",  slug:"whats-on",   url:"https://sites.google.com/academyex.com/futures-playlab/whats-on_1", ico:"calendar",tone:"peach",  about:"Workshops, drop-ins and events, plus a weekly tech news brief. Book a one-to-one with Dylan, the Futures PlayLab Facilitator."},
+  {id:"whatson",   name:"What's On",  slug:"whats-on",   url:"https://sites.google.com/academyex.com/futures-playlab/whats-on_1", ico:"calendar",tone:"peach",  about:"Workshops, drop-ins and events, plus a weekly tech news brief."},
   {id:"community", name:"Community",  slug:"community",  url:"https://sites.google.com/academyex.com/futures-playlab/community", ico:"people",  tone:"lilac",  about:"Meet your Gen and the wider MTF community, see what people are making and share a shout-out."},
   {id:"myjourney", name:"My Journey", slug:"my-journey", url:"https://sites.google.com/academyex.com/futures-playlab/my-journey", ico:"map",     tone:"butter", about:"An overview of each week: what it covers, what's coming up and where to find things. Dates and times are in the LMS."},
   {id:"about",     name:"About",      slug:"about",      url:"https://sites.google.com/academyex.com/futures-playlab/about", ico:"info",    tone:"blue",   about:"What the Futures PlayLab is, how the MTF programme works, our values and the team."}
@@ -458,6 +505,7 @@ const ICONS = {
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   news:'<path d="M5 5h11v14H6a1 1 0 0 1-1-1z"/><path d="M16 9h3v9a1 1 0 0 1-1 1h-2M8 9h5M8 12.5h5M8 16h3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   make:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
@@ -506,34 +554,30 @@ function renderPillars(){
   $("#pillars").innerHTML = PILLARS.map(p => `<div class="pillar t-${p.tone}"><span class="n">${p.n}</span><h3>${esc(p.name)}</h3><p>${esc(p.q)}</p></div>`).join("");
 }
 function renderVisit(){
-  $("#address").textContent = SETTINGS.address.join(", ");
+  const a = $("#aexLink");
+  if(/^https?:\/\//.test(SETTINGS.academyEX || "")) a.href = SETTINGS.academyEX; else a.hidden = true;
+}
+function renderMeeting(){
+  const form = String(SETTINGS.meetingForm || "").trim();
+  const sec = $("#meet");
+  if(!/^https?:\/\//.test(form)){ sec.hidden = true; return; }
+  $("#meetOpen").href = form;
+  const r = SETTINGS.meetingReasons || [];
+  $("#meetReasons").innerHTML = r.length ? `<h3>What you can book a meeting for</h3><ul>${r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  // The form loads only when someone asks for it
+  $("#meetShow").addEventListener("click", () => {
+    const f = $("#meetEmbed");
+    f.src = form.replace(/\?.*$/, "") + "?embedded=true";
+    f.hidden = false; $("#meetStart").hidden = true; f.focus();
+  });
 }
 
-/* ---------- Live lists from the What's On data ---------- */
+/* ---------- Tech news, from the What's On data ---------- */
 const TZ = "Pacific/Auckland";
 async function getJSON(u){ try{ const r = await fetch(u, {cache:"no-store"}); return r.ok ? await r.json() : null; }catch(e){ return null; } }
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s));
 const asDate = s => isDay(s) ? new Date(s + "T12:00:00Z") : new Date(s);     // midday UTC keeps all-day dates on the right day
 const fmt = (s, o) => new Intl.DateTimeFormat("en-NZ", Object.assign({timeZone: isDay(s) ? "UTC" : TZ}, o)).format(asDate(s));
-const todayNZ = () => new Intl.DateTimeFormat("en-CA", {timeZone:TZ}).format(new Date());
-function eventEnded(e){
-  if(e.allDay){ const last = e.end ? e.end : e.start; return (e.end ? last <= todayNZ() : last < todayNZ()); }   // all-day ends are exclusive
-  return new Date(e.end || e.start) < new Date();
-}
-async function renderEvents(){
-  const box = $("#events");
-  const data = await getJSON(SETTINGS.eventsFile);
-  const list = data && Array.isArray(data.events) ? data.events.filter(e => e && e.start && !eventEnded(e)).sort((a, b) => asDate(a.start) - asDate(b.start)).slice(0, SETTINGS.showEvents) : null;
-  const wo = PAGES.find(p => p.id === "whatson");
-  if(!list){ box.innerHTML = `<div class="live-empty"><b>See what's coming up</b>Workshops, drop-ins and full days are all on the What's On page.</div>`; return; }
-  if(!list.length){ box.innerHTML = `<div class="live-empty"><b>Nothing scheduled right now</b>New sessions will appear here as soon as they're added to the calendar.</div>`; return; }
-  box.innerHTML = `<ul class="ev-list">${list.map(e => {
-    const when = e.allDay ? "All day" : fmt(e.start, {hour:"numeric", minute:"2-digit"}).replace(/\s/g, "").toLowerCase();
-    return `<li><a class="ev" data-page="whatson"><span class="d"><small>${esc(fmt(e.start, {weekday:"short"}))}</small><b>${esc(fmt(e.start, {day:"numeric"}))}</b><small>${esc(fmt(e.start, {month:"short"}))}</small></span>
-      <span><span class="t">${esc(e.title)}</span><span class="m">${esc(when)}${e.location ? " · " + esc(e.location) : ""}</span></span></a></li>`;
-  }).join("")}</ul>`;
-  box.querySelectorAll("[data-page]").forEach(a => wireLink(a, wo));
-}
 async function renderNews(){
   const box = $("#news");
   const data = await getJSON(SETTINGS.newsFile);
@@ -548,7 +592,7 @@ async function renderNews(){
    link comes from PAGES, so you only list its sections here.
      label: the section's name, as it appears in that page's menu.
      words: extra search words, so "Where do I find…" finds it
-            (people type "fees", not "Visit and contact").
+            (people type "email", not "Contact").
      anchor: only for sections of THIS page: the id to scroll to.
    To add a section: copy a line, change label and words.
    To add a page: add it to PAGES first, then add it here with
@@ -557,9 +601,10 @@ async function renderNews(){
 const SITEMAP = [
   {page:"home", sections:[
     {label:"Start exploring", words:"pages tiles links", anchor:"h-explore"},
-    {label:"Coming up and tech news", words:"events calendar news headlines what's happening", anchor:"h-live"},
+    {label:"Book a meeting with Dylan", words:"meeting appointment one-to-one chat dylan facilitator booking help", anchor:"h-meet"},
+    {label:"In tech news", words:"news headlines technology ai", anchor:"h-live"},
     {label:"Our five pillars", words:"pillars programme questions", anchor:"h-pillars"},
-    {label:"Visit the Futures PlayLab", words:"address location grafton find us", anchor:"h-visit"}
+    {label:"Visit academyEX", words:"academyex website programmes events student support", anchor:"h-visit"}
   ]},
   {page:"play", sections:[
     {label:"Start here", words:"overview how play works try notice reflect"},
@@ -579,8 +624,7 @@ const SITEMAP = [
     {label:"Overview", words:"what's on next event"},
     {label:"Futures PlayLab calendar", words:"calendar events workshops drop-ins dates"},
     {label:"academyEX events", words:"academyex events"},
-    {label:"Tech news", words:"news headlines technology ai weekly brief"},
-    {label:"Book a meeting", words:"meeting appointment chat team booking"}
+    {label:"Tech news", words:"news headlines technology ai weekly brief"}
   ]},
   {page:"community", sections:[
     {label:"Foyer", words:"shout-outs shoutouts recently joined welcome new here"},
@@ -605,7 +649,7 @@ const SITEMAP = [
     {label:"Learner journey", words:"parts courses credits assessments"},
     {label:"Our values", words:"values te ara kotihi tohu aotearoa"},
     {label:"People", words:"team educators advisors staff"},
-    {label:"Visit and contact", words:"address contact email grafton location"}
+    {label:"Contact", words:"contact email slack get in touch"}
   ]}
 ];
 
@@ -671,10 +715,10 @@ function init(){
     document.documentElement.classList.add("view-sitemap");
     document.title = "Site map · Futures PlayLab · Master of Technological Futures";
   }
-  renderNav(); renderPages(); renderVerbs(); renderPillars(); renderVisit(); renderSitemap();
+  renderNav(); renderPages(); renderVerbs(); renderPillars(); renderVisit(); renderMeeting(); renderSitemap();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   document.querySelectorAll("[data-page]").forEach(a => wireLink(a, PAGES.find(p => p.id === a.dataset.page)));
-  if(!VIEW_SITEMAP){ renderEvents(); renderNews(); }
+  if(!VIEW_SITEMAP) renderNews();
 }
 init();
 </script>

@@ -231,8 +231,7 @@ p{margin:0}
 .person .focus{font-size:13.5px;color:var(--ink-3);margin-top:2px}
 .person p{color:var(--ink-2);font-size:14.5px}
 
-/* ---------- Visit ---------- */
-.map{width:100%;height:100%;min-height:340px;border:0;border-radius:var(--r-lg);display:block;background:var(--paper)}
+/* ---------- Contact ---------- */
 .contact-list{display:flex;flex-direction:column;gap:12px}
 .contact-list a,.contact-list div{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);font-size:15px}
 .contact-list svg{width:20px;height:20px;flex:none;color:var(--blue);margin-top:2px}
@@ -316,8 +315,8 @@ p{margin:0}
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      <p>Come and say hello at the Futures PlayLab in Grafton, Auckland.</p>
-      <button class="btn-white" data-go="visit" style="border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px">Find us</button>
+      <p>Questions about the Futures PlayLab? Email the team, message us in Slack or book a meeting with Dylan.</p>
+      <button class="btn-white" data-go="contact" style="border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px">Get in touch</button>
     </div>
   </aside>
 
@@ -480,15 +479,14 @@ p{margin:0}
       <div class="people" id="people"></div>
     </section>
 
-    <!-- ===== Visit ===== -->
-    <section class="view" id="view-visit" aria-labelledby="h-vis">
-      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--butter);color:var(--butter-ink)" data-ico="pin"></span><div><h1 id="h-vis">Visit and contact</h1><p>Visit us in Grafton, email the team or message us in Slack.</p></div></div></div>
+    <!-- ===== Contact ===== -->
+    <section class="view" id="view-contact" aria-labelledby="h-con">
+      <div class="view-head"><div class="vh-title"><span class="badge" style="background:var(--butter);color:var(--butter-ink)" data-ico="mail"></span><div><h1 id="h-con">Contact</h1><p>Email the Futures PlayLab team, message us in Slack or book a meeting with Dylan.</p></div></div></div>
       <div class="grid">
-        <div class="card s5">
-          <h2 style="margin-bottom:16px">Where are we?</h2>
+        <div class="card s12">
+          <h2 style="margin-bottom:16px">Get in touch</h2>
           <div class="contact-list" id="contactList"></div>
         </div>
-        <div class="card s7" style="padding:8px"><iframe class="map" id="map" title="Map showing the Futures PlayLab, 99 Khyber Pass Road, Grafton, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <div class="card aex s12">
           <div><h2>About academyEX</h2><p class="body-text" style="margin-top:6px">The Futures PlayLab is part of the Master of Technological Futures at academyEX. Learn more about academyEX.</p></div>
           <a class="solid-btn" id="aexLink" target="_blank" rel="noopener"><span data-ico="ext"></span>academyex.com</a>
@@ -510,7 +508,8 @@ const SETTINGS = {
   myJourney: "https://sites.google.com/academyex.com/futures-playlab/my-journey",   // the My Journey page on the Google Site
   slack: "https://slack.com/signin",
   email: "FuturesPlayLab@academyEX.com",
-  address: ["99 Khyber Pass Road", "Grafton", "Tāmaki Makaurau / Auckland"],
+  // "Book a meeting with Dylan" in Contact: the meeting section on the Home page
+  homePage: "https://sites.google.com/academyex.com/futures-playlab/home",
   // PHOTOS: upload a photo to the about/people folder on GitHub with the
   // name given in photo below, e.g. claudio.jpg. It shows automatically.
   // .jpg, .jpeg, .png and .webp all work. Until a photo is there, initials show.
@@ -613,7 +612,7 @@ const VIEWS = [
   {id:"journey", label:"Learner journey", ico:"route", tone:"mint", desc:"Three parts, from exploring to an original project"},
   {id:"values", label:"Our values", ico:"heart", tone:"peach", desc:"Te Ara Kōtihi, our tohu, and the Aotearoa grounding of the MTF"},
   {id:"people", label:"People", ico:"people", tone:"butter", desc:"Meet the people behind the Futures PlayLab"},
-  {id:"visit", label:"Visit and contact", ico:"pin", tone:"sky", desc:"Find us in Grafton and get in touch"}
+  {id:"contact", label:"Contact", ico:"mail", tone:"sky", desc:"Email the team, message us in Slack or book a meeting"}
 ];
 const state = {pillar:0, part:0};
 
@@ -624,7 +623,6 @@ function go(id, opts = {}){
   document.querySelectorAll("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(history.replaceState) history.replaceState(null, "", "#" + id);
   if(!opts.initial) toTop();
-  if(id === "visit" && !$("#map").src) $("#map").src = "https://www.google.com/maps?q=" + encodeURIComponent(SETTINGS.address.join(", ") + ", New Zealand") + "&output=embed";
 }
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); } });
 
@@ -701,7 +699,7 @@ function renderJourney(){
     </div>`;
 }
 
-/* People, visit */
+/* People, contact */
 // Try the photo name with each image type until one loads; otherwise keep the initials.
 const PHOTO_TYPES = [".jpg", ".png", ".jpeg", ".webp"];
 function photoTag(p){
@@ -717,11 +715,12 @@ function renderPeople(){
     <div class="p-body"><div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)}</div><div class="focus">${esc(p.focus)}</div></div>
       <p>${esc(p.bio)}</p></div></div></article>`).join("");
 }
-function renderVisit(){
+function renderContact(){
   const S = SETTINGS;
-  $("#contactList").innerHTML = `<div>${ico("pin")}<span><small>Visit us</small>${S.address.map(esc).join("<br>")}<br>New Zealand</span></div>
-    <a href="mailto:${esc(S.email)}" target="_blank" rel="noopener">${ico("mail")}<span><small>Email</small>${esc(S.email)}</span></a>
-    <a href="${esc(S.slack)}" target="_blank" rel="noopener">${ico("chat")}<span><small>Message us</small>Futures PlayLab Slack</span></a>`;
+  const meet = /^https?:\/\//.test(S.homePage || "")
+    ? `<a href="${esc(S.homePage)}" target="_blank" rel="noopener">${ico("people")}<span><small>Book a meeting</small>Book a one-to-one with Dylan, the Futures PlayLab Facilitator, on the Home page</span></a>` : "";
+  $("#contactList").innerHTML = `<a href="mailto:${esc(S.email)}" target="_blank" rel="noopener">${ico("mail")}<span><small>Email</small>${esc(S.email)}</span></a>
+    <a href="${esc(S.slack)}" target="_blank" rel="noopener">${ico("chat")}<span><small>Message us</small>Futures PlayLab Slack</span></a>${meet}`;
 }
 
 function tabKeys(container, attr, set){
@@ -742,7 +741,7 @@ function init(){
   $("#mtfLink").href = SETTINGS.mtfPage;
   const hasJourney = SETTINGS.myJourney && SETTINGS.myJourney !== "#";
   ["#journeyLink", "#studyJourney"].forEach(sel => { const el = $(sel); if(hasJourney) el.href = SETTINGS.myJourney; else el.hidden = true; });
-  renderCycle(); renderPillars(); renderJourney(); renderPeople(); renderVisit();
+  renderCycle(); renderPillars(); renderJourney(); renderPeople(); renderContact();
   $("#pillarTabs").addEventListener("click", e => { const b = e.target.closest("[data-pillar]"); if(b){ state.pillar = +b.dataset.pillar; renderPillars(); $(`#ptab-${state.pillar}`).focus(); } });
   $("#track").addEventListener("click", e => { const b = e.target.closest("[data-part]"); if(b){ state.part = +b.dataset.part; renderJourney(); $(`#jtab-${state.part}`).focus(); } });
   tabKeys($("#pillarTabs"), "data-pillar", n => { state.pillar = n; renderPillars(); });

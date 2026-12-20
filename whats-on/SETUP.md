@@ -121,7 +121,7 @@ From now on it runs every 3 hours by itself, and only saves when something has c
 
 ## Step 6. Embed the page in Google Sites
 
-Embed `https://YOUR-USERNAME.github.io/playlab-pages/whats-on/` in your What's On page (**Insert → Embed → By URL**), about 1,500px tall, the same as the other pages.
+Embed `https://dvexperiments.github.io/PlayLab-Pages/whats-on/` in your What's On page (**Insert → Embed → By URL**), about 1,500px tall, the same as the other pages.
 
 ---
 
@@ -130,8 +130,9 @@ Embed `https://YOUR-USERNAME.github.io/playlab-pages/whats-on/` in your What's O
 Nothing to do. Add events to the Futures PlayLab Google Calendar as usual and they appear on the page within 3 hours. Repeating events, cancelled occurrences and moved occurrences are all handled.
 
 **Settings you might change**, in `whats-on/index.html` (search for `const SETTINGS`):
-- `meetingReasons`: the "Things you might meet about" list on the Book a meeting page (use `[]` to hide it)
-- `meetingForm`, `aexEvents`, `calendarSubscribe`: the links used on the page
+- `aexEvents`, `calendarSubscribe`: the links used on the page
+
+Book a meeting with Dylan has moved to the Home page: its settings are in `home/index.html` (see `home/HOW-TO-UPDATE.md`).
 
 **To change the news sources**, edit `FEEDS` near the top of `whats-on/tools/update-data.mjs`. Each source needs a name and its RSS feed address.
 

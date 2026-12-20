@@ -14,7 +14,8 @@ Patch isn't an AI. It searches what's already on the site and replies with a sho
 3. **The other PlayLab pages.** Patch reads these lists straight from the pages, so they stay up to date by themselves:
    - Resources: FAQs, guides, external resources, student resources, policies, laws and the AI prompting glossary
    - My Journey: every Gen's weekly pattern, the overview of assessments in each part, each week's focus and suggestions in My learning journey, Where can I find…, How do I…, Who do I ask… and the people
-   - About: the team, the contact email and address, the courses, the three parts and the five pillars
+   - About: the team, the contact email, the courses, the three parts and the five pillars
+   - Home: the meeting form link (`SETTINGS.meetingForm`) and the site map
    - Play: the Playground tools
    - Academic literacy: the glossary of academic terms
    - Home: the site map
@@ -142,9 +143,10 @@ The frames are in `patch/images/`, made from the Patch presenter pack at 320 × 
 
 As well as the lists above, Patch now reads:
 
-- **About:** the written text under each heading (values, tohu, overview, visit), plus the PlayLab cycle.
+- **About:** the written text under each heading (values, tohu, overview, contact), plus the PlayLab cycle.
 - **Community:** the rooms, the Slack setup steps, and the form links in `SETTINGS.forms` (profile, gallery, shout-out, map pin) and the FrameVR link.
-- **What's On:** `SETTINGS.meetingForm`, the calendar subscribe link and academyEX events.
+- **What's On:** the calendar subscribe link and academyEX events.
+- **Home:** `SETTINGS.meetingForm`, for "book a meeting" questions.
 - **Academic literacy:** instruction words (VERBS), sentence starters (STARTERS), the practice task and plan, and the draft checklist.
 
 Change those settings on their own page and Patch picks the change up (within 6 hours, or straight away in a new browser).

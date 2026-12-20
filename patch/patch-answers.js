@@ -108,18 +108,18 @@ window.PATCH_ANSWERS = [
    a: "The Futures PlayLab is the Master of Technological Futures space for hands-on experimentation, creative practice and critical engagement with emerging technologies. It sits alongside your courses: your course content and assessments stay in the LMS, and the Futures PlayLab adds tools, skills, support and community. You don't need to be a technical expert to use it.",
    links: [{page: "about", view: "overview", label: "About the Futures PlayLab"}, {page: "home", label: "Start exploring"}]},
 
-  {q: ["Where is the Futures PlayLab?", "where are you", "address", "how do I get there", "visit the playlab", "location"],
-   a: "The Futures PlayLab is at 99 Khyber Pass Road, Grafton, Tāmaki Makaurau Auckland.",
-   links: [{page: "about", view: "visit", label: "Visit and contact"}]},
+  {q: ["Where is the Futures PlayLab?", "where are you", "address", "how do I get there", "visit the playlab", "location", "contact the playlab"],
+   a: "The Futures PlayLab is part of the Master of Technological Futures, here on this site. To get in touch, email FuturesPlayLab@academyEX.com, message us in Slack, or book a one-to-one with Dylan, the Futures PlayLab Facilitator, on the Home page.",
+   links: [{page: "about", view: "contact", label: "Contact"}, {page: "home", label: "Book a meeting with Dylan"}]},
 
   {q: ["What's on this week?", "what's happening", "upcoming events", "next workshop", "what events are coming up"],
    a: "Here's what's coming up. Workshops, drop-ins and full days are all on the What's On page.",
    special: "events",
    links: [{page: "whatson", view: "calendar", label: "Futures PlayLab calendar"}, {page: "whatson", view: "aex", label: "academyEX events"}]},
 
-  {q: ["How do I book a meeting with the team?", "book a meeting", "make an appointment", "one on one help with the playlab team"],
-   a: "You can book a time with the Futures PlayLab team on the What's On page.",
-   links: [{page: "whatson", view: "meet", label: "Book a meeting"}]},
+  {q: ["How do I book a meeting with the team?", "book a meeting", "make an appointment", "one on one help with the playlab team", "meet with Dylan", "book a meeting with Dylan"],
+   a: "You can book a one-to-one with Dylan, the Futures PlayLab Facilitator, on the Home page. Choose a date and time in the form, and Dylan will confirm, depending on availability.",
+   links: [{page: "home", label: "Book a meeting with Dylan"}]},
 
   {q: ["What is the tech news?", "tech news", "news brief", "latest technology news", "what's in the news", "technology news this week"],
    a: "Here are the latest tech stories. The What's On page collects more each week from sources like WIRED and MIT Technology Review.",
@@ -445,10 +445,10 @@ window.PATCH_PERSONALITY = {
 /* Suggested questions for each page: Patch offers two of these, then two
    from PATCH_SUGGESTIONS, so its first suggestions fit the page you're on. */
 window.PATCH_PAGE_SUGGESTIONS = {
-  home: ["What is the Futures PlayLab?", "What's on this week?"],
+  home: ["What is the Futures PlayLab?", "How do I book a meeting with the team?"],
   play: ["What is the Studio Card?", "What tools can I try?"],
   resources: ["How do I write a better AI prompt?", "How do I make a video?"],
-  whatson: ["How do I book a meeting with the team?", "What is the tech news?"],
+  whatson: ["What's on this week?", "What is the tech news?"],
   community: ["How do I join Slack?", "Where can I meet other students?"],
   journey: ["What's next for my Gen?", "When is my next assessment due?"],
   about: ["What are the five pillars?", "What are the three parts of the MTF?"],

@@ -25,7 +25,7 @@ Like every other link between pages, Home and Site map open in a new tab. Google
 The site map lives on the Home page, at the bottom. The footer's **Site map** link goes to its own page, so students land straight on it.
 
 1. In the Google Sites editor, add a page called **Site map**. Google Sites gives it the address `…/futures-playlab/site-map`. You can hide it from the site's top menu if you like (right-click the page in **Pages** > **Hide from navigation**).
-2. Embed this link on it, the same way as the other pages: `https://YOUR-USERNAME.github.io/playlab-pages/home/?view=sitemap`. That's the Home page file showing only its site map, so there's just one site map to keep up to date.
+2. Embed this link on it, the same way as the other pages: `https://dvexperiments.github.io/PlayLab-Pages/home/?view=sitemap`. That's the Home page file showing only its site map, so there's just one site map to keep up to date.
 3. Publish the site. If Google Sites gave the page a different address, paste it into `sitemap` in `site/site.js`.
 
 The site map's content (the pages and their sections) is still edited on the Home page: see "Site map" in `home/HOW-TO-UPDATE.md`.

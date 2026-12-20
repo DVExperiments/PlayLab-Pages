@@ -222,7 +222,7 @@
       if(d.CYCLE) out.push({title:"The Futures PlayLab cycle", q:["explore make test break reflect adapt", "the playlab cycle", "how does the playlab work"], text:`The Futures PlayLab works in a cycle: ${d.CYCLE.join(", ")}, and again. You try things, learn from what breaks, reflect and adapt.`, words:"cycle iterate method approach", src:"About", boost:1.1, links:[{page:"about", view:"overview", label:"Futures PlayLab"}]});
       out.push(...pageText(src, "about"));
       const S0 = d.SETTINGS || {};
-      if(S0.email) out.push({title:"Email the Futures PlayLab team", q:["what is the playlab email", "email address", "contact the playlab", "how do I contact the team"], text:`Email the Futures PlayLab team at ${S0.email}.${S0.address ? " Or visit us at " + S0.address.join(", ") + "." : ""}`, words:"email contact address", src:"Visit and contact", boost:1.15, links:[{url:"mailto:" + S0.email, label:"Email " + S0.email}, {page:"about", view:"visit", label:"Visit and contact"}]});
+      if(S0.email) out.push({title:"Email the Futures PlayLab team", q:["what is the playlab email", "email address", "contact the playlab", "how do I contact the team"], text:`Email the Futures PlayLab team at ${S0.email}.`, words:"email contact", src:"Contact", boost:1.15, links:[{url:"mailto:" + S0.email, label:"Email " + S0.email}, {page:"about", view:"visit", label:"Visit and contact"}]});
       (S0.people || []).forEach(pp => out.push({title:`${pp.name}, ${pp.role}`, q:["who is " + pp.name, "who is " + pp.name.replace(/^Dr\s+/, "").split(" ")[0]], text:`${pp.name} is ${/^(the|a|an)\b/i.test(pp.role) ? "" : "the "}${pp.role}.${pp.focus ? " Focus: " + pp.focus + "." : ""} ${(pp.bio || "").split(/(?<=\.)\s/)[0] || ""}`, words:"people team staff who", src:"People", boost:1, links:[{page:"about", view:"people", label:"People"}]}));
       Object.entries(d.COURSES || {}).forEach(([code, name]) => out.push({title:`${code}: ${name}`, q:[code, name], text:`${code} is ${name}, one of the courses in the Master of Technological Futures.`, words:"course paper", src:"Course", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
       (d.PARTS || []).forEach(p => out.push({title:`Part ${p.n}: ${p.name}`, q:["part " + p.n, p.name], text:`${p.q || ""} ${p.purpose || ""} ${p.credits ? `(${p.credits} credits, ${p.weeks} weeks)` : ""}`, words:"programme part mtf", src:"The MTF programme", boost:1, links:[{page:"about", view:"programme", label:"The MTF programme"}]}));
@@ -236,7 +236,6 @@
     }},
     {page:"whatson", file:"whats-on/index.html", consts:["SETTINGS","VIEWS"], build(d){
       const out = viewsOf(d, "whatson", 1.1), S0 = d.SETTINGS || {};
-      if(S0.meetingForm) out.push({title:"Book a meeting with the Futures PlayLab team", q:["book a meeting", "meet with the team", "book a time", "one on one"], text:"Book a time with the Futures PlayLab team using the booking form, or see the options on the What's On page.", words:"meeting appointment book", src:"What's On", boost:1.15, links:[{url:S0.meetingForm, label:"Book a meeting"}, {page:"whatson", view:"meet", label:"Book a meeting"}]});
       if(S0.calendarSubscribe) out.push({title:"Add the Futures PlayLab calendar to your own calendar", q:["add the calendar", "subscribe to the calendar", "google calendar", "sync events"], text:"You can add the Futures PlayLab calendar to your own Google Calendar, so events show up alongside everything else.", words:"calendar subscribe events", src:"What's On", boost:1.05, links:[{url:S0.calendarSubscribe, label:"Add to my calendar"}, {page:"whatson", view:"calendar", label:"Futures PlayLab calendar"}]});
       if(S0.aexEvents) out.push({title:"academyEX events", q:["academyex events", "wider events"], text:"Events across academyEX, beyond the Futures PlayLab.", words:"events academyex", src:"What's On", boost:1, links:[{url:S0.aexEvents, label:"academyEX events"}, {page:"whatson", view:"aex", label:"academyEX events"}]});
       return out;
@@ -274,9 +273,10 @@
       (d.GLOSSARY || []).forEach(([t, m]) => out.push({title:t, q:["what is " + t, "what does " + t + " mean"], text:m, words:"portfolio presenting pitch reflection term glossary", src:"Portfolios glossary", boost:.85, links:[{page:"portfolio", view:"glossary", label:"Portfolios and presenting glossary"}]}));
       return out;
     }},
-    {page:"home", file:"home/index.html", consts:["SITEMAP"], build(d){
-      const id = p => ({myjourney:"journey"})[p] || p;
-      return (d.SITEMAP || []).flatMap(g => (g.sections || []).map(sct => ({title:`${(PAGES[id(g.page)] || {name:g.page}).name}: ${sct.label}`, q:[sct.label], text:`${sct.label} is on the ${(PAGES[id(g.page)] || {name:g.page}).name} page.`, words:sct.words || "", src:"Site map", boost:.8, links:[{page:id(g.page), label:sct.label}]})));
+    {page:"home", file:"home/index.html", consts:["SETTINGS","SITEMAP"], build(d){
+      const id = p => ({myjourney:"journey"})[p] || p, S0 = d.SETTINGS || {}, out = [];
+      if(S0.meetingForm) out.push({title:"Book a meeting with Dylan", q:["book a meeting", "meet with the team", "book a time", "one on one", "meet with Dylan"], text:"Book a one-to-one with Dylan, the Futures PlayLab Facilitator, using the form on the Home page. Dylan will confirm, depending on availability.", words:"meeting appointment book dylan facilitator", src:"Home", boost:1.15, links:[{url:S0.meetingForm, label:"Meeting request form"}, {page:"home", label:"Book a meeting with Dylan"}]});
+      return out.concat((d.SITEMAP || []).flatMap(g => (g.sections || []).map(sct => ({title:`${(PAGES[id(g.page)] || {name:g.page}).name}: ${sct.label}`, q:[sct.label], text:`${sct.label} is on the ${(PAGES[id(g.page)] || {name:g.page}).name} page.`, words:sct.words || "", src:"Site map", boost:.8, links:[{page:id(g.page), label:sct.label}]}))));
     }}
   ];
   function written(){
@@ -692,7 +692,7 @@
       }
       const also = alts.length ? `<div class="px-also"><span>You might also mean</span>${chips(alts.map(a => a.e.title), "px-alt")}</div>` : "";
       if(e.tryit) extra += `<p class="px-try"><b>Try it:</b> ${esc(e.tryit)}</p>`;
-      const head = ["Patch", "FAQ", "Who do I ask…", "Visit and contact", "People"].includes(e.src) ? "" : e.title;
+      const head = ["Patch", "FAQ", "Who do I ask…", "Contact", "People"].includes(e.src) ? "" : e.title;
       await say(e.text, {links:e.links || [], extra, after:also, head});
     }
     // "Wear your Halloween outfit", "change your outfit", "take it off"
