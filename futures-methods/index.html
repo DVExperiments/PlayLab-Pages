@@ -447,7 +447,7 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weigh
 .side-top{display:contents}
 .burger{display:none}
 @media (max-width:900px){
-  .side{position:sticky;top:8px;z-index:60;flex-direction:column;align-items:stretch;overflow:visible;padding:8px 8px 8px 12px;gap:0}
+  .side{position:sticky;top:8px;z-index:60;height:auto;flex-direction:column;align-items:stretch;overflow:visible;padding:8px 8px 8px 12px;gap:0}
   .side-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
   .side > .nav,.side > .side-foot,.side > .back-link{display:none}
   .brand{min-width:0;padding:0;gap:10px}
@@ -1089,6 +1089,7 @@ const words = s => (String(s).match(/[A-Za-zÀ-ÿĀ-ž0-9’'-]+/g) || []).lengt
 
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   marker:'<path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -1121,7 +1122,7 @@ const ico = (n, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="curre
 
 /* ---------- Views ---------- */
 const VIEWS = [
-  {id:"start", label:"Start here", ico:"home"},
+  {id:"start", label:"Start here", ico:"overview"},
   {id:"futures", label:"Futures thinking", short:"The futures cone, signals and drivers, and the futures wheel", ico:"spark", tone:"sky", step:1, stepName:"Method",
    desc:"There's more than one future. Learn the types of future, the difference between signals, trends and drivers, and how to map the knock-on effects of a change."},
   {id:"scanning", label:"Horizon scanning", short:"Look systematically for early signs of change", ico:"search", tone:"butter", step:2, stepName:"Method",
@@ -1907,6 +1908,7 @@ wireResources();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="methods" defer></script>
 <script src="../patch/patch.js" data-page="methods" defer></script>
 </body>
 

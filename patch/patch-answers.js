@@ -138,6 +138,14 @@ window.PATCH_ANSWERS = [
    a: "Dylan Verdonkschot, the Futures PlayLab Facilitator, can help with support while you study and point you to wellbeing services: email FuturesPlayLab@academyEX.com. If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
 
+  {q: ["academyEX privacy policy", "academyEX policies", "terms and conditions", "where are the academyEX policies", "privacy policy"],
+   a: "academyEX's own policies, including its privacy policy and terms and conditions, are on the academyEX website. You'll find links to them at the bottom of every page of the Futures PlayLab.",
+   links: [{url: "https://academyex.com/privacy-policy", label: "academyEX privacy policy"}, {url: "https://academyex.com/terms-conditions", label: "academyEX terms and conditions"}]},
+
+  {q: ["How do I get back to the home page?", "go home", "home page", "site map", "where is everything", "list of pages"],
+   a: "Use the Home button at the top of the menu on any page (on a phone, it's the house icon next to Menu). The Site map, linked at the bottom of every page, lists every page and what's on it.",
+   links: [{page: "home", label: "Home"}]},
+
   {q: ["I can't log in", "login problems", "IT help", "how do I contact IT", "technical problem", "forgot password"],
    a: "For log-in or technical problems, contact academyEX IT support. If you're not sure how to reach them, email FuturesPlayLab@academyEX.com and we'll point you to the right place.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},

@@ -191,7 +191,7 @@ In `resources/index.html`, search for `const POLICIES = [`.
 - Paste the full policy's address between the quotes after `link:`. Until then, the card tells students to email the Futures PlayLab team for it.
 - Copy a whole entry (from `{title:` to `},`) to add another policy. `ico` can be `spark`, `copy`, `access` or `shield`. `tone` can be `lilac`, `peach`, `mint`, `sky` or `butter`.
 
-The AI guidelines, Tikanga (code of conduct) and privacy policy cards link to the full documents. The Copyright card's button jumps to the copyright laws further down the page. Accessibility doesn't have a link yet.
+The AI guidelines and Tikanga (code of conduct) cards link to the full documents. The Copyright card's button jumps to the copyright laws further down the page. Accessibility doesn't have a link yet.
 
 To make a card's button jump to a group of laws instead of a policy document, leave `link:""` and add `more:"copyright"` (or `"other"`) and `moreLabel:"Button text"`. These are summaries: ask the policy owner to check the wording before launch.
 

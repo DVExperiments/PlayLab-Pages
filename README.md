@@ -13,6 +13,9 @@ Interactive pages for the Futures PlayLab Google Site (Master of Technological F
 | Play | `play/` | `https://YOUR-USERNAME.github.io/playlab-pages/play/` |
 | Ask Patch | `ask-patch/` | `https://YOUR-USERNAME.github.io/playlab-pages/ask-patch/` |
 | Academic literacy | `academic-literacy/` | `https://YOUR-USERNAME.github.io/playlab-pages/academic-literacy/` |
+| Site map | `home/` (site map only) | `https://YOUR-USERNAME.github.io/playlab-pages/home/?view=sitemap` |
+
+**Home button and footer.** Every page loads `site/site.js`, which adds the Futures PlayLab home button and the footer (Home, Site map, academyEX policies). Change them there, once. See [`site/HOW-TO-UPDATE.md`](site/HOW-TO-UPDATE.md).
 
 ## Purpose and scope
 

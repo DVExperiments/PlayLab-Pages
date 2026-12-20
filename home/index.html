@@ -159,6 +159,9 @@ a.sm-page[href]:hover .go{opacity:1}
   .wf-branches .sm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 10px}
 }
 .sm-note{font-size:12.5px;color:var(--ink-3);margin-top:14px}
+/* Site map page (home/?view=sitemap): only the site map and the footer */
+.view-sitemap .main > :not(#sitemap):not(.site-foot){display:none}
+.view-sitemap .sm-head h2{font-size:clamp(26px,3vw,34px)}
 @media (max-width:900px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-find{flex-basis:100%}}
 @media (max-width:520px){.sm-grid{grid-template-columns:1fr}}
 
@@ -218,7 +221,6 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
 .visit h2{font-size:20px;font-weight:800}
 .visit p{color:rgba(255,255,255,.85);margin-top:2px}
 .visit .btn-white{font-size:14px;padding:11px 18px}
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1280px){.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}.pillar{min-height:0}}
@@ -365,7 +367,7 @@ a.ev:hover .t{color:var(--blue-deep);text-decoration:underline}
       <p class="sm-note">Pages open in a new tab. Once there, choose the section you want from that page's menu.</p>
     </section>
 
-    <p class="foot" id="foot"></p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -380,7 +382,6 @@ const SETTINGS = {
   // the links until it's ready.
   siteAddress: "https://sites.google.com/academyex.com/futures-playlab",
   address: ["99 Khyber Pass Road", "Grafton", "Tāmaki Makaurau / Auckland", "New Zealand"],
-  year: "2026",
   // Where the "Coming up" and "In tech news" lists come from. These files
   // are kept up to date by the What's On page's automatic update.
   eventsFile: "../whats-on/data/events.json",
@@ -407,8 +408,11 @@ const PAGES = [
   {id:"myjourney", name:"My Journey", slug:"my-journey", url:"https://sites.google.com/academyex.com/futures-playlab/my-journey", ico:"map",     tone:"butter", about:"An overview of each week: what it covers, what's coming up and where to find things. Dates and times are in the LMS."},
   {id:"about",     name:"About",      slug:"about",      url:"https://sites.google.com/academyex.com/futures-playlab/about", ico:"info",    tone:"blue",   about:"What the Futures PlayLab is, how the MTF programme works, our values and the team."}
 ];
-// The page this file is embedded on (highlighted in the sidebar)
-const CURRENT = "home";
+// The page this file is embedded on (highlighted in the sidebar).
+// The Google Site's Site map page embeds this same file with ?view=sitemap
+// on the end of its address: it then shows only the site map.
+const VIEW_SITEMAP = new URLSearchParams(location.search).get("view") === "sitemap";
+const CURRENT = VIEW_SITEMAP ? "sitemap" : "home";
 
 /* ============================================================
    THE SIX VERBS
@@ -503,7 +507,6 @@ function renderPillars(){
 }
 function renderVisit(){
   $("#address").textContent = SETTINGS.address.join(", ");
-  $("#foot").textContent = `Futures PlayLab · Master of Technological Futures · academyEX · ${SETTINGS.year}`;
 }
 
 /* ---------- Live lists from the What's On data ---------- */
@@ -664,10 +667,14 @@ function renderSitemap(){
 }
 
 function init(){
+  if(VIEW_SITEMAP){
+    document.documentElement.classList.add("view-sitemap");
+    document.title = "Site map · Futures PlayLab · Master of Technological Futures";
+  }
   renderNav(); renderPages(); renderVerbs(); renderPillars(); renderVisit(); renderSitemap();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   document.querySelectorAll("[data-page]").forEach(a => wireLink(a, PAGES.find(p => p.id === a.dataset.page)));
-  renderEvents(); renderNews();
+  if(!VIEW_SITEMAP){ renderEvents(); renderNews(); }
 }
 init();
 </script>
@@ -702,6 +709,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="home" defer></script>
 <script src="../patch/patch.js" data-page="home" defer></script>
 </body>
 </html>

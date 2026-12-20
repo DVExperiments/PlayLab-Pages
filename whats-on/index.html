@@ -249,7 +249,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
 .form-card .fc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
 .form-card .fc-head b{font-size:14.5px}
 
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .days.animate .day{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*30ms)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -445,7 +444,7 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
     </section>
 
-    <p class="foot">Futures PlayLab · Master of Technological Futures · academyEX</p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -486,6 +485,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const TZ = SETTINGS.timeZone;
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   news:'<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H6M7 8h7M7 12h7M7 16h4"/>',
@@ -499,7 +499,7 @@ const ICONS = {
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
-  {id:"overview", label:"Overview", ico:"home"},
+  {id:"overview", label:"Overview", ico:"overview"},
   {id:"calendar", label:"Futures PlayLab calendar", ico:"cal"},
   {id:"aex", label:"academyEX events", ico:"star"},
   {id:"news", label:"Tech news", ico:"news"},
@@ -816,6 +816,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="whatson" defer></script>
 <script src="../patch/patch.js" data-page="whatson" defer></script>
 </body>
 </html>

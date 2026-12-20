@@ -36,9 +36,11 @@ These lists read the same files as the What's On page (`whats-on/data/events.jso
 
 ## Pillars, address and year
 
-`PILLARS` holds the five pillars (keep them the same as the About page). `address` and `year` in `SETTINGS` set the visit panel and the footer.
+`PILLARS` holds the five pillars (keep them the same as the About page). `address` in `SETTINGS` sets the visit panel.
 
-## Site map (in the footer)
+The footer (Home, Site map, academyEX policies and the credit line) is the same on every page and comes from `site/site.js`: see `site/HOW-TO-UPDATE.md`. Its year updates itself.
+
+## Site map
 
 The site map at the bottom of the page lists every page and the sections on it. People can select a page or a section to go there, or type in **Where do I find…** (for example "fees" or "Slack") to highlight where something lives.
 
@@ -47,6 +49,10 @@ The site map at the bottom of the page lists every page and the sections on it. 
 - **To add a section:** copy a line inside the right page's block, then change `label` and `words`. Keep the comma between lines.
 - **To add a page:** add it to `PAGES` first, then add a block to `SITEMAP` with the same `page` id.
 - **If you rename a section on another page** (for example in Resources), change its `label` here too so the two match.
+
+### The Site map page
+
+The Google Site's **Site map** page embeds this same file with `?view=sitemap` on the end (`…/home/?view=sitemap`). It then shows only the site map and the footer, so you only keep one site map up to date. The **Site map** link in every page's footer goes there. Setup steps are in `site/HOW-TO-UPDATE.md`.
 
 ### Adding the site map to another page later
 

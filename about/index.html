@@ -241,7 +241,6 @@ p{margin:0}
 .starts span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
 .aex{background:var(--lilac);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cycle .runner{display:none}}
 @media (max-width:1180px){
   .grid>.s8,.grid>.s7,.grid>.s6,.grid>.s5,.grid>.s4{grid-column:span 12}
@@ -497,7 +496,7 @@ p{margin:0}
       </div>
     </section>
 
-    <p class="foot">Futures PlayLab · Master of Technological Futures · academyEX</p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -591,6 +590,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
   columns:'<path d="M3 21h18M4 9h16M12 3 4 7h16zM6 9v10M10 9v10M14 9v10M18 9v10"/>',
   route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
@@ -607,7 +607,7 @@ const ICONS = {
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
-  {id:"overview", label:"Futures PlayLab", ico:"home"},
+  {id:"overview", label:"Futures PlayLab", ico:"overview"},
   {id:"programme", label:"The MTF programme", ico:"cap", tone:"sky", desc:"What the programme develops and how it fits together"},
   {id:"pillars", label:"Five pillars", ico:"columns", tone:"lilac", desc:"The lasting questions at the heart of the programme"},
   {id:"journey", label:"Learner journey", ico:"route", tone:"mint", desc:"Three parts, from exploring to an original project"},
@@ -782,6 +782,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="about" defer></script>
 <script src="../patch/patch.js" data-page="about" defer></script>
 </body>
 </html>

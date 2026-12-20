@@ -296,7 +296,6 @@ a.channel:hover{border-color:var(--mint)}
 .bar-row button{all:unset;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-row button:hover{color:var(--blue-deep);text-decoration:underline}
 
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1100px){
@@ -556,7 +555,7 @@ a.channel:hover{border-color:var(--mint)}
       </div>
     </section>
 
-    <p class="foot">Futures PlayLab · Master of Technological Futures · academyEX</p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -1527,6 +1526,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="community" defer></script>
 <script src="../patch/patch.js" data-page="community" defer></script>
 </body>
 </html>

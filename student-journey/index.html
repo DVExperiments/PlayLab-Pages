@@ -372,7 +372,6 @@ details.how[open] .chev{transform:rotate(180deg)}
 .person ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
 .person .contact{margin-top:auto;display:flex;gap:8px}
 
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 
 /* ---------- Motion: one orchestrated hero moment ---------- */
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -667,7 +666,7 @@ div.wcard:hover{border-color:transparent}
       <div class="people" id="people"></div>
     </section>
 
-    <p class="foot">Futures PlayLab · Master of Technological Futures · academyEX</p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -701,7 +700,6 @@ const CONFIG = {
     profiles: "https://sites.google.com/academyex.com/futures-playlab/community",
     connect: "https://sites.google.com/academyex.com/futures-playlab/community",
     externalResources: "https://sites.google.com/academyex.com/futures-playlab/resources_1",
-    privacy: "https://academyex.com/privacy-policy",
     wellbeing: null,   // add link
     library: null,     // add link
     itHelp: null,      // add link
@@ -992,8 +990,7 @@ const FIND = [
   {cat:"Policies and guidance", ico:"shield", tone:"mint", items:[
     ["Responsible AI use guidance","Resources: Policies",L.policies],
     ["Copyright, privacy and intellectual property","Resources: Policies",L.policies],
-    ["Accessibility guidance","Resources: Policies",L.policies],
-    ["academyEX privacy policy","academyex.com",L.privacy]]},
+    ["Accessibility guidance","Resources: Policies",L.policies]]},
   {cat:"Your MTF Digital Portfolio", ico:"folder", tone:"butter", items:[
     ["Portfolio templates and guidance","Resources: Tools and Software: Portfolios",L.portfolios],
     ["Examples of portfolio entries","Community Space: Gallery",L.gallery]]},
@@ -1095,6 +1092,7 @@ const store = {
 
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
   check:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
   cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -1121,7 +1119,7 @@ const ICONS = {
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 
 const VIEWS = [
-  {id:"home", label:"Dashboard", ico:"home"},
+  {id:"home", label:"Dashboard", ico:"overview"},
   {id:"timeline", label:"My learning journey", ico:"route"},
   {id:"dates", label:"At a glance", ico:"cal"},
   {id:"find", label:"Where can I find…", ico:"search"},
@@ -1723,6 +1721,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="journey" defer></script>
 <script src="../patch/patch.js" data-page="journey" defer></script>
 </body>
 </html>

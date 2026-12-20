@@ -214,7 +214,6 @@ a.is-off{opacity:.5;cursor:not-allowed}
 .reflecting button{all:unset;cursor:pointer;color:var(--blue-deep);font-weight:600;font-size:13.5px;margin-left:auto}
 .reflecting button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
 
-.foot{font-size:12.5px;color:var(--ink-3);text-align:center;padding:10px 0 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1180px){
   .hero{grid-template-columns:1fr}
@@ -405,7 +404,7 @@ a.is-off{opacity:.5;cursor:not-allowed}
       </div>
     </section>
 
-    <p class="foot">Futures PlayLab · Master of Technological Futures · academyEX</p>
+    <footer class="site-foot" data-site-foot></footer>
   </main>
 </div>
 
@@ -526,6 +525,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   card:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -541,7 +541,7 @@ const ICONS = {
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
-  {id:"start", label:"Start here", ico:"home"},
+  {id:"start", label:"Start here", ico:"overview"},
   {id:"studio", label:"Studio Card", ico:"card"},
   {id:"playground", label:"Playground", ico:"grid"}
 ];
@@ -714,6 +714,7 @@ init();
   narrow.addEventListener("change", e => { if(!e.matches) set(false); });
 })();
 </script>
+<script src="../site/site.js" data-page="play" defer></script>
 <script src="../patch/patch.js" data-page="play" defer></script>
 </body>
 </html>
