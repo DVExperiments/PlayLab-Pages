@@ -29,7 +29,7 @@ Read this before adding or changing content. Every page should stay within it.
 - Hands-on experimentation with tools and technologies (Play)
 - Practical guides on methods, academic skills, portfolios, presenting and AI (Resources and the learning series)
 - Help choosing and using creative and digital tools
-- Futures PlayLab workshops, drop-ins and tech news (What's On)
+- Tech news and academyEX events (What's On). Futures PlayLab sessions and announcements are shared in Slack, and course dates are in the LMS, so What's On doesn't repeat them
 - One-to-one meetings with Dylan, the Futures PlayLab Facilitator (booked from Home)
 - Community: profiles, the Gallery, shout-outs and the Portal (Community)
 - A week-by-week overview of the programme, with no dates, and signposting to where things live (My Journey)
@@ -121,7 +121,7 @@ Patch is a helper that answers students' questions and links them to the right p
 
 ## Home
 
-The home page links to every other page of the Google Site. Paste the site's published address into `siteAddress` in `home/index.html` and all the links work. Its "Coming up" and "In tech news" lists reuse the What's On data, so they update by themselves. A searchable site map in the footer lists every page and its sections; its sections are in `const SITEMAP`. Step-by-step instructions: [`home/HOW-TO-UPDATE.md`](home/HOW-TO-UPDATE.md).
+The home page links to every other page of the Google Site. Paste the site's published address into `siteAddress` in `home/index.html` and all the links work. Its "In tech news" list reuses the What's On news, so it updates by itself. Book a meeting with Dylan is also on the home page. A searchable site map at the bottom lists every page and its sections (`const SITEMAP`); the Google Site's Site map page shows the same thing (`home/?view=sitemap`). Step-by-step instructions: [`home/HOW-TO-UPDATE.md`](home/HOW-TO-UPDATE.md).
 
 ## Play
 
@@ -133,7 +133,7 @@ Facts that change (contact details, team bios and photos, links) are in `SETTING
 
 ## What's On
 
-The calendar and tech news update themselves through a scheduled GitHub job. One-off setup steps are in [`whats-on/SETUP.md`](whats-on/SETUP.md).
+The tech news updates itself through a scheduled GitHub job. What the page is for, its settings and the job are explained in [`whats-on/SETUP.md`](whats-on/SETUP.md).
 
 ## Community: connecting Google Forms and Sheets
 

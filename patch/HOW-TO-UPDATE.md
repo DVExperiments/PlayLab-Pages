@@ -30,7 +30,7 @@ Patch is not a generative AI chatbot or a large language model (LLM). It matches
    - Academic literacy: the glossary of academic terms
    - Home: the site map
    - Every page's sections
-4. **What's On:** "What's on this week?" lists the next three events from `whats-on/data/events.json`, and "What's in the tech news?" lists the latest three stories from `whats-on/data/news.json`.
+4. **What's On:** "What's in the tech news?" lists the latest three stories from `whats-on/data/news.json`. "What's on this week?" points to Slack for Futures PlayLab sessions, the LMS for course dates and academyEX events (there's no Futures PlayLab calendar any more).
 
 ### Gen weeks
 
@@ -155,7 +155,7 @@ As well as the lists above, Patch now reads:
 
 - **About:** the written text under each heading (values, tohu, overview, contact), plus the PlayLab cycle.
 - **Community:** the rooms, the Slack setup steps, and the form links in `SETTINGS.forms` (profile, gallery, shout-out, map pin) and the FrameVR link.
-- **What's On:** the calendar subscribe link and academyEX events.
+- **What's On:** the academyEX events link.
 - **Home:** `SETTINGS.meetingForm`, for "book a meeting" questions.
 - **Academic literacy:** instruction words (VERBS), sentence starters (STARTERS), the practice task and plan, and the draft checklist.
 

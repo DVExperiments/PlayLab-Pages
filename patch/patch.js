@@ -239,7 +239,6 @@
     }},
     {page:"whatson", file:"whats-on/index.html", consts:["SETTINGS","VIEWS"], build(d){
       const out = viewsOf(d, "whatson", 1.1), S0 = d.SETTINGS || {};
-      if(S0.calendarSubscribe) out.push({title:"Add the Futures PlayLab calendar to your own calendar", q:["add the calendar", "subscribe to the calendar", "google calendar", "sync events"], text:"You can add the Futures PlayLab calendar to your own Google Calendar, so events show up alongside everything else.", words:"calendar subscribe events", src:"What's On", boost:1.05, links:[{url:S0.calendarSubscribe, label:"Add to my calendar"}, {page:"whatson", view:"calendar", label:"Futures PlayLab calendar"}]});
       if(S0.aexEvents) out.push({title:"academyEX events", q:["academyex events", "wider events"], text:"Events across academyEX, beyond the Futures PlayLab.", words:"events academyex", src:"What's On", boost:1, links:[{url:S0.aexEvents, label:"academyEX events"}, {page:"whatson", view:"aex", label:"academyEX events"}]});
       return out;
     }},

@@ -13,7 +13,7 @@
 <style>
 /* ============================================================
    Futures PlayLab · What's On
-   Settings are in the <script> at the bottom. The calendar and tech
+   Settings are in the <script> at the bottom. The tech
    news update themselves (see whats-on/SETUP.md).
    ============================================================ */
 :root{
@@ -92,60 +92,20 @@ p{margin:0}
 .empty .solid-btn{margin-top:14px}
 .embed{width:100%;border:0;border-radius:var(--r-lg);background:#fff;display:block}
 
-/* ---------- Overview hero: what's next ---------- */
+/* ---------- Overview hero and "Looking for something else?" ---------- */
 .hero{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:30px;overflow:hidden}
-.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.finds{display:flex;flex-direction:column;gap:10px}
+.finds h2{font-size:15px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:2px}
+.find{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;color:#fff;text-decoration:none}
+a.find[href]:hover{background:rgba(255,255,255,.16)}
+.find:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.find .f-ico{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center}
+.find .f-ico svg{width:18px;height:18px}
+.find b{display:block;font-size:14.5px}
+.find span.f-t{font-size:13.5px;color:rgba(255,255,255,.75)}
 .hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1;letter-spacing:-.03em}
-.hero-intro{color:rgba(255,255,255,.78);font-size:15.5px;margin-top:14px;max-width:50ch}
-.next{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:20px;display:flex;gap:18px;cursor:pointer;text-align:left;width:100%;border:0;font:inherit}
-.next:hover{box-shadow:0 0 0 3px var(--blue)}
-.next:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.next .big-date{flex:none;width:86px;border-radius:16px;background:var(--blue-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;line-height:1}
-.next .big-date small{font-size:12px;font-weight:700;opacity:.85}
-.next .big-date b{font-family:var(--display);font-size:40px;font-weight:800;margin:4px 0 2px}
-.next .n-body{min-width:0;display:flex;flex-direction:column;gap:6px}
-.next .n-kicker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.count{background:var(--butter);color:var(--butter-ink)}
-.count.now{background:var(--mint);color:var(--mint-ink)}
-.next h2{font-size:22px;font-weight:800}
-.next .meta{font-size:14px;color:var(--ink-2);display:flex;flex-direction:column;gap:2px}
-.next .meta span{display:flex;gap:8px;align-items:flex-start}
-.next .meta svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ink-3)}
-.also{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.also button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07)}
-.also button:hover{background:rgba(255,255,255,.14)}
-.also button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.also .mini-date{flex:none;width:44px;text-align:center;line-height:1.05}
-.also .mini-date small{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.6)}
-.also .mini-date b{font-family:var(--display);font-size:19px;font-weight:800}
-.also .t{font-weight:600;font-size:14.5px;display:block;line-height:1.25}
-.also .s{font-size:12.5px;color:rgba(255,255,255,.62)}
-/* fortnight strip */
-.fortnight{margin-top:26px}
-.fortnight-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px}
-.fortnight-head b{font-size:14px;font-weight:600}
-.fortnight-head span{font-size:12.5px;color:rgba(255,255,255,.6)}
-.days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}
-.day{all:unset;box-sizing:border-box;cursor:default;border-radius:14px;background:rgba(255,255,255,.06);padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;position:relative}
-.day.has{cursor:pointer;background:rgba(255,255,255,.11)}
-.day.has:hover,.day.sel{background:rgba(255,255,255,.2)}
-.day:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.day small{font-size:11px;font-weight:700;color:rgba(255,255,255,.55)}
-.day b{font-family:var(--display);font-size:19px;font-weight:800;line-height:1}
-.day.today{background:var(--blue-deep)}
-.day.today small{color:#fff}
-.day.weekend small{color:rgba(255,255,255,.4)}
-.day .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:40px}
-.day .dots i{width:7px;height:7px;border-radius:50%;background:var(--peach)}
-.day .dots i.ad{background:var(--butter)}
-.day-detail{margin-top:12px;background:rgba(255,255,255,.07);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.day-detail button{all:unset;cursor:pointer;display:flex;gap:10px;font-size:14px;padding:4px 6px;border-radius:8px}
-.day-detail button:hover{background:rgba(255,255,255,.1)}
-.day-detail button span{color:rgba(255,255,255,.65);flex:none;min-width:72px}
-.hero-empty{background:rgba(255,255,255,.07);border-radius:var(--r-lg);padding:20px}
-.hero-empty b{font-family:var(--display);font-size:19px;display:block;margin-bottom:6px}
-.hero-empty p{color:rgba(255,255,255,.75);font-size:14.5px;margin-bottom:14px}
-
+.hero-intro{color:rgba(255,255,255,.78);font-size:15.5px;margin-top:14px;max-width:56ch}
 /* overview cards */
 .story-mini{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .story-mini:first-child{border-top:0;padding-top:0}
@@ -156,54 +116,6 @@ p{margin:0}
 .aex-card{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--lilac)}
 .aex-card h2{color:var(--ink)}
 .aex-card p{color:var(--ink-2);font-size:14.5px;margin-top:4px;max-width:60ch}
-
-/* ---------- Calendar ---------- */
-.month-label{font-family:var(--display);font-weight:700;font-size:20px;min-width:180px}
-.agenda{display:flex;flex-direction:column;gap:22px}
-.agenda h3{font-size:16px;font-weight:700;color:var(--ink-2);margin:0 4px 10px}
-.ev-list{display:flex;flex-direction:column;gap:10px}
-.ev{all:unset;box-sizing:border-box;cursor:pointer;width:100%;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:14px;display:flex;gap:16px;align-items:center}
-.ev:hover{box-shadow:0 0 0 2px var(--blue-soft), var(--shadow)}
-.ev:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.ev.past{opacity:.6}
-.date-chip{flex:none;width:58px;height:62px;border-radius:15px;background:var(--blue-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.date-chip small{font-size:11px;color:var(--blue-deep);font-weight:700}
-.date-chip b{font-family:var(--display);font-size:24px;font-weight:800;color:var(--blue-deep);margin-top:3px}
-.ev.allday .date-chip{background:var(--butter)}
-.ev.allday .date-chip small,.ev.allday .date-chip b{color:var(--butter-ink)}
-.ev-body{min-width:0;flex:1}
-.ev-body b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
-.ev-body span{font-size:13.5px;color:var(--ink-2);display:block}
-.ev .count{flex:none}
-.cal-grid{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
-.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);background:var(--paper);font-size:12px;font-weight:700;color:var(--ink-3)}
-.cal-dow span{padding:10px 12px}
-.cal-cells{display:grid;grid-template-columns:repeat(7,1fr)}
-.cell{min-height:110px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.cell:nth-child(7n+1){border-left:0}
-.cell.out{background:#FAFBFD}
-.cell.out .dn{color:#C4C4C4}
-.cell .dn{font-size:13px;font-weight:700;color:var(--ink-2)}
-.cell.today .dn{background:var(--blue-deep);color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center}
-.cell button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:3px 7px;border-radius:7px;background:var(--blue-soft);color:var(--blue-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell button.ad{background:var(--butter);color:var(--butter-ink)}
-.cell button:hover{filter:brightness(.95)}
-.cell button:focus-visible{outline:2px solid var(--blue)}
-.cell .more{font-size:11.5px;color:var(--ink-3);font-weight:600;padding-left:4px}
-.tz-note{font-size:13px;color:var(--ink-3);margin:12px 4px 0}
-dialog.ev-dialog{border:0;padding:0;border-radius:var(--r-xl);max-width:min(560px,94vw);width:100%;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
-dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
-.dlg-top{background:var(--blue-deep);color:#fff;padding:22px 24px;position:relative}
-.dlg-top h2{font-size:24px;font-weight:800;padding-right:40px}
-.dlg-top .count{margin-bottom:10px}
-.dlg-close{all:unset;cursor:pointer;position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.18);display:grid;place-items:center}
-.dlg-close svg{width:18px;height:18px}
-.dlg-close:focus-visible{outline:2px solid #fff}
-.dlg-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px}
-.dlg-row{display:flex;gap:12px;font-size:14.5px;color:var(--ink-2)}
-.dlg-row svg{width:18px;height:18px;flex:none;color:var(--ink-3);margin-top:2px}
-.dlg-desc{font-size:14.5px;color:var(--ink-2);white-space:pre-line;background:var(--paper);border-radius:var(--r-md);padding:12px 14px;max-height:220px;overflow:auto;overflow-wrap:anywhere}
-.dlg-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 
 /* ---------- Tech news ---------- */
 .lead{display:grid;grid-template-columns:1.2fr 1fr;background:var(--card);border-radius:var(--r-xl);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:inherit;margin-bottom:18px}
@@ -233,8 +145,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
 .updated{font-size:13px;color:var(--ink-3);margin:16px 4px 0}
 
 
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.days.animate .day{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*30ms)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1180px){
   .grid>.s8,.grid>.s7,.grid>.s5,.grid>.s4{grid-column:span 12}
@@ -253,17 +163,9 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
   .nav button[aria-current="page"] span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none}
   .lead{grid-template-columns:1fr}
   .lead .l-img{min-height:200px;max-height:260px}
-  .cell{min-height:76px;padding:5px}
-  .cell button{font-size:10.5px;padding:2px 4px}
 }
 @media (max-width:600px){
   .hero{padding:22px 18px}
-  .days{grid-template-columns:repeat(7,1fr)}
-  .next{flex-direction:column}
-  .next .big-date{width:100%;flex-direction:row;gap:10px;padding:10px}
-  .next .big-date b{font-size:26px;margin:0}
-  .ev .count{display:none}
-  .cal-dow span{padding:8px 4px;text-align:center}
 }
 /* ---------- Mobile menu (burger) ----------
    Same block on every page. On wide screens nothing changes: the sidebar
@@ -305,12 +207,12 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4C85ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="#4C85ED"/></svg>
       </div>
-      <div><b>What's On</b><small>Events, dates and news</small></div>
+      <div><b>What's On</b><small>Tech news and academyEX events</small></div>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      <p>Add the Futures PlayLab calendar to your Google Calendar, and new sessions will show up there by themselves.</p>
-      <a class="btn-white" id="subSide" target="_blank" rel="noopener">Add to my calendar</a>
+      <p>Futures PlayLab sessions and announcements are shared in the Futures PlayLab Slack.</p>
+      <a class="btn-white" id="slackSide" target="_blank" rel="noopener">Open Slack</a>
     </div>
   </aside>
 
@@ -323,11 +225,16 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
           <div class="hero-top">
             <div>
               <h1 id="h-ov">What's on</h1>
-              <p class="hero-intro">Keep up with what's happening in the Futures PlayLab and the Master of Technological Futures (MTF). This space brings together Futures PlayLab workshops and drop-ins, programme full days and relevant tech news, so you can find opportunities to participate, learn and connect. Your course timetable and assessment dates are in the LMS.</p>
+              <p class="hero-intro">Keep up with technology and with what's happening across academyEX. Read a tech news brief from leading publications, updated every few hours, and find talks, briefings and meetups from across academyEX.</p>
+              <p class="hero-intro">Course dates, sessions and full days aren't listed here: they're in the LMS, so you only need to check one place.</p>
             </div>
-            <div id="nextSlot" aria-live="polite"></div>
+            <div class="finds" aria-labelledby="h-finds">
+              <h2 id="h-finds">Looking for something else?</h2>
+              <a class="find" id="findLms"><span class="f-ico" data-ico="cal"></span><span><b>Course dates, sessions and full days</b><span class="f-t">In the LMS, under each course. Check it each week.</span></span></a>
+              <a class="find" id="findSlack"><span class="f-ico" data-ico="chat"></span><span><b>Futures PlayLab sessions and announcements</b><span class="f-t">In the Futures PlayLab Slack.</span></span></a>
+              <a class="find" id="findMeet"><span class="f-ico" data-ico="people"></span><span><b>A one-to-one with Dylan</b><span class="f-t">Book a meeting on the Home page.</span></span></a>
+            </div>
           </div>
-          <div class="fortnight" id="fortnight"></div>
         </div>
 
         <div class="card s12">
@@ -339,35 +246,6 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
           <div><h2>academyEX events</h2><p>Talks, briefings and meetups from across academyEX that may interest MTF learners.</p></div>
           <button class="solid-btn" data-go="aex">Browse academyEX events</button>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Calendar ===== -->
-    <section class="view" id="view-calendar" aria-labelledby="h-cal">
-      <div class="view-head">
-        <div class="vh-title"><span class="badge" style="background:var(--blue-soft);color:var(--blue-deep)" data-ico="cal"></span><div><h1 id="h-cal">Futures PlayLab calendar</h1><p>Workshops, drop-ins, full days and other Futures PlayLab sessions. Select an event for details.</p></div></div>
-        <a class="solid-btn" id="subMain" target="_blank" rel="noopener"><span data-ico="plus"></span>Add to my calendar</a>
-      </div>
-      <div id="calLive">
-        <div class="toolbar">
-          <div class="seg" role="group" aria-label="Calendar view">
-            <button data-cview="list" aria-pressed="true">List</button>
-            <button data-cview="month" aria-pressed="false">Month</button>
-          </div>
-          <span class="grow"></span>
-          <div id="monthNav" hidden style="display:flex;gap:8px;align-items:center">
-            <button class="ghost-btn" data-mstep="-1" aria-label="Previous month">‹</button>
-            <span class="month-label" id="monthLabel" aria-live="polite"></span>
-            <button class="ghost-btn" data-mstep="1" aria-label="Next month">›</button>
-            <button class="ghost-btn" data-mstep="0">Today</button>
-          </div>
-        </div>
-        <div id="agenda" class="agenda"></div>
-        <div id="month" hidden></div>
-        <p class="tz-note" id="tzNote" hidden></p>
-      </div>
-      <div id="calFallback" hidden>
-        <div class="card" style="padding:8px"><iframe class="embed" id="calEmbed" title="Futures PlayLab Google Calendar" style="height:720px" loading="lazy"></iframe></div>
       </div>
     </section>
 
@@ -403,24 +281,19 @@ dialog.ev-dialog::backdrop{background:rgba(0,0,0,.55)}
   </main>
 </div>
 
-<dialog class="ev-dialog" id="evDialog" aria-labelledby="dlgTitle">
-  <div class="dlg-top"><div id="dlgCount"></div><h2 id="dlgTitle"></h2>
-    <button class="dlg-close" id="dlgClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="dlg-body" id="dlgBody"></div>
-</dialog>
-
 <script>
 /* ============================================================
    SETTINGS: edit this section.
    ============================================================ */
 const SETTINGS = {
-  // The Futures PlayLab Google Calendar
-  calendarId: "c_9bb11eed863aae66c00be33d1fcd7f1e28012027822aa68d6f4e66d1cd969b0a@group.calendar.google.com",
-  // Where "Add to my calendar" goes
-  calendarSubscribe: "https://calendar.google.com/calendar/u/0?cid=Y185YmIxMWVlZDg2M2FhZTY2YzAwYmUzM2QxZmNkN2YxZTI4MDEyMDI3ODIyYWE2OGQ2ZjRlNjZkMWNkOTY5YjBhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20",
   aexEvents: "https://academyex.com/browse/events",
   // Shown in Tech news until the automatic update has run for the first time
   techNewsFallback: "https://dvexperiments.github.io/tech-brief/",
+  // "Looking for something else?" links. Leave lms as "" until you have the
+  // LMS address: that card then shows without a link.
+  lms: "",
+  slack: "https://slack.com/signin",
+  homePage: "https://sites.google.com/academyex.com/futures-playlab/home",
   timeZone: "Pacific/Auckland"
 };
 
@@ -442,64 +315,17 @@ const ICONS = {
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
   video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [
   {id:"overview", label:"Overview", ico:"overview"},
-  {id:"calendar", label:"Futures PlayLab calendar", ico:"cal"},
-  {id:"aex", label:"academyEX events", ico:"star"},
-  {id:"news", label:"Tech news", ico:"news"}
+  {id:"news", label:"Tech news", ico:"news"},
+  {id:"aex", label:"academyEX events", ico:"star"}
 ];
-const state = { events:null, news:null, cview:"list", month:null, src:"all", when:"any", selDay:null };
-
-/* ---------- Dates (always shown in NZ time) ---------- */
-const nzYMD = d => new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(d);
+const state = { news:null, src:"all", when:"any" };
 const fmtNZ = (d, o) => new Intl.DateTimeFormat("en-NZ", {timeZone:TZ, ...o}).format(d);
-const ymdToDate = ymd => new Date(ymd + "T00:00:00Z");
-const fmtYMD = (ymd, o) => new Intl.DateTimeFormat("en-NZ", {timeZone:"UTC", ...o}).format(ymdToDate(ymd));
-const addDays = (ymd, n) => { const d = ymdToDate(ymd); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
-const todayYMD = () => nzYMD(new Date());
-function evStartYMD(e){ return e.allDay ? e.start : nzYMD(new Date(e.start)); }
-function evDays(e){ // every NZ date an event touches
-  if(e.allDay){ const out = []; let d = e.start; const end = e.end || addDays(e.start, 1); while(d < end && out.length < 60){ out.push(d); d = addDays(d, 1); } return out; }
-  const s = nzYMD(new Date(e.start)), en = e.end ? nzYMD(new Date(new Date(e.end) - 1)) : s;
-  const out = []; let d = s; while(d <= en && out.length < 14){ out.push(d); d = addDays(d, 1); } return out;
-}
-const time = d => fmtNZ(d, {hour:"numeric", minute:"2-digit"}).replace(/\s/g, "").toLowerCase();
-function whenText(e, long){
-  if(e.allDay){
-    const end = e.end ? addDays(e.end, -1) : e.start;
-    const o = long ? {weekday:"long", day:"numeric", month:"long"} : {weekday:"short", day:"numeric", month:"short"};
-    return end > e.start ? `${fmtYMD(e.start, o)} to ${fmtYMD(end, o)}` : `${fmtYMD(e.start, o)}, all day`;
-  }
-  const s = new Date(e.start), en = e.end ? new Date(e.end) : null;
-  const day = fmtNZ(s, long ? {weekday:"long", day:"numeric", month:"long"} : {weekday:"short", day:"numeric", month:"short"});
-  return `${day}, ${time(s)}${en ? "–" + time(en) : ""}`;
-}
-function isNow(e){
-  const now = new Date();
-  if(e.allDay) return evDays(e).includes(todayYMD());
-  return new Date(e.start) <= now && now < new Date(e.end || e.start);
-}
-function isPast(e){
-  if(e.allDay) return (e.end ? addDays(e.end, -1) : e.start) < todayYMD();
-  return new Date(e.end || e.start) < new Date();
-}
-function countdown(e){
-  if(isNow(e)) return {t: e.allDay ? "Today" : "Happening now", now:true};
-  const days = Math.round((ymdToDate(evStartYMD(e)) - ymdToDate(todayYMD())) / 864e5);
-  if(days <= 0){
-    if(e.allDay) return {t:"Today"};
-    const mins = Math.round((new Date(e.start) - new Date()) / 6e4);
-    return {t: mins < 60 ? `Starts in ${Math.max(1, mins)} min` : `Today, ${time(new Date(e.start))}`};
-  }
-  if(days === 1) return {t:"Tomorrow"};
-  if(days < 14) return {t:`In ${days} days`};
-  return {t:`In ${Math.round(days / 7)} weeks`};
-}
-const upcoming = () => (state.events || []).filter(e => !isPast(e));
-function linkify(s){ return esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`); }
 const safeURL = u => /^https?:\/\//.test(String(u||"").trim()) ? String(u).trim() : "";
 
 /* ---------- Navigation ---------- */
@@ -510,69 +336,17 @@ function renderNav(){
 }
 const loaded = {};
 function go(id, opts = {}){
-  if(!VIEWS.some(v => v.id === id)) id = "overview";
+  if(!VIEWS.some(v => v.id === id)) id = "overview";   // older links (#calendar, #meet) land on the overview
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
   document.querySelectorAll("#nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(history.replaceState) history.replaceState(null, "", "#" + id);
   if(!opts.initial) toTop();
-  // Load embeds only when their section is opened
+  // Load the academyEX events page only when its section is opened
   if(id === "aex" && !loaded.aex){ $("#aexEmbed").src = SETTINGS.aexEvents; loaded.aex = true; }
-  if(id === "calendar" && !state.events && !loaded.cal){
-    $("#calEmbed").src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(SETTINGS.calendarId)}&ctz=${encodeURIComponent(TZ)}&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0&showTz=0&wkst=2&bgcolor=%23ffffff`;
-    loaded.cal = true;
-  }
 }
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); } });
 
 /* ---------- Overview ---------- */
-function dateBlock(e){
-  const ymd = evStartYMD(e);
-  return {dow: fmtYMD(ymd, {weekday:"short"}), d: fmtYMD(ymd, {day:"numeric"}), m: fmtYMD(ymd, {month:"short"})};
-}
-function renderNext(){
-  const slot = $("#nextSlot");
-  if(!state.events){
-    slot.innerHTML = `<div class="hero-empty"><b>See what's coming up</b><p>Workshops, drop-ins and full days are all in the Futures PlayLab calendar.</p><button class="solid-btn" data-go="calendar">Open the Futures PlayLab calendar</button></div>`;
-    return;
-  }
-  const up = upcoming();
-  if(!up.length){ slot.innerHTML = `<div class="hero-empty"><b>Nothing scheduled right now</b><p>New Futures PlayLab sessions will appear here as soon as they're added to the calendar.</p><a class="solid-btn" href="${esc(SETTINGS.calendarSubscribe)}" target="_blank" rel="noopener">Add the calendar to yours</a></div>`; return; }
-  const n = up[0], b = dateBlock(n), c = countdown(n);
-  slot.innerHTML = `<button class="next" data-ev="${esc(n.id)}" aria-label="Next up: ${esc(n.title)}, ${esc(whenText(n, true))}. Open details.">
-      <span class="big-date"><small>${esc(b.dow)}</small><b>${esc(b.d)}</b><small>${esc(b.m)}</small></span>
-      <span class="n-body"><span class="n-kicker"><span class="pill" style="background:var(--blue-soft);color:var(--blue-deep)">Next up</span><span class="pill count ${c.now ? "now" : ""}">${esc(c.t)}</span></span>
-        <h2>${esc(n.title)}</h2>
-        <span class="meta"><span>${ico("clock")}${esc(n.allDay ? "All day" : whenText(n).split(", ").slice(1).join(", "))}</span>${n.location ? `<span>${ico("pin")}${esc(n.location)}</span>` : ""}</span></span>
-    </button>
-    <div class="also">${up.slice(1, 4).map(e => { const d = dateBlock(e); return `<button data-ev="${esc(e.id)}"><span class="mini-date"><small>${esc(d.m)}</small><b>${esc(d.d)}</b></span><span><span class="t">${esc(e.title)}</span><span class="s">${esc(countdown(e).t)}, ${esc(e.allDay ? "all day" : time(new Date(e.start)))}</span></span></button>`; }).join("")}</div>`;
-}
-function renderFortnight(){
-  const box = $("#fortnight");
-  if(!state.events){ box.innerHTML = ""; return; }
-  // Start on the Monday of this week
-  const t = todayYMD(); const dow = (ymdToDate(t).getUTCDay() + 6) % 7; const start = addDays(t, -dow);
-  const byDay = {};
-  upcoming().concat((state.events || []).filter(isPast)).forEach(e => evDays(e).forEach(d => (byDay[d] = byDay[d] || []).push(e)));
-  const days = Array.from({length:14}, (_, i) => addDays(start, i));
-  box.innerHTML = `<div class="fortnight-head"><b>The next two weeks</b><span>${esc(fmtYMD(days[0], {day:"numeric", month:"short"}))} to ${esc(fmtYMD(days[13], {day:"numeric", month:"short"}))}</span></div>
-    <div class="days animate" role="group" aria-label="Events in the next two weeks">${days.map((d, i) => {
-      const evs = (byDay[d] || []).sort((a, b) => (a.allDay ? 0 : 1) - (b.allDay ? 0 : 1) || a.start.localeCompare(b.start));
-      const wd = ymdToDate(d).getUTCDay();
-      const label = `${fmtYMD(d, {weekday:"long", day:"numeric", month:"long"})}: ${evs.length ? evs.length + (evs.length === 1 ? " event" : " events") : "no events"}`;
-      return `<button class="day ${d === t ? "today" : ""} ${evs.length ? "has" : ""} ${wd === 0 || wd === 6 ? "weekend" : ""} ${state.selDay === d ? "sel" : ""}" style="--i:${i}" data-day="${d}" aria-label="${esc(label)}" ${evs.length ? "" : 'tabindex="-1"'}>
-        <small>${esc(d === t ? "Today" : fmtYMD(d, {weekday:"short"}))}</small><b>${esc(fmtYMD(d, {day:"numeric"}))}</b>
-        <span class="dots">${evs.slice(0, 6).map(e => `<i class="${e.allDay ? "ad" : ""}"></i>`).join("")}</span></button>`;
-    }).join("")}</div>
-    <div id="dayDetail"></div>`;
-  setTimeout(() => { const dd = box.querySelector(".days"); if(dd) dd.classList.remove("animate"); }, 900);
-  renderDayDetail(byDay);
-}
-function renderDayDetail(byDay){
-  const el = $("#dayDetail"); if(!el) return;
-  if(!state.selDay || !byDay[state.selDay]){ el.innerHTML = ""; return; }
-  const evs = byDay[state.selDay];
-  el.innerHTML = `<div class="day-detail"><b style="font-size:14px">${esc(fmtYMD(state.selDay, {weekday:"long", day:"numeric", month:"long"}))}</b>${evs.map(e => `<button data-ev="${esc(e.id)}"><span>${esc(e.allDay ? "All day" : time(new Date(e.start)))}</span>${esc(e.title)}</button>`).join("")}</div>`;
-}
 function renderNewsMini(){
   const box = $("#newsMini");
   if(!state.news || !state.news.stories.length){
@@ -580,68 +354,6 @@ function renderNewsMini(){
     return;
   }
   box.innerHTML = state.news.stories.slice(0, 4).map(s => `<a class="story-mini" href="${esc(s.link)}" target="_blank" rel="noopener">${thumb(s, "thumb")}<div><h3>${esc(s.title)}</h3><div class="src"><span class="pill ${srcClass(s.source)}">${esc(s.source)}</span>${esc(ago(s.date))}</div></div></a>`).join("");
-}
-
-/* ---------- Calendar ---------- */
-function evButton(e){
-  const b = dateBlock(e), c = countdown(e);
-  return `<button class="ev ${e.allDay ? "allday" : ""} ${isPast(e) ? "past" : ""}" data-ev="${esc(e.id)}">
-    <span class="date-chip"><small>${esc(b.dow)}</small><b>${esc(b.d)}</b></span>
-    <span class="ev-body"><b>${esc(e.title)}</b><span>${esc(e.allDay ? whenText(e) : whenText(e).split(", ").slice(1).join(", "))}${e.location ? " · " + esc(e.location) : ""}</span></span>
-    ${isPast(e) ? "" : `<span class="pill count ${c.now ? "now" : ""}">${esc(c.t)}</span>`}
-  </button>`;
-}
-function renderAgenda(){
-  const up = upcoming();
-  if(!up.length){ $("#agenda").innerHTML = `<div class="empty"><b>Nothing scheduled right now</b>New sessions will appear here as soon as they're added to the Futures PlayLab calendar.</div>`; return; }
-  const groups = {};
-  up.forEach(e => { const k = evStartYMD(e).slice(0, 7); (groups[k] = groups[k] || []).push(e); });
-  $("#agenda").innerHTML = Object.entries(groups).map(([k, evs]) => `<div><h3>${esc(fmtYMD(k + "-01", {month:"long", year:"numeric"}))}</h3><div class="ev-list">${evs.map(evButton).join("")}</div></div>`).join("");
-}
-function renderMonth(){
-  if(!state.month) state.month = todayYMD().slice(0, 7);
-  const first = state.month + "-01";
-  $("#monthLabel").textContent = fmtYMD(first, {month:"long", year:"numeric"});
-  const dow = (ymdToDate(first).getUTCDay() + 6) % 7; const start = addDays(first, -dow);
-  const byDay = {}; (state.events || []).forEach(e => evDays(e).forEach(d => (byDay[d] = byDay[d] || []).push(e)));
-  const t = todayYMD();
-  const cells = Array.from({length:42}, (_, i) => addDays(start, i));
-  const lastRowUsed = cells.slice(35).some(d => d.slice(0, 7) === state.month);
-  $("#month").innerHTML = `<div class="cal-grid"><div class="cal-dow">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<span>${d}</span>`).join("")}</div>
-    <div class="cal-cells">${cells.slice(0, lastRowUsed ? 42 : 35).map(d => {
-      const evs = (byDay[d] || []).sort((a, b) => (a.allDay ? 0 : 1) - (b.allDay ? 0 : 1) || a.start.localeCompare(b.start));
-      return `<div class="cell ${d.slice(0, 7) !== state.month ? "out" : ""} ${d === t ? "today" : ""}"><span class="dn">${+d.slice(8)}</span>
-        ${evs.slice(0, 3).map(e => `<button class="${e.allDay ? "ad" : ""}" data-ev="${esc(e.id)}" title="${esc(e.title)}">${esc(e.allDay ? "" : time(new Date(e.start)) + " ")}${esc(e.title)}</button>`).join("")}
-        ${evs.length > 3 ? `<span class="more">+${evs.length - 3} more</span>` : ""}</div>`;
-    }).join("")}</div></div>`;
-}
-function renderCalendar(){
-  const live = !!state.events;
-  $("#calLive").hidden = !live; $("#calFallback").hidden = live;
-  if(!live) return;
-  $("#agenda").hidden = state.cview !== "list"; $("#month").hidden = state.cview !== "month"; $("#monthNav").hidden = state.cview !== "month";
-  state.cview === "list" ? renderAgenda() : renderMonth();
-  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const tzn = $("#tzNote"); tzn.hidden = here === TZ; tzn.textContent = "Times are shown in New Zealand time.";
-}
-function gcalLink(e){
-  const fmt = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const dates = e.allDay ? `${e.start.replace(/-/g, "")}/${(e.end || addDays(e.start, 1)).replace(/-/g, "")}` : `${fmt(new Date(e.start))}/${fmt(new Date(e.end || e.start))}`;
-  const p = new URLSearchParams({action:"TEMPLATE", text:e.title, dates, details:(e.description || "") + (e.link ? "\n" + e.link : ""), location:e.location || ""});
-  return "https://calendar.google.com/calendar/render?" + p.toString();
-}
-function openEvent(id){
-  const e = (state.events || []).find(x => x.id === id); if(!e) return;
-  const c = countdown(e);
-  $("#dlgCount").innerHTML = isPast(e) ? `<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Finished</span>` : `<span class="pill count ${c.now ? "now" : ""}">${esc(c.t)}</span>`;
-  $("#dlgTitle").textContent = e.title;
-  const link = safeURL(e.link), online = /meet\.google|zoom\.us|teams\.microsoft|framevr/.test(link);
-  $("#dlgBody").innerHTML = `<div class="dlg-row">${ico("clock")}<span>${esc(whenText(e, true))}</span></div>
-    ${e.location ? `<div class="dlg-row">${ico("pin")}<span>${linkify(e.location)}</span></div>` : ""}
-    ${e.description ? `<div class="dlg-desc">${linkify(e.description)}</div>` : ""}
-    <div class="dlg-btns">${link ? `<a class="solid-btn" href="${esc(link)}" target="_blank" rel="noopener">${ico(online ? "video" : "link")}${online ? "Join online" : "More information"}</a>` : ""}
-      ${isPast(e) ? "" : `<a class="ghost-btn" href="${esc(gcalLink(e))}" target="_blank" rel="noopener">${ico("plus")}Add to Google Calendar</a>`}</div>`;
-  const d = $("#evDialog"); if(!d.open) d.showModal();
 }
 
 /* ---------- Tech news ---------- */
@@ -688,26 +400,16 @@ async function getJSON(path){
 }
 
 /* ---------- Wiring ---------- */
+function setLink(a, url){
+  if(!a) return;
+  if(safeURL(url)){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.removeAttribute("href"); a.removeAttribute("target"); }
+}
 function wire(){
-  document.querySelectorAll("[data-ico]").forEach(el => { if(el.classList.contains("badge")) el.innerHTML = ico(el.dataset.ico); else el.outerHTML = ico(el.dataset.ico); });
-  ["subSide","subMain"].forEach(id => $("#" + id).href = SETTINGS.calendarSubscribe);
+  document.querySelectorAll("[data-ico]").forEach(el => { if(el.classList.contains("badge") || el.classList.contains("f-ico")) el.innerHTML = ico(el.dataset.ico); else el.outerHTML = ico(el.dataset.ico); });
   $("#aexOpen").href = SETTINGS.aexEvents;
-  document.addEventListener("click", e => {
-    const ev = e.target.closest("[data-ev]"); if(ev){ openEvent(ev.dataset.ev); return; }
-    const day = e.target.closest("[data-day]");
-    if(day && day.classList.contains("has")){ state.selDay = state.selDay === day.dataset.day ? null : day.dataset.day; renderFortnight(); const b = document.querySelector(`[data-day="${state.selDay || day.dataset.day}"]`); if(b) b.focus(); }
-  });
-  $("#dlgClose").addEventListener("click", () => $("#evDialog").close());
-  $("#evDialog").addEventListener("click", e => { if(e.target === $("#evDialog")) $("#evDialog").close(); });
-  document.querySelectorAll("[data-cview]").forEach(b => b.addEventListener("click", () => {
-    state.cview = b.dataset.cview; document.querySelectorAll("[data-cview]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderCalendar();
-  }));
-  document.querySelectorAll("[data-mstep]").forEach(b => b.addEventListener("click", () => {
-    const n = +b.dataset.mstep;
-    if(n === 0) state.month = todayYMD().slice(0, 7);
-    else { const [y, m] = state.month.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); state.month = d.toISOString().slice(0, 7); }
-    renderMonth();
-  }));
+  setLink($("#slackSide"), SETTINGS.slack); setLink($("#findSlack"), SETTINGS.slack);
+  setLink($("#findLms"), SETTINGS.lms); setLink($("#findMeet"), SETTINGS.homePage);
   $("#srcChips").addEventListener("click", e => { const b = e.target.closest("[data-src]"); if(!b) return; state.src = b.dataset.src; renderNewsControls(); renderNews(); });
   document.querySelectorAll("[data-when]").forEach(b => b.addEventListener("click", () => {
     state.when = b.dataset.when; document.querySelectorAll("[data-when]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderNews();
@@ -716,11 +418,9 @@ function wire(){
 async function init(){
   renderNav(); wire();
   go((location.hash || "#overview").slice(1), {initial:true});
-  const [ev, news] = await Promise.all([getJSON("data/events.json"), getJSON("data/news.json")]);
-  state.events = ev && Array.isArray(ev.events) ? ev.events : null;
+  const news = await getJSON("data/news.json");
   state.news = news && Array.isArray(news.stories) ? news : null;
-  renderNext(); renderFortnight(); renderNewsMini(); renderCalendar(); renderNewsControls(); renderNews();
-  if(location.hash === "#calendar" && !state.events) go("calendar", {initial:true});
+  renderNewsMini(); renderNewsControls(); renderNews();
 }
 init();
 </script>
