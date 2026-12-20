@@ -199,7 +199,7 @@ The Resources page picks up the changes automatically, including cover images. T
 
 ### Getting started: "Find the right tool for your idea"
 
-The top of Tools and software pairs a commonly used paid tool with a free alternative for 12 things students might want to make (video editing, image editing, 3D modelling and so on). Each card shows the free tool's cover picture from the Tool Finder, its name, a link to the paid tool's website and how much learning it takes. Selecting anywhere on the card opens the free tool's details (what's free, what it's best for, a tutorial link).
+The top of Tools and software pairs a commonly used paid tool with a free alternative for 12 things students might want to make (video editing, image editing, 3D modelling and so on). Each card leads with the task in large type on a coloured band (the colour matches the tool's category), so students can start from what they want to make. Below it is the suggested free tool with a small cover picture from the Tool Finder, a link to the paid tool's website and how much learning it takes. Selecting anywhere on the card opens the free tool's details (what's free, what it's best for, a tutorial link).
 
 - **To change or add a pair**, search for `const TOOL_SWAPS = [` in `resources/index.html`. Each line has a `task`, an `ico` (the small picture next to the task: video, image, camera, pen, wave, cube, globe, layout, nodes, chart, stats or screen), a `paid` tool (`name` and `url`) and a `free` tool (`name`, Tool Finder `id` and `url`).
 - **The free tool needs to be in the Tool Finder** for its cover, learning level and details to show. If it isn't, the card still works, but it opens the tool's website instead.
