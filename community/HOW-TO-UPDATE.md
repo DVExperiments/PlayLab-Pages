@@ -226,6 +226,8 @@ Avoid Slack's "get started" or "create new" pages. Those create a brand-new, emp
 
 **The Lounge is for peer connection, collaboration and feedback.** Each profile lists the person's areas of expertise, and the **Expertise in our community** panel shows every area, how many people are in it and the most common interests. Selecting an area shows the people in it.
 
+The panel starts **collapsed** so it doesn't push the profiles down the page. Select its heading to open it. Each visitor's browser remembers whether they left it open. When it's collapsed and an area is chosen, a "Showing people in …" chip appears under the heading, and selecting its × shows everyone again.
+
 - **The list of areas** is `expertise` in `SETTINGS`. Keep it the same as the checkbox options in the profile form (see `FORMS.md`), and don't use commas inside an option. If someone picks "Other" and writes their own, it shows as its own area.
 - **The MTF Padlet** button at the top of the Lounge uses `padlet` in `SETTINGS`.
 

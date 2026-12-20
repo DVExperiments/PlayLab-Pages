@@ -241,7 +241,24 @@ dialog.lightbox::backdrop{background:rgba(0,0,0,.6)}
 .lounge-how p{font-size:14px;color:var(--ink-2)}
 .lounge-how b{display:block;color:var(--ink);font-size:14.5px}
 .expertise-card{margin-bottom:16px}
-.exp-intro{color:var(--ink-2);font-size:14.5px;margin:-4px 0 12px}
+.exp-head{display:flex;flex-direction:column;gap:10px}
+.exp-toggle{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;border-radius:12px;margin:-4px;padding:4px}
+.exp-toggle:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.exp-ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.exp-sub{font-size:14px;color:var(--ink-2)}
+.exp-toggle:hover h2{color:var(--lilac-ink)}
+.exp-chev{width:34px;height:34px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none;transition:transform .2s ease,background .2s ease}
+.exp-chev svg{width:18px;height:18px}
+.exp-toggle:hover .exp-chev{background:var(--lilac);color:var(--lilac-ink)}
+.exp-toggle[aria-expanded="true"] .exp-chev{transform:rotate(180deg)}
+.exp-toggle[aria-expanded="true"] .exp-sub{display:none}
+.exp-active{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.exp-active button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;padding:5px 8px 5px 12px;border-radius:999px;background:var(--lilac-ink);color:#fff}
+.exp-active button span{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px;line-height:1}
+.exp-active button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.exp-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.exp-intro{color:var(--ink-2);font-size:14.5px;margin:0 0 12px}
+@media (max-width:560px){.exp-toggle .pill{display:none}.exp-ttl h2{font-size:19px}}
 .exp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .exp-chips button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
 .exp-chips button small{font-weight:700;color:var(--ink-3)}
@@ -493,11 +510,16 @@ a.channel:hover{border-color:var(--mint)}
         <div><span class="lh-n">2</span><p><b>Say kia ora</b>Message them in Slack. Say what you're working on and what you'd like help with.</p></div>
         <div><span class="lh-n">3</span><p><b>Give and get feedback</b>Share drafts and ideas, and offer your own expertise in return.</p></div>
       </div>
-      <div class="card expertise-card">
-        <div class="card-head"><h2>Expertise in our community</h2><span class="pill plain" id="expCount"></span></div>
-        <p class="exp-intro">The areas people in the Lounge work in. Choose one to see who's in it.</p>
-        <div class="exp-chips" id="expChips" role="group" aria-label="Filter by area of expertise"></div>
-        <div class="int-wrap" id="intWrap" hidden><h3>Common interests</h3><div class="exp-chips" id="intChips" role="group" aria-label="Search by interest"></div></div>
+      <div class="card expertise-card" id="expCard">
+        <div class="exp-head">
+          <button class="exp-toggle" id="expToggle" aria-expanded="false" aria-controls="expBody"><span class="exp-ttl"><h2>Expertise in our community</h2><span class="exp-sub">Browse the areas people work in, and filter the people below</span></span><span class="pill plain" id="expCount"></span><span class="exp-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="exp-active" id="expActive" hidden></div>
+        </div>
+        <div id="expBody" class="exp-body" hidden>
+          <p class="exp-intro">The areas people in the Lounge work in. Choose one to see who's in it.</p>
+          <div class="exp-chips" id="expChips" role="group" aria-label="Filter by area of expertise"></div>
+          <div class="int-wrap" id="intWrap" hidden><h3>Common interests</h3><div class="exp-chips" id="intChips" role="group" aria-label="Search by interest"></div></div>
+        </div>
       </div>
       <div class="toolbar">
         <div role="group" aria-label="Filter by role" id="roleChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
@@ -1287,6 +1309,9 @@ function renderExpertise(){
   const ic = {}; state.people.forEach(p => String(p.interests || "").split(/[,;]+/).map(t => t.trim().toLowerCase()).filter(Boolean).forEach(t => ic[t] = (ic[t] || 0) + 1));
   const top = Object.entries(ic).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 14);
   $("#intWrap").hidden = !top.length;
+  const act = $("#expActive"), open = $("#expToggle").getAttribute("aria-expanded") === "true";
+  act.hidden = open || state.area === "all";
+  act.innerHTML = state.area === "all" ? "" : `Showing people in <button data-clear-area aria-label="Showing ${esc(state.area)}. Show all areas">${esc(state.area)}<span aria-hidden="true">×</span></button>`;
   $("#intChips").innerHTML = top.map(([t, n]) => `<button data-interest="${esc(t)}" aria-pressed="${norm(state.q) === norm(t)}">${esc(t)}${n > 1 ? `<small>${n}</small>` : ""}</button>`).join("");
 }
 function renderPeople(){
@@ -1534,6 +1559,11 @@ function wire(){
   $("#roleChips").addEventListener("click", e => { const b = e.target.closest("[data-role]"); if(!b) return; state.role = b.dataset.role; renderLoungeControls(); renderPeople(); });
   $("#genSel").addEventListener("change", e => { state.gen = e.target.value; renderPeople(); });
   $("#peopleQ").addEventListener("input", e => { state.q = e.target.value; renderExpertise(); renderPeople(); });
+  // Expertise panel: collapsed by default, remembered in this browser
+  const setExp = open => { $("#expToggle").setAttribute("aria-expanded", String(open)); $("#expBody").hidden = !open; try{ localStorage.setItem("playlab-lounge-expertise", open ? "open" : "closed"); }catch(e){} renderExpertise(); };
+  $("#expToggle").addEventListener("click", () => setExp($("#expToggle").getAttribute("aria-expanded") !== "true"));
+  $("#expActive").addEventListener("click", e => { if(!e.target.closest("[data-clear-area]")) return; state.area = "all"; renderExpertise(); renderPeople(); });
+  try{ if(localStorage.getItem("playlab-lounge-expertise") === "open"){ $("#expToggle").setAttribute("aria-expanded", "true"); $("#expBody").hidden = false; } }catch(e){}
   $("#expChips").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if(!b) return; state.area = b.dataset.area; renderExpertise(); renderPeople(); });
   $("#intChips").addEventListener("click", e => { const b = e.target.closest("[data-interest]"); if(!b) return;
     state.q = norm(state.q) === norm(b.dataset.interest) ? "" : b.dataset.interest; $("#peopleQ").value = state.q; renderExpertise(); renderPeople(); });
