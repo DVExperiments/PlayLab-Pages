@@ -293,9 +293,11 @@ The "Ask the Futures PlayLab" buttons are greyed out until a form is connected. 
 - **A thumbnail shows a coloured placeholder:** that's expected for Drive files that aren't shared publicly, TED talks and Vimeo videos.
 
 
-## Guides menu in the sidebar
+## Drop-down menus in the sidebar
 
-Hover over **Guides and tutorials** in the sidebar to see every area in a panel beside it, or click its arrow to open the list of areas underneath. The list also opens by itself on the Guides page. The areas come from `GUIDE_AREAS`, so a new area appears in the menu automatically.
+**Guides and tutorials** and **Tools and software** both have a drop-down in the sidebar. Hover over either to see its categories in a panel beside the sidebar, or click its arrow to open the list underneath. Each list also opens by itself on its own section, and closes when you move to another section. Selecting a category opens it.
+
+The categories come from `GUIDE_AREAS` and `TOOL_AREAS`, with counts, so a new category appears in its menu automatically. The tools list fills in once the tools have loaded from the Tool Finder.
 
 ## Pictures on guide cards
 

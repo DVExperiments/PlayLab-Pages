@@ -1274,7 +1274,7 @@ const KIND_ICON = {folder:"folder", drive:"play", youtube:"play", ted:"play", vi
 /* ---------- Navigation ---------- */
 function toTop(){ window.scrollTo(0, 0); try{ document.documentElement.scrollIntoView({block:"start", behavior:"instant"}); }catch(e){} }
 function go(id, opts = {}){
-  if(typeof guidesMenu !== "undefined") guidesMenu.sync(id);
+  if(typeof NAV_MENUS !== "undefined") Object.values(NAV_MENUS).forEach(m => m.sync(id));
   if(!VIEWS.some(v => v.id === id)) id = "overview";
   if(id === "prompting") prompting.build();
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
@@ -1464,6 +1464,7 @@ function renderTools(){
     $("#toolCount").textContent = ""; return;
   }
   const {shown} = renderBrowser("tools");
+  if(typeof toolsMenu !== "undefined") toolsMenu.render();
   $("#toolCount").textContent = shown ? `${shown} ${shown === 1 ? "tool" : "tools"}` : "";
 }
 function openTool(id){
@@ -1556,64 +1557,77 @@ function wireReq(){
 }
 
 
-/* ---------- Guides submenu ----------
-   The areas of Guides and tutorials appear under it in the sidebar (click the
-   arrow, or they open by themselves on the Guides page), and in a panel
-   beside the sidebar when you hover over it. */
+/* ---------- Sidebar drop-down menus ----------
+   Guides and tutorials, and Tools and software, list their categories under
+   them in the sidebar (click the arrow, or they open by themselves on that
+   section), and in a panel beside the sidebar when you hover over them. */
 function openArea(id){
   state.guideArea = id; state.guideTopic = "all"; $("#guideQ").value = "";
   guidesMenu.clear(); go("guides"); renderGuides(); guidesMenu.hide(true);
 }
-const guidesMenu = (() => {
+function openToolArea(id){
+  state.toolArea = id; state.toolTopic = "all"; $("#toolQ").value = "";
+  toolsMenu.clear(); go("tools"); renderTools(); toolsMenu.hide(true);
+}
+function makeNavMenu(cfg){
   let fly, hideT, showT, manual = null;
   const wide = matchMedia("(min-width:901px)");
-  const group = () => $("#navGuides");
-  const counts = () => { const m = {}; GUIDES.forEach(g => { const a = areaOf(g); m[a] = (m[a] || 0) + 1; }); return m; };
+  const group = () => document.getElementById(cfg.group);
   const isOpen = () => group() && group().classList.contains("open");
   function render(){
     const g = group(); if(!g) return;
-    const c = counts(), areas = guideAreas(), cur = $("#view-guides") && $("#view-guides").classList.contains("active") ? state.guideArea : null;
-    $("#navGuidesSub").innerHTML = [{id:"all", title:"All guides"}, ...areas].map(a => `<button data-nav-area="${a.id}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
-    if(fly) fly.innerHTML = `<h3>Guides and tutorials <button data-fly-area="all" tabindex="-1">See all</button></h3><div class="fly-list">${areas.map(a => `<button data-fly-area="${a.id}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : `<small class="soon">Soon</small>`}</button>`).join("")}</div>`;
+    const c = cfg.counts(), areas = cfg.areas();
+    const cur = $("#view-" + cfg.view) && $("#view-" + cfg.view).classList.contains("active") ? cfg.current() : null;
+    document.getElementById(cfg.group + "Sub").innerHTML = [{id:"all", title:cfg.allLabel}, ...areas].map(a => `<button data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
+    if(fly) fly.innerHTML = `<h3>${esc(cfg.label)} <button data-fly-area="all" tabindex="-1">See all</button></h3><div class="fly-list">${areas.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : ""}</button>`).join("")}</div>`;
   }
   function setOpen(open){
     const g = group(); if(!g) return;
     g.classList.toggle("open", open);
-    $(".nav-exp", g).setAttribute("aria-expanded", String(open));
-    $(".nav-exp", g).setAttribute("aria-label", open ? "Hide guide areas" : "Show guide areas");
+    g.querySelector(".nav-exp").setAttribute("aria-expanded", String(open));
+    g.querySelector(".nav-exp").setAttribute("aria-label", (open ? "Hide " : "Show ") + cfg.noun);
   }
   function place(){
-    const row = $(".nav-row", group()), side = $(".side");
+    const row = group().querySelector(".nav-row"), side = $(".side");
     const r = row.getBoundingClientRect(), s = side.getBoundingClientRect();
     fly.style.left = (s.right + 12) + "px";
     const h = fly.offsetHeight, top = Math.max(12, Math.min(r.top - 16, window.innerHeight - h - 12));
     fly.style.top = top + "px";
   }
   function show(){
-    if(!wide.matches || isOpen()) return;   // the list is already showing in the sidebar
+    if(!wide.matches || isOpen() || !cfg.areas().length) return;   // the list is already showing in the sidebar, or isn't ready yet
     clearTimeout(hideT); render(); place(); fly.classList.add("show");
   }
   function hide(now = false){
     clearTimeout(showT); clearTimeout(hideT);
+    if(!fly) return;
     if(now) fly.classList.remove("show"); else hideT = setTimeout(() => fly.classList.remove("show"), 220);
   }
   function init(){
     fly = document.createElement("div"); fly.className = "flyout"; fly.setAttribute("aria-hidden", "true"); document.body.appendChild(fly);
-    const row = $(".nav-row", group());
+    const row = group().querySelector(".nav-row");
     row.addEventListener("mouseenter", () => { clearTimeout(hideT); showT = setTimeout(show, 120); });
     row.addEventListener("mouseleave", () => { clearTimeout(showT); hide(); });
     fly.addEventListener("mouseenter", () => clearTimeout(hideT));
     fly.addEventListener("mouseleave", () => hide());
-    fly.addEventListener("click", e => { const b = e.target.closest("[data-fly-area]"); if(b) openArea(b.dataset.flyArea); });
+    fly.addEventListener("click", e => { const b = e.target.closest("[data-fly-area]"); if(b) cfg.open(b.dataset.flyArea); });
     document.addEventListener("keydown", e => { if(e.key === "Escape") hide(true); });
     window.addEventListener("scroll", () => hide(true), {passive:true});
     render();
   }
-  // Open on the Guides page, closed elsewhere, unless the arrow was used
-  function sync(id){ setOpen(manual !== null ? manual : id === "guides"); if(id !== "guides") manual = null; render(); }
+  // Open on its own section, closed elsewhere, unless the arrow was used
+  function sync(id){ setOpen(manual !== null ? manual : id === cfg.view); if(id !== cfg.view) manual = null; render(); }
   function toggle(){ manual = !isOpen(); setOpen(manual); hide(true); }
   return {init, render, sync, toggle, hide, clear:() => { manual = null; }};
-})();
+}
+const guidesMenu = makeNavMenu({view:"guides", group:"navGuides", label:"Guides and tutorials", allLabel:"All guides", noun:"guide categories",
+  areas: () => guideAreas(), current: () => state.guideArea, open: openArea,
+  counts: () => { const m = {}; GUIDES.forEach(g => { const a = areaOf(g); m[a] = (m[a] || 0) + 1; }); return m; }});
+const toolsMenu = makeNavMenu({view:"tools", group:"navTools", label:"Tools and software", allLabel:"All tools", noun:"tool categories",
+  areas: () => !state.tools || state.toolsFailed ? [] : [...TOOL_AREAS, BROWSERS.tools.more].filter(a => state.tools.some(t => toolArea(t) === a.id)),
+  current: () => state.toolArea, open: openToolArea,
+  counts: () => { const m = {}; (state.tools || []).forEach(t => { const a = toolArea(t); m[a] = (m[a] || 0) + 1; }); return m; }});
+const NAV_MENUS = {guides:guidesMenu, tools:toolsMenu};
 
 
 /* ---------- AI prompting ----------
@@ -1808,15 +1822,16 @@ const prompting = (() => {
 
 /* ---------- Wiring ---------- */
 function init(){
-  $("#nav").innerHTML = VIEWS.map(v => v.id === "guides"
-    ? `<div class="nav-group" id="navGuides"><div class="nav-row"><button data-view="guides">${ico(v.ico)}<span>${esc(v.label)}</span></button><button class="nav-exp" aria-expanded="false" aria-controls="navGuidesSub" aria-label="Show guide areas">${ico("chev", 2.2)}</button></div><div class="nav-sub" id="navGuidesSub"></div></div>`
+  const groupIds = {guides:"navGuides", tools:"navTools"};
+  $("#nav").innerHTML = VIEWS.map(v => groupIds[v.id]
+    ? `<div class="nav-group" id="${groupIds[v.id]}" data-menu="${v.id}"><div class="nav-row"><button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button><button class="nav-exp" aria-expanded="false" aria-controls="${groupIds[v.id]}Sub" aria-label="Show ${v.id === "tools" ? "tool" : "guide"} categories">${ico("chev", 2.2)}</button></div><div class="nav-sub" id="${groupIds[v.id]}Sub"></div></div>`
     : `<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button>`).join("");
   $("#nav").addEventListener("click", e => {
-    const x = e.target.closest(".nav-exp"); if(x){ guidesMenu.toggle(); return; }
-    const a = e.target.closest("[data-nav-area]"); if(a){ openArea(a.dataset.navArea); return; }
+    const x = e.target.closest(".nav-exp"); if(x){ NAV_MENUS[x.closest("[data-menu]").dataset.menu].toggle(); return; }
+    const a = e.target.closest("[data-nav-area]"); if(a){ (a.dataset.navMenu === "tools" ? openToolArea : openArea)(a.dataset.navArea); return; }
     const b = e.target.closest("[data-view]"); if(b) go(b.dataset.view);
   });
-  guidesMenu.init();
+  guidesMenu.init(); toolsMenu.init();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   renderOverview(); renderGuides(); renderBrowser("external"); renderBrowser("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
   document.addEventListener("click", e => {
