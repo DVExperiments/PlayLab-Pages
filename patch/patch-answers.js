@@ -10,8 +10,11 @@
 
 window.PATCH_SETTINGS = {
   name: "Patch",
-  tagline: "Quick help for the Futures PlayLab",
-  greeting: "Hi, I'm Patch! Ask me about the Futures PlayLab, what's coming up in your week, or where to find things. For dates, course content and assessment requirements, I'll point you to the LMS.",
+  tagline: "Finds things on the Futures PlayLab website",
+  greeting: "Hi, I'm Patch! I can help you find things on the Futures PlayLab website: guides, tools, FAQs, what's on, and the week-by-week overview in My Journey. I'm not a generative AI chatbot, and I can't see the LMS or your student information, so for dates, course content and assessments I'll point you to the LMS.",
+  // Shown under the chat on every page and on the Ask Patch page. Keep it
+  // accurate: Patch only matches questions to what's written on this site.
+  disclaimer: "This assistant helps you find information available on the Futures PlayLab website. It is not a generative AI chatbot and does not have access to the LMS or your personal student information.",
   // Where links go:
   //  "site":  the page on the Google Site (stays inside the site, but opens
   //           the top of the page; Patch says which section to choose)
@@ -20,7 +23,7 @@ window.PATCH_SETTINGS = {
   links: "site",
   // Where students go when Patch can't help
   fallback: {
-    text: "I couldn't find an answer to that one. The Futures PlayLab team can help: use the form below, or email FuturesPlayLab@academyEX.com.",
+    text: "I couldn't find an answer to that one. I can only find what's on the Futures PlayLab website. For questions about the Futures PlayLab, its tools or resources, ask the team using the form below or email FuturesPlayLab@academyEX.com. For your course, assessments or grades, check the LMS or ask your teaching team. Who do I ask… lists who helps with what, including wellbeing, IT and admin.",
     links: [
       {label: "Ask the Futures PlayLab team", url: "https://docs.google.com/forms/d/e/1FAIpQLSfxuPsCw3OmJP6ZdyE_b3Qc7igKQGMFu15fjNTFvwb2Mu1iWA/viewform"},
       {label: "Who do I ask…", page: "journey", view: "who"}
@@ -63,8 +66,8 @@ window.PATCH_SUGGESTIONS = [
 
 /* Topics for the Ask Patch page: each opens a few popular questions. */
 window.PATCH_TOPICS = [
-  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next full day?", "Which assessments are coming up?", "Where do I find dates and times?", "How do I ask for an extension?", "What should I be working on by week 10?"]},
-  {title: "Getting help", tone: "mint", questions: ["Who do I ask about my course?", "I need support or wellbeing help", "I can't log in", "Where is the Futures PlayLab?"]},
+  {title: "My programme", tone: "butter", questions: ["What's next for my Gen?", "When is my next full day?", "Which assessments are coming up?", "Where do I find dates and times?", "How do I ask for an extension?", "What's in week 10?"]},
+  {title: "Getting help", tone: "mint", questions: ["Who do I ask about my course?", "I need support or wellbeing help", "I can't log in", "What can Patch help with?", "Can Patch see the LMS?"]},
   {title: "Academic writing", tone: "lilac", questions: ["How do I reference in APA?", "How do I decode an assignment task?", "How do I find peer-reviewed articles?", "How do I write a good introduction?"]},
   {title: "AI", tone: "peach", questions: ["Can I use AI in my study?", "How do I write a better AI prompt?", "What is a SWOT analysis?", "How do I disclose AI use?"]},
   {title: "Futures PlayLab", tone: "sky", questions: ["What is the Futures PlayLab?", "What tools can I try?", "What is the Studio Card?", "How do I book a meeting with the team?"]},
@@ -109,7 +112,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "about", view: "overview", label: "About the Futures PlayLab"}, {page: "home", label: "Start exploring"}]},
 
   {q: ["Where is the Futures PlayLab?", "where are you", "address", "how do I get there", "visit the playlab", "location", "contact the playlab"],
-   a: "The Futures PlayLab is part of the Master of Technological Futures, here on this site. To get in touch, email FuturesPlayLab@academyEX.com, message us in Slack, or book a one-to-one with Dylan, the Futures PlayLab Facilitator, on the Home page.",
+   a: "The Futures PlayLab doesn't have its own physical space. It's a learning and support resource for the Master of Technological Futures, and this website is where you'll find it. To get in touch, email FuturesPlayLab@academyEX.com, message us in Slack, or book a one-to-one with Dylan, the Futures PlayLab Facilitator, on the Home page.",
    links: [{page: "about", view: "contact", label: "Contact"}, {page: "home", label: "Book a meeting with Dylan"}]},
 
   {q: ["What's on this week?", "what's happening", "upcoming events", "next workshop", "what events are coming up"],
@@ -137,6 +140,14 @@ window.PATCH_ANSWERS = [
   {q: ["I need support or wellbeing help", "I'm struggling", "student support", "wellbeing services", "I'm stressed"],
    a: "Dylan Verdonkschot, the Futures PlayLab Facilitator, can help with support while you study and point you to wellbeing services: email FuturesPlayLab@academyEX.com. If you're in immediate danger, call 111. For free support any time, call or text 1737 to talk to a trained counsellor.",
    links: [{page: "journey", view: "who", label: "Who do I ask…"}]},
+
+  {q: ["What can Patch help with?", "what can you do", "how do you work", "how does Patch work", "what do you know", "what can I ask you", "are you an LLM", "are you a large language model", "are you generative AI", "are you chatgpt", "is this AI", "where do your answers come from"],
+   a: "I help you find information on the Futures PlayLab website. I match your question to what's already written on the site, such as the FAQs, guides, tools, glossary, What's On and the week-by-week overview in My Journey, then point you to the right page. I'm not a generative AI chatbot or a large language model (LLM): I don't write new answers or know anything beyond this site, and I can make mistakes matching your question, so check the page I link to. I can't see the LMS or your personal student information. Nothing you type is saved or sent anywhere.",
+   links: [{page: "journey", view: "who", label: "Who do I ask…"}, {url: "https://docs.google.com/forms/d/e/1FAIpQLSfxuPsCw3OmJP6ZdyE_b3Qc7igKQGMFu15fjNTFvwb2Mu1iWA/viewform", label: "Ask the Futures PlayLab team"}]},
+
+  {q: ["Can Patch see the LMS?", "are you connected to the LMS", "can you see my grades", "what are my grades", "my marks", "my results", "did my assessment submit", "check my submission", "has my assignment been submitted", "my feedback", "my enrolment", "my fees", "my timetable", "my attendance", "do you know who I am", "can you see my details", "my student record"],
+   a: "I'm not connected to the LMS, and I can't see your personal student information, such as your enrolment, submissions, grades or feedback. I only know what's on the Futures PlayLab website. Check the LMS for your courses, submissions and grades. For questions about an assessment, ask your teaching team. For enrolment, fees or anything else, Who do I ask… shows who can help.",
+   links: [{page: "journey", view: "who", label: "Who do I ask…"}, {page: "journey", view: "find", label: "Where can I find…"}]},
 
   {q: ["academyEX privacy policy", "academyEX policies", "terms and conditions", "where are the academyEX policies", "privacy policy"],
    a: "academyEX's own policies, including its privacy policy and terms and conditions, are on the academyEX website. You'll find links to them at the bottom of every page of the Futures PlayLab.",
@@ -296,6 +307,12 @@ window.PATCH_ANSWERS = [
    suggest: true to offer a few questions afterwards
    Put more specific groups above more general ones. */
 window.PATCH_SMALLTALK = [
+  {id: "can-do", mood: "nod", suggest: true,
+   q: ["what can you do", "what can you help with", "what can you help me with", "how can you help", "how do you work", "what can i ask", "what are you for", "where do your answers come from", "what do you know"],
+   a: [
+     "I help you find things on the Futures PlayLab website. I match your question to what's written here (the FAQs, guides, tools, glossary, What's On and My Journey) and point you to the right page. I'm not a generative AI chatbot, I'm not connected to the LMS, and I can't see your student information. If I can't help, the Futures PlayLab team or Who do I ask… in My Journey can.",
+     "I'm a finder, not a writer: I search what's on this website and send you to the right page. I don't make up new answers, I can't see the LMS or your student information, and I'm not generative AI. Try asking where something is, or how to do something."
+   ]},
   {id: "up-to", mood: "smile", suggest: true,
    q: ["what are you doing", "what are you up to", "what have you been up to", "what have you been doing", "what have you done", "what did you do", "been up to", "what's new", "whats new", "doing anything fun", "what do you do all day", "what do you do when", "busy day", "keeping busy", "what are you working on"],
    a: [
@@ -320,7 +337,7 @@ window.PATCH_SMALLTALK = [
      "Doing well, thanks for asking! My battery's at 100% and my screen's freshly polished. How can I help?",
      "Pretty good! The ants in the Formicarium are thriving, so it's a good day. What can I find for you?",
      "All systems go. Slightly overexcited about the Playground, but that's normal. What do you need?",
-     "Great, thanks! I just answered a question about APA referencing and nailed it. What's yours?",
+     "Great, thanks! The APA referencing guide is one of my favourite things to point people to. What can I find for you?",
      "Pretty good! A little dusty, but cheerful. What are you working on?",
      "I'm good! Every time someone says hello my face does the smiley thing. See? Now, how can I help?"
    ]},
@@ -333,8 +350,8 @@ window.PATCH_SMALLTALK = [
   {id: "who", mood: "nod",
    q: ["who are you", "what are you", "are you a robot", "are you ai", "are you an ai", "are you real", "are you human", "are you a person", "are you chatgpt", "are you a bot"],
    a: [
-     "I'm Patch, the Futures PlayLab helper. I'm not an AI chatbot: I search what's on this site and point you to the right place.",
-     "I'm a small robot with a big search habit. I'm not an AI, so I can't write your essay, but I can find you the guide that helps you write it."
+     "I'm Patch, the Futures PlayLab helper. I'm not a generative AI chatbot or a large language model: I match your question to what's written on this website and point you to the right page. I can't see the LMS or your student information.",
+     "I'm a small robot with a big search habit. I'm not generative AI, so I can't write your essay or answer things that aren't on this site, but I can find you the guide that helps you write it. I'm not connected to the LMS either."
    ]},
   {id: "fave", mood: "smile", suggest: true,
    q: ["favourite", "favorite", "what do you like", "what do you enjoy", "do you have a hobby", "hobbies"],
@@ -427,18 +444,18 @@ window.PATCH_PERSONALITY = {
   // When Patch can't find an answer (it picks one, then offers the fallback links)
   notFound: [
     "Hmm, that one's not in my files.",
-    "I've checked every page and come up empty. Not my proudest moment.",
+    "I've checked what's on this site and come up empty. Not my proudest moment.",
     "I couldn't find that. I looked under the Tool Finder and everything.",
     "That's a new one for me."
   ],
   // When Patch has a few possible answers but none is a clear match
   unsure: [
-    "I'm not completely sure, but one of these might help:",
+    "I'm not completely sure, but these are the closest matches I found on the site:",
     "I've got a few ideas. Is it one of these?",
     "Close, but I want to check. Did you mean one of these?"
   ],
   // A little message next to the Ask Patch button, once per visit, after a few seconds
-  teasers: ["Need a hand?", "Lost? I know a shortcut.", "Ask me anything!", "Psst. I know where everything is."],
+  teasers: ["Need a hand?", "Lost? I know a shortcut.", "Looking for something on this site?", "Psst. I can help you find things here."],
   teaserDelay: 9    // seconds; set to 0 to turn the message off
 };
 
@@ -450,7 +467,7 @@ window.PATCH_PAGE_SUGGESTIONS = {
   resources: ["How do I write a better AI prompt?", "How do I make a video?"],
   whatson: ["What's on this week?", "What is the tech news?"],
   community: ["How do I join Slack?", "Where can I meet other students?"],
-  journey: ["What's next for my Gen?", "When is my next assessment due?"],
+  journey: ["What's next for my Gen?", "Where do I find my assessment briefs?"],
   about: ["What are the five pillars?", "What are the three parts of the MTF?"],
   academic: ["How do I decode an assignment task?", "How do I reference in APA?"]
 };

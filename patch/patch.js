@@ -28,9 +28,10 @@
   s.onerror = () => console.warn("Patch: couldn't load patch-answers.js");
   document.head.appendChild(s);
 
-  let SET, PAGES;
+  let SET, PAGES, DISCLAIMER;
   function start(){
     SET = window.PATCH_SETTINGS || {};
+    DISCLAIMER = SET.disclaimer || "This assistant helps you find information available on the Futures PlayLab website. It is not a generative AI chatbot and does not have access to the LMS or your personal student information.";
     PAGES = window.PATCH_PAGES || {};
     injectCSS();
     if(MODE === "page") mountPage();
@@ -642,7 +643,7 @@
       const courseQ = named || COURSE_WORDS.test(f) || (g0 && /\b(my|our|we|next|whats next|what's next|coming up|upcoming)\b/.test(f));
       if(!courseQ || !TIME_WORDS.test(f)) return false;   // "Where do I find my assessment briefs?" isn't a date question
       if(topic === "workshop" && !named && !/part\s*3/.test(f)) return false;   // probably a Futures PlayLab workshop
-      if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can tell you about your weeks.", {mood:"head-tilt", after:genChips()}); return true; }
+      if(!g0){ pendingQ = q; await say("Which Gen are you in? Then I can show you the week-by-week overview from My Journey.", {mood:"head-tilt", after:genChips()}); return true; }
       const r = genAnswer(genById(g0), f);
       if(!r) return false;
       face && face.think(); await wait(REDUCED ? 0 : 350);
@@ -762,7 +763,7 @@
         // "What is X?": offer to look X up, so the student isn't left with nothing
         const wm = lookupTerm(q), m = wm ? [0, wm] : null;
         const look = m ? [{url:"https://scholar.google.com/scholar?q=" + encodeURIComponent(m[1]), label:`Look up "${m[1]}" on Google Scholar`}] : [];
-        await say(opener + (m ? `"${m[1]}" isn't in my notes yet. You could look it up, or the Futures PlayLab team can help.` : (fb.text || "I couldn't find an answer to that.").replace(/^I couldn't find an answer to that one\.\s*/, "")), {links:[...look, ...(fb.links || [])], mood:"head-tilt"});
+        await say(opener + (m ? `"${m[1]}" isn't on the Futures PlayLab website, and I can only find what's on it. You could look it up elsewhere. For help with the Futures PlayLab, ask the team. For your course or assessments, check the LMS or ask your teaching team. Who do I ask… lists who helps with what.` : (fb.text || "I couldn't find an answer to that.").replace(/^I couldn't find an answer to that one\.\s*/, "")), {links:[...look, ...(fb.links || [])], mood:"head-tilt"});
       }
     }
     // Clicking a suggestion asks it; picking an alternative shows that exact answer
@@ -821,7 +822,7 @@
           <button class="px-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
         <div class="px-wardrobe" hidden><p>Patch's outfits</p><div data-wlist></div></div>
         <div class="px-chat" data-k="w"></div>
-        <p class="px-foot">${esc(SET.name || "Patch")} searches this site to point you in the right direction. It's not an AI and doesn't keep what you type.</p>
+        <p class="px-foot">${esc(DISCLAIMER)} Nothing you type is saved.</p>
       </section>`;
     document.body.appendChild(wrap);
     const launch = wrap.querySelector(".px-launch"), panel = wrap.querySelector(".px-panel");
@@ -877,7 +878,7 @@
         <button type="button" class="pp-char px-poke" aria-label="Poke ${esc(SET.name || "Patch")}"><img alt="${esc(SET.name || "Patch")}, a friendly robot with a screen for a face" data-face></button>
         <div class="pp-intro"><h1>Ask ${esc(SET.name || "Patch")}</h1><p>${esc(SET.greeting || "")}</p>
           ${wardrobeOn() ? `<details class="pp-ward"><summary>Change ${esc(SET.name || "Patch")}'s outfit</summary><div data-wlist></div></details>` : ""}
-          <p class="pp-note">${esc(SET.name || "Patch")} searches the Futures PlayLab site, including the FAQs, guides, tools, course information and glossaries, and points you to the right place. It's not an AI, and nothing you type is saved or sent anywhere.</p></div>
+          <p class="pp-note">${esc(DISCLAIMER)} It matches your question to what's written on the site (the FAQs, guides, tools, glossaries, What's On and My Journey) and points you to the right page. Nothing you type is saved or sent anywhere. If it can't help, ask the Futures PlayLab team or see Who do I ask… in My Journey.</p></div>
       </section>
       <section class="pp-main"><div class="pp-chat px-chat" data-k="p"></div>
         <aside class="pp-topics"><h2>Popular questions</h2>${(window.PATCH_TOPICS || []).map(t => `<details class="pp-topic t-${esc(t.tone || "blue")}"><summary>${esc(t.title)}</summary><div class="px-chips">${t.questions.map(q => `<button type="button" class="px-chip" data-ask="${esc(q)}">${esc(q)}</button>`).join("")}</div></details>`).join("")}</aside>

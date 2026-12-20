@@ -7,6 +7,16 @@ Patch helps students find answers and the right page quickly. It comes in two fo
 
 Patch isn't an AI. It searches what's already on the site and replies with a short answer and links to where to go next. Everything runs in the student's browser: nothing they type is saved or sent anywhere.
 
+## Being clear about what Patch is
+
+Patch is not a generative AI chatbot or a large language model (LLM). It matches a question to text that's already on the site and doesn't write new answers. It isn't connected to the LMS and can't see anyone's student information (enrolment, submissions, grades or feedback). Students should never be led to think otherwise.
+
+- **The disclaimer** is `disclaimer` in `PATCH_SETTINGS`. It shows under the chat on every page and on the Ask Patch page. The current wording is the one the programme team suggested: *"This assistant helps you find information available on the Futures PlayLab website. It is not a generative AI chatbot and does not have access to the LMS or your personal student information."*
+- **The greeting** (`greeting`) says the same thing in Patch's voice. If you change it, keep the three points: it finds what's on this site, it isn't generative AI, and it can't see the LMS or student information.
+- **When Patch can't help**, `fallback` sends students to the right place: the Futures PlayLab team for questions about the Futures PlayLab, the LMS or the teaching team for courses and assessments, and Who do I ask… for everything else.
+- **Two written answers explain Patch itself:** "What can Patch help with?" (how it works, where answers come from, that it can get things wrong) and "Can Patch see the LMS?" (it can't see grades, submissions, enrolment or fees, and who to ask instead). Both are at the top of `PATCH_ANSWERS`.
+- **When you write answers, small talk or teasers:** keep the jokes, but don't have Patch claim it knows everything, remembers other students' conversations, can check personal details, or can see the LMS. Write "I can help you find…", not "Ask me anything".
+
 ## Where Patch's answers come from
 
 1. **Answers written for Patch**, in `patch/patch-answers.js` (`PATCH_ANSWERS`). These come first when they match.
