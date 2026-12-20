@@ -205,6 +205,10 @@ The top of Tools and software pairs a commonly used paid tool with a free altern
 - **The free tool needs to be in the Tool Finder** for its cover, learning level and details to show. If it isn't, the card still works, but it opens the tool's website instead.
 - **Check the links now and then**, as product pages move. A free tool might not do everything the paid one does, which is why the page calls them alternatives.
 
+### AI prompting drop-down
+
+AI prompting has its own drop-down in the sidebar (and a hover panel), listing the parts of the page: Why the right words matter, Find the right words, Prompt builder, Practice quiz, The slides, Use AI responsibly and Downloads. Choosing one jumps to that part, and the highlight follows you as you scroll. To rename an item or change its description, search for `const PROMPT_SECTIONS = [` in `resources/index.html`. If you add a new part to the page, give its `<section>` an `id` and add a matching line to the list.
+
 ### Getting started in the sidebar menu
 
 The Tools and software drop-down (and its hover panel) starts with **Getting started**, which jumps to the "Find the right tool for your idea" cards. **All tools** and each category skip past those cards, straight to the search bar at the top of the tool list. "View category" and "See all" do the same. The menu item is set in `extras:` on the `toolsMenu` line in `resources/index.html`.

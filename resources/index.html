@@ -1350,6 +1350,7 @@ const ICONS = {
   chev:'<path d="m6 9 6 6 6-6"/>',
   hands:'<path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21Z"/><path d="M9 12.5h6M12 9.5v6"/>',
   upload:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M5 19h14"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   copytext:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
 };
@@ -1755,8 +1756,8 @@ function makeNavMenu(cfg){
     const cur = $("#view-" + cfg.view) && $("#view-" + cfg.view).classList.contains("active") ? cfg.current() : null;
     const extras = cfg.extras || [];
     document.getElementById(cfg.group + "Sub").innerHTML = extras.map(a => `<button class="nav-extra" data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><span class="nx-ico" aria-hidden="true">${ico(a.ico || "spark")}</span><span>${esc(a.title)}</span></button>`).join("")
-      + [{id:"all", title:cfg.allLabel}, ...areas].map(a => `<button data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
-    if(fly) fly.innerHTML = `<h3>${esc(cfg.label)} <button data-fly-area="all" tabindex="-1">See all</button></h3>${extras.length ? `<div class="fly-list fly-extra">${extras.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "spark")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span></button>`).join("")}</div>` : ""}<div class="fly-list">${areas.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : ""}</button>`).join("")}</div>`;
+      + [...(cfg.allLabel ? [{id:"all", title:cfg.allLabel}] : []), ...areas].map(a => `<button data-nav-menu="${cfg.view}" data-nav-area="${esc(a.id)}" aria-current="${cur === a.id}"><i style="${a.id === "all" ? "" : `background:var(--${a.tone});border-color:transparent`}"></i><span>${esc(a.title)}</span>${a.id === "all" ? "" : `<small>${c[a.id] || ""}</small>`}</button>`).join("");
+    if(fly) fly.innerHTML = `<h3>${esc(cfg.label)} ${cfg.allLabel ? `<button data-fly-area="all" tabindex="-1">See all</button>` : ""}</h3>${extras.length ? `<div class="fly-list fly-extra">${extras.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "spark")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span></button>`).join("")}</div>` : ""}<div class="fly-list">${areas.map(a => `<button data-fly-area="${esc(a.id)}" tabindex="-1"><span class="badge t-${a.tone}">${ico(a.ico || "play")}</span><span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || "")}</span></span>${c[a.id] ? `<small>${c[a.id]}</small>` : ""}</button>`).join("")}</div>`;
   }
   function setOpen(open){
     const g = group(); if(!g) return;
@@ -1795,7 +1796,7 @@ function makeNavMenu(cfg){
   // Open on its own section, closed elsewhere, unless the arrow was used
   function sync(id){ setOpen(manual !== null ? manual : id === cfg.view); if(id !== cfg.view) manual = null; render(); }
   function toggle(){ manual = !isOpen(); setOpen(manual); hide(true); }
-  return {init, render, sync, toggle, hide, clear:() => { manual = null; }};
+  return {init, render, sync, toggle, hide, open:cfg.open, clear:() => { manual = null; }};
 }
 const guidesMenu = makeNavMenu({view:"guides", group:"navGuides", label:"Guides and tutorials", allLabel:"All guides", noun:"guide categories",
   areas: () => guideAreas(), current: () => state.guideArea, open: openArea,
@@ -1805,7 +1806,32 @@ const toolsMenu = makeNavMenu({view:"tools", group:"navTools", label:"Tools and 
   areas: () => !state.tools || state.toolsFailed ? [] : [...TOOL_AREAS, BROWSERS.tools.more].filter(a => state.tools.some(t => toolArea(t) === a.id)),
   current: () => state.toolSpot === "start" ? "start" : state.toolArea, open: openToolArea,
   counts: () => { const m = {}; (state.tools || []).forEach(t => { const a = toolArea(t); m[a] = (m[a] || 0) + 1; }); return m; }});
-const NAV_MENUS = {guides:guidesMenu, tools:toolsMenu};
+/* AI prompting: one entry per part of the page (ids are set on each section in the prompting builder) */
+const PROMPT_SECTIONS = [
+  {id:"prWhy", title:"Why the right words matter", ico:"spark", tone:"peach", desc:"How the right words get better results with fewer rewrites"},
+  {id:"prFinder", title:"Find the right words", ico:"search", tone:"sky", desc:"Pick what you want to do, or search the glossary"},
+  {id:"prBuilder", title:"Prompt builder", ico:"chat", tone:"lilac", desc:"Fill in six building blocks and copy your prompt"},
+  {id:"prQuiz", title:"Practice quiz", ico:"question", tone:"butter", desc:"Which word gets you there? Test yourself"},
+  {id:"prSlides", title:"The slides", ico:"present", tone:"mint", desc:"The glossary slides with presenter's notes"},
+  {id:"prResp", title:"Use AI responsibly", ico:"shield", tone:"blue", desc:"Using AI ethically and disclosing it"},
+  {id:"prDownload", title:"Downloads", ico:"download", tone:"sky", desc:"The glossary as a PDF, slides and spreadsheet"}
+];
+function openPromptSection(id){
+  promptMenu.hide(true); state.prSpot = id; state.prHold = Date.now() + 900; promptMenu.clear(); go("prompting");
+  if(PROMPT_SECTIONS.some(x => x.id === id)) toSpot("#" + id);
+  promptMenu.render();
+}
+const promptMenu = makeNavMenu({view:"prompting", group:"navPrompting", label:"AI prompting", allLabel:"", noun:"AI prompting sections",
+  areas: () => PROMPT_SECTIONS, current: () => state.prSpot || "prWhy", open: openPromptSection, counts: () => ({})});
+// Keep the highlighted section in step while scrolling through AI prompting
+window.addEventListener("scroll", () => {
+  const v = $("#view-prompting"); if(!v || !v.classList.contains("active") || Date.now() < (state.prHold || 0)) return;   // hold the chosen section while the jump settles
+  let cur = PROMPT_SECTIONS[0].id;
+  PROMPT_SECTIONS.forEach(x => { const el = document.getElementById(x.id); if(el && el.getBoundingClientRect().top < 140) cur = x.id; });
+  if((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) cur = PROMPT_SECTIONS[PROMPT_SECTIONS.length - 1].id;
+  if(cur !== state.prSpot){ state.prSpot = cur; promptMenu.render(); }
+}, {passive:true});
+const NAV_MENUS = {guides:guidesMenu, tools:toolsMenu, prompting:promptMenu};
 
 
 /* ---------- AI prompting ----------
@@ -1840,7 +1866,7 @@ const prompting = (() => {
     if(built) return; built = true;
     const root = $("#promptingApp");
     root.innerHTML = `
-      <section class="card pr-card"><h2>Why the right words matter</h2>
+      <section class="card pr-card" id="prWhy"><h2>Why the right words matter</h2>
         <p class="pr-lead">Generative AI is a tool, and like any tool it works best in skilled hands. Vague prompts get generic answers, and generic answers lead to rounds of rewriting. Descriptive and technical words from the right field tell the AI exactly what you mean, so you get closer to what you want first time.</p>
         <div class="vp"><div class="vp-v"><b>Vague</b><p>${esc(PROMPTING[7].before)}</p></div><div class="vp-p"><b>Precise</b><p>${afterHTML(PROMPTING[7].after)}</p></div></div>
         <p class="note" style="margin-top:8px">Highlighted words are terms from the glossary.</p></section>
@@ -1866,12 +1892,12 @@ const prompting = (() => {
       <section class="card pr-card" id="prSlides"><h2>The slides</h2>
         <p class="pr-lead">Flick through the AI prompting glossary slides, with the presenter's notes alongside. Use the arrows, the thumbnails or your arrow keys.</p><div data-sv></div></section>
 
-      <section class="card pr-card"><h2>Use AI responsibly</h2>
+      <section class="card pr-card" id="prResp"><h2>Use AI responsibly</h2>
         <p class="pr-lead">At academyEX you can use generative AI in your study, as long as you use it responsibly and ethically, and disclose it.</p>
         <div class="pr-grid4">${AI_RESPONSIBLY.map(([t, d], i) => `<div class="pr-mini t-${["peach","lilac","mint","sky"][i]}"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
         <div class="pr-tip"><b>Add your own terms.</b> Every field has its own vocabulary. When you notice a word that gets you a better result in your area of work, add it to your own list. The more domain knowledge you bring, the less you'll need to iterate.</div></section>
 
-      <section class="card pr-card"><h2>Download</h2>
+      <section class="card pr-card" id="prDownload"><h2>Download</h2>
         <div class="pr-files">${PROMPT_FILES.map(f => `<a class="pr-file" href="${esc(f.file)}" target="_blank" rel="noopener" download><span class="pf-img ${f.type === "PDF" ? "portrait" : f.type === "PPTX" ? "slide" : "sheet"}">${f.image ? `<img src="${esc(f.image)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="sheet-ph" aria-hidden="true">${"<i></i>".repeat(24)}</span>`}</span><span class="pf-txt"><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></span></a>`).join("")}</div></section>`;
     finder(); builder(); quiz(); slides();
   }
@@ -2000,16 +2026,16 @@ const prompting = (() => {
 
 /* ---------- Wiring ---------- */
 function init(){
-  const groupIds = {guides:"navGuides", tools:"navTools"};
+  const groupIds = {guides:"navGuides", tools:"navTools", prompting:"navPrompting"};
   $("#nav").innerHTML = VIEWS.map(v => groupIds[v.id]
     ? `<div class="nav-group" id="${groupIds[v.id]}" data-menu="${v.id}"><div class="nav-row"><button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button><button class="nav-exp" aria-expanded="false" aria-controls="${groupIds[v.id]}Sub" aria-label="Show ${v.id === "tools" ? "tool" : "guide"} categories">${ico("chev", 2.2)}</button></div><div class="nav-sub" id="${groupIds[v.id]}Sub"></div></div>`
     : `<button data-view="${v.id}">${ico(v.ico)}<span>${esc(v.label)}</span></button>`).join("");
   $("#nav").addEventListener("click", e => {
     const x = e.target.closest(".nav-exp"); if(x){ NAV_MENUS[x.closest("[data-menu]").dataset.menu].toggle(); return; }
-    const a = e.target.closest("[data-nav-area]"); if(a){ (a.dataset.navMenu === "tools" ? openToolArea : openArea)(a.dataset.navArea); return; }
+    const a = e.target.closest("[data-nav-area]"); if(a){ NAV_MENUS[a.dataset.navMenu].open(a.dataset.navArea); return; }
     const b = e.target.closest("[data-view]"); if(b) go(b.dataset.view);
   });
-  guidesMenu.init(); toolsMenu.init();
+  guidesMenu.init(); toolsMenu.init(); promptMenu.init();
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
   renderOverview(); renderGuides(); renderBrowser("external"); renderBrowser("student"); renderPolicies(); renderFaqs(); renderTools(); wireReq();
   document.addEventListener("click", e => {
