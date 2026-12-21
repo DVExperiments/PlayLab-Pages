@@ -372,7 +372,7 @@ a.is-off{opacity:.5;cursor:not-allowed}
       </ol>
 
       <h2 class="section-title" id="h-cats"><span>Tool categories</span><button class="link-btn" type="button" data-go="playground">See all tools</button></h2>
-      <p class="section-intro">The tools are grouped into three categories. Each one is a different way into technological futures.</p>
+      <p class="section-intro">The tools are grouped into four categories. Each one is a different way into technological futures.</p>
       <div id="startThemes"></div>
 
       <h2 class="section-title">The Studio Card</h2>
@@ -493,6 +493,12 @@ const THEMES = [
    why:"Futures work starts with noticing signals of change and backing up ideas with evidence. These tools help you look beyond your usual sources and show what you find clearly.",
    mtf:"Useful for horizon scanning and foresight (Part 1, week 8: Foresight and Alternative Futures), for keeping up with emerging technologies, and whenever you want to show evidence or data in a presentation or your Digital Portfolio.",
    try:"Spend ten minutes on Earthwire and note one story that hints at a possible future. Then look up a key word from it in Etymology."},
+  {id:"futures", name:"Imagine futures", colour:"green",
+   about:"Explore many possible futures, decide which you'd prefer, and work out how to get there.",
+   what:"Tools for thinking beyond one predicted future: sorting signals of change into probable, plausible and possible futures, imagining what each would be like, and working backwards from the one you want.",
+   why:"The future isn't one fixed path. Imagining several futures loosens assumptions about what's inevitable, and naming the one you'd prefer turns foresight into something you can act on.",
+   mtf:"Made for foresight work (Part 1, week 8: Foresight and Alternative Futures) and Pillar 1 (Futures, Systems and Complexity). Use these tools when you're gathering signals, building scenarios or deciding what a preferable future would look like for your system or practice.",
+   try:"Load the worked example in Futures Cone, move one signal to a different part of the cone, and ask what would have to be true for it to belong there."},
   {id:"make", name:"Make and remix", colour:"purple",
    about:"Treat images, sound and code as materials. Bend the rules and see what comes out.",
    what:"Creative tools that treat images, sound, code and even the weather as materials you can shape, glitch and remix.",
@@ -562,7 +568,7 @@ const TOOLS = [
    try:"Colour the stories by topic, find a cluster of technology stories, and note one that hints at a possible future.",
    ideas:["Switch the colours to Topic and find where tech and science stories cluster.","Click Aotearoa New Zealand. What's being reported here today?","Compare the last hour with the last 24 hours.","Spot one story that hints at a possible future. Note it as a signal."],
    know:["Drag to spin, scroll or pinch to zoom, space to pause.","Stories come from automated news analysis, so check the original article before relying on one."],
-   pairs:["openviz-studio","etymology"]},
+   pairs:["futures-cone","openviz-studio","etymology"]},
 
   {id:"openviz-studio", name:"OpenViz Studio", theme:"signals", image:"images/openviz-studio.jpg",
    url:"https://dvexperiments.github.io/OpenViz-Studio/",
@@ -585,6 +591,28 @@ const TOOLS = [
    ideas:["Trace technology, then future. Where do they meet?","Look up a word from your project. Does its history change how you see it?","Press Random word for one with a surprising history.","Follow a relative into another language and keep going."],
    know:["Word histories come live from Wiktionary, so some entries are fuller than others."],
    pairs:["earthwire","glyph-lab"]},
+
+  {id:"inside-the-model", name:"Inside the Model", theme:"signals", image:"images/inside-the-model.jpg",
+   url:"https://dvexperiments.github.io/Inside-the-Model/",
+   tagline:"See how AI picks its next word, and watch bias appear.",
+   about:"Two tiny AI models you can see all the way inside. Watch a language model choose its next word and change how adventurous it is. Then train an image model on lopsided data and test it fairly to see bias appear. A guided path of short experiments explains what's happening and why.",
+   why:"It's here because AI is easier to question once you've seen how it works. Real systems are far larger, but the same ideas apply: they predict from patterns in their training data, and unfair patterns in the data become unfair results.",
+   mtf:"Useful when you're building critical technological literacy (Part 1, weeks 2 and 3), explaining an emerging technology to others (week 4: Making Emerging Technology Understandable), or thinking about how you use AI in your own work.",
+   try:"Follow the first three experiments in the Next word guided path, then turn the temperature right down and right up and compare what it writes.",
+   ideas:["Switch to the skewed job adverts and see which pronoun it expects after “the engineer said”.","Turn off the repetition penalty, choose temperature 0 and watch it get stuck in a loop.","Train the image model on boats that are almost always on water, then check how it does on boats on a road.","Click a picture it got wrong and read how it decided.","Draw your own picture, add it to the training data and see whether the model learns it."],
+   know:["Both models run in your browser. Nothing you type or draw is sent anywhere.","They're teaching models, simplified on purpose. Each lab explains what real AI does differently.","Notes and progress save in this browser. Download your notes to keep them."],
+   pairs:["etymology","futures-cone"]},
+
+  {id:"futures-cone", name:"Futures Cone", theme:"futures", image:"images/futures-cone.jpg",
+   url:"https://dvexperiments.github.io/Futures-Cone/",
+   tagline:"Place signals of change on the cone, then work back from the future you want.",
+   about:"A five-step scenario builder. Gather signals of change from Earthwire, a starter deck or your own research, place them on a futures cone from probable to preposterous, imagine what each future would be like, then work backwards from the one you'd prefer to a first step you could take this month.",
+   why:"It's here because the future isn't one fixed path. The cone shows the range of futures today's signals could lead to, and separates what seems likely from what you'd actually want.",
+   mtf:"Made for Part 1, week 8 (Foresight and Alternative Futures): signals, scenarios and preferable futures. It also helps when you're sketching alternative futures for the system in your Disruption Report work, or planning steps towards a future you want.",
+   try:"Open the worked example to see a finished cone, then start your own: write a focus question and add three signals from Earthwire.",
+   ideas:["Pull today's headlines in from Earthwire and rewrite each one as the change it hints at.","Star the signals you'd want more of, and see your preferable future appear on the cone.","Write a headline from each future: probable, plausible, possible and preferable.","Work backwards from your preferable future to one step you could take this month.","Export the cone as an image for your slides or Digital Portfolio."],
+   know:["Work saves in this browser. Export a project file to keep it or move devices.","Earthwire headlines are live news, not predictions. Check the original story before relying on one.","After Joseph Voros's futures cone (2003)."],
+   pairs:["earthwire","feedback-lab"]},
 
   {id:"glyph-lab", name:"Glyph Lab", theme:"make", image:"images/glyph-lab.jpg",
    url:"https://dvexperiments.github.io/glyph-lab/",
@@ -640,7 +668,8 @@ const ICONS = {
   idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
   systems:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.2l2.6 8.6M15.7 7.2l-2.6 8.6M8.5 6h7"/>',
   signals:'<path d="M3 12h3l3-7 4 14 3-7h5"/>',
-  make:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>'
+  make:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
+  futures:'<circle cx="4" cy="12" r="1.7"/><path d="M5.6 11.2 19 5M5.6 12.8 19 19"/><path d="M19 5c1.6 0 2.4 3.1 2.4 7s-.8 7-2.4 7"/><path d="M6 12h9" stroke-dasharray="1.6 2.2"/><circle cx="16.5" cy="9.3" r=".9"/>'
 };
 const ico = (n, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const VIEWS = [

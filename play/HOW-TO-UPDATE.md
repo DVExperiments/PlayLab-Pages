@@ -4,7 +4,7 @@
 
 Play follows one path, shown on **Start here**: **Discover** a tool, **Experiment** with it, **Reflect** on a Studio Card, then **Apply** it in your own work.
 
-- **Start here** explains what Play is for, walks through the four steps, then shows the three **tool categories**, each with its tools, followed by the Studio Card.
+- **Start here** explains what Play is for, walks through the four steps, then shows the four **tool categories**, each with its tools, followed by the Studio Card.
 - **Experiment with tools** lists every tool. Choosing a category shows its explanation above the tools.
 - **Each tool's page** opens with the same structure as the categories, then the tool itself, then more ideas, good-to-know notes and a prompt to reflect.
 
@@ -33,7 +33,7 @@ Everything you can change is in the `<script>` near the bottom of `play/index.ht
 |---|---|
 | `id` | A short name in lower case with dashes, e.g. `"sound-garden"`. It becomes the page address (`#tool-sound-garden`), so don't change it once people have shared links. |
 | `name` | The tool's name. |
-| `theme` | The category: `"systems"`, `"signals"` or `"make"` (see **Tool categories** below). |
+| `theme` | The category: `"systems"`, `"signals"`, `"futures"` or `"make"` (see **Tool categories** below). |
 | `image` | A cover picture, e.g. `"images/sound-garden.jpg"`. Optional. |
 | `url` | The tool's web address. It opens inside the page and also in a new tab with **Open full page**. |
 | `tagline` | One short line for the tool's card. |
@@ -60,11 +60,11 @@ Upload a picture to the `play/images` folder (**Add file → Upload files**) and
 
 ## Tool categories
 
-The three categories are in `const THEMES = [`. Each one has a `name`, a short `about` line (used in search and by Patch), the four parts above (`what`, `why`, `mtf`, `try`) and a `colour`.
+The four categories are in `const THEMES = [`: Think in systems (orange), Read the signals (blue), Imagine futures (green) and Make and remix (purple). Each one has a `name`, a short `about` line (used in search and by Patch), the four parts above (`what`, `why`, `mtf`, `try`) and a `colour`.
 
-**Colours:** `orange`, `blue`, `purple` or `green`, defined in `CAT_COLOURS` in the script. Each category has its own colour, used on its cards, tiles, labels, filter chips and sidebar dots. These colours are kept separate from the Start here cycle, which is white, so students don't read the cycle's steps as categories. Give each category a different colour. If you need a fifth, add it to `CAT_COLOURS` with a soft background (`c`), text colour (`ci`), accent (`ca`) and a light dot for the blue sidebar (`cd`).
+**Colours:** `orange`, `blue`, `purple` or `green`, defined in `CAT_COLOURS` in the script. All four are now in use. Each category has its own colour, used on its cards, tiles, labels, filter chips and sidebar dots. These colours are kept separate from the Start here cycle, which is white, so students don't read the cycle's steps as categories. Give each category a different colour. If you need a fifth, add it to `CAT_COLOURS` with a soft background (`c`), text colour (`ci`), accent (`ca`) and a light dot for the blue sidebar (`cd`).
 
-To add a category, copy one, give it a new `id` and colour, fill in all four parts, then use that `id` in a tool's `theme`.
+To add a category, copy one, give it a new `id` and colour, fill in all four parts, then use that `id` in a tool's `theme`. Each category's icon is in `ICONS` under the same name as its `id` (for example `futures`). A category without one shows a plain grid icon.
 
 ## The Studio Card
 

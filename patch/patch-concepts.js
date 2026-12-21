@@ -132,12 +132,13 @@ window.PATCH_CONCEPTS = [
 
   {term: "Futures cone", aka: ["future cone", "cone of possibility", "possible plausible probable preferable"],
    a: "The futures cone sorts futures into possible (could happen), plausible (could reasonably happen), probable (likely) and preferable (what we want). It reminds you that the future isn't one fixed path.",
-   links: [{page: "methods", view: "futures", label: "Futures thinking"}]},
+   try: "Open the worked example in Futures Cone, then place three signals of your own on the cone.",
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}, {page: "play", view: "tool-futures-cone", label: "Futures Cone"}]},
 
   {term: "Signals of change", aka: ["signals", "weak signals", "signal", "weak signal"],
    a: "A signal is a small, early sign that something might be changing, like a new product, a strange news story or an unusual behaviour. Collecting signals helps you notice change before it becomes a trend.",
    try: "Spin the Earthwire globe and find one story that hints at a possible future. Note it as a signal.",
-   links: [{page: "methods", view: "futures", label: "Futures thinking"}, {page: "play", view: "tool-earthwire", label: "Earthwire"}]},
+   links: [{page: "methods", view: "futures", label: "Futures thinking"}, {page: "play", view: "tool-earthwire", label: "Earthwire"}, {page: "play", view: "tool-futures-cone", label: "Futures Cone"}]},
 
   {term: "Drivers of change", aka: ["drivers", "driver of change", "trends", "trend", "megatrends", "megatrend"],
    a: "Drivers of change are the forces pushing the future in a direction, such as an ageing population, climate change or new technology. Megatrends are the biggest, long-term drivers that affect almost everything.",
@@ -150,11 +151,12 @@ window.PATCH_CONCEPTS = [
   {term: "Scenarios", aka: ["scenario planning", "scenario", "future scenarios", "scenario building"],
    a: "Scenarios are several different, plausible stories about how the future could unfold. They aren't predictions: they help you test plans against different possibilities and spot risks and opportunities.",
    try: "Pick two big uncertainties, make them the two axes of a grid, and describe the four futures in the corners.",
-   links: [{page: "methods", view: "scenarios", label: "Scenarios"}]},
+   links: [{page: "methods", view: "scenarios", label: "Scenarios"}, {page: "play", view: "tool-futures-cone", label: "Futures Cone"}]},
 
   {term: "Backcasting", aka: ["back casting", "backcast"],
    a: "Backcasting starts with a future you want, then works backwards to today to find the steps that would get you there. It's the opposite of forecasting, which starts from today and extends trends forward.",
-   links: [{page: "methods", view: "horizons", label: "Three Horizons and backcasting"}]},
+   try: "In Futures Cone, star the future you'd prefer, then use Work backwards to find one step you could take this month.",
+   links: [{page: "methods", view: "horizons", label: "Three Horizons and backcasting"}, {page: "play", view: "tool-futures-cone", label: "Futures Cone"}]},
 
   {term: "Three Horizons", aka: ["three horizons framework", "3 horizons", "h1 h2 h3"],
    a: "Three Horizons is a futures framework. Horizon 1 is the current way of doing things, Horizon 3 is the emerging future, and Horizon 2 is the messy transition between them, where innovation happens.",
@@ -194,17 +196,22 @@ window.PATCH_CONCEPTS = [
 
   {term: "Generative AI", aka: ["genai", "gen ai", "generative", "chatbots", "chatgpt", "large language model", "large language models", "llm", "llms"],
    a: "Generative AI creates new content, such as text, images, audio or code, in response to a prompt. Tools like ChatGPT and Claude use large language models, which predict likely words based on patterns in huge amounts of text. They can be very useful, but they can also be wrong or invent sources, so check everything.",
-   links: [{page: "resources", view: "prompting", label: "AI prompting"}, {page: "academic", view: "back", label: "Using GenAI in your study"}]},
+   try: "In Inside the Model, watch a tiny language model choose its next word, then change its temperature and see how its writing changes.",
+   links: [{page: "resources", view: "prompting", label: "AI prompting"}, {page: "academic", view: "back", label: "Using GenAI in your study"}, {page: "play", view: "tool-inside-the-model", label: "Inside the Model"}]},
 
   {term: "Machine learning", aka: ["ml", "machine-learning", "training data", "model training"],
-   a: "Machine learning is a type of AI where a computer learns patterns from examples (training data) instead of following rules written by a person. The quality and fairness of the data shape what it learns."},
+   a: "Machine learning is a type of AI where a computer learns patterns from examples (training data) instead of following rules written by a person. The quality and fairness of the data shape what it learns.",
+   try: "Train the tiny image model in Inside the Model and watch its learning curve, then check which groups of pictures it gets wrong.",
+   links: [{page: "play", view: "tool-inside-the-model", label: "Inside the Model"}]},
 
   {term: "AI hallucination", aka: ["hallucination", "hallucinations", "hallucinate", "makes things up", "fake references"],
    a: "A hallucination is when an AI tool confidently gives information that's wrong or made up, such as a reference that doesn't exist. Always check facts and sources against the original.",
    links: [{page: "academic", view: "search", label: "Check it's a good source"}]},
 
   {term: "Algorithmic bias", aka: ["ai bias", "bias in ai", "algorithm bias", "biased algorithms"],
-   a: "Algorithmic bias is when a system produces unfair results for some groups, often because of the data it learned from or how it was designed. It's why it matters who builds a technology, with what data, and who checks it."},
+   a: "Algorithmic bias is when a system produces unfair results for some groups, often because of the data it learned from or how it was designed. It's why it matters who builds a technology, with what data, and who checks it.",
+   try: "In Inside the Model, train an image model on lopsided pictures, then test it on every group to see where it fails.",
+   links: [{page: "play", view: "tool-inside-the-model", label: "Inside the Model"}]},
 
   {term: "Extended reality", aka: ["xr", "virtual reality", "vr", "augmented reality", "ar", "mixed reality", "mr", "immersive"],
    a: "Extended reality (XR) covers virtual reality (VR, a fully digital world), augmented reality (AR, digital things over the real world, often through a phone) and mixed reality (MR, digital things that interact with the real world)."},

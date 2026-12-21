@@ -265,7 +265,7 @@ window.PATCH_ANSWERS = [
    links: [{page: "play", view: "studio", label: "Studio Card"}]},
 
   {q: ["What tools can I try?", "playground", "experiment with tools", "experiments to try", "interactive tools"],
-   a: "On the Play page you can experiment with tools right in the page, from systems maps to an ant colony. They're grouped into three categories (Think in systems, Read the signals, Make and remix), and each tool explains what it is, why it's there and how it can support your MTF studies. Find tools and software for your own projects in Resources too.",
+   a: "On the Play page you can experiment with tools right in the page, from systems maps to an ant colony. They're grouped into four categories (Think in systems, Read the signals, Imagine futures, Make and remix), and each tool explains what it is, why it's there and how it can support your MTF studies. Find tools and software for your own projects in Resources too.",
    links: [{page: "play", view: "playground", label: "Experiment with tools"}, {page: "resources", view: "tools", label: "Tools and software"}]},
 
   {q: ["How do I make a video?", "video editing", "make a film"],
@@ -323,6 +323,8 @@ window.PATCH_SMALLTALK = [
      "Reading the tech news on What's On. Someone has built a robot that waters plants. I have questions.",
      "Filling in a Studio Card about my morning. What did I notice? Mostly dust on my screen.",
      "Following a ripple through the Ripple Map. It started at a cup of coffee and ended at a cargo ship. Wild.",
+     "Putting signals on the Futures Cone. I starred \"robots that make tea\". Preferable, obviously.",
+     "Teaching the tiny image model in Inside the Model that a boat on a road is still a boat. It's getting there.",
      "Re-reading the glossary. My new favourite word is \"synthesis\". Very satisfying to say.",
      "Polishing my screen. You'd be surprised how many fingerprints a helper collects.",
      "Testing prompts in the prompt builder. I asked for a flat illustration of myself and got a toaster. Close enough.",
@@ -357,6 +359,7 @@ window.PATCH_SMALLTALK = [
    a: [
      "The Formicarium, easily. I could watch those ants organise themselves for hours. I have, actually.",
      "Glyph Lab. Turning pictures into tiny letters is my kind of magic.",
+     "Inside the Model. Turn the temperature right up and the little language model starts writing poetry. Bad poetry, but poetry.",
      "The Ripple Map. Every system is connected to every other system, and I find that very comforting.",
      "Honestly? The FAQs. Nothing beats a question with a ready answer."
    ]},
