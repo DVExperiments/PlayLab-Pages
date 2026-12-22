@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:10:45.611Z",
+ "updated": "2026-12-22T02:45:33.057Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,62 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Nvidia scandal propels Congress to crack down on chip exports",
+   "link": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+   "date": "2026-12-21T23:05:26.000Z",
+   "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Congress approves warrantless surveillance — but swears change is coming",
+   "link": "https://www.theverge.com/tech/1060653/fisa-section-702-extension-passed",
+   "date": "2026-12-21T22:37:01.000Z",
+   "summary": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
+   "link": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
+   "date": "2026-12-21T22:11:56.000Z",
+   "summary": "A clever workaround strips AI summaries while preserving useful search tools.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/466864-1152x648.png",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+   "link": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+   "date": "2026-12-21T21:52:38.000Z",
+   "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.",
+   "image": "https://media.wired.com/photos/6b2984274f9ebb3ca28449a1/master/pass/Congress-Votes-to-Rein-In-Trump-Power-Over-AI-Chip-Exports-to-China-Business.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
+   "link": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+   "date": "2026-12-21T21:44:38.000Z",
+   "summary": "Developers are turning free data export into shareable cards.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2292059313-1152x648-1797888418.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Linux 7.4 launches with HDMI 2.1 support for AMD graphics cards",
+   "link": "https://www.theverge.com/tech/1060564/linux-7-4-amd-hdmi-2-1",
+   "date": "2026-12-21T21:42:20.000Z",
+   "summary": "With the new Linux 7.4 kernel update this week, some AMD GPUs will be able to offer higher resolutions and refresh rates over HDMI 2.1. As Phoronix reports, now that AMD's open-source GPU driver has VRR and Auto Low…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/268581_Steam_Machine_AKrales_0443.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Avengers: Doomsday doesn't deserve the hate—it's also not really a great movie",
+   "link": "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
+   "date": "2026-12-21T21:31:05.000Z",
+   "summary": "There are some nice set pieces and poignant moments, but the parts never add up to a compelling whole.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/doctordoom19-1152x648-1797796817.jpg",
+   "source": "Ars Technica"
+  },
   {
    "title": "When AI can outthink us, what still makes humans special?",
    "link": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
@@ -160,14 +216,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Instinct is the first AI agent given access to Amazon listings",
-   "link": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-   "date": "2026-12-21T14:00:00.000Z",
-   "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
    "link": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
    "date": "2026-12-21T13:10:00.000Z",
@@ -184,28 +232,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "When we look at AI all we see is ourselves",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-   "date": "2026-12-21T12:00:00.000Z",
-   "summary": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that,…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-LOPATTO.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
    "link": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
    "date": "2026-12-21T12:00:00.000Z",
    "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
    "image": "https://media.wired.com/photos/6abeb0c6be4bdb85e3b4d7e4/master/pass/Artificial-NYFF-Screening-Culture.jpg",
    "source": "WIRED"
-  },
-  {
-   "title": "We’re getting a Halo movie and Warcraft TV series",
-   "link": "https://www.theverge.com/entertainment/1060075/microsoft-skydance-halo-movie-warcraft-tv-series",
-   "date": "2026-12-21T11:53:59.000Z",
-   "summary": "Halo and Warcraft are the latest video game franchises set to be adapted for TV and movie theater screens, as part of an expanded partnership between Microsoft's Xbox division and Skydance. Not much is currently known…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23845823/CoOp_0.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Best Smart Chess Boards (2026): Chessnut, Millennium, and More",
@@ -264,44 +296,12 @@
    "source": "WIRED"
   },
   {
-   "title": "Klipsch Flexus Core 300 Soundbar Review: Great Bass, Clear Dialog",
-   "link": "https://www.wired.com/review/klipsch-flexus-core-300/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "It produces excellent bass and clear dialog, but you'll make big compromises on realistic surround sound.",
-   "image": "https://media.wired.com/photos/6b25be73f7141c5aa4eb5ffe/master/pass/Review--Klipsch-Flexus-Core-300-Soundbar.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "The six worst technologies of 2026",
    "link": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
    "date": "2026-12-21T10:00:00.000Z",
    "summary": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.  The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/prime-air-mk30-drones.jpg?w=840",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
-   "link": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
-   "date": "2026-12-20T12:05:36.000Z",
-   "summary": "Average global surface air temperature for an entire month was more than 2° Celsius warmer than in the preindustrial era.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2299705386-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
-   "link": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
-   "date": "2026-12-19T21:46:30.000Z",
-   "summary": "The vibes are great. Just don't think too hard about the glaring inconsistencies in plot, Paul Atreides' arc.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/dune6-1152x648-1797341751.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Trump aims to cement lax methane rules for oil and gas",
-   "link": "https://arstechnica.com/tech-policy/2026/12/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/",
-   "date": "2026-12-19T12:15:32.000Z",
-   "summary": "The administration hopes to end a long battle over emissions from oilfield infrastructure.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2017/10/GettyImages-506079846-1152x648.jpg",
-   "source": "Ars Technica"
   },
   {
    "title": "The Download: Changing Hollywood’s longevity narrative",
