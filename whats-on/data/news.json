@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:45:33.057Z",
+ "updated": "2026-12-22T10:31:20.650Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,38 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Pebble Time 2 Review: Long Battery Life and Open-Source Fun",
+   "link": "https://www.wired.com/review/pebble-time-2/",
+   "date": "2026-12-22T10:00:00.000Z",
+   "summary": "Gadgety and tactile, the calculator watch of the smartwatch world returns with weeks of battery life and endless open-source tinkering.",
+   "image": "https://media.wired.com/photos/6b240bfd76ab80bf72084782/master/pass/DSC_0773.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "AI in science: 5 existential questions, answered",
+   "link": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+   "date": "2026-12-22T10:00:00.000Z",
+   "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts.…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/rosenfeld.png",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "MIT Technology Review’s most popular stories of 2026",
+   "link": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
+   "date": "2026-12-22T10:00:00.000Z",
+   "summary": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+   "link": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
+   "date": "2026-12-22T03:49:39.000Z",
+   "summary": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311127293-1152x648.jpg",
+   "source": "Ars Technica"
+  },
   {
    "title": "Nvidia scandal propels Congress to crack down on chip exports",
    "link": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
@@ -224,14 +256,6 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-   "link": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
-   "date": "2026-12-21T12:00:51.000Z",
-   "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2298538510-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
    "link": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
    "date": "2026-12-21T12:00:00.000Z",
@@ -256,22 +280,6 @@
    "source": "WIRED"
   },
   {
-   "title": "Rich People Can’t Buy Elections Like They Used To",
-   "link": "https://www.wired.com/story/expired-tired-wired-elon-musk-political-donations/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "After years of throwing money into politics and winning, wealthy tech leaders faced big losses in the US midterm elections. It’s a sign of where things are heading into 2028.",
-   "image": "https://media.wired.com/photos/6b1c85e239ff833ce1938f2e/master/pass/Cant-Buy-An-Election-04.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "‘Pervert Glasses’ Are Just the Start of the Wearable Surveillance Nightmare",
-   "link": "https://www.wired.com/story/expired-tired-wired-smartglasses-ethics/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "Some smart glasses companies are trying to make their products less creepy. But they aren’t the only devices recording everything around you.",
-   "image": "https://media.wired.com/photos/6b230a3cb9f4495865797a88/master/pass/Camera%20glasses%20final.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Why People Hate Data Centers This Time Around",
    "link": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers/",
    "date": "2026-12-21T11:00:00.000Z",
@@ -288,11 +296,19 @@
    "source": "WIRED"
   },
   {
-   "title": "Credit Card Skimmer Attacks on Ecommerce Are Back in a Big Way",
-   "link": "https://www.wired.com/story/credit-card-skimmer-attacks-on-e-commerce-are-back-in-a-big-way/",
+   "title": "Rich People Can’t Buy Elections Like They Used To",
+   "link": "https://www.wired.com/story/expired-tired-wired-elon-musk-political-donations/",
    "date": "2026-12-21T11:00:00.000Z",
-   "summary": "A raft of reports document that more than 100 sites have been infected in recent weeks.",
-   "image": "https://media.wired.com/photos/6b25c5a1d777e785cf40cc3e/master/pass/Security_Credit%20Card%20Skimmer%20Attacks%20on%20E-Commerce%20Are%20Back%20in%20a%20Big%20Way_v1.jpg",
+   "summary": "After years of throwing money into politics and winning, wealthy tech leaders faced big losses in the US midterm elections. It’s a sign of where things are heading into 2028.",
+   "image": "https://media.wired.com/photos/6b1c85e239ff833ce1938f2e/master/pass/Cant-Buy-An-Election-04.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "‘Pervert Glasses’ Are Just the Start of the Wearable Surveillance Nightmare",
+   "link": "https://www.wired.com/story/expired-tired-wired-smartglasses-ethics/",
+   "date": "2026-12-21T11:00:00.000Z",
+   "summary": "Some smart glasses companies are trying to make their products less creepy. But they aren’t the only devices recording everything around you.",
+   "image": "https://media.wired.com/photos/6b230a3cb9f4495865797a88/master/pass/Camera%20glasses%20final.jpg",
    "source": "WIRED"
   },
   {
@@ -341,22 +357,6 @@
    "date": "2026-12-17T13:10:00.000Z",
    "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year for AI.…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2024/02/0511013_01.jpg?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Why is the world so worried about China’s control of rare earths?",
-   "link": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
-   "date": "2026-12-17T11:00:00.000Z",
-   "summary": "Leaders from the world’s largest economies met this week at the G20 summit, where they discussed huge topics like the war in Ukraine and how to govern artificial intelligence. Also on the agenda? Dysprosium. That’s…",
-   "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "These 10 charts show what changed in AI in 2026",
-   "link": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-   "date": "2026-12-17T09:40:09.000Z",
-   "summary": "It’s been a crazy year for AI.  The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself.  At the same time, the AI boom…",
-   "image": "",
    "source": "MIT Tech Review"
   }
  ]
