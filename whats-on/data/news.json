@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:31:20.650Z",
+ "updated": "2026-12-22T19:28:41.975Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,198 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+   "link": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+   "date": "2026-12-22T18:00:43.000Z",
+   "summary": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
+   "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
+   "source": "WIRED"
+  },
+  {
+   "title": "Steam’s Winter Sale is a great chance to grab some of our favorite games of 2026",
+   "link": "https://www.theverge.com/gadgets/1060604/steam-winter-sale-2026-pc-game-deals-shark-chillpill-fan-sale",
+   "date": "2026-12-22T17:49:44.000Z",
+   "summary": "Like clockwork, Steam’s annual Winter Sale has returned. The ongoing promotion — which kicked off last week and runs through 10AM PT on January 4th — is a great opportunity for PC gamers to save on a variety of great…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Big-Walk-Press-Image-Header.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Silicon Valley’s Most Well-Connected Chip CEO Is Expanding His Empire",
+   "link": "https://www.wired.com/story/intel-ceo-lip-bu-tan-venture-capital-firm-salience-capital/",
+   "date": "2026-12-22T17:27:10.000Z",
+   "summary": "Intel’s top executive, Lip-Bu Tan, has started a new venture capital firm with his son. “It’s kind of my hobby,” Tan tells WIRED.",
+   "image": "https://media.wired.com/photos/6b22cb72b053d8a02b29c76d/master/pass/Intel-CEO-New-Venture-Fund-Business-2303161917.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+   "link": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+   "date": "2026-12-22T17:20:26.000Z",
+   "summary": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2305160328-1024x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Amazon is now knocking more than 80 percent off select streaming services",
+   "link": "https://www.theverge.com/gadgets/1059690/amazon-prime-video-digital-deals-week-2026-amc-crunchyroll-starz-deal-sale",
+   "date": "2026-12-22T16:00:00.000Z",
+   "summary": "Whether you’re in the mood for a cheesy Christmas movie marathon or need to keep the kids entertained over winter break, Amazon’s Digital Deals Week event has you covered. Now through January 2nd, Amazon is taking up to…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/IWTV_S2_LESTAT_LH_0704_0847_RT-e1719353582863.webp?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Uh-oh—Congress is no longer reaffirming support for its favorite rocket",
+   "link": "https://arstechnica.com/space/2026/12/congress-is-no-longer-reaffirming-the-space-launch-system/",
+   "date": "2026-12-22T15:22:25.000Z",
+   "summary": "Because I’m tall enough, I’m orange enough, but doggone it, Senators no longer like me.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/sls-cane-yoink-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+   "link": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+   "date": "2026-12-22T15:19:40.000Z",
+   "summary": "The FTC filed a lawsuit with Pennsylvania and Utah on Monday against Roblox and its CEO, David Baszucki, for allegedly engaging in deceptive trade practices, deceiving parents about its safety features, and failing to…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/24369733/STK146_Roblox.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Cheap stuff that doesn’t suck, take 4",
+   "link": "https://www.theverge.com/gadgets/1059105/cheap-gadgets-tech-under-50-controllers-chargers-bluetooth-trackers",
+   "date": "2026-12-22T14:44:11.000Z",
+   "summary": "We live in a world where there’s no shortage of inexpensive goods. Much of it is bad, but some of it isn’t. In fact, some of it is just fantastic. While we don’t deliberately seek out cheap stuff here at The Verge, it…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/crkd1_d836b8.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "\"Pervert glasses\" are just the start of the wearable surveillance nightmare",
+   "link": "https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/",
+   "date": "2026-12-22T14:12:21.000Z",
+   "summary": "Companies are trying to make smart glasses less creepy. But they're not the only devices recording everything around you.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2238095372-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Hyrule comes to life in the first Legend of Zelda movie trailer",
+   "link": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer",
+   "date": "2026-12-22T14:09:36.000Z",
+   "summary": "Nintendo is capping off The Legend of Zelda's 40th anniversary in a big way: Today, the company released the very first trailer for the upcoming live-action film. The trailer included sweeping looks at the realm of…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/G59oahJWkAAai0d.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+   "link": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+   "date": "2026-12-22T13:27:18.000Z",
+   "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "The Download: The year’s worst tech and biology’s AI reckoning",
+   "link": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
+   "date": "2026-12-22T13:10:00.000Z",
+   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review’s list of…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2025/12/MIT-TR-TR102026-Thumbnail-Centered-1.jpg?w=840",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Xbox is down, stopping users from signing in and playing games",
+   "link": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
+   "date": "2026-12-22T13:07:33.000Z",
+   "summary": "Xbox Live is currently experiencing a \"major\" outage that's leaving players unable to sign into their accounts and play games. The issue was first reported at around 5:30AM ET according to the Xbox support page, with…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "The Arc browser is dead. It’s also everywhere",
+   "link": "https://www.theverge.com/tech/1060746/arc-browser-shutdown-alternatives-legacy",
+   "date": "2026-12-22T13:00:00.000Z",
+   "summary": "There are two important things to understand about Arc, the web browser that is officially going out of service this week after more than five years in development. First, it was a beloved browser with a dedicated group…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25631539/STK283_ARC_BROWSER.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "The danger in Surprise",
+   "link": "https://www.theverge.com/policy/1060194/surprise-arizona-ice-detention-center-warehouse",
+   "date": "2026-12-22T12:30:00.000Z",
+   "summary": "Cali Overs was on a school bus when she learned a detention center was coming to town. Overs, then a senior at Dysart High School, and her classmates in Surprise, Arizona, were on their way to a statewide student…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268926_ICE_is_fighting_to_open_a_detention_center_next_to_a_chemical_warehouse_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "6 Best Android Tablets in 2026: Samsung, TCL, Amazon, and More",
+   "link": "https://www.wired.com/story/the-best-android-tablets/",
+   "date": "2026-12-22T12:30:00.000Z",
+   "summary": "Whether you need a portable, around-the-house entertainment center or a full-on laptop replacement, these are the best Android tablets.",
+   "image": "https://media.wired.com/photos/6a7ca94984d83aba841afc00/master/pass/The-Best-Android-Tablets.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The smart home in 2026 was all talk",
+   "link": "https://www.theverge.com/tech/1059427/the-smart-home-in-2026-was-all-talk",
+   "date": "2026-12-22T12:00:00.000Z",
+   "summary": "Most mornings, when I say \"Alexa, make me a coffee grande,\" my smart Bosch espresso machine brews the Americano-style beverage without a problem. But once in a while, Alexa responds, \"I'd love to, but I'm fresh out of…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/SMART-HOME.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "I Don’t Have to Touch My Toilet, and Neither Should You",
+   "link": "https://www.wired.com/story/i-dont-have-to-touch-my-toilet-and-neither-should-you/",
+   "date": "2026-12-22T12:00:00.000Z",
+   "summary": "Once you get used to a heated seat, auto-flush, and a kick-to-open lid, going back to a regular toilet is a bummer.",
+   "image": "https://media.wired.com/photos/6b25c1802dbf0de9921ce1ca/master/pass/gear_smart_toilet.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Workplaces Are Cracking Down on Jerks Who Hog the EV Chargers",
+   "link": "https://www.wired.com/story/workplaces-are-cracking-down-on-jerks-who-hog-the-ev-chargers/",
+   "date": "2026-12-22T11:30:00.000Z",
+   "summary": "Free charging at the office can be a nice perk. But if you abuse it, you may face the passive-aggressive wrath of your coworkers.",
+   "image": "https://media.wired.com/photos/6b28725e84db291840823ab1/master/pass/GettyImages-2159481801.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The USAID Files Are Turning Into a Debacle for the Trump Administration",
+   "link": "https://www.wired.com/story/the-usaid-files-are-turning-into-a-debacle-for-the-trump-administration/",
+   "date": "2026-12-22T11:15:00.000Z",
+   "summary": "A judge has temporarily blocked the government from dumping more internal USAID records online—but lawyers in related cases say what’s already been released undermines government claims.",
+   "image": "https://media.wired.com/photos/6b2078e2ed53b98c1d9d242c/master/pass/politics_usaid_lawsuits_files.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+   "link": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+   "date": "2026-12-22T11:00:00.000Z",
+   "summary": "Some of 2026’s biggest movies at the box office—The Odyssey, Backrooms, Dune: Part Three—looked nothing like the slop filling social media feeds. Filmmakers should take note.",
+   "image": "https://media.wired.com/photos/6b230a3c937e836bbabb52b7/master/pass/Practical%20effects%20final.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "MAGA Is Dead. The Battle for ‘America First’ Has Begun",
+   "link": "https://www.wired.com/story/expired-tired-wired-far-right-2027/",
+   "date": "2026-12-22T11:00:00.000Z",
+   "summary": "The far-right movement suffered serious blows in 2026. Rather than slink away, they’re resurrecting an old standby that inspired Trumpism in the first place.",
+   "image": "https://media.wired.com/photos/6b1c8f1b2209bfc9366f5ba9/master/pass/politics_far_right_hard_year_2027.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Amflow TL Carbon Electric Mountain Bike Review: A Do-It-All Unicorn",
+   "link": "https://www.wired.com/review/amflow-tl-carbon/",
+   "date": "2026-12-22T10:45:00.000Z",
+   "summary": "The Avinox motor delivers incredibly natural power, and the bike is stocked with a shocking number of premium and customizable components, given its price.",
+   "image": "https://media.wired.com/photos/6b2990fe15d0309a57baf0e1/master/pass/Review--Amflow-TL-Carbon-Electric-Mountain-Bike.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Best Multiuse Air Purifier for Home in 2026: BlueAir, Rabbit Air, Dreame",
+   "link": "https://www.wired.com/story/best-multi-use-air-purifier/",
+   "date": "2026-12-22T10:35:00.000Z",
+   "summary": "These WIRED-tested dual-purpose air purifiers also function as heaters, fans, art pieces, and more, offering the best of both worlds.",
+   "image": "https://media.wired.com/photos/6b23739606c99330fb15d499/master/pass/The-Best-Multiuse-Air-Purifiers-Do-More-Than-Just-Clean-the-Room.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "Pebble Time 2 Review: Long Battery Life and Open-Source Fun",
    "link": "https://www.wired.com/review/pebble-time-2/",
@@ -40,22 +232,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Nvidia scandal propels Congress to crack down on chip exports",
-   "link": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-   "date": "2026-12-21T23:05:26.000Z",
-   "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Congress approves warrantless surveillance — but swears change is coming",
-   "link": "https://www.theverge.com/tech/1060653/fisa-section-702-extension-passed",
-   "date": "2026-12-21T22:37:01.000Z",
-   "summary": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
    "link": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
    "date": "2026-12-21T22:11:56.000Z",
@@ -80,14 +256,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Linux 7.4 launches with HDMI 2.1 support for AMD graphics cards",
-   "link": "https://www.theverge.com/tech/1060564/linux-7-4-amd-hdmi-2-1",
-   "date": "2026-12-21T21:42:20.000Z",
-   "summary": "With the new Linux 7.4 kernel update this week, some AMD GPUs will be able to offer higher resolutions and refresh rates over HDMI 2.1. As Phoronix reports, now that AMD's open-source GPU driver has VRR and Auto Low…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/268581_Steam_Machine_AKrales_0443.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Avengers: Doomsday doesn't deserve the hate—it's also not really a great movie",
    "link": "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
    "date": "2026-12-21T21:31:05.000Z",
@@ -104,28 +272,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The final images from NASA’s Mars Odyssey orbiter include the crater Curiosity explored",
-   "link": "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended",
-   "date": "2026-12-21T20:50:41.000Z",
-   "summary": "After spending 25 years circling the red planet and capturing over 1.5 million images of its surface and atmosphere, NASA has shared the final images received from the Odyssey orbiter following its mission ending on…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa1.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Robots build solar farms as US solar power growth faces labor shortage",
    "link": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
    "date": "2026-12-21T20:29:59.000Z",
    "summary": "One robot can install 600 solar panels per day in tandem with a human coworker.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "The 13 Best Gifts for the Techie in Your Life (2026)",
-   "link": "https://www.wired.com/story/best-tech-gifts-2026/",
-   "date": "2026-12-21T20:15:00.000Z",
-   "summary": "Don’t buy a loved one something you wouldn’t want for yourself. These are the must-haves that tech enthusiasts have on their wish lists this year.",
-   "image": "https://media.wired.com/photos/6ac974ffd996135719f573b5/master/pass/9%20WIRED-Approved%20Gifts%20for%20the%20Techie%20in%20Your%20Life%20102026%20top%20art%20source%20Amazon.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Why biologists sense an AI reckoning ahead",
@@ -152,99 +304,11 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Anthropic debuts new models with controversial restrictions on AI research",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-   "date": "2026-12-21T19:00:00.000Z",
-   "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS522_AGI_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "A Far-Right Hero Emerged in Arizona Over the Weekend. It Wasn’t JD Vance",
-   "link": "https://www.wired.com/story/a-far-right-hero-emerged-in-arizona-over-the-weekend-it-wasnt-jd-vance/",
-   "date": "2026-12-21T18:11:26.000Z",
-   "summary": "At Turning Point USA’s annual gathering in Phoenix, many members booed Vance and embraced former Trump aide John McEntee as their “dark horse” candidate for 2028.",
-   "image": "https://media.wired.com/photos/6b2934e6d2b3ff66d6b4a52a/master/pass/2026-12-19T011444Z_1613251283_RC2PAPADXHLZ_RTRMADP_3_USA-TURNING-POINT.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Kindle Paperwhite is still on sale for an all-time low ahead of Christmas",
-   "link": "https://www.theverge.com/gadgets/1060237/amazon-kindle-paperwhite-13th-gen-holiday-2026-deal-sale",
-   "date": "2026-12-21T17:57:29.000Z",
-   "summary": "With Christmas just days away, it’s getting harder to find gifts on sale that’ll actually arrive by Friday, December 25th. Thankfully, some of our favorite gadgets are still on sale, including Amazon’s newest Kindle…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/268820_Kindles_2026_AKrales_0122.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Coinbase customers’ identity verification data was exposed in a data breach",
-   "link": "https://www.theverge.com/tech/1060239/coinbase-data-breach-au10tix",
-   "date": "2026-12-21T17:22:16.000Z",
-   "summary": "Hackers accessed Coinbase customers' personal data stored by a third-party identity verification provider, including names, birth dates, and government ID numbers, and the company is warning that the exposed data could…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23630720/acastro_STK019_02.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "We may have spotted a cluster of the Universe's first stars",
    "link": "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
    "date": "2026-12-21T16:54:31.000Z",
    "summary": "The earliest stars were built with little beyond hydrogen and helium.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/image-1-1152x648-1797870471.jpeg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Accused ShinyHunters Hacker Allegedly Tried to Have a Google Researcher Killed",
-   "link": "https://www.wired.com/story/accused-shinyhunters-hacker-allegedly-tried-to-have-a-google-researcher-killed/",
-   "date": "2026-12-21T16:23:31.000Z",
-   "summary": "Dutch prosecutors filed court documents Monday alleging that a member of the cybercrime group paid someone to murder Austin Larsen, a prolific researcher who had been investigating the hackers.",
-   "image": "https://media.wired.com/photos/6b2951c335de1bf6a27a2c11/master/pass/Security_Suspected%20ShinyHunters%20Hacker%20Accused%20of%20Hiring%20a%20Hitman%20to%20Kill%20a%20Top%20Security%20Researcher_v1.png.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Divisive styling, divine dynamics: The Mercedes-AMG GT 55 4-Door Coupe",
-   "link": "https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/",
-   "date": "2026-12-21T16:00:33.000Z",
-   "summary": "600 kW fast-charging, axial flux motors, active aero, and F1 battery tech.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/MAS21034-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "More Xbox Elite 3 controller leaks reveal customizable faceplates",
-   "link": "https://www.theverge.com/tech/1060167/microsoft-xbox-elite-3-controller-gamepad-leak-customizable-faceplate",
-   "date": "2026-12-21T15:45:26.000Z",
-   "summary": "New leaks of Microsoft's upcoming Xbox Elite 3 controller reveal an easy way to customize the gamepad. Three renders of the Elite 3 shared to Windows Central by \"verified sources unauthorized to share Microsoft's plans\"…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/elite3.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "The AirPods Max 2 are still down to their lowest price",
-   "link": "https://www.theverge.com/gadgets/1060151/airpods-max-2-apple-pixel-watch-pc-amd-cpu-ram-deal-sale",
-   "date": "2026-12-21T15:42:24.000Z",
-   "summary": "It’s time to finish up your holiday shopping, whether you’re pulling together some loose ends to buy for others, or you’re looking to get in on deals for yourself before they expire. For those who are deep in Apple’s…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/AirPods-Max-2-Deal-Image.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "This off-road Aston Martin is Fernando Alonso’s new race car",
-   "link": "https://arstechnica.com/cars/2026/12/this-off-road-aston-martin-is-fernando-alonsos-new-race-car/",
-   "date": "2026-12-21T15:19:10.000Z",
-   "summary": "A grueling race of almost 5,000 miles is just the thing to forget F1 misery.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/AMR-Dreadnought-1-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
-   "link": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-   "date": "2026-12-21T15:00:00.000Z",
-   "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel's show about big ideas and other problems. I'm Greg Ott, supervising producer of the program, joined of…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD_Mailbag.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "New heart disease guidelines change how doctors calculate risk—and how you can lower it",
-   "link": "https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/",
-   "date": "2026-12-21T14:41:07.000Z",
-   "summary": "New guidelines place greater emphasis on preventing cardiovascular disease throughout life.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2193239681-1152x648.jpg",
    "source": "Ars Technica"
   },
   {
@@ -254,62 +318,6 @@
    "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. The shocking methane math of the data center boom In the race to secure AI…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2024/08/MIT-2-finals_D_1.jpg?fit=1456,818",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
-   "link": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
-   "date": "2026-12-21T12:00:00.000Z",
-   "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
-   "image": "https://media.wired.com/photos/6abeb0c6be4bdb85e3b4d7e4/master/pass/Artificial-NYFF-Screening-Culture.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Best Smart Chess Boards (2026): Chessnut, Millennium, and More",
-   "link": "https://www.wired.com/story/best-smart-chess-boards/",
-   "date": "2026-12-21T11:45:00.000Z",
-   "summary": "I played the ultimate game of strategy on a variety of smart chess boards to find the best for online and in person matches.",
-   "image": "https://media.wired.com/photos/6a29e83ec33929cf4244d286/master/pass/The-Best-Smart-Chess-Boards.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "What’s the Winter Solstice? Celebrations, Science, Livestream",
-   "link": "https://www.wired.com/story/winter-solstice/",
-   "date": "2026-12-21T11:30:00.000Z",
-   "summary": "Here’s what happens on the longest night of the year—in the solar system and across different cultures here on Earth.",
-   "image": "https://media.wired.com/photos/63a0c31c0a562a39f7bea578/master/pass/Winter-Solstice-Explainer-2022-Gear-GettyImages-1298273261.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Why People Hate Data Centers This Time Around",
-   "link": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves.",
-   "image": "https://media.wired.com/photos/6b1c35a2053783f18a68be7b/master/pass/121126-ETW-Why%20People%20hate%20Data%20Center.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "2026 Was the Year of ‘Too Big to Fire’",
-   "link": "https://www.wired.com/story/expired-tired-wired-too-big-to-fire-ceo/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "It used to be that when a tech CEO resigned following a blunder, they stayed gone. Not anymore. Just ask Jensen Huang.",
-   "image": "https://media.wired.com/photos/6b244d25e75e7f7fb9751c01/master/pass/business_too_big_to_fail_jensen.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Rich People Can’t Buy Elections Like They Used To",
-   "link": "https://www.wired.com/story/expired-tired-wired-elon-musk-political-donations/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "After years of throwing money into politics and winning, wealthy tech leaders faced big losses in the US midterm elections. It’s a sign of where things are heading into 2028.",
-   "image": "https://media.wired.com/photos/6b1c85e239ff833ce1938f2e/master/pass/Cant-Buy-An-Election-04.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "‘Pervert Glasses’ Are Just the Start of the Wearable Surveillance Nightmare",
-   "link": "https://www.wired.com/story/expired-tired-wired-smartglasses-ethics/",
-   "date": "2026-12-21T11:00:00.000Z",
-   "summary": "Some smart glasses companies are trying to make their products less creepy. But they aren’t the only devices recording everything around you.",
-   "image": "https://media.wired.com/photos/6b230a3cb9f4495865797a88/master/pass/Camera%20glasses%20final.jpg",
-   "source": "WIRED"
   },
   {
    "title": "The six worst technologies of 2026",
@@ -349,14 +357,6 @@
    "date": "2026-12-17T18:30:17.000Z",
    "summary": "Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. The lead characters of Death Becomes Her met an equally…",
    "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
-   "link": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
-   "date": "2026-12-17T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year for AI.…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2024/02/0511013_01.jpg?w=840",
    "source": "MIT Tech Review"
   }
  ]
