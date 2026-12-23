@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:28:41.975Z",
+ "updated": "2026-12-23T01:29:14.777Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,78 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
+   "link": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+   "date": "2026-12-22T23:14:44.000Z",
+   "summary": "Historically, NASA has moved quickly to address issues with the cooling system.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/s133e010447-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "date": "2026-12-22T22:54:35.000Z",
+   "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission.…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "SpaceX just seized the \"holy grail\" of rocketry on the mudflats of South Texas",
+   "link": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/",
+   "date": "2026-12-22T22:30:19.000Z",
+   "summary": "It turns out the holy grail of rocketry is not jeweled and golden. It's silver and black.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311258450-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
+   "link": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
+   "date": "2026-12-22T20:54:28.000Z",
+   "summary": "Who cuts it better: Japan's dual-arm robots or helicopters with circular saws?",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Helicopter-circular-saws-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+   "link": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+   "date": "2026-12-22T20:30:45.000Z",
+   "summary": "The privilege escalation flaw dates back to December 2018.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Dirty_Wrap_Fedora_Sudo_User-e1797964681736-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+   "link": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+   "date": "2026-12-22T19:55:05.000Z",
+   "summary": "Accused ShinyHunters hackers face decades in prison if convicted.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1608428927-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Mathematicians challenge OpenAI to show its receipts",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+   "date": "2026-12-22T19:43:10.000Z",
+   "summary": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Xbox service is ‘back to normal’ after this morning’s outage",
+   "link": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
+   "date": "2026-12-22T19:33:44.000Z",
+   "summary": "Xbox Live experienced a \"major\" outage that left players unable to sign into their accounts and play games. The issue was first reported at around 5:30AM ET according to the Xbox support page, with reports on…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Live-action Legend of Zelda gets first trailer",
+   "link": "https://arstechnica.com/culture/2026/12/live-action-legend-of-zelda-gets-first-trailer/",
+   "date": "2026-12-22T19:30:18.000Z",
+   "summary": "\"The world as we know it is changing. A great evil rises from the deep. Soon all that we know will be lost.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/zeldaTOP-1152x648-1797955688.jpg",
+   "source": "Ars Technica"
+  },
   {
    "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
    "link": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
@@ -104,27 +176,11 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "Xbox is down, stopping users from signing in and playing games",
-   "link": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
-   "date": "2026-12-22T13:07:33.000Z",
-   "summary": "Xbox Live is currently experiencing a \"major\" outage that's leaving players unable to sign into their accounts and play games. The issue was first reported at around 5:30AM ET according to the Xbox support page, with…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "The Arc browser is dead. It’s also everywhere",
    "link": "https://www.theverge.com/tech/1060746/arc-browser-shutdown-alternatives-legacy",
    "date": "2026-12-22T13:00:00.000Z",
    "summary": "There are two important things to understand about Arc, the web browser that is officially going out of service this week after more than five years in development. First, it was a beloved browser with a dedicated group…",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25631539/STK283_ARC_BROWSER.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "The danger in Surprise",
-   "link": "https://www.theverge.com/policy/1060194/surprise-arizona-ice-detention-center-warehouse",
-   "date": "2026-12-22T12:30:00.000Z",
-   "summary": "Cali Overs was on a school bus when she learned a detention center was coming to town. Overs, then a senior at Dysart High School, and her classmates in Surprise, Arizona, were on their way to a statewide student…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268926_ICE_is_fighting_to_open_a_detention_center_next_to_a_chemical_warehouse_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
   },
   {
@@ -134,14 +190,6 @@
    "summary": "Whether you need a portable, around-the-house entertainment center or a full-on laptop replacement, these are the best Android tablets.",
    "image": "https://media.wired.com/photos/6a7ca94984d83aba841afc00/master/pass/The-Best-Android-Tablets.jpg",
    "source": "WIRED"
-  },
-  {
-   "title": "The smart home in 2026 was all talk",
-   "link": "https://www.theverge.com/tech/1059427/the-smart-home-in-2026-was-all-talk",
-   "date": "2026-12-22T12:00:00.000Z",
-   "summary": "Most mornings, when I say \"Alexa, make me a coffee grande,\" my smart Bosch espresso machine brews the Americano-style beverage without a problem. But once in a while, Alexa responds, \"I'd love to, but I'm fresh out of…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/SMART-HOME.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "I Don’t Have to Touch My Toilet, and Neither Should You",
@@ -256,60 +304,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Avengers: Doomsday doesn't deserve the hate—it's also not really a great movie",
-   "link": "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
-   "date": "2026-12-21T21:31:05.000Z",
-   "summary": "There are some nice set pieces and poignant moments, but the parts never add up to a compelling whole.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/doctordoom19-1152x648-1797796817.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "When AI can outthink us, what still makes humans special?",
-   "link": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
-   "date": "2026-12-21T21:08:03.000Z",
-   "summary": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Candid_Meghan-Sullivan-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Robots build solar farms as US solar power growth faces labor shortage",
-   "link": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
-   "date": "2026-12-21T20:29:59.000Z",
-   "summary": "One robot can install 600 solar panels per day in tandem with a human coworker.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "Why biologists sense an AI reckoning ahead",
    "link": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
    "date": "2026-12-21T19:26:41.000Z",
    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven…",
    "image": "",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Private companies will land astronauts on the Moon. But who's calling the shots?",
-   "link": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
-   "date": "2026-12-21T19:11:18.000Z",
-   "summary": "Agency chief highlights the need for NASA to maintain \"command and control\" of lunar operations.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2017/04/13-230-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Democrats want to expose terms of shady Trump deals buying stakes in tech firms",
-   "link": "https://arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms/",
-   "date": "2026-12-21T19:08:04.000Z",
-   "summary": "No “wasn’t really an option”: Report shows Trump sought US stakes in 40+ firms.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2199394726-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "We may have spotted a cluster of the Universe's first stars",
-   "link": "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
-   "date": "2026-12-21T16:54:31.000Z",
-   "summary": "The earliest stars were built with little beyond hydrogen and helium.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/image-1-1152x648-1797870471.jpeg",
-   "source": "Ars Technica"
   },
   {
    "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
