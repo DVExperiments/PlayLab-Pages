@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:29:14.777Z",
+ "updated": "2026-12-23T10:29:26.824Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,22 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "I Put Both Meta’s and Google’s AI Agents on My Face",
+   "link": "https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/",
+   "date": "2026-12-23T10:00:00.000Z",
+   "summary": "The latest smart glasses from the two tech giants can now host their competing AI agents. I wore both glasses in a head-to-head test. My results were mixed.",
+   "image": "https://media.wired.com/photos/6b258390de91bf915b236710/master/pass/DSC_0787.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Meet the EU’s Russia Hawk Who Wants to Target Crypto to Put Putin in His Place",
+   "link": "https://www.wired.com/story/meet-the-eus-russia-hawk-who-wants-to-target-crypto-to-put-putin-in-his-place/",
+   "date": "2026-12-23T07:00:00.000Z",
+   "summary": "Estonia’s prime minister has strong ideas on how to curb Russian aggression in 2027, including closing the borders to Russian citizens, blocking alumina exports, and cracking down on crypto.",
+   "image": "https://media.wired.com/photos/6b23b982e846ac18fa572aab/master/pass/GettyImages-2306478260.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
    "link": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
@@ -216,19 +232,19 @@
    "source": "WIRED"
   },
   {
-   "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
-   "link": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
-   "date": "2026-12-22T11:00:00.000Z",
-   "summary": "Some of 2026’s biggest movies at the box office—The Odyssey, Backrooms, Dune: Part Three—looked nothing like the slop filling social media feeds. Filmmakers should take note.",
-   "image": "https://media.wired.com/photos/6b230a3c937e836bbabb52b7/master/pass/Practical%20effects%20final.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "MAGA Is Dead. The Battle for ‘America First’ Has Begun",
    "link": "https://www.wired.com/story/expired-tired-wired-far-right-2027/",
    "date": "2026-12-22T11:00:00.000Z",
    "summary": "The far-right movement suffered serious blows in 2026. Rather than slink away, they’re resurrecting an old standby that inspired Trumpism in the first place.",
    "image": "https://media.wired.com/photos/6b1c8f1b2209bfc9366f5ba9/master/pass/politics_far_right_hard_year_2027.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+   "link": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+   "date": "2026-12-22T11:00:00.000Z",
+   "summary": "Some of 2026’s biggest movies at the box office—The Odyssey, Backrooms, Dune: Part Three—looked nothing like the slop filling social media feeds. Filmmakers should take note.",
+   "image": "https://media.wired.com/photos/6b230a3c937e836bbabb52b7/master/pass/Practical%20effects%20final.jpg",
    "source": "WIRED"
   },
   {
@@ -245,14 +261,6 @@
    "date": "2026-12-22T10:35:00.000Z",
    "summary": "These WIRED-tested dual-purpose air purifiers also function as heaters, fans, art pieces, and more, offering the best of both worlds.",
    "image": "https://media.wired.com/photos/6b23739606c99330fb15d499/master/pass/The-Best-Multiuse-Air-Purifiers-Do-More-Than-Just-Clean-the-Room.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Pebble Time 2 Review: Long Battery Life and Open-Source Fun",
-   "link": "https://www.wired.com/review/pebble-time-2/",
-   "date": "2026-12-22T10:00:00.000Z",
-   "summary": "Gadgety and tactile, the calculator watch of the smartwatch world returns with weeks of battery life and endless open-source tinkering.",
-   "image": "https://media.wired.com/photos/6b240bfd76ab80bf72084782/master/pass/DSC_0773.jpg",
    "source": "WIRED"
   },
   {
@@ -286,14 +294,6 @@
    "summary": "A clever workaround strips AI summaries while preserving useful search tools.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/466864-1152x648.png",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
-   "link": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
-   "date": "2026-12-21T21:52:38.000Z",
-   "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.",
-   "image": "https://media.wired.com/photos/6b2984274f9ebb3ca28449a1/master/pass/Congress-Votes-to-Rein-In-Trump-Power-Over-AI-Chip-Exports-to-China-Business.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
