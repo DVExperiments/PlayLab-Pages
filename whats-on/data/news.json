@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:35:29.258Z",
+ "updated": "2026-12-24T10:42:41.746Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,30 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Pebble Index 01 Review: The Smart Ring for Voice Notes",
+   "link": "https://www.wired.com/review/pebble-index-01/",
+   "date": "2026-12-24T10:30:00.000Z",
+   "summary": "No subscription, no charging, and surprisingly reliable transcription make this $99 ring easy to like—despite the limited warranty.",
+   "image": "https://media.wired.com/photos/6b2a96d72a92a55da35eaacb/master/pass/DSC_0808.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth",
+   "link": "https://www.wired.com/story/a-mysterious-radio-burst-from-deep-space-traveled-11-billion-years-to-reach-earth/",
+   "date": "2026-12-24T10:00:00.000Z",
+   "summary": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.",
+   "image": "https://media.wired.com/photos/6b181745a7f8a3d69bea88f5/master/pass/ra%CC%81diovy%CC%81_signa%CC%81l_FRB_20240304B_16-9.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "AI is giving people an extreme case of future shock",
+   "link": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+   "date": "2026-12-24T10:00:00.000Z",
+   "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840",
+   "source": "MIT Tech Review"
+  },
   {
    "title": "In Memoriam: Clint Eastwood",
    "link": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
@@ -240,19 +264,19 @@
    "source": "WIRED"
   },
   {
-   "title": "The Waymo Wars Are Just Beginning",
-   "link": "https://www.wired.com/story/expired-tired-wired-uber-robotaxi/",
-   "date": "2026-12-23T11:00:00.000Z",
-   "summary": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That could signal bad news for the future of US robotaxis.",
-   "image": "https://media.wired.com/photos/6b230a3c10addacf3aedd322/master/pass/Waymo%20wars%20final.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "The Internet Is Barreling Toward Cyber-Conflict ‘Hell’",
    "link": "https://www.wired.com/story/expired-tired-wired-clockwork-orange-internet/",
    "date": "2026-12-23T11:00:00.000Z",
    "summary": "In 2026, all-out cyber conflict became not just a future to fear but a very present reality. Welcome to the “Clockwork Orange” internet.",
    "image": "https://media.wired.com/photos/6b1b044aee22e44273dd0848/master/pass/Security_Welcome%20to%20the%20%E2%80%98Clockwork%20Orange%E2%80%99%20Internet.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Waymo Wars Are Just Beginning",
+   "link": "https://www.wired.com/story/expired-tired-wired-uber-robotaxi/",
+   "date": "2026-12-23T11:00:00.000Z",
+   "summary": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That could signal bad news for the future of US robotaxis.",
+   "image": "https://media.wired.com/photos/6b230a3c10addacf3aedd322/master/pass/Waymo%20wars%20final.jpg",
    "source": "WIRED"
   },
   {
@@ -304,22 +328,6 @@
    "source": "WIRED"
   },
   {
-   "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
-   "link": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
-   "date": "2026-12-22T18:00:43.000Z",
-   "summary": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
-   "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
-   "source": "WIRED"
-  },
-  {
-   "title": "Silicon Valley’s Most Well-Connected Chip CEO Is Expanding His Empire",
-   "link": "https://www.wired.com/story/intel-ceo-lip-bu-tan-venture-capital-firm-salience-capital/",
-   "date": "2026-12-22T17:27:10.000Z",
-   "summary": "Intel’s top executive, Lip-Bu Tan, has started a new venture capital firm with his son. “It’s kind of my hobby,” Tan tells WIRED.",
-   "image": "https://media.wired.com/photos/6b22cb72b053d8a02b29c76d/master/pass/Intel-CEO-New-Venture-Fund-Business-2303161917.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "The Download: The year’s worst tech and biology’s AI reckoning",
    "link": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
    "date": "2026-12-22T13:10:00.000Z",
@@ -349,14 +357,6 @@
    "date": "2026-12-21T19:26:41.000Z",
    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven…",
    "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
-   "link": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
-   "date": "2026-12-21T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. The shocking methane math of the data center boom In the race to secure AI…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2024/08/MIT-2-finals_D_1.jpg?fit=1456,818",
    "source": "MIT Tech Review"
   }
  ]
