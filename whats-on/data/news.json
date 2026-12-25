@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:58:35.741Z",
+ "updated": "2026-12-25T10:51:02.467Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,30 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Everything to Look for When Buying a New Laptop Right Now",
+   "link": "https://www.wired.com/story/how-to-buy-the-right-laptop-for-you/",
+   "date": "2026-12-25T10:30:00.000Z",
+   "summary": "Shopping for a laptop can be infuriating. Here’s how to sift through the acronyms, storage options, and extra features to find the best one for you.",
+   "image": "https://media.wired.com/photos/6b25ceb154df3c21f8f5c573/master/pass/IMG_3982.JPG",
+   "source": "WIRED"
+  },
+  {
+   "title": "This Is What a Quantum Guitar Sounds Like",
+   "link": "https://www.wired.com/story/this-is-what-a-quantum-guitar-sounds-like/",
+   "date": "2026-12-25T10:00:00.000Z",
+   "summary": "A metal musician and physics professor built a quantum guitar, the sound of which is manipulated by a qubit in a synthesizer. Here’s how it works.",
+   "image": "https://media.wired.com/photos/6b2586d97bc8e5f18b271ec1/master/pass/guitarra.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Tiny trackers are unlocking the lives of insects",
+   "link": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/",
+   "date": "2026-12-25T10:00:00.000Z",
+   "summary": "In an app on his phone, Jaret Daniels could see the line of small blue dots heading north from central Florida. They started near Gainesville and popped up again near Atlanta, in eastern Tennessee, and finally in…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
   {
    "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
    "link": "https://arstechnica.com/science/2026/12/celebrate-natures-wild-and-wacky-creatures-with-animal-oddballs/",
@@ -304,22 +328,6 @@
    "source": "WIRED"
   },
   {
-   "title": "The Internet Is Barreling Toward Cyber-Conflict ‘Hell’",
-   "link": "https://www.wired.com/story/expired-tired-wired-clockwork-orange-internet/",
-   "date": "2026-12-23T11:00:00.000Z",
-   "summary": "In 2026, all-out cyber conflict became not just a future to fear but a very present reality. Welcome to the “Clockwork Orange” internet.",
-   "image": "https://media.wired.com/photos/6b1b044aee22e44273dd0848/master/pass/Security_Welcome%20to%20the%20%E2%80%98Clockwork%20Orange%E2%80%99%20Internet.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Waymo Wars Are Just Beginning",
-   "link": "https://www.wired.com/story/expired-tired-wired-uber-robotaxi/",
-   "date": "2026-12-23T11:00:00.000Z",
-   "summary": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That could signal bad news for the future of US robotaxis.",
-   "image": "https://media.wired.com/photos/6b230a3c10addacf3aedd322/master/pass/Waymo%20wars%20final.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "This astrophysicist’s techniques could reveal the very first stars",
    "link": "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/",
    "date": "2026-12-23T10:00:00.000Z",
@@ -348,14 +356,6 @@
    "link": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
    "date": "2026-12-22T10:00:00.000Z",
    "summary": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual…",
-   "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Why biologists sense an AI reckoning ahead",
-   "link": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-   "date": "2026-12-21T19:26:41.000Z",
-   "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven…",
    "image": "",
    "source": "MIT Tech Review"
   }
