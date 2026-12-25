@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:51:02.467Z",
+ "updated": "2026-12-25T18:51:36.300Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,70 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
+   "link": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+   "date": "2026-12-25T13:00:00.000Z",
+   "summary": "I was tapping idly through Instagram stories earlier this year when a Negroni recipe stopped me in my tracks. Adam Mosseri, Meta's head of Instagram, was the author of the post. He and his friends, it said, had been…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04494_processed.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Jensen Huang and the dark side of the founder myth",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+   "date": "2026-12-25T12:00:00.000Z",
+   "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Volkswagen is the canary in China’s automotive coal mine",
+   "link": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+   "date": "2026-12-25T12:00:00.000Z",
+   "summary": "Volkswagen Group is in crisis right now. The German auto giant is reeling from a $6.5 billion quarterly loss - and facing an existential threat that money alone can't fix. Some have even questioned whether it will live…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "4 Tips to Get the Most Out of Your New OLED Touchscreen MacBook Pro",
+   "link": "https://www.wired.com/story/4-tips-to-get-the-most-out-of-your-new-oled-touchscreen-macbook-pro/",
+   "date": "2026-12-25T12:00:00.000Z",
+   "summary": "Apple’s first touchscreen laptop can be customized to work the way you want it. You can even change the glow of the Apple logo on the MacBook Pro’s lid.",
+   "image": "https://media.wired.com/photos/6b21c8a015c134591680d428/master/pass/02-display.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Element Roku TV Smart Projector Review: Simply Budget",
+   "link": "https://www.wired.com/review/element-roku-tv-smart-projector/",
+   "date": "2026-12-25T11:15:00.000Z",
+   "summary": "The Element Roku TV Smart Projector is entry-level, with minimal features and just-OK performance, but Roku’s operating system makes it easy to use.",
+   "image": "https://media.wired.com/photos/6b2b210544802f3fb7dc989e/master/pass/Review--Element-Roku-TV-Smart-Projector.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
+   "link": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+   "date": "2026-12-25T11:00:28.000Z",
+   "summary": "This holiday season, give the gift of repairability.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2246315763-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Folding Phones Finally Broke Through in 2026",
+   "link": "https://www.wired.com/story/expired-tired-wired-foldable-phones/",
+   "date": "2026-12-25T11:00:00.000Z",
+   "summary": "Apple’s iPhone Duo finally made folding phones impossible to ignore—and gave Android rivals a sudden boost.",
+   "image": "https://media.wired.com/photos/6b255694cd8c0e83a5d188fd/master/pass/The%20Year%20Foldables%20Went%20Mainstream_v1.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Year Every Brand Promised to Solve Your Scrolling Problem",
+   "link": "https://www.wired.com/story/expired-tired-wired-anti-doomscrolling-hobbies/",
+   "date": "2026-12-25T11:00:00.000Z",
+   "summary": "In 2026, I couldn’t spend time online without seeing ads for “anti-doomscrolling hobbies.” But can buying a journal, Frisbee, or ball of yarn really save us from our phones?",
+   "image": "https://media.wired.com/photos/6b230a3c5f2aae450956957b/master/pass/Doomscrolling%20hobbies%20final.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "Everything to Look for When Buying a New Laptop Right Now",
    "link": "https://www.wired.com/story/how-to-buy-the-right-laptop-for-you/",
@@ -152,14 +216,6 @@
    "source": "WIRED"
   },
   {
-   "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-   "date": "2026-12-24T10:50:37.000Z",
-   "summary": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to,…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "KLH Audio Model Four Speakers Review (2026): Crisp, Clear Sound",
    "link": "https://www.wired.com/review/klh-audio-model-four/",
    "date": "2026-12-24T10:45:00.000Z",
@@ -173,14 +229,6 @@
    "date": "2026-12-24T10:30:00.000Z",
    "summary": "No subscription, no charging, and surprisingly reliable transcription make this $99 ring easy to like—despite the limited warranty.",
    "image": "https://media.wired.com/photos/6b2a96d72a92a55da35eaacb/master/pass/DSC_0808.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth",
-   "link": "https://www.wired.com/story/a-mysterious-radio-burst-from-deep-space-traveled-11-billion-years-to-reach-earth/",
-   "date": "2026-12-24T10:00:00.000Z",
-   "summary": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.",
-   "image": "https://media.wired.com/photos/6b181745a7f8a3d69bea88f5/master/pass/ra%CC%81diovy%CC%81_signa%CC%81l_FRB_20240304B_16-9.jpg",
    "source": "WIRED"
   },
   {
@@ -198,22 +246,6 @@
    "summary": "Ars pays tribute to the late, great actor/director with a dozen of our favorite Eastwood movies.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/eastwoodTOP-1152x601.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
-   "link": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
-   "date": "2026-12-23T21:40:44.000Z",
-   "summary": "Without providing answers about whether it was Elon Musk, who tweeted that \"Truth is the first casualty in war,\" or Donald Trump who made the call to change how Starlink worked in Ukraine, SpaceX has provided some…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STKB355_SPACEX_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
-   "link": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
-   "date": "2026-12-23T21:09:22.000Z",
-   "summary": "A Tesla Cybercab drove itself to real estate agent Matt Holm's home in Austin, Texas today, in what the company is calling the first delivery of a fully driverless vehicle to a private buyer. By driving itself from the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/HaP6QUwbsAAtafc.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
@@ -288,44 +320,12 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "US AI regulations, from principles to (a lack of) actions",
-   "link": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
-   "date": "2026-12-23T16:01:07.000Z",
-   "summary": "Dr. Alondra Nelson talks about how the US might handle AI regulation.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-1024x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
    "title": "The Download: Science’s existential AI crisis and the right to know",
    "link": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/",
    "date": "2026-12-23T13:10:00.000Z",
    "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. How AI is creating an existential crisis in science AI has swept across science,…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/09/martincic-2026-supertopic-thumb_d7484f.jpg?w=840",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Craighill’s Swingtop Lighter Is Pure Mechanical Joy",
-   "link": "https://www.wired.com/story/craighill-swingtop-lighter-is-pure-mechanical-joy/",
-   "date": "2026-12-23T12:00:00.000Z",
-   "summary": "The Brooklyn industrial design company spent two years engineering a spring-loaded swing arm to add a fresh, tactile feel to a century-old pocket staple.",
-   "image": "https://media.wired.com/photos/6b240f31e90cf63e839cac51/master/pass/DSC_0713.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Stratospheric Airships Might Finally Be Ready for Prime Time",
-   "link": "https://www.wired.com/story/stratospheric-airships-might-finally-be-ready/",
-   "date": "2026-12-23T11:45:00.000Z",
-   "summary": "A new race is on to deploy High-Altitude Platform Stations at altitudes exceeding 60,000 feet, where they can serve as “cell towers in the sky” and more.",
-   "image": "https://media.wired.com/photos/6b286b4293af3ca41aa3c342/master/pass/Sceye%20ST1%20Lauch%206.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Best Unlimited Phone Plan: T-Mobile, AT&T, Verizon Compared",
-   "link": "https://www.wired.com/story/best-unlimited-phone-plans/",
-   "date": "2026-12-23T11:30:00.000Z",
-   "summary": "We sifted through objective metrics and fine print to score the best deal on all the major carriers—AT&T, T-Mobile, and Verizon.",
-   "image": "https://media.wired.com/photos/6996524941ef0d6569ebc9b3/master/pass/Update-%20What%E2%80%99s%20the%20Best%20Unlimited%20Cell%20Phone%20Plan%20in%202026_%20Let%E2%80%99s%20Break%20It%20Down.png",
-   "source": "WIRED"
   },
   {
    "title": "This astrophysicist’s techniques could reveal the very first stars",
