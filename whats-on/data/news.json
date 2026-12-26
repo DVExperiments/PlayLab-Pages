@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:45:17.135Z",
+ "updated": "2026-12-26T22:06:14.516Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -64,14 +64,6 @@
    "source": "WIRED"
   },
   {
-   "title": "She Helped Reduce Maternal Mortality in Uganda. Then Came Climate Change",
-   "link": "https://www.wired.com/story/she-helped-reduce-maternal-mortality-in-uganda-then-came-climate-change/",
-   "date": "2026-12-26T10:30:00.000Z",
-   "summary": "For two decades, Rachel Zaslow has trained midwives to provide care in remote regions of East Africa, but rising temperatures are making pregnancy and the lives of newborns deadlier.",
-   "image": "https://media.wired.com/photos/6b058198ef6c1ecf22c14239/master/pass/%CE%91%CE%BD%CF%89%CC%81%CE%BD%CF%85%CE%BC%CE%BF-%CF%83%CF%87%CE%B5%CC%81%CE%B4%CE%B9%CE%BF-1-2048x1155.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
    "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
    "date": "2026-12-26T10:30:00.000Z",
@@ -80,11 +72,11 @@
    "source": "WIRED"
   },
   {
-   "title": "AT&T vs. T-Mobile: Unlimited Plans Compared",
-   "link": "https://www.wired.com/story/att-vs-tmobile/",
-   "date": "2026-12-26T10:00:00.000Z",
-   "summary": "Both AT&T and T-Mobile offer unlimited talk, text, and data, but how they do it differs. We compare their plans and offerings.",
-   "image": "https://media.wired.com/photos/6b2a09b7d848fa61ed088fda/master/pass/AT&T-vs.-T-Mobile--How-the-5G-Networks-Stack-Up.jpg",
+   "title": "She Helped Reduce Maternal Mortality in Uganda. Then Came Climate Change",
+   "link": "https://www.wired.com/story/she-helped-reduce-maternal-mortality-in-uganda-then-came-climate-change/",
+   "date": "2026-12-26T10:30:00.000Z",
+   "summary": "For two decades, Rachel Zaslow has trained midwives to provide care in remote regions of East Africa, but rising temperatures are making pregnancy and the lives of newborns deadlier.",
+   "image": "https://media.wired.com/photos/6b058198ef6c1ecf22c14239/master/pass/%CE%91%CE%BD%CF%89%CC%81%CE%BD%CF%85%CE%BC%CE%BF-%CF%83%CF%87%CE%B5%CC%81%CE%B4%CE%B9%CE%BF-1-2048x1155.jpg",
    "source": "WIRED"
   },
   {
@@ -93,6 +85,14 @@
    "date": "2026-12-26T10:00:00.000Z",
    "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
    "image": "https://media.wired.com/photos/6b29b8dfd03fc3700ee14cf8/master/pass/Annoying-Reason-Keep-Updating-Phone-Security.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "AT&T vs. T-Mobile: Unlimited Plans Compared",
+   "link": "https://www.wired.com/story/att-vs-tmobile/",
+   "date": "2026-12-26T10:00:00.000Z",
+   "summary": "Both AT&T and T-Mobile offer unlimited talk, text, and data, but how they do it differs. We compare their plans and offerings.",
+   "image": "https://media.wired.com/photos/6b2a09b7d848fa61ed088fda/master/pass/AT&T-vs.-T-Mobile--How-the-5G-Networks-Stack-Up.jpg",
    "source": "WIRED"
   },
   {
