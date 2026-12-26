@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:21:10.456Z",
+ "updated": "2026-12-26T17:45:17.135Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,78 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "One company says Congress just gave it a green light for deep-sea mining",
+   "link": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
+   "date": "2026-12-26T13:00:00.000Z",
+   "summary": "The Trump administration just certified one company's plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats and lawmakers from other countries have…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Europe finally builds world-class EVs — but will Americans pay the price?",
+   "link": "https://www.theverge.com/transportation/1061145/europe-evs-bmw-ix3-mercedes-glc-us-tariffs",
+   "date": "2026-12-26T12:00:00.000Z",
+   "summary": "Driven gently, the 2027 BMW iX3 50 xDrive can range for a class-whipping 430 miles in the real world, about 130 more than a Tesla Model Y Performance - enough for useful extra hours on the road before you recharge,…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2228882579.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Do You Need the Apple Pencil for Your iPhone Duo?",
+   "link": "https://www.wired.com/story/do-you-need-the-apple-pencil-for-your-iphone-duo/",
+   "date": "2026-12-26T12:00:00.000Z",
+   "summary": "Apple’s first folding phone supports the $79 Apple Pencil USB-C, but that doesn’t mean you should buy one.",
+   "image": "https://media.wired.com/photos/6b21d1bf5f2aae4509568f2d/master/pass/1DSC_0778.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Best Puffer Jacket (2026): Patagonia, Arc’teryx, REI",
+   "link": "https://www.wired.com/gallery/the-best-puffer-jacket/",
+   "date": "2026-12-26T11:31:00.000Z",
+   "summary": "Our favorite down puffer jackets will keep you warm in the backcountry and around town.",
+   "image": "https://media.wired.com/photos/6987b72673aa5764e1253930/master/pass/The%20Best%20Puffer%20Jackets%20to%20Survive%20the%20Cold.png",
+   "source": "WIRED"
+  },
+  {
+   "title": "Uuna Tek iAuto Real-Pen Handwriting Machine Review",
+   "link": "https://www.wired.com/review/uuna-tek-iauto-handwriting-machine/",
+   "date": "2026-12-26T11:00:00.000Z",
+   "summary": "The Uuna Tek iAuto Handwriting Machine uses a real pen and programmable randomness to make totally convincing handwriting. If only it wasn’t such a pain to use.",
+   "image": "https://media.wired.com/photos/6b2b23b3f54d0ec61f6d1702/master/pass/Review--Uuna-Tek-iAuto-Real-Pen-Handwriting-Machine.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Social Media Is Experiencing Its Big Tobacco Moment",
+   "link": "https://www.wired.com/story/expired-tired-wired-social-media-tobacco-moment/",
+   "date": "2026-12-26T11:00:00.000Z",
+   "summary": "Five years after Frances Haugen blew the whistle on Meta, social media companies are being compelled for the first time to make wholesale changes to better protect kids on their platforms.",
+   "image": "https://media.wired.com/photos/6b1c0177482bc7fa53c74707/master/pass/120826-ETW-Smoking%20Raccon.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Prediction Markets Are Ruining Reality TV",
+   "link": "https://www.wired.com/story/expired-tired-wired-reality-tv-prediction-markets/",
+   "date": "2026-12-26T11:00:00.000Z",
+   "summary": "Your favorite competition show is now a prediction market. But when spoiled insiders cash in, everyone else loses—and Jeff Probst gets pissed.",
+   "image": "https://media.wired.com/photos/6b230a3c86bb47ba2f9c7448/master/pass/Reality%20prediction%20markets%20FINAL.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "She Helped Reduce Maternal Mortality in Uganda. Then Came Climate Change",
+   "link": "https://www.wired.com/story/she-helped-reduce-maternal-mortality-in-uganda-then-came-climate-change/",
+   "date": "2026-12-26T10:30:00.000Z",
+   "summary": "For two decades, Rachel Zaslow has trained midwives to provide care in remote regions of East Africa, but rising temperatures are making pregnancy and the lives of newborns deadlier.",
+   "image": "https://media.wired.com/photos/6b058198ef6c1ecf22c14239/master/pass/%CE%91%CE%BD%CF%89%CC%81%CE%BD%CF%85%CE%BC%CE%BF-%CF%83%CF%87%CE%B5%CC%81%CE%B4%CE%B9%CE%BF-1-2048x1155.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+   "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+   "date": "2026-12-26T10:30:00.000Z",
+   "summary": "Level up your AI interactions, even if you’re not on a paid Gemini plan.",
+   "image": "https://media.wired.com/photos/6b21cb93aba24828fc30b415/master/pass/GettyImages-2248947426.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "AT&T vs. T-Mobile: Unlimited Plans Compared",
    "link": "https://www.wired.com/story/att-vs-tmobile/",
@@ -77,30 +149,6 @@
    "date": "2026-12-25T11:00:00.000Z",
    "summary": "Apple’s iPhone Duo finally made folding phones impossible to ignore—and gave Android rivals a sudden boost.",
    "image": "https://media.wired.com/photos/6b255694cd8c0e83a5d188fd/master/pass/The%20Year%20Foldables%20Went%20Mainstream_v1.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Year Every Brand Promised to Solve Your Scrolling Problem",
-   "link": "https://www.wired.com/story/expired-tired-wired-anti-doomscrolling-hobbies/",
-   "date": "2026-12-25T11:00:00.000Z",
-   "summary": "In 2026, I couldn’t spend time online without seeing ads for “anti-doomscrolling hobbies.” But can buying a journal, Frisbee, or ball of yarn really save us from our phones?",
-   "image": "https://media.wired.com/photos/6b230a3c5f2aae450956957b/master/pass/Doomscrolling%20hobbies%20final.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Everything to Look for When Buying a New Laptop Right Now",
-   "link": "https://www.wired.com/story/how-to-buy-the-right-laptop-for-you/",
-   "date": "2026-12-25T10:30:00.000Z",
-   "summary": "Shopping for a laptop can be infuriating. Here’s how to sift through the acronyms, storage options, and extra features to find the best one for you.",
-   "image": "https://media.wired.com/photos/6b25ceb154df3c21f8f5c573/master/pass/IMG_3982.JPG",
-   "source": "WIRED"
-  },
-  {
-   "title": "This Is What a Quantum Guitar Sounds Like",
-   "link": "https://www.wired.com/story/this-is-what-a-quantum-guitar-sounds-like/",
-   "date": "2026-12-25T10:00:00.000Z",
-   "summary": "A metal musician and physics professor built a quantum guitar, the sound of which is manipulated by a qubit in a synthesizer. Here’s how it works.",
-   "image": "https://media.wired.com/photos/6b2586d97bc8e5f18b271ec1/master/pass/guitarra.jpg",
    "source": "WIRED"
   },
   {
@@ -182,54 +230,6 @@
    "summary": "We're still waiting on 14 of the 20 things we thought might happen in 2026.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/art2_sm_sep_1-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "The night sky is not your server farm",
-   "link": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-   "date": "2026-12-24T12:00:00.000Z",
-   "summary": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "6 Best Prepaid Phone Plans (2026): Tello, Boost, Google Fi, More",
-   "link": "https://www.wired.com/gallery/best-prepaid-phone-plans/",
-   "date": "2026-12-24T11:30:00.000Z",
-   "summary": "Forget the pricey, postpaid cell plans and two-year contracts. Save money with one of these WIRED-tested options from US Mobile, Boost, Google Fi, and more.",
-   "image": "https://media.wired.com/photos/6a19b8c5ab5c174f58020ca3/master/pass/Best%20Prepaid%20Phone%20Plans%20052026%20closeup%20of%20hands%20using%20phone%20SOURCE%20Unsplash-Gilles%20Lambert.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The FCC is retroactively banning ‘DJI white-label’ products",
-   "link": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-   "date": "2026-12-24T11:27:03.000Z",
-   "summary": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/sean-hollister-verge-331A1409.jpg?quality=90&#038;strip=all&#038;crop=6,0,94,95.799934373975",
-   "source": "The Verge"
-  },
-  {
-   "title": "EcoFlow Titan 5000 Plus Review: Worthwhile Outage Insurance?",
-   "link": "https://www.wired.com/review/ecoflow-titan-5000-plus/",
-   "date": "2026-12-24T11:02:00.000Z",
-   "summary": "EcoFlow’s Titan 5000 Plus is quiet, expandable, and smart about when it recharges. But how much does it matter to you to keep a few circuits running during an outage?",
-   "image": "https://media.wired.com/photos/6b2b1915edb0dafcbefd56af/master/pass/Review--EcoFlow-Titan-5000-Plus-Whole-Home-Battery-Storage.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Year the Internet Learned to Stop Worrying and Love Fake Content",
-   "link": "https://www.wired.com/story/expired-tired-wired-ai-memes-fake-content/",
-   "date": "2026-12-24T11:00:00.000Z",
-   "summary": "A previously skeptical public is now enamored with AI-generated memes and videos online. What does this mean for the culture at large?",
-   "image": "https://media.wired.com/photos/6b1c097eed50f32035b2bcaa/master/pass/12082026_The-Year-We-Stopped-Caring-About-Psyops.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Silicon Valley Is Having a Spiritual Reckoning. It Starts With the Pope",
-   "link": "https://www.wired.com/story/expired-tired-wired-ai-religion/",
-   "date": "2026-12-24T11:00:00.000Z",
-   "summary": "This year saw the rise of papal parties, where people gather for live readings of Pope Leo XIV’s encyclical on the perils of AI. Tech bros, it seems, are yearning for something bigger.",
-   "image": "https://media.wired.com/photos/6b230a3c26d1998d714c75e2/master/pass/Religious%20AI%20final.jpg",
-   "source": "WIRED"
   },
   {
    "title": "AI is giving people an extreme case of future shock",
