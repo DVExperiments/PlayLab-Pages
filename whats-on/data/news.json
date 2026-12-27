@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:03:26.257Z",
+ "updated": "2026-12-27T13:40:30.032Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,78 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "How China’s EVs became an existential threat to the US",
+   "link": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
+   "date": "2026-12-27T12:00:00.000Z",
+   "summary": "Few people have watched the global auto industry transform from as close range as Michael Dunne. The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in Detroit driving his father's getaway car as…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "XGody Gimbal N8 Projector Review: Outclassed by the Competition",
+   "link": "https://www.wired.com/review/xgody-gimbal-n8-projector/",
+   "date": "2026-12-27T12:00:00.000Z",
+   "summary": "This budget projector is frustrating to use and costs the same as much-better alternatives from Element and Soundcore.",
+   "image": "https://media.wired.com/photos/6b2b2efde770098e1b804ab4/master/pass/Review--XGody-Gimbal-N8-Projector.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Dream of Cold Fusion Is Trying to Rise From the Dead",
+   "link": "https://www.wired.com/story/can-the-dream-of-cold-fusion-return-from-the-dead/",
+   "date": "2026-12-27T11:30:00.000Z",
+   "summary": "Scientific scandal killed the brief promise of cold fusion, but some physicists are reviving the idea as they search for new fundamental laws of nature.",
+   "image": "https://media.wired.com/photos/6b21d326fbfc5301003c99b7/master/pass/Qualia-Muon-Fusion-cr.Oleg-Borodin-Lede.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Best Air Quality Monitor for Outdoors and Indoors in 2026",
+   "link": "https://www.wired.com/story/best-air-quality-monitors/",
+   "date": "2026-12-27T11:05:00.000Z",
+   "summary": "These WIRED-tested indoor and outdoor air quality monitors give you insights into your home’s air quality, warn of potentially harmful pollutant levels, and help keep tabs on your environment.",
+   "image": "https://media.wired.com/photos/6b23949ffffe84846b9d7ec8/master/pass/Do-You-Need-an-Air-Quality-Monitor-for-Your-Home-.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Trump’s Feds Have Been Overusing Specialized Subpoenas. Now Congress Gets Its Turn",
+   "link": "https://www.wired.com/story/expired-tired-wired-congressional-subpoenas/",
+   "date": "2026-12-27T11:00:00.000Z",
+   "summary": "After two years of the executive branch flexing its investigative powers, Congress finally gets a chance to show off its own. It’s time for the Trump administration to lawyer up.",
+   "image": "https://media.wired.com/photos/6b1bd20f93557a1a801f99a4/master/pass/12082026_Subpoenas-Are-Cool-Now-GIF.gif",
+   "source": "WIRED"
+  },
+  {
+   "title": "Vibe Printing Is the Future of Manufacturing",
+   "link": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+   "date": "2026-12-27T11:00:00.000Z",
+   "summary": "Made in China? Not anymore. Using AI chatbots and 3D printers, a new movement spent this year making toys, props, and housewares right at home.",
+   "image": "https://media.wired.com/photos/6b230a3cc79e9882e33746d1/master/pass/Home%20Factory%20final.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Climate Change Is Coming for Your Cup of Coffee",
+   "link": "https://www.wired.com/story/climate-change-is-coming-for-your-cup-of-coffee/",
+   "date": "2026-12-27T10:30:00.000Z",
+   "summary": "With rising temperatures and increasing water stress, the quality of coffee is already on the decline and is only expected to drop further.",
+   "image": "https://media.wired.com/photos/6b11edb5d965307d5a4834d8/master/pass/cambio%20clim%C3%A1tico%201754479601.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "It’s Official. I’m a Widget Guy Now",
+   "link": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
+   "date": "2026-12-27T10:30:00.000Z",
+   "summary": "After I used Anthropic’s Claude to generate multiple personalized widgets, my smartphone feels less like a collection of apps and more like my own space.",
+   "image": "https://media.wired.com/photos/6b21ccb3e9a4cce96f238490/master/pass/GettyImages-2306943809.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "AT&T vs. Verizon: Strengths and Weaknesses of the Best Plans",
+   "link": "https://www.wired.com/story/att-vs-verizon/",
+   "date": "2026-12-27T10:00:00.000Z",
+   "summary": "AT&T and Verizon are two major 5G cellular carriers, but their plans and features differ. We take a dive into both services.",
+   "image": "https://media.wired.com/photos/6b2a065b2a46246f0c62f93f/master/pass/AT&T-vs.-Verizon--Comparing-Their-Offerings,-Strengths,-and-Weaknesses.jpg",
+   "source": "WIRED"
+  },
   {
    "title": "One company says Congress just gave it a green light for deep-sea mining",
    "link": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
@@ -56,46 +128,6 @@
    "source": "WIRED"
   },
   {
-   "title": "Prediction Markets Are Ruining Reality TV",
-   "link": "https://www.wired.com/story/expired-tired-wired-reality-tv-prediction-markets/",
-   "date": "2026-12-26T11:00:00.000Z",
-   "summary": "Your favorite competition show is now a prediction market. But when spoiled insiders cash in, everyone else loses—and Jeff Probst gets pissed.",
-   "image": "https://media.wired.com/photos/6b230a3c86bb47ba2f9c7448/master/pass/Reality%20prediction%20markets%20FINAL.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "She Helped Reduce Maternal Mortality in Uganda. Then Came Climate Change",
-   "link": "https://www.wired.com/story/she-helped-reduce-maternal-mortality-in-uganda-then-came-climate-change/",
-   "date": "2026-12-26T10:30:00.000Z",
-   "summary": "For two decades, Rachel Zaslow has trained midwives to provide care in remote regions of East Africa, but rising temperatures are making pregnancy and the lives of newborns deadlier.",
-   "image": "https://media.wired.com/photos/6b058198ef6c1ecf22c14239/master/pass/%CE%91%CE%BD%CF%89%CC%81%CE%BD%CF%85%CE%BC%CE%BF-%CF%83%CF%87%CE%B5%CC%81%CE%B4%CE%B9%CE%BF-1-2048x1155.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
-   "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
-   "date": "2026-12-26T10:30:00.000Z",
-   "summary": "Level up your AI interactions, even if you’re not on a paid Gemini plan.",
-   "image": "https://media.wired.com/photos/6b21cb93aba24828fc30b415/master/pass/GettyImages-2248947426.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "You’ll Need to Update Your Phone More Often Now",
-   "link": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
-   "date": "2026-12-26T10:00:00.000Z",
-   "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
-   "image": "https://media.wired.com/photos/6b29b8dfd03fc3700ee14cf8/master/pass/Annoying-Reason-Keep-Updating-Phone-Security.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "AT&T vs. T-Mobile: Unlimited Plans Compared",
-   "link": "https://www.wired.com/story/att-vs-tmobile/",
-   "date": "2026-12-26T10:00:00.000Z",
-   "summary": "Both AT&T and T-Mobile offer unlimited talk, text, and data, but how they do it differs. We compare their plans and offerings.",
-   "image": "https://media.wired.com/photos/6b2a09b7d848fa61ed088fda/master/pass/AT&T-vs.-T-Mobile--How-the-5G-Networks-Stack-Up.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
    "link": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
    "date": "2026-12-25T13:00:00.000Z",
@@ -120,36 +152,12 @@
    "source": "The Verge"
   },
   {
-   "title": "4 Tips to Get the Most Out of Your New OLED Touchscreen MacBook Pro",
-   "link": "https://www.wired.com/story/4-tips-to-get-the-most-out-of-your-new-oled-touchscreen-macbook-pro/",
-   "date": "2026-12-25T12:00:00.000Z",
-   "summary": "Apple’s first touchscreen laptop can be customized to work the way you want it. You can even change the glow of the Apple logo on the MacBook Pro’s lid.",
-   "image": "https://media.wired.com/photos/6b21c8a015c134591680d428/master/pass/02-display.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Element Roku TV Smart Projector Review: Simply Budget",
-   "link": "https://www.wired.com/review/element-roku-tv-smart-projector/",
-   "date": "2026-12-25T11:15:00.000Z",
-   "summary": "The Element Roku TV Smart Projector is entry-level, with minimal features and just-OK performance, but Roku’s operating system makes it easy to use.",
-   "image": "https://media.wired.com/photos/6b2b210544802f3fb7dc989e/master/pass/Review--Element-Roku-TV-Smart-Projector.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
    "link": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
    "date": "2026-12-25T11:00:28.000Z",
    "summary": "This holiday season, give the gift of repairability.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2246315763-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Folding Phones Finally Broke Through in 2026",
-   "link": "https://www.wired.com/story/expired-tired-wired-foldable-phones/",
-   "date": "2026-12-25T11:00:00.000Z",
-   "summary": "Apple’s iPhone Duo finally made folding phones impossible to ignore—and gave Android rivals a sudden boost.",
-   "image": "https://media.wired.com/photos/6b255694cd8c0e83a5d188fd/master/pass/The%20Year%20Foldables%20Went%20Mainstream_v1.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Tiny trackers are unlocking the lives of insects",
@@ -213,14 +221,6 @@
    "date": "2026-12-24T13:00:00.000Z",
    "summary": "The window for getting gifts delivered in time for Christmas is rapidly closing, but not every present needs to be physically placed under the tree. The internet offers plenty of ways to give something thoughtful…",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/star-wars-ahsoka-season-2-first-look-stills-01_a627b860.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Meta ordered to stop selling smart glasses in the Netherlands",
-   "link": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
-   "date": "2026-12-24T12:34:55.000Z",
-   "summary": "A Dutch court today ordered Meta to halt sales of its smart glasses across the country. The judge found that Meta failed to implement safeguards that would protect the privacy of other people, and that it violates…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "source": "The Verge"
   },
   {
