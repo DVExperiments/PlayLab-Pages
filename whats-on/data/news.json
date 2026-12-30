@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:52:34.119Z",
+ "updated": "2026-12-30T17:10:18.781Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,150 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+   "link": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+   "date": "2026-12-30T15:23:46.000Z",
+   "summary": "Snapchat has agreed to implement a 90-minute daily time limit for teens, nighttime restrictions, and new controls over its algorithmic feed as part of the child safety settlement it reached with states across the US. In…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/acastro_STK466_01.jpg.webp?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+   "date": "2026-12-30T14:28:47.000Z",
+   "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+   "link": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
+   "date": "2026-12-30T14:00:00.000Z",
+   "summary": "Ihave never been a big fan of color E Ink displays. I love artwork and photographs with rich, vibrant colors, and E Ink's muted palette has never appealed to me. But after spending some time with SwitchBot's…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268907_SwitchBot_AI_Art_Frame_2_SVasani_0004.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+   "link": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
+   "date": "2026-12-30T13:00:27.000Z",
+   "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/08/PDP-AF105-Carousel-07-1152x648.webp",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+   "date": "2026-12-30T13:00:00.000Z",
+   "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS521_AI_BUBBLE_2.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
+   "link": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
+   "date": "2026-12-30T12:00:04.000Z",
+   "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/07/kalshi-ad-1152x648-1783536871.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The year AI hacked it all",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "date": "2026-12-30T12:00:00.000Z",
+   "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
+   "link": "https://www.wired.com/story/best-pet-hair-vacuums/",
+   "date": "2026-12-30T11:30:00.000Z",
+   "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
+   "image": "https://media.wired.com/photos/6b29e30e95eb42a0adae45fc/master/pass/Do-You-Need-a-Pet-Hair-Vacuum-.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
+   "link": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
+   "date": "2026-12-30T11:30:00.000Z",
+   "summary": "Nine tranches of government reports and videos of unidentified anomalous phenomena have yielded some interesting data points but nothing close to a smoking gun.",
+   "image": "https://media.wired.com/photos/6b2ab503b2b59eb4429987ae/master/pass/Trump-UAP-Roundup-Science.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+   "link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+   "date": "2026-12-30T11:00:48.000Z",
+   "summary": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Focal Diva Mezza Utopia Review: A Class of One",
+   "link": "https://www.wired.com/review/focal-diva-mezza-utopia/",
+   "date": "2026-12-30T11:00:00.000Z",
+   "summary": "The Focal Diva Mezza Utopia might be the best all-in-one speakers I’ve ever tested, and that’s saying a lot.",
+   "image": "https://media.wired.com/photos/6b2b2bfd5673e6d9cb0c0869/master/pass/Review--Focal-Diva-Mezza-Utopia.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+   "link": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+   "date": "2026-12-30T11:00:00.000Z",
+   "summary": "If you think targeted advertising is bad—wait until you see what happens when you ask AI agents to fix your life.",
+   "image": "https://media.wired.com/photos/6b1c0a34053783f18a68be40/master/pass/Security_AIAgentsAreDestroyingPrivacyInWholeNewWays-ezgif.com-video-to-gif-converter.gif",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Year That MAHA Crashed and Burned",
+   "link": "https://www.wired.com/story/expired-tired-wired-maha-waning-influence/",
+   "date": "2026-12-30T11:00:00.000Z",
+   "summary": "Sweeping federal cuts under health secretary Robert F. Kennedy Jr. led to predictable—and preventable—disease outbreaks.",
+   "image": "https://media.wired.com/photos/6b230a3adfcc50ef15f76867/master/pass/MAHA%20final.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "This Google Earth Alternative for the Mac Is Totally Free to Use",
+   "link": "https://www.wired.com/story/kugelblitz-google-earth-alternative-for-the-mac-is-totally-free-to-use/",
+   "date": "2026-12-30T10:30:00.000Z",
+   "summary": "If you love zooming around on a virtual 3D atlas, you should download the free app Kugelblitz.",
+   "image": "https://media.wired.com/photos/6b287b75b22e55a831784fe0/master/pass/3.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "A NASA Climate Change Program Is Thriving Under Trump. It’ll Also Help With Spying",
+   "link": "https://www.wired.com/story/nasa-climate-change-program-thriving-under-trump-help-with-spying/",
+   "date": "2026-12-30T10:00:00.000Z",
+   "summary": "Quantum gradiometers allow scientists to track changes in groundwater and melting ice. But they also provide insights into the location of underground bunkers and other buried facilities.",
+   "image": "https://media.wired.com/photos/6b2a9ef42a46246f0c62fb02/master/pass/GettyImages-2291885807.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Job titles of the future: Neural implant trainer",
+   "link": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+   "date": "2026-12-30T10:00:00.000Z",
+   "summary": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosis (ALS). Days…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Here are the climate highs and lows of 2026",
+   "link": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+   "date": "2026-12-30T10:00:00.000Z",
+   "summary": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and…",
+   "image": "",
+   "source": "MIT Tech Review"
+  },
+  {
+   "title": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+   "link": "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+   "date": "2026-12-30T10:00:00.000Z",
+   "summary": "Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future. Join editor in chief…",
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2024/01/Mat-Honan-1.png",
+   "source": "MIT Tech Review"
+  },
   {
    "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
    "link": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
@@ -56,30 +200,6 @@
    "source": "The Verge"
   },
   {
-   "title": "The Aeon Pro is an elite controller for the gamer who has everything else",
-   "link": "https://www.theverge.com/tech/1059344/steelseries-aeon-pro-xbox-pc-controller-review",
-   "date": "2026-12-29T14:00:00.000Z",
-   "summary": "SteelSeries has spent the last few years focused on high-end gaming audio, so the Aeon Pro came as a bit of a surprise when it was announced in September. The controller nails the fundamentals, though, especially for a…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Steelseries-Aeon-Pro-Review-2.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "A new app tries to redefine your relationship with phone calls",
-   "link": "https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks",
-   "date": "2026-12-29T14:00:00.000Z",
-   "summary": "Every new app or startup says they'll improve your life in some way; Catch is the rare service that sounds like it actually might. It's a phone dialer app from one of the cofounders of Clicks, and it's designed to help…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Catch-Party-Call.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "PlayStation has been training AI on your personal data for months",
-   "link": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-   "date": "2026-12-29T13:57:14.000Z",
-   "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
    "link": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
    "date": "2026-12-29T13:00:18.000Z",
@@ -88,36 +208,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Claude’s office suite is a logical step toward workplace slopification",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-   "date": "2026-12-29T13:00:00.000Z",
-   "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot?…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-22-at-11.13.22-AM.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "A guide to Congress’ big plans for Big Tech",
-   "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-   "date": "2026-12-29T13:00:00.000Z",
-   "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Film Technica: Our top picks for the best films of 2026",
    "link": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
    "date": "2026-12-29T12:00:15.000Z",
    "summary": "Comedy, drama, romcom, biopic, documentary, sci-fi, horror... 2026 gave us a little bit of everything.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/ars-best-movies-2026-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "The movies we couldn’t stop talking about in 2026",
-   "link": "https://www.theverge.com/entertainment/1055966/2026-movies-best-most-important",
-   "date": "2026-12-29T12:00:00.000Z",
-   "summary": "2026 really brought new meaning to \"let's all go to the movies.\" Sure, there were (as always) IP-driven four-quadrant hits with something for everyone - the feat Hollywood has been trying to achieve since seemingly the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BEST-MOVIES.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
@@ -160,30 +256,6 @@
    "source": "WIRED"
   },
   {
-   "title": "Get Ready for AI in Your Brain",
-   "link": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
-   "date": "2026-12-29T11:00:00.000Z",
-   "summary": "AI bros have been talking for years about merging human intelligence and artificial intelligence. Now they want to do it through BCIs.",
-   "image": "https://media.wired.com/photos/6b230a3af4f7a34065314ac7/master/pass/Ai%20in%20your%20brain%20final.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "AT&T Review: Reliable Service, No Frills",
-   "link": "https://www.wired.com/review/att-wireless/",
-   "date": "2026-12-29T10:30:00.000Z",
-   "summary": "AT&T’s investment in its network has increased speeds and strengthened reliability, but it’s held back in other areas, like customer service and perceived value.",
-   "image": "https://media.wired.com/photos/6b2b0dbacf56bfa705b20d63/master/pass/GettyImages-2242271926.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The Worst Hacks of 2026",
-   "link": "https://www.wired.com/story/the-worst-hacks-of-2026/",
-   "date": "2026-12-29T10:00:00.000Z",
-   "summary": "Secret AI agent breaches! US water utilities under attack! The fridges! Here are the biggest digital threats of the year.",
-   "image": "https://media.wired.com/photos/6b29a150161c0be9df5ea201/master/pass/Security_TheWorstHacks2026.gif",
-   "source": "WIRED"
-  },
-  {
    "title": "How will we know when we’ve found life beyond Earth?",
    "link": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
    "date": "2026-12-29T10:00:00.000Z",
@@ -208,14 +280,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The Truth About Cuba’s ‘Dangerous’ Drone Program",
-   "link": "https://www.wired.com/story/the-truth-about-cubas-dangerous-drone-program/",
-   "date": "2026-12-28T20:11:43.000Z",
-   "summary": "Experts say images shared by the Trump administration show UAVs with limited capabilities and ranges—including what appears to be a $200 hobbyist drone from China.",
-   "image": "https://media.wired.com/photos/6b32c1783b33d00580b9c08f/master/pass/AP26362618755223_sm.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Scientists turned fish cells into lasers",
    "link": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
    "date": "2026-12-28T19:35:02.000Z",
@@ -230,14 +294,6 @@
    "summary": "Infected ant cadavers lasted months longer than other infected arthropod remains.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/cordyceps1-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Everything We Know About the US Attack on Cuba",
-   "link": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/",
-   "date": "2026-12-28T16:53:15.000Z",
-   "summary": "Washington says it destroyed an arsenal of drones that threatened its territory; Cuba denies having weapons capable of attacking the United States and has severed diplomatic relations.",
-   "image": "https://media.wired.com/photos/6b328292e0fbc6f7a7cbe48a/master/pass/GettyImages-2310987012.jpg",
-   "source": "WIRED"
   },
   {
    "title": "Big scientific publisher down for five days due to cybersecurity incident",
@@ -264,30 +320,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "TV Technica: Our picks for best 2026 shows",
-   "link": "https://arstechnica.com/culture/2026/12/tv-technica-our-picks-for-best-2026-shows/",
-   "date": "2026-12-28T12:00:05.000Z",
-   "summary": "Streaming television still reigns supreme, with Netflix and Prime Video dominating this year's selection.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/ars-best-tv-2026-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "How to Know Your Devices’ Cameras and Microphones Aren’t Spying on You",
-   "link": "https://www.wired.com/story/how-to-know-your-devices-cameras-and-microphones-arent-spying-on-you/",
-   "date": "2026-12-28T12:00:00.000Z",
-   "summary": "Do you always feel like somebody’s watching you? You’re not alone. Here’s how to take precautions to know for sure that you aren’t being surveilled.",
-   "image": "https://media.wired.com/photos/6b28c7d55300d06120f020e8/master/pass/GettyImages-2275922068.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "The 6 Best Laptops for Battery Life",
-   "link": "https://www.wired.com/story/best-laptops-for-battery-life/",
-   "date": "2026-12-28T12:00:00.000Z",
-   "summary": "Laptop battery life has improved significantly over the past few years, thanks in part to more efficient chips. These are among the longest-lasting options",
-   "image": "https://media.wired.com/photos/6b298bd1a5204008a0a3d547/master/pass/The-Best-Laptops-for-Battery-Life.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "This invisible light could make indoor air safer",
    "link": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/",
    "date": "2026-12-28T10:00:00.000Z",
@@ -302,14 +334,6 @@
    "summary": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
-   "link": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
-   "date": "2026-12-25T11:00:28.000Z",
-   "summary": "This holiday season, give the gift of repairability.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2246315763-1152x648.jpg",
-   "source": "Ars Technica"
   },
   {
    "title": "Tiny trackers are unlocking the lives of insects",
@@ -333,30 +357,6 @@
    "date": "2026-12-23T17:00:00.000Z",
    "summary": "Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just … grow more fuel to power our planes?  That’s the promise of some sustainable aviation fuels, or SAFs, which can be made…",
    "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "See the data behind our investigation of deaths at the border",
-   "link": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-   "date": "2026-12-23T17:00:00.000Z",
-   "summary": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that…",
-   "image": "",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "link": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
-   "date": "2026-12-23T17:00:00.000Z",
-   "summary": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy.  Ramírez knew his son Edson…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/IMG_8306.jpg?w=840",
-   "source": "MIT Tech Review"
-  },
-  {
-   "title": "The Download: Science’s existential AI crisis and the right to know",
-   "link": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/",
-   "date": "2026-12-23T13:10:00.000Z",
-   "summary": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology. How AI is creating an existential crisis in science AI has swept across science,…",
-   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/09/martincic-2026-supertopic-thumb_d7484f.jpg?w=840",
    "source": "MIT Tech Review"
   }
  ]
