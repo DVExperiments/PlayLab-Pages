@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:10:18.781Z",
+ "updated": "2026-12-30T23:48:10.787Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,38 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "The EPA won’t pull the plug on its online archive just yet",
+   "link": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
+   "date": "2026-12-30T22:59:07.000Z",
+   "summary": "After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it's going to keep the repository of tens of thousands of historical records…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2199767715.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
+   "link": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
+   "date": "2026-12-30T21:07:58.000Z",
+   "summary": "\"Dozens of people spontaneously combust each year; it's just not widely reported.\"",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/spinal1-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The Trump Administration doesn't have a science policy; it has four",
+   "link": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
+   "date": "2026-12-30T20:12:33.000Z",
+   "summary": "The administration's approach to science is even more confused than it needs to be.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/fourpanel-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Trump signs ban on prediction market gambling involving war and death",
+   "link": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+   "date": "2026-12-30T18:25:25.000Z",
+   "summary": "On Tuesday night, the White House announced that the president has signed new legislation widening the bans on what contracts Commodity Futures Trading Commission (CFTC)-registered prediction markets like Kalshi and…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA3_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
   {
    "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
    "link": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
@@ -64,19 +96,19 @@
    "source": "The Verge"
   },
   {
-   "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
-   "link": "https://www.wired.com/story/best-pet-hair-vacuums/",
-   "date": "2026-12-30T11:30:00.000Z",
-   "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
-   "image": "https://media.wired.com/photos/6b29e30e95eb42a0adae45fc/master/pass/Do-You-Need-a-Pet-Hair-Vacuum-.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
    "link": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
    "date": "2026-12-30T11:30:00.000Z",
    "summary": "Nine tranches of government reports and videos of unidentified anomalous phenomena have yielded some interesting data points but nothing close to a smoking gun.",
    "image": "https://media.wired.com/photos/6b2ab503b2b59eb4429987ae/master/pass/Trump-UAP-Roundup-Science.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
+   "link": "https://www.wired.com/story/best-pet-hair-vacuums/",
+   "date": "2026-12-30T11:30:00.000Z",
+   "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
+   "image": "https://media.wired.com/photos/6b29e30e95eb42a0adae45fc/master/pass/Do-You-Need-a-Pet-Hair-Vacuum-.jpg",
    "source": "WIRED"
   },
   {
@@ -184,22 +216,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
-   "link": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale",
-   "date": "2026-12-29T16:30:00.000Z",
-   "summary": "If getting more exercise is on your list of New Year’s resolutions, some of our favorite fitness earbuds, the Beats Powerbeats Pro 2, have dropped to a new low price. Now through December 31st, you can buy the…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/Beats-Powerbeats-Pro-2-Deal-Header.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
-   "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
-   "link": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
-   "date": "2026-12-29T16:04:50.000Z",
-   "summary": "Wooting is returning to full-size keyboards with the 100HE, the successor to the Wooting Two HE it launched nearly six years ago. The 100HE is slated to launch in Q3 2027, but Wooting hasn't announced how much it will…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/wooting-100he-announcement.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
    "link": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
    "date": "2026-12-29T13:00:18.000Z",
@@ -248,11 +264,11 @@
    "source": "WIRED"
   },
   {
-   "title": "Getting Government Contracts Is the New Government Efficiency",
-   "link": "https://www.wired.com/story/expired-tired-wired-government-efficiency-contracts/",
+   "title": "Get Ready for AI in Your Brain",
+   "link": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
    "date": "2026-12-29T11:00:00.000Z",
-   "summary": "More than a year after the so-called Department of Government Efficiency tried to cut US spending by eliminating contracts, its architects are looking to be government contractors themselves.",
-   "image": "https://media.wired.com/photos/6b1c901b7bb089146df349c7/master/pass/politics_government_contracts_efficiency.jpg",
+   "summary": "AI bros have been talking for years about merging human intelligence and artificial intelligence. Now they want to do it through BCIs.",
+   "image": "https://media.wired.com/photos/6b230a3af4f7a34065314ac7/master/pass/Ai%20in%20your%20brain%20final.jpg",
    "source": "WIRED"
   },
   {
@@ -301,22 +317,6 @@
    "date": "2026-12-28T15:13:05.000Z",
    "summary": "So far, no details on what's gone wrong, or schedule for restoring access.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2248538911-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Pigeons in mo-cap gear show how attention spreads predator alerts",
-   "link": "https://arstechnica.com/science/2026/12/pigeons-in-mo-cap-gear-show-how-attention-spreads-predator-alerts/",
-   "date": "2026-12-28T14:00:34.000Z",
-   "summary": "Awareness of predators seems to spread like a contagion through gaze networks.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2193994834-1152x648.jpg",
-   "source": "Ars Technica"
-  },
-  {
-   "title": "2026 was the year that AI changed security forever",
-   "link": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-   "date": "2026-12-28T13:00:38.000Z",
-   "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg",
    "source": "Ars Technica"
   },
   {
