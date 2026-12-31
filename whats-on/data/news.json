@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:22:38.762Z",
+ "updated": "2026-12-31T23:44:42.339Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,14 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "What made California storms bad enough to postpone the Rose Parade",
+   "link": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+   "date": "2026-12-31T19:24:54.000Z",
+   "summary": "California is reeling from unrelenting rain with a series of storms battering the state through New Years' Day. With the National Weather Service (NWS) forecasting \"extreme rainfall amounts potentially bring[ing]…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311456333.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
   {
    "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
    "link": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
@@ -80,19 +88,19 @@
    "source": "WIRED"
   },
   {
-   "title": "The Biggest Bet in Prediction Markets Isn’t Sports. It’s ‘Perps’",
-   "link": "https://www.wired.com/story/expired-tired-wired-prediction-markets-perps/",
-   "date": "2026-12-31T11:00:00.000Z",
-   "summary": "Want to short a stock while avoiding brokerages? “Perpetual futures” let you do so on prediction markets. Seems fine.",
-   "image": "https://media.wired.com/photos/6b1c881877c105c5dfd4dc3a/master/pass/New-Way-To-Lose-Money-Stocks.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "WIRED’s 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
    "link": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
    "date": "2026-12-31T11:00:00.000Z",
    "summary": "How closely did you follow along during what was an absolutely chaotic year in tech? Answer these 12 questions to find out.",
    "image": "https://media.wired.com/photos/6b258d3e940b33d1b4b60a7e/master/pass/2026-News-Quiz-Business%202%20(0-00-07-13).jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "The Biggest Bet in Prediction Markets Isn’t Sports. It’s ‘Perps’",
+   "link": "https://www.wired.com/story/expired-tired-wired-prediction-markets-perps/",
+   "date": "2026-12-31T11:00:00.000Z",
+   "summary": "Want to short a stock while avoiding brokerages? “Perpetual futures” let you do so on prediction markets. Seems fine.",
+   "image": "https://media.wired.com/photos/6b1c881877c105c5dfd4dc3a/master/pass/New-Way-To-Lose-Money-Stocks.jpg",
    "source": "WIRED"
   },
   {
@@ -216,12 +224,12 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The year AI hacked it all",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
-   "date": "2026-12-30T12:00:00.000Z",
-   "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
+   "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
+   "link": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
+   "date": "2026-12-30T11:30:00.000Z",
+   "summary": "Nine tranches of government reports and videos of unidentified anomalous phenomena have yielded some interesting data points but nothing close to a smoking gun.",
+   "image": "https://media.wired.com/photos/6b2ab503b2b59eb4429987ae/master/pass/Trump-UAP-Roundup-Science.jpg",
+   "source": "WIRED"
   },
   {
    "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
@@ -229,14 +237,6 @@
    "date": "2026-12-30T11:30:00.000Z",
    "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
    "image": "https://media.wired.com/photos/6b29e30e95eb42a0adae45fc/master/pass/Do-You-Need-a-Pet-Hair-Vacuum-.jpg",
-   "source": "WIRED"
-  },
-  {
-   "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
-   "link": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
-   "date": "2026-12-30T11:30:00.000Z",
-   "summary": "Nine tranches of government reports and videos of unidentified anomalous phenomena have yielded some interesting data points but nothing close to a smoking gun.",
-   "image": "https://media.wired.com/photos/6b2ab503b2b59eb4429987ae/master/pass/Trump-UAP-Roundup-Science.jpg",
    "source": "WIRED"
   },
   {
