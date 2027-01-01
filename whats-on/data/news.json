@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:37:11.830Z",
+ "updated": "2027-01-01T23:52:54.764Z",
  "sources": [
   "The Verge",
   "WIRED",
@@ -7,6 +7,30 @@
   "Ars Technica"
  ],
  "stories": [
+  {
+   "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+   "link": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+   "date": "2027-01-01T21:08:31.000Z",
+   "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
+  {
+   "title": "Exotic quantum vortexes can be modeled with soap bubbles",
+   "link": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
+   "date": "2027-01-01T19:01:50.000Z",
+   "summary": "Math describing a soap solution flowing past an obstacle matches quantum behavior.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1287697251-1152x648.jpg",
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Google raises Pixel 11 prices by up to $350",
+   "link": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+   "date": "2027-01-01T18:03:32.000Z",
+   "summary": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life. The price increases impact the Pixel 11 Pro models the most, as…",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/Google-Pixel-11-Pro-review-photos-5.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "source": "The Verge"
+  },
   {
    "title": "Bacterial debris can reset cells' internal clocks",
    "link": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
@@ -128,14 +152,6 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "30% Off Canon Promo Codes | January 2026",
-   "link": "https://www.wired.com/story/canon-promo-code/",
-   "date": "2027-01-01T06:00:00.000Z",
-   "summary": "Save an extra 10% or 30% with Canon coupon codes, plus up to $1,600 on cameras, printers, and more this January 2027.",
-   "image": "https://media.wired.com/photos/66ea077251891e6d3cb5d5cf/master/pass/WIRED-Coupons-3.jpg",
-   "source": "WIRED"
-  },
-  {
    "title": "Columbia Promo Codes: 15% Off | January 2027",
    "link": "https://www.wired.com/story/columbia-promo-code/",
    "date": "2027-01-01T06:00:00.000Z",
@@ -181,6 +197,14 @@
    "date": "2027-01-01T06:00:00.000Z",
    "summary": "Explore Chewy coupon codes for $30 off, $20 off your first order of $49, 50% off pet food, and more January 2027 discounts.",
    "image": "https://media.wired.com/photos/66ea077015aa1d8092e99428/master/pass/WIRED-Coupons-6.jpg",
+   "source": "WIRED"
+  },
+  {
+   "title": "Dell Coupon Codes: 20% Off for January 2027",
+   "link": "https://www.wired.com/story/dell-coupon-code/",
+   "date": "2027-01-01T06:00:00.000Z",
+   "summary": "Get 20% off with verified Dell promo code, plus today’s coupons for up to $600 off laptops, Alienware monitors, and all things tech.",
+   "image": "https://media.wired.com/photos/66ea076e571d60947a48460b/master/pass/WIRED-Coupons-16.jpg",
    "source": "WIRED"
   },
   {
@@ -240,14 +264,6 @@
    "source": "MIT Tech Review"
   },
   {
-   "title": "The EPA won’t pull the plug on its online archive just yet",
-   "link": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
-   "date": "2026-12-30T22:59:07.000Z",
-   "summary": "After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it's going to keep the repository of tens of thousands of historical records…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2199767715.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
-  },
-  {
    "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
    "link": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
    "date": "2026-12-30T21:07:58.000Z",
@@ -262,14 +278,6 @@
    "summary": "The administration's approach to science is even more confused than it needs to be.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/fourpanel-1152x648.jpg",
    "source": "Ars Technica"
-  },
-  {
-   "title": "Trump signs ban on prediction market gambling involving war and death",
-   "link": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
-   "date": "2026-12-30T18:25:25.000Z",
-   "summary": "On Tuesday night, the White House announced that the president has signed new legislation widening the bans on what contracts Commodity Futures Trading Commission (CFTC)-registered prediction markets like Kalshi and…",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA3_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "source": "The Verge"
   },
   {
    "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -310,14 +318,6 @@
    "summary": "Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future. Join editor in chief…",
    "image": "https://wp.technologyreview.com/wp-content/uploads/2024/01/Mat-Honan-1.png",
    "source": "MIT Tech Review"
-  },
-  {
-   "title": "Politics overrules personal experience: partisanship and antidepressants",
-   "link": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-   "date": "2026-12-29T20:41:40.000Z",
-   "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2301676134-1024x648.jpg",
-   "source": "Ars Technica"
   },
   {
    "title": "How will we know when we’ve found life beyond Earth?",
